@@ -319,3 +319,10 @@ print(','.join(p.id for p in W.part_plans() if p.id not in done))")"
 ## 附记 · 第三梯队进展（2026-12-14）
 
 - **第三梯队（乐句布局已完成，余两项未开始）**：乐句布局/呼吸点 **done** ——`scoreir/phrasing.py`（句法与 harmony_for_section 同源：句长=进行条数、句末终止级数、段末恒为全终止级）→ `expression_for` 只给领奏声部 → conform 附加 `phrase=true`；`phrase_missing` 判据在生成谱上由"永远沉默"变为激活。调性张力驱动 **done** —— `scoreir/tension.py`：确定性目标曲线（句内爬升/句末落终止/黄金分割窗口抬升）+ 静态和弦张力（宫<徵<商<羽<角、qual=1 更紧、终止强改）→ `harmony_for_section(..., tension=True)` 在句中非终止小节按目标曲线于两条候选进行间就近选；终止/段末是结构永不被改写；`build_plan(tension_drive=)` / `tools/compose.py --tension-drive` 可选启用，缺省 False 旧输出逐字节一致。待做：音乐性审计闭环扩展（把"难听"进一步拆成可数判据）。
+
+新作品《霜序》**done**（commit 1552951）—— `symphony-zhongming` 双乐章 700 小节，
+`tools/compose.py --title 霜序 --total-bars 700 --form-spec symphony-zhongming --tension-drive --drafter pedal`。
+审计硬判据 0（余 warn 级音色停滞/平行五度）；渲染 score-mv1/mv2 合并谱表 A2 总谱 PDF
+（verify 2/2 通过）入 `examples/rendered_scores/shuangxu/`。注意：poem-* 是单乐章诗体档，
+不能直接当 build_plan 的 form_spec（四乐章模型不匹配，blueprint 硬判据必炸）；`--drafter model`
+依赖 torch，本机 torch DLL 损坏不可用。
