@@ -412,6 +412,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--out", default="artifacts/work")
     ap.add_argument("--drafter", default="pedal", choices=["model", "pedal", "rest", "llm"])
     ap.add_argument("--ckpt", default="")
+    ap.add_argument("--tension-drive", action="store_true",
+                    help="调性张力驱动：目标曲线在两条候选进行间逐小节就近选（缺省关）")
     ap.add_argument("--lead", default="subject", choices=["subject", "llm"],
                     help="领奏声部由谁写：subject=动机驱动的确定性主题（默认，零额度、"
                          "结构可控）；llm=外部模型（额度充足时的增强，失败回退 pedal）")
@@ -448,7 +450,7 @@ def main(argv: list[str]) -> int:
     t0 = time.time()
 
     # —— 1. 计划 ——
-    plan = W.build_plan()
+    plan = W.build_plan(tension_drive=args.tension_drive)
     dens = W.densities(plan)
     if a.movements:
         want = {int(x) for x in a.movements.split(",") if x.strip()}

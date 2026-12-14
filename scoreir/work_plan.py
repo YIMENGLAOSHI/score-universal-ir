@@ -333,7 +333,8 @@ _CONTRAST: dict[str, str] = {
 }
 
 
-def harmony_for_section(tonic: str, mode: str, role: str, n_bars: int) -> list[str]:
+def harmony_for_section(tonic: str, mode: str, role: str, n_bars: int,
+                        tension: bool = False) -> list[str]:
     """一个段落的完整和弦序列（逐小节），长度恰为 `n_bars`。
 
     生成与审计共用这一条路径：谱面里的 `# chords:`、伴奏的音级、主题的强拍
@@ -352,7 +353,20 @@ def harmony_for_section(tonic: str, mode: str, role: str, n_bars: int) -> list[s
             cadence = _CADENCE_AT.get(ki)
         if i == n_bars - 1:             # 段落末：落主音
             cadence = 0
-        out.append(chord_for(tonic, mode, sec, i, seq=seq, cadence=cadence))
+        if tension:
+            # 张力驱动：句中非终止小节按目标曲线在两条候选进行间就近选。
+            # 终止/段末已在上面定死，不被张力改写。
+            from . import tension as TN
+            tgt = TN.target_curve(n_bars, phrase)[i]
+            alt = _CONTRAST.get(sec, sec)
+            ca = _PROGRESSIONS.get(sec, _PROGRESSIONS["theme"])[i % phrase]
+            cb = _PROGRESSIONS.get(alt, _PROGRESSIONS["theme"])[i % phrase]
+            ta = TN.chord_tension(ca[0] + seq, ca[1])
+            tb = TN.chord_tension(cb[0] + seq, cb[1])
+            pick = sec if abs(ta - tgt) <= abs(tb - tgt) else alt
+            out.append(chord_for(tonic, mode, pick, i, seq=seq, cadence=cadence))
+        else:
+            out.append(chord_for(tonic, mode, sec, i, seq=seq, cadence=cadence))
     return out
 
 
@@ -398,7 +412,8 @@ def build_plan(*, movements: tuple[Movement, ...] = MOVEMENTS,
                block_bars: int = BLOCK_BARS,
                total_bars: int = TOTAL_BARS,
                form_spec: str = "symphony",
-               orch_profile: str = "default") -> G.Plan:
+               orch_profile: str = "default",
+               tension_drive: bool = False) -> G.Plan:
     """全局层：四乐章 → 段落 → 8 小节块。
 
     `form_spec` 选**顶层布局档位**（默认 `symphony`；v6 用 `symphony-guofeng` 改比例）。
@@ -434,7 +449,8 @@ def build_plan(*, movements: tuple[Movement, ...] = MOVEMENTS,
         sec_start = 0
         for bp, n in zip(spec.blueprint, base):
             # 整段一次算好和声（含句级/句组级模进与终止），块只是切片。
-            harm = harmony_for_section(mv.tonic, mv.mode, bp.role, n)
+            harm = harmony_for_section(mv.tonic, mv.mode, bp.role, n,
+                               tension=tension_drive)
             span = (bar_cursor + sec_start, bar_cursor + sec_start + n)
             for lo in range(0, n, block_bars):
                 take = min(block_bars, n - lo)
