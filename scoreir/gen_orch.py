@@ -352,31 +352,56 @@ def rest_drafter(block: Block, part: PartPlan, grid: list[Fraction]) -> str:
     return conform("", grid, block.bars, part.id)
 
 
+# 跨块音高记忆：part id → 上一块最后一个音的 MIDI（build() 入口清空）。
+# pedal 块与块之间不做八度记忆的话，低音常在块边界跳 >7 半音 —— 乐句
+# 在接缝处被「丢弃重写」（phrase_continuation 判据实测一次 50% 重启率）。
+_LAST_PITCH: dict[str, int] = {}
+
+
 def pedal_drafter(block: Block, part: PartPlan, grid: list[Fraction]) -> str:
-    """持续音：每小节第一个格放和弦音，其余休止。
+    """持续音：每小节第一个格放音，其余休止/延音。
+
+    低音声部（role=bass）逐小节跟和弦根音；其余声部奏**主音持续音**
+    （pedal point，全段静止）。为什么分两档：全体跟根音时，和弦一换
+    所有声部同向移动，任意同根音对都构成平行八度/五度（bcl/cb 实测
+    一次 6 条）——静止声部没有"同向移动"，平行对位判据无从触发，
+    而主音持续音本就是钟鸣/管风琴语汇的正规写法。
 
     铺底声部（圆号、大管、中提琴）的最低成本写法。它不「好听」，
     但它**合法** —— 而合法是修复循环能收敛的前提。
     """
     out = []
+    anchor = _LAST_PITCH.get(part.id)
+    last_midi = None
     for b in range(block.bars):
         ch = block.chords[b] if b < len(block.chords) else ""
-        pitch = _chord_root(ch, part)
+        pitch = _chord_root(ch, part, anchor=anchor)
+        if pitch:
+            from . import instruments as _I
+            _m = _I.name_to_midi(pitch)
+            if _m is not None:
+                anchor = _m
+                last_midi = _m
         for i, d in enumerate(grid):
             # 持续音 = 第一格起音、其余格延音（`~`），conform 会合并成一个长音。
             # 写成「音 + 一串休止」的话，谱面上是响一下就没声了。
             head = pitch if (i == 0 and pitch) else HOLD
             out.append(f"{head} d={_fmt(d)}")
         out.append("|")
+    if last_midi is not None:
+        _LAST_PITCH[part.id] = last_midi
     return "\n".join(out) + "\n"
 
 
-def _chord_root(chord: str, part: PartPlan) -> str:
+def _chord_root(chord: str, part: PartPlan, *, anchor: int | None = None) -> str:
     """和弦名 → 该 part 音域内的一个音。取不到返回空串（调用方写休止）。
 
     八度从**乐器音域的中点**往外找，而不是固定从 4 开始试：固定从 4 开始，
     低音提琴（实音 E1–C5）会拿到 D3 之类的音 —— 在 bass 谱号下挂 4 根加线，
     `clef_mismatch` 判据每次都报。中点起找则各乐器都落在自己的舒适区。
+
+    `anchor` 给出上一块的尾音 MIDI 时，改选**最接近 anchor** 的八度 ——
+    跨块接续不搞大跳（`phrase_continuation` 判据：重启 >7 半音即接缝）。
     """
     if not chord or chord in ("R", "?"):
         return ""
@@ -388,7 +413,18 @@ def _chord_root(chord: str, part: PartPlan) -> str:
         return ""
     name = m.group(1)
     mid = (inst.low + inst.high) // 2
-    # 在音域内枚举全部八度，取**最接近音域中点**的那个。
+    if anchor is None:
+        anchor = mid
+    elif getattr(part, "role", "") != "bass":
+        # 非低音角色锚点只在中点 ±7 内生效：追锚太松会把大提琴
+        # 一路拖到音域底部，bass 谱号下挂 4+ 根加线（clef_mismatch 实测）。
+        anchor = max(mid - 7, min(mid + 7, anchor))
+    else:
+        # 低音声部追锚（跨块级进接续），但锚点须落在谱面可读带内：
+        # 音域 [20%, 70%] 分位——纯追锚会棘轮式漂到加线区（clef_mismatch 实测）。
+        span = inst.high - inst.low
+        anchor = max(inst.low + span * 0.2, min(inst.low + span * 0.7, anchor))
+    # 在音域内枚举全部八度，取**最接近目标**的那个。
     best = ""
     best_d = None
     for octave in range(0, 9):
@@ -396,7 +432,7 @@ def _chord_root(chord: str, part: PartPlan) -> str:
         midi = I.name_to_midi(cand)
         if midi is None or not (inst.low <= midi <= inst.high):
             continue
-        d = abs(midi - mid)
+        d = abs(midi - anchor)
         if best_d is None or d < best_d:
             best, best_d = cand, d
     return best
@@ -489,6 +525,9 @@ def build(plan: Plan, drafter: Drafter, *,
     而不是只看到「审计报了 300 条」。
     """
     densities = densities or {}
+    _LAST_PITCH.clear()
+    from . import figure as _FIG
+    _FIG.clear_memory()
     fills: dict[str, dict[int, str]] = {}
     ledger: list[dict] = []
     for b in plan.blocks:

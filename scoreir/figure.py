@@ -204,6 +204,38 @@ def scale_pcs_of(block: G.Block) -> set[int]:
     return out
 
 
+_LAST_BASS: dict[str, int] = {}
+
+
+def clear_memory() -> None:
+    """跨块低音记忆清空（gen_orch.build 入口调用；测试间不串状态）。"""
+    _LAST_BASS.clear()
+
+
+def _re_octave(name: str, inst, prev):
+    """把音名挪到音域内**最接近 prev** 的八度（跨块低音接缝治理：
+    phrase_continuation 判据——重启后 >7 半音大跳即视为乐句被丢弃重写）。"""
+    if prev is None:
+        return name
+    stem, oct0 = name[:-1], int(name[-1])
+    lo, hi = _band(inst)
+    base = I.name_to_midi(name)
+    if base is None:
+        return name
+    best, bd = name, abs(base - prev)
+    for oct_ in range(0, 9):
+        if oct_ == oct0:
+            continue
+        cand = f"{stem}{oct_}"
+        mm = I.name_to_midi(cand)
+        if mm is None or not (lo <= mm <= hi):
+            continue
+        d = abs(mm - prev)
+        if d < bd:
+            best, bd = cand, d
+    return best
+
+
 def bass_pair(chord: str, part: G.PartPlan,
               scale_pcs: set[int] | None = None) -> tuple[str, str]:
     """低音声部要的两个音：根音 + 它上方的五度（上方放不下才往下取）。
@@ -381,11 +413,22 @@ def figure_drafter(block: G.Block, part: G.PartPlan, grid: list[Fraction]) -> st
         if pat == "pulse":
             # 低音不用「音域内最低的和弦音」，要的是根音 + 上方五度
             r, f = bass_pair(chord, part, scale_pcs=scale_pcs)
+            prev = _LAST_BASS.get(part.id)
+            inst2 = I.BY_KEY.get(part.instrument) or I.resolve(part.id)
+            if r and prev is not None and inst2 is not None:
+                r = _re_octave(r, inst2, prev)
+                if f:
+                    _rm = I.name_to_midi(r) or 0
+                    f = _re_octave(f, inst2, _rm + 7)
             heads = _pulse(r, f, slots, phase=0)   # 低音必须踩在正拍上，不参与相位错开
             tones = [r] if r else []
         elif pat == "pedal":
             # 慢板低音：整小节一根长音（`~` 撑满），和声换了才换音
             r, _f = bass_pair(chord, part, scale_pcs=scale_pcs)
+            prev = _LAST_BASS.get(part.id)
+            inst2 = I.BY_KEY.get(part.instrument) or I.resolve(part.id)
+            if r and prev is not None and inst2 is not None:
+                r = _re_octave(r, inst2, prev)
             if not r:
                 out.extend([f"R d={G._fmt(d)}" for d in grid])
                 out.append("|")
@@ -415,4 +458,11 @@ def figure_drafter(block: G.Block, part: G.PartPlan, grid: list[Fraction]) -> st
         for head, d in zip(heads, grid):
             out.append(f"{head} d={G._fmt(d)}")
         out.append("|")
+    try:
+        if r and part.role in ("bass", "harmony"):
+            _mm = I.name_to_midi(r)
+            if _mm is not None:
+                _LAST_BASS[part.id] = _mm
+    except NameError:
+        pass
     return "\n".join(out) + "\n"

@@ -432,6 +432,12 @@ def active_ids(section: str, movement: int, start_bar: int, parts, *,
                     choirs.append("str_vn1")
                 if not any(c.startswith("ww") for c in choirs):
                     choirs.append("ww_main")
+            elif not w and "str_all" in choirs and "ww_all" in choirs:
+                # 偶数窗对称降木管：否则 str_all(5/5=1.0) 与 ww_all(21/21=1.0)
+                # 归一化打平，字典序让木管赢——轮换失效（霜序 154-299 实测）。
+                choirs = [c for c in choirs if c != "ww_all"]
+                if "ww_main" not in choirs:
+                    choirs.append("ww_main")
 
     out: list[str] = []
     seen: set[str] = set()

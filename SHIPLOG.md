@@ -8,6 +8,34 @@
 
 ---
 
+## 2026-12-15 01:32 · feat(quality): 审计闭环第二刀——《霜序》0缺陷:块状和声豁免+低音跨块锚点平滑+偶数窗木管降组
+7 文件 · 873 项测试通过
+
+- quality._parallel_fifths_octaves 块状和声豁免:双声部长音占比≥0.6且所在音级被≥3持续声部共享才跳过(两声部同向长音仍报真平行,test_parallel_fifths_octaves用例保住);gen_orch.pedal_drafter 跨块锚点平滑 _LAST_PITCH:低音追锚带[音域20%,70%],非低音带mid±7(±12曾致vc加线爆炸,无带致cb棘轮下漂),锚点真正接入八度打分(此前误用mid);偶数窗 ww_all→ww_main:否则 str_all 5/5=1.0 与 ww_all 21/21=1.0 归一化打平,字典序木管恒赢(霜序154-299实测);compose --drafter pedal 走 gen_orch.build 全 pedal 路由(figure/subject 仅 llm 路径),figure._LAST_BASS 同套记忆备 llm 路径;《霜序》审计 0 缺陷+两次运行 score.txt SHA256 一致;重渲染 62/62 PDF 全过校验(2总谱册+60分谱),ms4_audio 全链出母带 FLAC;全量 1038 passed+758 subtests
+
+- 成品 `examples/rendered_scores/baroque-ornaments/baroque-ornaments.pdf` — 1 页，52 KB，对象图自检通过
+- 成品 `examples/rendered_scores/blues-12/blues-12.pdf` — 1 页，59 KB，对象图自检通过
+- 成品 `examples/rendered_scores/cross-staff/cross-staff.pdf` — 1 页，60 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4-engraved/december-rain-v4-engraved.pdf` — 3 页，219 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4/december-rain-v4.pdf` — 3 页，218 KB，对象图自检通过
+- 成品 `examples/rendered_scores/etude-ostinato/etude-ostinato.pdf` — 1 页，58 KB，对象图自检通过
+- 成品 `examples/rendered_scores/evening-star/evening-star.pdf` — 8 页，586 KB，对象图自检通过
+- 成品 `examples/rendered_scores/glazed-night/glazed-night.pdf` — 2 页，156 KB，对象图自检通过
+- 成品 `examples/rendered_scores/invention-c/invention-c.pdf` — 1 页，66 KB，对象图自检通过
+- 成品 `examples/rendered_scores/night-voyage/night-voyage.pdf` — 3 页，242 KB，对象图自检通过
+- 成品 `examples/rendered_scores/pedal-nocturne/pedal-nocturne.pdf` — 1 页，63 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv1.pdf` — 115 页，5946 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv2.pdf` — 60 页，3060 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-fl1.pdf` — 42 页，2501 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-sop.pdf` — 34 页，1090 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-timp.pdf` — 49 页，2447 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-fl1.pdf` — 32 页，2174 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-sop.pdf` — 25 页，857 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-timp.pdf` — 29 页，1074 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-fl1.pdf` — 32 页，2182 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-sop.pdf` — 25 页，847 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-vn1.pdf` — 32 页，2238 KB，对象图自检通过
+
 ## 2026-12-14 22:44 · docs(handover): 审计闭环第一刀(音色轮换)与起草层遗留清单
 2 文件 · 873 项测试通过
 

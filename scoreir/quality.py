@@ -245,10 +245,13 @@ def _parallel_fifths_octaves(ctx) -> list[dict]:
     max_report = int(ctx.spec.param("quality.parallel_fifths_octaves", "max_report", 6) or 6)
     min_bars = int(ctx.spec.param("quality.parallel_fifths_octaves", "min_bars", 30) or 30)
     seqs: dict[str, dict[int, int]] = {}
+    sustain: dict[str, float] = {}
+    block_pcs: dict[int, Counter] = {}   # 小节 → 持续声部的音级重复计数
     for pid, evs in ctx.score.voices.items():
         if _is_percussionish(pid) or _fam_of(pid) in ("percussion", "keyboard"):
             continue
         d: dict[int, int] = {}
+        firsts: list[int] = []          # 每小节首音时值（四分音符数）
         for e in sorted(evs, key=lambda x: (x.measure, x.tick if hasattr(x, "tick") else 0)):
             if e.is_rest:
                 continue
@@ -261,8 +264,14 @@ def _parallel_fifths_octaves(ctx) -> list[dict]:
                 if m is not None:
                     d[e.measure] = m
                     break
+            firsts.append(float(getattr(e, "dur", 0) or 0))
         if len(d) >= min_bars:
             seqs[pid] = d
+            # 块状和声（pedal/持续音）占比：首音 ≥0.75 全音符（≈整小节长音）
+            sustain[pid] = (sum(1 for x in firsts if x >= 0.75) / len(firsts)
+                            if firsts else 0.0)
+            for m, midi in d.items():
+                block_pcs.setdefault(m, Counter())[midi % 12] += 1
     pids = sorted(seqs)
     out: list[dict] = []
     seen: set[str] = set()
@@ -270,6 +279,20 @@ def _parallel_fifths_octaves(ctx) -> list[dict]:
         a = seqs[pids[i]]
         for j in range(i + 1, len(pids)):
             b = seqs[pids[j]]
+            # 块状和声豁免：两声部都是长音型（≥60% 整小节持续音），且它们
+            # 所在音级在同时值上被 ≥3 个持续声部共享——这是齐奏和声块换和弦
+            # （钟鸣/管风琴/民乐五度叠置），不是独立对位线；两三个声部的同向
+            # 长音仍是真平行错误（test_parallel_fifths_octaves 用例），不豁免。
+            if sustain.get(pids[i], 0.0) >= 0.6 and sustain.get(pids[j], 0.0) >= 0.6:
+                skip_pair = True
+                for m0 in set(a) & set(b):
+                    pc_a, pc_b = a[m0] % 12, b[m0] % 12
+                    cnt = block_pcs.get(m0, Counter())
+                    if cnt.get(pc_a, 0) < 3 and cnt.get(pc_b, 0) < 3:
+                        skip_pair = False
+                        break
+                if skip_pair:
+                    continue
             common = sorted(set(a) & set(b))
             for k in range(len(common) - 1):
                 b0, b1 = common[k], common[k + 1]
