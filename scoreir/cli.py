@@ -141,6 +141,9 @@ def main() -> None:
     pl.add_argument("file", nargs="?", help="谱面文本文件；省略则跑自检")
     pl.add_argument("--selftest", action="store_true", help="跑可证伪自检")
     pl.add_argument("--format", choices=["text", "json"], default="text")
+    sp_ = sub.add_parser("support", help="H: 规模支撑审计（补一部作品够不够的算术）")
+    sp_.add_argument("--selftest", action="store_true", help="跑可证伪自检")
+    sp_.add_argument("--format", choices=["text", "json"], default="text")
     cb = sub.add_parser("calibrate", help="H: 标定前提审计（审「能不能分体裁标定」）")
     cb.add_argument("file", nargs="?", help="观测矩阵 JSON（与 meta-audit 同格式）；省略则跑自检")
     cb.add_argument("--selftest", action="store_true", help="跑可证伪自检")
@@ -231,7 +234,7 @@ def main() -> None:
             "B_ai_bridge": ["tokenize", "corpus-build", "train", "create", "tools", "schema"],
             "G_schema_standard": ["schema", "schema-check", "schema-conformance"],
             "H_meta_and_playability": ["meta-audit", "playability", "mutation",
-                                      "calibrate", "sweep", "construct"],
+                                      "calibrate", "sweep", "construct", "support"],
             "C_unified_image_output": ["render", "render-batch"],
             "D_ingress": ["theory", "omr-status", "musicxml", "ingest"],
             "F_structure": ["forms", "structure"],
@@ -514,6 +517,21 @@ def main() -> None:
             if bad and raw.get("strict"):
                 print(f"\n{len(bad)} 条判据的漂移不能靠标定解决", file=sys.stderr)
                 raise SystemExit(1)
+    elif a.cmd == "support":
+        from . import support as SUP
+        rows = SUP.selftest()
+        bad = [r for r in rows if not r[1]]
+        if a.format == "json":
+            print(json.dumps({"total": len(rows),
+                              "rows": [{"name": n, "ok": o, "detail": d}
+                                       for n, o, d in rows]},
+                             ensure_ascii=False))
+        else:
+            for n, o, d in rows:
+                print(f"  [{'PASS' if o else 'FAIL'}] {n}  {d}")
+            print(f"\n{len(rows) - len(bad)}/{len(rows)} 通过")
+        if bad:
+            raise SystemExit(1)
     elif a.cmd == "sweep":
         from . import threshold_sweep as TS
         raise SystemExit(TS.main(["--discover"] if a.discover else ["--selftest"]))
