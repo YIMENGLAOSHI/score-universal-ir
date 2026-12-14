@@ -218,11 +218,17 @@ def _density(ctx: Context) -> list[dict]:
                 return []
             return [_defect("density", HARD, "全曲",
                             f"密度 {d:.2f} 事件/小节（豁免段除外），低于 {lo}")]
-    d = ctx.events / ctx.bars
+    # 口径必须与上面的豁免分支一致：只数「发声」事件。
+    # 旧写法用 ctx.events（含休止行），等于说「整曲全是休止」也满足密度下限——
+    # 变异对照（all_rests）实测抓到：全休止谱密度仍达标。密度是「有没有内容」
+    # 的下限判据，休止不构成内容。
+    sounding = sum(1 for evs in ctx.score.voices.values()
+                   for e in evs if not e.is_rest)
+    d = sounding / ctx.bars
     if d >= lo:
         return []
     return [_defect("density", HARD, "全曲",
-                    f"密度 {d:.2f} 事件/小节，低于 {lo}")]
+                    f"密度 {d:.2f} 发声事件/小节，低于 {lo}")]
 
 
 def _single_climax(ctx: Context) -> list[dict]:

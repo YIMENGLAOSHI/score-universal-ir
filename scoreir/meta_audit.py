@@ -60,6 +60,7 @@ DEFAULT_THRESHOLDS = {
 HEALTHY = "healthy"
 WATCH = "watch"
 SUSPECT = "suspect"
+IDLE = "idle"      # 空转：判据跑了，但断言参数全关，任何输入都不可能失败
 
 
 @dataclass
@@ -73,12 +74,16 @@ class Measurement:
     kind     —— "shipped"（已发布作品）或 "control"（故障注入对照样本）。
                 区分度判定必须两类合看：门禁判据在 shipped 上全零是**期望行为**，
                 只有当它在 control 上也一个样，才是真哑判据。
+    assertive —— 该作品的档位里，这条判据的**断言参数是否真的打开**。
+                None = 未登记。全为 False 时判据会运行但永不可能失败（空转），
+                这时「零响应」不能算哑判据——它压根没在判。
     """
     work: str
     value: float | int | None
     triggered: bool | None = None
     group: str = "default"
     kind: str = "shipped"
+    assertive: bool | None = None
 
 
 @dataclass
@@ -136,6 +141,13 @@ def _discrimination(criterion: str, ms: list[Measurement],
         evidence["control_responds"] = responds
         if responds:
             return "ok", "故障注入对照样本能触发该判据，非哑判据", evidence
+        # 零响应还要再分一层：判据跑了但断言参数全关 → 空转，不是哑。
+        # 「跑而不判」和「判而不动」是两种病，处置完全不同。
+        assertive = [m.assertive for m in shipped if m.assertive is not None]
+        if assertive and not any(assertive):
+            return ("idle",
+                    "已启用但断言参数全关（该档位下参数均为 False/空），"
+                    "判据运行却不可能失败——零响应不算哑判据", evidence)
         # 对照样本也没触发 → 真哑判据
         return "dup", ("连故障注入对照样本都无法触发：判据在任意谱面上都报零，"
                        "等于没有判据"), evidence
@@ -252,6 +264,9 @@ def audit_criterion(criterion: str, measurements: list[Measurement], *,
     if disc == "dup":
         status = SUSPECT
         reasons.append("[哑判据] " + r)
+    elif disc == "idle":
+        status = IDLE
+        reasons.append("[空转] " + r)
     elif disc == "watch":
         if status == HEALTHY:
             status = WATCH

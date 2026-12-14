@@ -144,3 +144,73 @@ print(r["ok"], r["byCode"], r["defects"])
 3. **多维诚实**：三个元判据不做合成总分；status 是 suspect 不是"判据错误"。
 4. **不硬凑代理指标**：无法客观判定的问题（相邻音是否同一口气）直接排除，
    宁可少判，不可误判——这与 aesthetics.py 拒绝"好听评分"是同一条纪律。
+
+---
+
+# 附录：变异对照与适用性审计（v2）
+
+v1 的真实数据结论是「27 healthy / 27 watch / 2 suspect」。v2 把 watch 追下去，
+发现**大半 watch 不是判据的问题，是采集口径的问题**——三种混淆把一个判据的
+「没跑」「没权判」「不可能判」全都记成了「零缺陷」。
+
+## 三个适用性陷阱
+
+| 陷阱 | 现象 | 为什么不能当证据 |
+|---|---|---|
+| **未接线** | 18 条结构判据里 14 条在 27 部作品上从未被 `enabled` | 判据存在但没有任何档位引用它，零缺陷是空集 |
+| **仅推断档位** | `density` / `semantic` 只在没写 `# form-spec` 的作品上启用 | `run_checks` 规定：非显式档位下缺陷一律降级为 advisory，`defects` 恒为空——它没有判决权 |
+| **空转（断言参数全关）** | `movement_balance` 有 `finale_is_longest=False` 的档位 | 判据会运行，但断言关闭，任何输入都不可能失败 |
+
+处置：采集只认**显式档位作品**（22/27）；接线报告分三态列出；`meta_audit`
+新增 `idle` 状态，把「跑而不判」与「判而不动」分开。
+
+## 变异对照：不用人工编故障谱
+
+`scoreir/mutation.py` 提供 13 个确定性文本算子，直接在真实作品上做结构破坏：
+
+| 算子 | 破坏什么 | 主要靶子 |
+|---|---|---|
+| `drop_parts` | 只留 4 个声部 | `blueprint` `orchestral_forces` `chorus_forces` |
+| `no_dynamics` | 剥除 `dyn=` / `hairpin` / `artic` | `quality.dynamics_variety` `timbre_stagnation` |
+| `mono_pitch` | 音高统一 C4 | `tonal_arc` `motif_coverage` `cadence` |
+| `octave_up` | 整体 +2 八度 | `scale_in_range` `register_range` `play.range_edge` |
+| `no_rests` / `all_rests` | 删休止 / 全换休止 | `quality.silence_streak` `density` |
+| `drop_barlines` | 删小节线 | `harmonic_grid` `variation_bass` |
+| `uniform_dur` / `split_notes` | 时值统一 / 密度翻倍 | `figure_persistence` `play.tempo_density` |
+| `shuffle_events` | 声部内确定性重排 | `cadence` `phrase_continuation` |
+| `flatten_movements` / `skew_movements` | 单乐章 / 最长乐章挪到开头 | `movement_balance` |
+| `same_key_movements` / `inject_movement_keys` | 各乐章同调 / 注入同调头 | `movement_tonal_arc` |
+
+两条硬约束：**变异必须真的改动谱面**、**改完必须仍能解析**。解析失败等于样本
+无效，不能算「判据没反应」——这是 v1 自检里踩过的坑（拿首个声部是否为空判断
+「可解析」，把空表头声部误判成解析失败）。
+
+## 顺带修掉的真 bug
+
+`structure._density` 主分支用 `ctx.events`（含休止行），豁免分支却数非休止事件。
+后果：**整曲全休止的谱面密度仍然达标**。变异 `all_rests` 一跑就露馅。已统一为
+「只数发声事件」，并加回归测试 `test_density_counts_only_sounding_events`。
+
+## v2 结论（22 部显式作品 × 18 条可审计判据 × 490 个对照样本）
+
+- **15 healthy**：对照样本能触发，判据活着。
+- **3 suspect，且是真实口径问题**（不是代码错）：
+
+| 判据 | 证据 | 判断 |
+|---|---|---|
+| `quality.phrase_continuation` | 仅 `zhan_v6/v7` 触发（2/22），与校准作品 `zhan_v7` 重合 | 阈值围着战无不胜系调出，换作品即失效 |
+| `quality.register_utilization` | 战无不胜系均值 12.83 / 民乐系 0.19，η²=0.58 | 同一判据跨体裁不是一把尺子 |
+| `quality.timbre_stagnation` | 战无不胜系均值 6.0 / 民乐系 2.56，η²=0.51 | 同上 |
+
+**这三条的实际后果**：quality 层的 `score` 不能用来横向比较不同体裁的作品——
+7 条 quality 判据在战无不胜系上合计触发约 6–13 次，在民乐系约 0.2–2.6 次。
+要横向比较，先做分体裁标定（或按体裁分别定阈值），否则比较的是「像不像战无不胜」。
+
+## 边界
+
+- 变异对照证明的是**判据会响应结构破坏**，不证明阈值定得对。阈值对不对要靠语料
+  标定（`calibrate_density` 是范例），元审计只能证伪「判据从不响应」。
+- 算子覆盖不到的问题（例如「和声是否合乎风格」）不会因为跑了 13 个变异就变成
+  已验证；报告中「healthy」只意味着「不是哑判据」。
+- `movement_tonal_arc` 的设计是「没写 `# movement-keys:` 就不判」，因此只能靠
+  注入该头的对照样本验证——这也意味着真实作品目前都没有这条判据的证据。

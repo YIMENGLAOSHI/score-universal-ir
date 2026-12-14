@@ -131,6 +131,11 @@ def main() -> None:
     ma.add_argument("file", nargs="?", help="观测矩阵 JSON；省略则跑可证伪自检")
     ma.add_argument("--selftest", action="store_true", help="跑可证伪自检")
     ma.add_argument("--format", choices=["text", "json"], default="text")
+    mu = sub.add_parser("mutation", help="H: 变异对照（结构破坏样本，检验判据是否真会响应）")
+    mu.add_argument("file", nargs="?", help="谱面文本；省略则跑可证伪自检")
+    mu.add_argument("--selftest", action="store_true", help="跑可证伪自检")
+    mu.add_argument("--list", action="store_true", help="列出全部变异算子")
+    mu.add_argument("--format", choices=["text", "json"], default="text")
     pl = sub.add_parser("playability", help="H: 演奏可行性（把位/呼吸/运弓/音域的物理极限）")
     pl.add_argument("file", nargs="?", help="谱面文本文件；省略则跑自检")
     pl.add_argument("--selftest", action="store_true", help="跑可证伪自检")
@@ -215,7 +220,7 @@ def main() -> None:
             "A_lossless_codec": ["rules", "rule-add", "compile", "decompile", "roundtrip", "validate"],
             "B_ai_bridge": ["tokenize", "corpus-build", "train", "create", "tools", "schema"],
             "G_schema_standard": ["schema", "schema-check", "schema-conformance"],
-            "H_meta_and_playability": ["meta-audit", "playability"],
+            "H_meta_and_playability": ["meta-audit", "playability", "mutation"],
             "C_unified_image_output": ["render", "render-batch"],
             "D_ingress": ["theory", "omr-status", "musicxml", "ingest"],
             "F_structure": ["forms", "structure"],
@@ -396,6 +401,33 @@ def main() -> None:
             print(json.dumps(rep, ensure_ascii=False, indent=2))
             if not rep["ok"]:
                 raise SystemExit(1)
+    elif a.cmd == "mutation":
+        from . import mutation as MU
+        if a.list:
+            print(json.dumps([{"name": n, "description": d}
+                              for n, (d, _) in MU.MUTATIONS.items()],
+                             ensure_ascii=False, indent=2))
+        elif a.selftest or not a.file:
+            rows = MU.selftest()
+            n = sum(1 for _, ok, _ in rows if ok)
+            if a.format == "json":
+                print(json.dumps([{"name": nm, "ok": ok, "detail": d}
+                                  for nm, ok, d in rows], ensure_ascii=False, indent=2))
+            else:
+                for nm, ok, d in rows:
+                    print(f"{'PASS' if ok else 'FAIL'}  {nm}  —  {d}")
+                print(f"\n{n}/{len(rows)} 通过")
+            if n != len(rows):
+                raise SystemExit(1)
+        else:
+            text = Path(a.file).read_text(encoding="utf-8")
+            out = {name: MU.mutate(text, name) for name in MU.MUTATIONS}
+            if a.format == "json":
+                print(json.dumps({k: len(v) for k, v in out.items()},
+                                 ensure_ascii=False, indent=2))
+            else:
+                for name, (desc, _) in MU.MUTATIONS.items():
+                    print(f"  {name:20s} {desc}  产出 {len(out[name])} 字符")
     elif a.cmd == "playability":
         from .playability import audit, selftest
         if a.selftest or not a.file:
