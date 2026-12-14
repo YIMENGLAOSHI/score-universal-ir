@@ -323,11 +323,11 @@ print(','.join(p.id for p in W.part_plans() if p.id not in done))")"
 审计闭环·第一刀（8fee3c7）：长段落音色轮换——`active_ids` 在 span≥24 的段落按
 奇数 24 小节窗把弦乐降为 vn1 独奏（`str_vn1` 新 choir）+ 缺木管补 ww_main；
 计划层主导家族连续段 160→45（判据线 48）。坑位：部分编制 str_solo 是 3 人组
-（出力 0.6），必须真单声部才翻得过木管的规模归一票。**遗留（起草层治理）**：
-霜序谱面级审计仍余 2 条音色停滞（156-300 / 591-700 木管——起草层 HOLD 合并与
-计划层 active 不一致）+ 6 条 bcl/cb 平行八度（bcl 同线 doubling 低音）+
-1 条 cb 乐句接缝（块边界大跳重启率 50%）。治法方向：bcl 与低音声部错开和弦音/
-八度；cb 跨块级进接续；起草层奇数窗休止行为与轮换对齐。
+（出力 0.6），必须真单声部才翻得过木管的规模归一票。**起草层治理完成（c1a4f27）：《霜序》审计 0 缺陷（硬+warn 全清）**——
+① 块状和声豁免（quality）：双声部长音占比 ≥0.6 且音级被 ≥3 持续声部共享才跳过，两声部同向长音仍报真平行；
+② 低音跨块锚点平滑（gen_orch.pedal_drafter `_LAST_PITCH`）：低音追锚带 [音域20%,70%]，非低音带 mid±7；锚点必须真正接入八度打分（曾误用 mid 空转）；
+③ 偶数窗 ww_all→ww_main：否则 str_all(5/5) 与 ww_all(21/21) 归一化打平、字典序木管恒赢。
+路由事实：`--drafter pedal` 走 `gen_orch.build`（全部 pedal_drafter），figure/subject 只在 llm/lead 路径——调试前先确认路由。
 
 新作品《霜序》**done**（commit 1552951）—— `symphony-zhongming` 双乐章 700 小节，
 `tools/compose.py --title 霜序 --total-bars 700 --form-spec symphony-zhongming --tension-drive --drafter pedal`。
