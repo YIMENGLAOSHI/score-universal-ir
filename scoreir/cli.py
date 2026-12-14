@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from . import engine, bridge
@@ -140,6 +141,10 @@ def main() -> None:
     pl.add_argument("file", nargs="?", help="谱面文本文件；省略则跑自检")
     pl.add_argument("--selftest", action="store_true", help="跑可证伪自检")
     pl.add_argument("--format", choices=["text", "json"], default="text")
+    cb = sub.add_parser("calibrate", help="H: 标定前提审计（审「能不能分体裁标定」）")
+    cb.add_argument("file", nargs="?", help="观测矩阵 JSON（与 meta-audit 同格式）；省略则跑自检")
+    cb.add_argument("--selftest", action="store_true", help="跑可证伪自检")
+    cb.add_argument("--format", choices=["text", "json"], default="text")
     rd = sub.add_parser("render", help="C: IR -> 统一乐谱图片"); rd.add_argument("bundle"); rd.add_argument("-o", "--out-dir", default="artifacts/rendered_scores"); rd.add_argument("-f", "--format", choices=["png", "svg"], default="png"); rd.add_argument("--stem")
     rb = sub.add_parser("render-batch", help="C: 批量渲染目录下全部 IR"); rb.add_argument("dir"); rb.add_argument("-o", "--out-dir", default="artifacts/rendered_scores"); rb.add_argument("-f", "--format", choices=["png", "svg"], default="png")
     th = sub.add_parser("theory", help="A+: 乐理校验（和声 / 终止式 / 声部进行）")
@@ -220,7 +225,7 @@ def main() -> None:
             "A_lossless_codec": ["rules", "rule-add", "compile", "decompile", "roundtrip", "validate"],
             "B_ai_bridge": ["tokenize", "corpus-build", "train", "create", "tools", "schema"],
             "G_schema_standard": ["schema", "schema-check", "schema-conformance"],
-            "H_meta_and_playability": ["meta-audit", "playability", "mutation"],
+            "H_meta_and_playability": ["meta-audit", "playability", "mutation", "calibrate"],
             "C_unified_image_output": ["render", "render-batch"],
             "D_ingress": ["theory", "omr-status", "musicxml", "ingest"],
             "F_structure": ["forms", "structure"],
@@ -452,6 +457,57 @@ def main() -> None:
                               for d in rep["defects"]))
         if not rep["ok"]:
             raise SystemExit(1)
+    elif a.cmd == "calibrate":
+        from .calibration import selftest, assess_all, MULTIMODAL
+        from .calibration import LAUNDER_RISK, SCALE_MISMATCH
+        if a.selftest or not a.file:
+            rows = selftest()
+            n = sum(1 for _, ok, _ in rows if ok)
+            if a.format == "json":
+                print(json.dumps([{"name": nm, "ok": ok, "detail": d}
+                                  for nm, ok, d in rows], ensure_ascii=False, indent=2))
+            else:
+                for nm, ok, d in rows:
+                    print(f"{'PASS' if ok else 'FAIL'}  {nm}" + (f"  —  {d}" if d else ""))
+                print(f"\n{n}/{len(rows)} passed")
+            if n != len(rows):
+                raise SystemExit(1)
+        else:
+            raw = json.loads(Path(a.file).read_text(encoding="utf-8"))
+            ms = raw.get("measurements", raw)
+            values: dict = {}
+            groups: dict = {}
+            triggered: dict = {}
+            for crit, rows_ in ms.items():
+                for m in rows_:
+                    if m.get("kind", "shipped") != "shipped":
+                        continue
+                    values.setdefault(crit, {})[m["work"]] = float(m["value"])
+                    groups.setdefault(m["work"], m.get("group", "default"))
+                    if m.get("triggered") is not None:
+                        triggered.setdefault(crit, set())
+                        if m["triggered"]:
+                            triggered[crit].add(m["work"])
+            trig = {k: v for k, v in triggered.items() if k in values}
+            rep = assess_all(values, groups, triggered=trig or None,
+                             thresholds=raw.get("thresholds")
+                             if isinstance(raw, dict) else None)
+            if a.format == "json":
+                print(json.dumps(rep, ensure_ascii=False, indent=2))
+            else:
+                print("处方分布：" + "  ".join(f"{k}={v}" for k, v in
+                                              sorted(rep["counts"].items())))
+                print(f"可标定 {rep['calibratable']}")
+                print(f"拒绝标定 {len(rep['refused'])} 条")
+                for f in rep["findings"]:
+                    print(f"  [{f['status']:14s}] {f['criterion']}"
+                          f"  η²={f['evidence']['eta2']}"
+                          f"  洗白={f['evidence']['launder_rate']}")
+            bad = [f for f in rep["findings"]
+                   if f["status"] in (MULTIMODAL, LAUNDER_RISK, SCALE_MISMATCH)]
+            if bad and raw.get("strict"):
+                print(f"\n{len(bad)} 条判据的漂移不能靠标定解决", file=sys.stderr)
+                raise SystemExit(1)
     elif a.cmd == "render":
         data = json.loads(Path(a.bundle).read_text(encoding="utf-8"))
         res = AIResponseGuard(a.out_dir).render_image_payload(data, fmt=a.format, filename_stem=a.stem)
