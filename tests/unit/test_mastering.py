@@ -40,9 +40,14 @@ def test_render_master_end_to_end():
         src = os.path.join(d, "in.wav")
         wav = os.path.join(d, "out.wav")
         fl = os.path.join(d, "out.flac")
-        # 恒定音的 LRA 数学上就是 ~0；母带链要有真实动态才能谈 LRA
-        env = np.linspace(0.1, 1.5, int(3.0*SR))**2
-        x = (_sine(3.0, amp=1.0) * env[:, None]).astype(np.float32)  # clipped peaks
+        # 恒定音的 LRA 数学上就是 ~0；母带链要有真实动态才能谈 LRA。
+        # 平滑渐强坡会被 BS.1770 相对门控把安静段整体丢掉、响段又被限幅器压平，
+        # 门控后只剩一簇短时响度 → LRA≈0（实测 0.0）。改成两段响度台阶：
+        # 两簇都高于门控阈值，门控后分布仍是双簇，LRA 稳定 > 0。
+        n1 = int(1.0 * SR)
+        n2 = int(2.0 * SR)
+        env = np.concatenate([np.full(n1, 0.25), np.full(n2, 1.0)])
+        x = (_sine(3.0, amp=1.0) * env[:, None]).astype(np.float32)  # loud 段含削波峰
         sf.write(src, x, SR, subtype="FLOAT")
         r = M.render_master(src, wav, fl, comp_format="FLAC", bitdepth="24")
         assert r["checks"]["peak_ok"]
