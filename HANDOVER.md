@@ -320,6 +320,15 @@ print(','.join(p.id for p in W.part_plans() if p.id not in done))")"
 
 - **第三梯队（乐句布局已完成，余两项未开始）**：乐句布局/呼吸点 **done** ——`scoreir/phrasing.py`（句法与 harmony_for_section 同源：句长=进行条数、句末终止级数、段末恒为全终止级）→ `expression_for` 只给领奏声部 → conform 附加 `phrase=true`；`phrase_missing` 判据在生成谱上由"永远沉默"变为激活。调性张力驱动 **done** —— `scoreir/tension.py`：确定性目标曲线（句内爬升/句末落终止/黄金分割窗口抬升）+ 静态和弦张力（宫<徵<商<羽<角、qual=1 更紧、终止强改）→ `harmony_for_section(..., tension=True)` 在句中非终止小节按目标曲线于两条候选进行间就近选；终止/段末是结构永不被改写；`build_plan(tension_drive=)` / `tools/compose.py --tension-drive` 可选启用，缺省 False 旧输出逐字节一致。待做：音乐性审计闭环扩展（把"难听"进一步拆成可数判据）。
 
+审计闭环·第一刀（8fee3c7）：长段落音色轮换——`active_ids` 在 span≥24 的段落按
+奇数 24 小节窗把弦乐降为 vn1 独奏（`str_vn1` 新 choir）+ 缺木管补 ww_main；
+计划层主导家族连续段 160→45（判据线 48）。坑位：部分编制 str_solo 是 3 人组
+（出力 0.6），必须真单声部才翻得过木管的规模归一票。**遗留（起草层治理）**：
+霜序谱面级审计仍余 2 条音色停滞（156-300 / 591-700 木管——起草层 HOLD 合并与
+计划层 active 不一致）+ 6 条 bcl/cb 平行八度（bcl 同线 doubling 低音）+
+1 条 cb 乐句接缝（块边界大跳重启率 50%）。治法方向：bcl 与低音声部错开和弦音/
+八度；cb 跨块级进接续；起草层奇数窗休止行为与轮换对齐。
+
 新作品《霜序》**done**（commit 1552951）—— `symphony-zhongming` 双乐章 700 小节，
 `tools/compose.py --title 霜序 --total-bars 700 --form-spec symphony-zhongming --tension-drive --drafter pedal`。
 审计硬判据 0（余 warn 级音色停滞/平行五度）；渲染 score-mv1/mv2 合并谱表 A2 总谱 PDF
