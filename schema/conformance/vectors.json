@@ -1,0 +1,3210 @@
+[
+  {
+    "id": "ir/valid/minimal",
+    "kind": "ir",
+    "expect": "valid",
+    "violates": [],
+    "data": {
+      "irVersion": "2.0.0",
+      "profile": "cmn",
+      "rule": {},
+      "sources": [],
+      "nodes": [
+        {
+          "id": "meta.0001",
+          "type": "header",
+          "analysis": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "ir/valid/real-corpus",
+    "kind": "ir",
+    "expect": "valid",
+    "violates": [],
+    "data": {
+      "irVersion": "2.0.0",
+      "profile": "cmn",
+      "createdAt": "2026-12-08T12:15:42+00:00",
+      "rule": {
+        "id": "cmn",
+        "version": "1.0.0",
+        "displayName": "通用五线谱（CMN）",
+        "family": "pitch",
+        "nodeType": "note",
+        "strategy": "regex",
+        "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+        "render": {
+          "rendererKind": "staff",
+          "badgeLabel": "CMN · 五线谱",
+          "requiredHeaderFields": [
+            "title",
+            "key",
+            "time",
+            "tempo",
+            "clef"
+          ],
+          "requiredEventFields": [
+            "pitch",
+            "duration",
+            "accidental",
+            "dynamic"
+          ],
+          "omittedDebugFields": [
+            "_line",
+            "_fallback",
+            "sha256",
+            "sourceRefs",
+            "provenance"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "uri": "corpus/scores/cmn/c-major-3.txt",
+          "mediaType": "text/plain",
+          "sha256": "b08bb3e5e2b3deb60e4a3d4396a89434287c8cabc35497be1dead93dd86de59f",
+          "inlineText": "# title: C 大调三音\n# key: C Major\n# time: 4/4\n# tempo: ♩=96\n# clef: Treble\n# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练\nC4 d=1/4 anchor=p.C4\nD4 d=1/4 anchor=p.D4\nE4 d=1/2 anchor=p.E4\n"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "meta.0001",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "title",
+            "value": "C 大调三音"
+          },
+          "surface": "# title: C 大调三音",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:1"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0002",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "key",
+            "value": "C Major"
+          },
+          "surface": "# key: C Major",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:2"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0003",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "time",
+            "value": "4/4"
+          },
+          "surface": "# time: 4/4",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:3"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0004",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "tempo",
+            "value": "♩=96"
+          },
+          "surface": "# tempo: ♩=96",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:4"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0005",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "clef",
+            "value": "Treble"
+          },
+          "surface": "# clef: Treble",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:5"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0006",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "anchor_note",
+            "value": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+          },
+          "surface": "# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:6"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0007",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "C4",
+            "_literals": {},
+            "noteName": "C",
+            "accidental": "",
+            "octave": 4,
+            "midi": 60,
+            "d": "1/4",
+            "anchor": "p.C4",
+            "_kv": [
+              [
+                "d",
+                "1/4"
+              ],
+              [
+                "anchor",
+                "p.C4"
+              ]
+            ],
+            "_line": "C4 d=1/4 anchor=p.C4"
+          },
+          "surface": "C4",
+          "anchor": {
+            "pitch": "p.60",
+            "time": "t.1/4",
+            "explicit": "p.C4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:7"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0008",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "D4",
+            "_literals": {},
+            "noteName": "D",
+            "accidental": "",
+            "octave": 4,
+            "midi": 62,
+            "d": "1/4",
+            "anchor": "p.D4",
+            "_kv": [
+              [
+                "d",
+                "1/4"
+              ],
+              [
+                "anchor",
+                "p.D4"
+              ]
+            ],
+            "_line": "D4 d=1/4 anchor=p.D4"
+          },
+          "surface": "D4",
+          "anchor": {
+            "pitch": "p.62",
+            "time": "t.1/4",
+            "explicit": "p.D4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:8"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0009",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "E4",
+            "_literals": {},
+            "noteName": "E",
+            "accidental": "",
+            "octave": 4,
+            "midi": 64,
+            "d": "1/2",
+            "anchor": "p.E4",
+            "_kv": [
+              [
+                "d",
+                "1/2"
+              ],
+              [
+                "anchor",
+                "p.E4"
+              ]
+            ],
+            "_line": "E4 d=1/2 anchor=p.E4"
+          },
+          "surface": "E4",
+          "anchor": {
+            "pitch": "p.64",
+            "time": "t.1/2",
+            "explicit": "p.E4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:9"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        }
+      ],
+      "realizations": [],
+      "metadata": {
+        "title": "C 大调三音",
+        "lineCount": 9,
+        "key": "C Major",
+        "time": "4/4",
+        "tempo": "♩=96",
+        "clef": "Treble",
+        "anchor_note": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+      }
+    }
+  },
+  {
+    "id": "ir/valid/macro-node",
+    "kind": "ir",
+    "expect": "valid",
+    "violates": [],
+    "data": {
+      "irVersion": "2.0.0",
+      "profile": "cmn",
+      "createdAt": "2026-12-08T12:15:42+00:00",
+      "rule": {
+        "id": "cmn",
+        "version": "1.0.0",
+        "displayName": "通用五线谱（CMN）",
+        "family": "pitch",
+        "nodeType": "note",
+        "strategy": "regex",
+        "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+        "render": {
+          "rendererKind": "staff",
+          "badgeLabel": "CMN · 五线谱",
+          "requiredHeaderFields": [
+            "title",
+            "key",
+            "time",
+            "tempo",
+            "clef"
+          ],
+          "requiredEventFields": [
+            "pitch",
+            "duration",
+            "accidental",
+            "dynamic"
+          ],
+          "omittedDebugFields": [
+            "_line",
+            "_fallback",
+            "sha256",
+            "sourceRefs",
+            "provenance"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "uri": "corpus/scores/cmn/c-major-3.txt",
+          "mediaType": "text/plain",
+          "sha256": "b08bb3e5e2b3deb60e4a3d4396a89434287c8cabc35497be1dead93dd86de59f",
+          "inlineText": "# title: C 大调三音\n# key: C Major\n# time: 4/4\n# tempo: ♩=96\n# clef: Treble\n# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练\nC4 d=1/4 anchor=p.C4\nD4 d=1/4 anchor=p.D4\nE4 d=1/2 anchor=p.E4\n"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "macro.0003",
+          "type": "pattern",
+          "analysis": {
+            "_macro": true,
+            "kind": "pattern",
+            "params": {
+              "bars": "8"
+            }
+          }
+        }
+      ],
+      "realizations": [],
+      "metadata": {
+        "title": "C 大调三音",
+        "lineCount": 9,
+        "key": "C Major",
+        "time": "4/4",
+        "tempo": "♩=96",
+        "clef": "Treble",
+        "anchor_note": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+      }
+    }
+  },
+  {
+    "id": "ir/valid/multi-type-analysis",
+    "kind": "ir",
+    "expect": "valid",
+    "violates": [],
+    "data": {
+      "irVersion": "2.0.0",
+      "profile": "cmn",
+      "createdAt": "2026-12-08T12:15:42+00:00",
+      "rule": {
+        "id": "cmn",
+        "version": "1.0.0",
+        "displayName": "通用五线谱（CMN）",
+        "family": "pitch",
+        "nodeType": "note",
+        "strategy": "regex",
+        "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+        "render": {
+          "rendererKind": "staff",
+          "badgeLabel": "CMN · 五线谱",
+          "requiredHeaderFields": [
+            "title",
+            "key",
+            "time",
+            "tempo",
+            "clef"
+          ],
+          "requiredEventFields": [
+            "pitch",
+            "duration",
+            "accidental",
+            "dynamic"
+          ],
+          "omittedDebugFields": [
+            "_line",
+            "_fallback",
+            "sha256",
+            "sourceRefs",
+            "provenance"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "uri": "corpus/scores/cmn/c-major-3.txt",
+          "mediaType": "text/plain",
+          "sha256": "b08bb3e5e2b3deb60e4a3d4396a89434287c8cabc35497be1dead93dd86de59f",
+          "inlineText": "# title: C 大调三音\n# key: C Major\n# time: 4/4\n# tempo: ♩=96\n# clef: Treble\n# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练\nC4 d=1/4 anchor=p.C4\nD4 d=1/4 anchor=p.D4\nE4 d=1/2 anchor=p.E4\n"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "cmn.0001",
+          "type": "note",
+          "analysis": {
+            "tie": true,
+            "slurStart": "s1",
+            "hairpin": "cresc",
+            "rubato": 1.2
+          }
+        }
+      ],
+      "realizations": [],
+      "metadata": {
+        "title": "C 大调三音",
+        "lineCount": 9,
+        "key": "C Major",
+        "time": "4/4",
+        "tempo": "♩=96",
+        "clef": "Treble",
+        "anchor_note": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+      }
+    }
+  },
+  {
+    "id": "rule/valid/real-cmn",
+    "kind": "rule",
+    "expect": "valid",
+    "violates": [],
+    "data": {
+      "id": "cmn",
+      "version": "1.0.0",
+      "displayName": "通用五线谱（CMN）",
+      "family": "pitch",
+      "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+      "nodeType": "note",
+      "line": {
+        "commentPrefix": "#",
+        "barline": "|",
+        "attribute": "^([A-Za-z_][A-Za-z0-9_]*)=(.*)$",
+        "macroPrefix": "%",
+        "macroTypes": [
+          "pattern",
+          "motif",
+          "motif_ref",
+          "repeat"
+        ]
+      },
+      "vocabularies": {},
+      "decoder": {
+        "strategy": "regex",
+        "pattern": "^([A-G])([#b]?)(\\d)$",
+        "fields": [
+          {
+            "group": 1,
+            "field": "noteName"
+          },
+          {
+            "group": 2,
+            "field": "accidental"
+          },
+          {
+            "group": 3,
+            "field": "octave",
+            "cast": "int"
+          }
+        ],
+        "derive": [
+          {
+            "field": "midi",
+            "func": "name_to_midi",
+            "arg": "_surface"
+          }
+        ],
+        "alternates": [
+          {
+            "pattern": "^[Rr]$",
+            "nodeType": "rest",
+            "semantics": "休止符；时值由 d 给出，不占音高"
+          }
+        ]
+      },
+      "encoder": {
+        "template": "{noteName}{accidental}{octave}",
+        "inverse": {}
+      },
+      "anchors": {
+        "pitch": "p.{midi}",
+        "time": "t.{d}"
+      },
+      "aiHints": {
+        "semantics": "精确音高 + 时值",
+        "generationTips": "改 noteName 或 octave 即可移调；midi 由规则派生，勿手工填错。",
+        "examples": [
+          "C4 d=1/4",
+          "E4 d=1/4 a=staccato"
+        ]
+      },
+      "render": {
+        "rendererKind": "staff",
+        "badgeLabel": "CMN · 五线谱",
+        "requiredHeaderFields": [
+          "title",
+          "key",
+          "time",
+          "tempo",
+          "clef"
+        ],
+        "requiredEventFields": [
+          "pitch",
+          "duration",
+          "accidental",
+          "dynamic"
+        ],
+        "omittedDebugFields": [
+          "_line",
+          "_fallback",
+          "sha256",
+          "sourceRefs",
+          "provenance"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ir/invalid/missing-irVersion",
+    "kind": "ir",
+    "expect": "invalid",
+    "violates": [
+      "'irVersion'"
+    ],
+    "data": {
+      "profile": "cmn",
+      "createdAt": "2026-12-08T12:15:42+00:00",
+      "rule": {
+        "id": "cmn",
+        "version": "1.0.0",
+        "displayName": "通用五线谱（CMN）",
+        "family": "pitch",
+        "nodeType": "note",
+        "strategy": "regex",
+        "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+        "render": {
+          "rendererKind": "staff",
+          "badgeLabel": "CMN · 五线谱",
+          "requiredHeaderFields": [
+            "title",
+            "key",
+            "time",
+            "tempo",
+            "clef"
+          ],
+          "requiredEventFields": [
+            "pitch",
+            "duration",
+            "accidental",
+            "dynamic"
+          ],
+          "omittedDebugFields": [
+            "_line",
+            "_fallback",
+            "sha256",
+            "sourceRefs",
+            "provenance"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "uri": "corpus/scores/cmn/c-major-3.txt",
+          "mediaType": "text/plain",
+          "sha256": "b08bb3e5e2b3deb60e4a3d4396a89434287c8cabc35497be1dead93dd86de59f",
+          "inlineText": "# title: C 大调三音\n# key: C Major\n# time: 4/4\n# tempo: ♩=96\n# clef: Treble\n# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练\nC4 d=1/4 anchor=p.C4\nD4 d=1/4 anchor=p.D4\nE4 d=1/2 anchor=p.E4\n"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "meta.0001",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "title",
+            "value": "C 大调三音"
+          },
+          "surface": "# title: C 大调三音",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:1"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0002",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "key",
+            "value": "C Major"
+          },
+          "surface": "# key: C Major",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:2"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0003",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "time",
+            "value": "4/4"
+          },
+          "surface": "# time: 4/4",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:3"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0004",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "tempo",
+            "value": "♩=96"
+          },
+          "surface": "# tempo: ♩=96",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:4"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0005",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "clef",
+            "value": "Treble"
+          },
+          "surface": "# clef: Treble",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:5"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0006",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "anchor_note",
+            "value": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+          },
+          "surface": "# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:6"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0007",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "C4",
+            "_literals": {},
+            "noteName": "C",
+            "accidental": "",
+            "octave": 4,
+            "midi": 60,
+            "d": "1/4",
+            "anchor": "p.C4",
+            "_kv": [
+              [
+                "d",
+                "1/4"
+              ],
+              [
+                "anchor",
+                "p.C4"
+              ]
+            ],
+            "_line": "C4 d=1/4 anchor=p.C4"
+          },
+          "surface": "C4",
+          "anchor": {
+            "pitch": "p.60",
+            "time": "t.1/4",
+            "explicit": "p.C4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:7"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0008",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "D4",
+            "_literals": {},
+            "noteName": "D",
+            "accidental": "",
+            "octave": 4,
+            "midi": 62,
+            "d": "1/4",
+            "anchor": "p.D4",
+            "_kv": [
+              [
+                "d",
+                "1/4"
+              ],
+              [
+                "anchor",
+                "p.D4"
+              ]
+            ],
+            "_line": "D4 d=1/4 anchor=p.D4"
+          },
+          "surface": "D4",
+          "anchor": {
+            "pitch": "p.62",
+            "time": "t.1/4",
+            "explicit": "p.D4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:8"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0009",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "E4",
+            "_literals": {},
+            "noteName": "E",
+            "accidental": "",
+            "octave": 4,
+            "midi": 64,
+            "d": "1/2",
+            "anchor": "p.E4",
+            "_kv": [
+              [
+                "d",
+                "1/2"
+              ],
+              [
+                "anchor",
+                "p.E4"
+              ]
+            ],
+            "_line": "E4 d=1/2 anchor=p.E4"
+          },
+          "surface": "E4",
+          "anchor": {
+            "pitch": "p.64",
+            "time": "t.1/2",
+            "explicit": "p.E4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:9"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        }
+      ],
+      "realizations": [],
+      "metadata": {
+        "title": "C 大调三音",
+        "lineCount": 9,
+        "key": "C Major",
+        "time": "4/4",
+        "tempo": "♩=96",
+        "clef": "Treble",
+        "anchor_note": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+      }
+    }
+  },
+  {
+    "id": "ir/invalid/missing-profile",
+    "kind": "ir",
+    "expect": "invalid",
+    "violates": [
+      "'profile'"
+    ],
+    "data": {
+      "irVersion": "2.0.0",
+      "createdAt": "2026-12-08T12:15:42+00:00",
+      "rule": {
+        "id": "cmn",
+        "version": "1.0.0",
+        "displayName": "通用五线谱（CMN）",
+        "family": "pitch",
+        "nodeType": "note",
+        "strategy": "regex",
+        "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+        "render": {
+          "rendererKind": "staff",
+          "badgeLabel": "CMN · 五线谱",
+          "requiredHeaderFields": [
+            "title",
+            "key",
+            "time",
+            "tempo",
+            "clef"
+          ],
+          "requiredEventFields": [
+            "pitch",
+            "duration",
+            "accidental",
+            "dynamic"
+          ],
+          "omittedDebugFields": [
+            "_line",
+            "_fallback",
+            "sha256",
+            "sourceRefs",
+            "provenance"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "uri": "corpus/scores/cmn/c-major-3.txt",
+          "mediaType": "text/plain",
+          "sha256": "b08bb3e5e2b3deb60e4a3d4396a89434287c8cabc35497be1dead93dd86de59f",
+          "inlineText": "# title: C 大调三音\n# key: C Major\n# time: 4/4\n# tempo: ♩=96\n# clef: Treble\n# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练\nC4 d=1/4 anchor=p.C4\nD4 d=1/4 anchor=p.D4\nE4 d=1/2 anchor=p.E4\n"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "meta.0001",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "title",
+            "value": "C 大调三音"
+          },
+          "surface": "# title: C 大调三音",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:1"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0002",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "key",
+            "value": "C Major"
+          },
+          "surface": "# key: C Major",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:2"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0003",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "time",
+            "value": "4/4"
+          },
+          "surface": "# time: 4/4",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:3"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0004",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "tempo",
+            "value": "♩=96"
+          },
+          "surface": "# tempo: ♩=96",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:4"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0005",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "clef",
+            "value": "Treble"
+          },
+          "surface": "# clef: Treble",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:5"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0006",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "anchor_note",
+            "value": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+          },
+          "surface": "# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:6"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0007",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "C4",
+            "_literals": {},
+            "noteName": "C",
+            "accidental": "",
+            "octave": 4,
+            "midi": 60,
+            "d": "1/4",
+            "anchor": "p.C4",
+            "_kv": [
+              [
+                "d",
+                "1/4"
+              ],
+              [
+                "anchor",
+                "p.C4"
+              ]
+            ],
+            "_line": "C4 d=1/4 anchor=p.C4"
+          },
+          "surface": "C4",
+          "anchor": {
+            "pitch": "p.60",
+            "time": "t.1/4",
+            "explicit": "p.C4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:7"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0008",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "D4",
+            "_literals": {},
+            "noteName": "D",
+            "accidental": "",
+            "octave": 4,
+            "midi": 62,
+            "d": "1/4",
+            "anchor": "p.D4",
+            "_kv": [
+              [
+                "d",
+                "1/4"
+              ],
+              [
+                "anchor",
+                "p.D4"
+              ]
+            ],
+            "_line": "D4 d=1/4 anchor=p.D4"
+          },
+          "surface": "D4",
+          "anchor": {
+            "pitch": "p.62",
+            "time": "t.1/4",
+            "explicit": "p.D4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:8"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0009",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "E4",
+            "_literals": {},
+            "noteName": "E",
+            "accidental": "",
+            "octave": 4,
+            "midi": 64,
+            "d": "1/2",
+            "anchor": "p.E4",
+            "_kv": [
+              [
+                "d",
+                "1/2"
+              ],
+              [
+                "anchor",
+                "p.E4"
+              ]
+            ],
+            "_line": "E4 d=1/2 anchor=p.E4"
+          },
+          "surface": "E4",
+          "anchor": {
+            "pitch": "p.64",
+            "time": "t.1/2",
+            "explicit": "p.E4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:9"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        }
+      ],
+      "realizations": [],
+      "metadata": {
+        "title": "C 大调三音",
+        "lineCount": 9,
+        "key": "C Major",
+        "time": "4/4",
+        "tempo": "♩=96",
+        "clef": "Treble",
+        "anchor_note": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+      }
+    }
+  },
+  {
+    "id": "ir/invalid/missing-nodes",
+    "kind": "ir",
+    "expect": "invalid",
+    "violates": [
+      "'nodes'"
+    ],
+    "data": {
+      "irVersion": "2.0.0",
+      "profile": "cmn",
+      "createdAt": "2026-12-08T12:15:42+00:00",
+      "rule": {
+        "id": "cmn",
+        "version": "1.0.0",
+        "displayName": "通用五线谱（CMN）",
+        "family": "pitch",
+        "nodeType": "note",
+        "strategy": "regex",
+        "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+        "render": {
+          "rendererKind": "staff",
+          "badgeLabel": "CMN · 五线谱",
+          "requiredHeaderFields": [
+            "title",
+            "key",
+            "time",
+            "tempo",
+            "clef"
+          ],
+          "requiredEventFields": [
+            "pitch",
+            "duration",
+            "accidental",
+            "dynamic"
+          ],
+          "omittedDebugFields": [
+            "_line",
+            "_fallback",
+            "sha256",
+            "sourceRefs",
+            "provenance"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "uri": "corpus/scores/cmn/c-major-3.txt",
+          "mediaType": "text/plain",
+          "sha256": "b08bb3e5e2b3deb60e4a3d4396a89434287c8cabc35497be1dead93dd86de59f",
+          "inlineText": "# title: C 大调三音\n# key: C Major\n# time: 4/4\n# tempo: ♩=96\n# clef: Treble\n# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练\nC4 d=1/4 anchor=p.C4\nD4 d=1/4 anchor=p.D4\nE4 d=1/2 anchor=p.E4\n"
+        }
+      ],
+      "realizations": [],
+      "metadata": {
+        "title": "C 大调三音",
+        "lineCount": 9,
+        "key": "C Major",
+        "time": "4/4",
+        "tempo": "♩=96",
+        "clef": "Treble",
+        "anchor_note": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+      }
+    }
+  },
+  {
+    "id": "ir/invalid/version-const",
+    "kind": "ir",
+    "expect": "invalid",
+    "violates": [
+      "irVersion"
+    ],
+    "data": {
+      "irVersion": "3.0.0",
+      "profile": "cmn",
+      "createdAt": "2026-12-08T12:15:42+00:00",
+      "rule": {
+        "id": "cmn",
+        "version": "1.0.0",
+        "displayName": "通用五线谱（CMN）",
+        "family": "pitch",
+        "nodeType": "note",
+        "strategy": "regex",
+        "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+        "render": {
+          "rendererKind": "staff",
+          "badgeLabel": "CMN · 五线谱",
+          "requiredHeaderFields": [
+            "title",
+            "key",
+            "time",
+            "tempo",
+            "clef"
+          ],
+          "requiredEventFields": [
+            "pitch",
+            "duration",
+            "accidental",
+            "dynamic"
+          ],
+          "omittedDebugFields": [
+            "_line",
+            "_fallback",
+            "sha256",
+            "sourceRefs",
+            "provenance"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "uri": "corpus/scores/cmn/c-major-3.txt",
+          "mediaType": "text/plain",
+          "sha256": "b08bb3e5e2b3deb60e4a3d4396a89434287c8cabc35497be1dead93dd86de59f",
+          "inlineText": "# title: C 大调三音\n# key: C Major\n# time: 4/4\n# tempo: ♩=96\n# clef: Treble\n# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练\nC4 d=1/4 anchor=p.C4\nD4 d=1/4 anchor=p.D4\nE4 d=1/2 anchor=p.E4\n"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "meta.0001",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "title",
+            "value": "C 大调三音"
+          },
+          "surface": "# title: C 大调三音",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:1"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0002",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "key",
+            "value": "C Major"
+          },
+          "surface": "# key: C Major",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:2"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0003",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "time",
+            "value": "4/4"
+          },
+          "surface": "# time: 4/4",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:3"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0004",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "tempo",
+            "value": "♩=96"
+          },
+          "surface": "# tempo: ♩=96",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:4"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0005",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "clef",
+            "value": "Treble"
+          },
+          "surface": "# clef: Treble",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:5"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0006",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "anchor_note",
+            "value": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+          },
+          "surface": "# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:6"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0007",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "C4",
+            "_literals": {},
+            "noteName": "C",
+            "accidental": "",
+            "octave": 4,
+            "midi": 60,
+            "d": "1/4",
+            "anchor": "p.C4",
+            "_kv": [
+              [
+                "d",
+                "1/4"
+              ],
+              [
+                "anchor",
+                "p.C4"
+              ]
+            ],
+            "_line": "C4 d=1/4 anchor=p.C4"
+          },
+          "surface": "C4",
+          "anchor": {
+            "pitch": "p.60",
+            "time": "t.1/4",
+            "explicit": "p.C4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:7"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0008",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "D4",
+            "_literals": {},
+            "noteName": "D",
+            "accidental": "",
+            "octave": 4,
+            "midi": 62,
+            "d": "1/4",
+            "anchor": "p.D4",
+            "_kv": [
+              [
+                "d",
+                "1/4"
+              ],
+              [
+                "anchor",
+                "p.D4"
+              ]
+            ],
+            "_line": "D4 d=1/4 anchor=p.D4"
+          },
+          "surface": "D4",
+          "anchor": {
+            "pitch": "p.62",
+            "time": "t.1/4",
+            "explicit": "p.D4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:8"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0009",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "E4",
+            "_literals": {},
+            "noteName": "E",
+            "accidental": "",
+            "octave": 4,
+            "midi": 64,
+            "d": "1/2",
+            "anchor": "p.E4",
+            "_kv": [
+              [
+                "d",
+                "1/2"
+              ],
+              [
+                "anchor",
+                "p.E4"
+              ]
+            ],
+            "_line": "E4 d=1/2 anchor=p.E4"
+          },
+          "surface": "E4",
+          "anchor": {
+            "pitch": "p.64",
+            "time": "t.1/2",
+            "explicit": "p.E4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:9"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        }
+      ],
+      "realizations": [],
+      "metadata": {
+        "title": "C 大调三音",
+        "lineCount": 9,
+        "key": "C Major",
+        "time": "4/4",
+        "tempo": "♩=96",
+        "clef": "Treble",
+        "anchor_note": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+      }
+    }
+  },
+  {
+    "id": "ir/invalid/nodes-type",
+    "kind": "ir",
+    "expect": "invalid",
+    "violates": [
+      "array"
+    ],
+    "data": {
+      "irVersion": "2.0.0",
+      "profile": "cmn",
+      "createdAt": "2026-12-08T12:15:42+00:00",
+      "rule": {
+        "id": "cmn",
+        "version": "1.0.0",
+        "displayName": "通用五线谱（CMN）",
+        "family": "pitch",
+        "nodeType": "note",
+        "strategy": "regex",
+        "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+        "render": {
+          "rendererKind": "staff",
+          "badgeLabel": "CMN · 五线谱",
+          "requiredHeaderFields": [
+            "title",
+            "key",
+            "time",
+            "tempo",
+            "clef"
+          ],
+          "requiredEventFields": [
+            "pitch",
+            "duration",
+            "accidental",
+            "dynamic"
+          ],
+          "omittedDebugFields": [
+            "_line",
+            "_fallback",
+            "sha256",
+            "sourceRefs",
+            "provenance"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "uri": "corpus/scores/cmn/c-major-3.txt",
+          "mediaType": "text/plain",
+          "sha256": "b08bb3e5e2b3deb60e4a3d4396a89434287c8cabc35497be1dead93dd86de59f",
+          "inlineText": "# title: C 大调三音\n# key: C Major\n# time: 4/4\n# tempo: ♩=96\n# clef: Treble\n# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练\nC4 d=1/4 anchor=p.C4\nD4 d=1/4 anchor=p.D4\nE4 d=1/2 anchor=p.E4\n"
+        }
+      ],
+      "nodes": "not-a-list",
+      "realizations": [],
+      "metadata": {
+        "title": "C 大调三音",
+        "lineCount": 9,
+        "key": "C Major",
+        "time": "4/4",
+        "tempo": "♩=96",
+        "clef": "Treble",
+        "anchor_note": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+      }
+    }
+  },
+  {
+    "id": "ir/invalid/node-missing-analysis",
+    "kind": "ir",
+    "expect": "invalid",
+    "violates": [
+      "'analysis'"
+    ],
+    "data": {
+      "irVersion": "2.0.0",
+      "profile": "cmn",
+      "createdAt": "2026-12-08T12:15:42+00:00",
+      "rule": {
+        "id": "cmn",
+        "version": "1.0.0",
+        "displayName": "通用五线谱（CMN）",
+        "family": "pitch",
+        "nodeType": "note",
+        "strategy": "regex",
+        "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+        "render": {
+          "rendererKind": "staff",
+          "badgeLabel": "CMN · 五线谱",
+          "requiredHeaderFields": [
+            "title",
+            "key",
+            "time",
+            "tempo",
+            "clef"
+          ],
+          "requiredEventFields": [
+            "pitch",
+            "duration",
+            "accidental",
+            "dynamic"
+          ],
+          "omittedDebugFields": [
+            "_line",
+            "_fallback",
+            "sha256",
+            "sourceRefs",
+            "provenance"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "uri": "corpus/scores/cmn/c-major-3.txt",
+          "mediaType": "text/plain",
+          "sha256": "b08bb3e5e2b3deb60e4a3d4396a89434287c8cabc35497be1dead93dd86de59f",
+          "inlineText": "# title: C 大调三音\n# key: C Major\n# time: 4/4\n# tempo: ♩=96\n# clef: Treble\n# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练\nC4 d=1/4 anchor=p.C4\nD4 d=1/4 anchor=p.D4\nE4 d=1/2 anchor=p.E4\n"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "x",
+          "type": "note"
+        }
+      ],
+      "realizations": [],
+      "metadata": {
+        "title": "C 大调三音",
+        "lineCount": 9,
+        "key": "C Major",
+        "time": "4/4",
+        "tempo": "♩=96",
+        "clef": "Treble",
+        "anchor_note": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+      }
+    }
+  },
+  {
+    "id": "ir/invalid/analysis-not-object",
+    "kind": "ir",
+    "expect": "invalid",
+    "violates": [
+      "object"
+    ],
+    "data": {
+      "irVersion": "2.0.0",
+      "profile": "cmn",
+      "createdAt": "2026-12-08T12:15:42+00:00",
+      "rule": {
+        "id": "cmn",
+        "version": "1.0.0",
+        "displayName": "通用五线谱（CMN）",
+        "family": "pitch",
+        "nodeType": "note",
+        "strategy": "regex",
+        "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+        "render": {
+          "rendererKind": "staff",
+          "badgeLabel": "CMN · 五线谱",
+          "requiredHeaderFields": [
+            "title",
+            "key",
+            "time",
+            "tempo",
+            "clef"
+          ],
+          "requiredEventFields": [
+            "pitch",
+            "duration",
+            "accidental",
+            "dynamic"
+          ],
+          "omittedDebugFields": [
+            "_line",
+            "_fallback",
+            "sha256",
+            "sourceRefs",
+            "provenance"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "uri": "corpus/scores/cmn/c-major-3.txt",
+          "mediaType": "text/plain",
+          "sha256": "b08bb3e5e2b3deb60e4a3d4396a89434287c8cabc35497be1dead93dd86de59f",
+          "inlineText": "# title: C 大调三音\n# key: C Major\n# time: 4/4\n# tempo: ♩=96\n# clef: Treble\n# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练\nC4 d=1/4 anchor=p.C4\nD4 d=1/4 anchor=p.D4\nE4 d=1/2 anchor=p.E4\n"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "x",
+          "type": "note",
+          "analysis": []
+        }
+      ],
+      "realizations": [],
+      "metadata": {
+        "title": "C 大调三音",
+        "lineCount": 9,
+        "key": "C Major",
+        "time": "4/4",
+        "tempo": "♩=96",
+        "clef": "Treble",
+        "anchor_note": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+      }
+    }
+  },
+  {
+    "id": "ir/invalid/params-value-not-string",
+    "kind": "ir",
+    "expect": "invalid",
+    "violates": [
+      "string"
+    ],
+    "data": {
+      "irVersion": "2.0.0",
+      "profile": "cmn",
+      "createdAt": "2026-12-08T12:15:42+00:00",
+      "rule": {
+        "id": "cmn",
+        "version": "1.0.0",
+        "displayName": "通用五线谱（CMN）",
+        "family": "pitch",
+        "nodeType": "note",
+        "strategy": "regex",
+        "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+        "render": {
+          "rendererKind": "staff",
+          "badgeLabel": "CMN · 五线谱",
+          "requiredHeaderFields": [
+            "title",
+            "key",
+            "time",
+            "tempo",
+            "clef"
+          ],
+          "requiredEventFields": [
+            "pitch",
+            "duration",
+            "accidental",
+            "dynamic"
+          ],
+          "omittedDebugFields": [
+            "_line",
+            "_fallback",
+            "sha256",
+            "sourceRefs",
+            "provenance"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "uri": "corpus/scores/cmn/c-major-3.txt",
+          "mediaType": "text/plain",
+          "sha256": "b08bb3e5e2b3deb60e4a3d4396a89434287c8cabc35497be1dead93dd86de59f",
+          "inlineText": "# title: C 大调三音\n# key: C Major\n# time: 4/4\n# tempo: ♩=96\n# clef: Treble\n# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练\nC4 d=1/4 anchor=p.C4\nD4 d=1/4 anchor=p.D4\nE4 d=1/2 anchor=p.E4\n"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "meta.0001",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "title",
+            "value": "C 大调三音",
+            "params": {
+              "bars": 8
+            }
+          },
+          "surface": "# title: C 大调三音",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:1"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0002",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "key",
+            "value": "C Major"
+          },
+          "surface": "# key: C Major",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:2"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0003",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "time",
+            "value": "4/4"
+          },
+          "surface": "# time: 4/4",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:3"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0004",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "tempo",
+            "value": "♩=96"
+          },
+          "surface": "# tempo: ♩=96",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:4"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0005",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "clef",
+            "value": "Treble"
+          },
+          "surface": "# clef: Treble",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:5"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0006",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "anchor_note",
+            "value": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+          },
+          "surface": "# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:6"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0007",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "C4",
+            "_literals": {},
+            "noteName": "C",
+            "accidental": "",
+            "octave": 4,
+            "midi": 60,
+            "d": "1/4",
+            "anchor": "p.C4",
+            "_kv": [
+              [
+                "d",
+                "1/4"
+              ],
+              [
+                "anchor",
+                "p.C4"
+              ]
+            ],
+            "_line": "C4 d=1/4 anchor=p.C4"
+          },
+          "surface": "C4",
+          "anchor": {
+            "pitch": "p.60",
+            "time": "t.1/4",
+            "explicit": "p.C4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:7"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0008",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "D4",
+            "_literals": {},
+            "noteName": "D",
+            "accidental": "",
+            "octave": 4,
+            "midi": 62,
+            "d": "1/4",
+            "anchor": "p.D4",
+            "_kv": [
+              [
+                "d",
+                "1/4"
+              ],
+              [
+                "anchor",
+                "p.D4"
+              ]
+            ],
+            "_line": "D4 d=1/4 anchor=p.D4"
+          },
+          "surface": "D4",
+          "anchor": {
+            "pitch": "p.62",
+            "time": "t.1/4",
+            "explicit": "p.D4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:8"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0009",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "E4",
+            "_literals": {},
+            "noteName": "E",
+            "accidental": "",
+            "octave": 4,
+            "midi": 64,
+            "d": "1/2",
+            "anchor": "p.E4",
+            "_kv": [
+              [
+                "d",
+                "1/2"
+              ],
+              [
+                "anchor",
+                "p.E4"
+              ]
+            ],
+            "_line": "E4 d=1/2 anchor=p.E4"
+          },
+          "surface": "E4",
+          "anchor": {
+            "pitch": "p.64",
+            "time": "t.1/2",
+            "explicit": "p.E4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:9"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        }
+      ],
+      "realizations": [],
+      "metadata": {
+        "title": "C 大调三音",
+        "lineCount": 9,
+        "key": "C Major",
+        "time": "4/4",
+        "tempo": "♩=96",
+        "clef": "Treble",
+        "anchor_note": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+      }
+    }
+  },
+  {
+    "id": "ir/invalid/form-oneOf",
+    "kind": "ir",
+    "expect": "invalid",
+    "violates": [
+      "oneOf"
+    ],
+    "data": {
+      "irVersion": "2.0.0",
+      "profile": "cmn",
+      "createdAt": "2026-12-08T12:15:42+00:00",
+      "rule": {
+        "id": "cmn",
+        "version": "1.0.0",
+        "displayName": "通用五线谱（CMN）",
+        "family": "pitch",
+        "nodeType": "note",
+        "strategy": "regex",
+        "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+        "render": {
+          "rendererKind": "staff",
+          "badgeLabel": "CMN · 五线谱",
+          "requiredHeaderFields": [
+            "title",
+            "key",
+            "time",
+            "tempo",
+            "clef"
+          ],
+          "requiredEventFields": [
+            "pitch",
+            "duration",
+            "accidental",
+            "dynamic"
+          ],
+          "omittedDebugFields": [
+            "_line",
+            "_fallback",
+            "sha256",
+            "sourceRefs",
+            "provenance"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "uri": "corpus/scores/cmn/c-major-3.txt",
+          "mediaType": "text/plain",
+          "sha256": "b08bb3e5e2b3deb60e4a3d4396a89434287c8cabc35497be1dead93dd86de59f",
+          "inlineText": "# title: C 大调三音\n# key: C Major\n# time: 4/4\n# tempo: ♩=96\n# clef: Treble\n# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练\nC4 d=1/4 anchor=p.C4\nD4 d=1/4 anchor=p.D4\nE4 d=1/2 anchor=p.E4\n"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "meta.0001",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "title",
+            "value": "C 大调三音",
+            "form": 123
+          },
+          "surface": "# title: C 大调三音",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:1"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0002",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "key",
+            "value": "C Major"
+          },
+          "surface": "# key: C Major",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:2"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0003",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "time",
+            "value": "4/4"
+          },
+          "surface": "# time: 4/4",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:3"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0004",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "tempo",
+            "value": "♩=96"
+          },
+          "surface": "# tempo: ♩=96",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:4"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0005",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "clef",
+            "value": "Treble"
+          },
+          "surface": "# clef: Treble",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:5"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0006",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "anchor_note",
+            "value": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+          },
+          "surface": "# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:6"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0007",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "C4",
+            "_literals": {},
+            "noteName": "C",
+            "accidental": "",
+            "octave": 4,
+            "midi": 60,
+            "d": "1/4",
+            "anchor": "p.C4",
+            "_kv": [
+              [
+                "d",
+                "1/4"
+              ],
+              [
+                "anchor",
+                "p.C4"
+              ]
+            ],
+            "_line": "C4 d=1/4 anchor=p.C4"
+          },
+          "surface": "C4",
+          "anchor": {
+            "pitch": "p.60",
+            "time": "t.1/4",
+            "explicit": "p.C4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:7"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0008",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "D4",
+            "_literals": {},
+            "noteName": "D",
+            "accidental": "",
+            "octave": 4,
+            "midi": 62,
+            "d": "1/4",
+            "anchor": "p.D4",
+            "_kv": [
+              [
+                "d",
+                "1/4"
+              ],
+              [
+                "anchor",
+                "p.D4"
+              ]
+            ],
+            "_line": "D4 d=1/4 anchor=p.D4"
+          },
+          "surface": "D4",
+          "anchor": {
+            "pitch": "p.62",
+            "time": "t.1/4",
+            "explicit": "p.D4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:8"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0009",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "E4",
+            "_literals": {},
+            "noteName": "E",
+            "accidental": "",
+            "octave": 4,
+            "midi": 64,
+            "d": "1/2",
+            "anchor": "p.E4",
+            "_kv": [
+              [
+                "d",
+                "1/2"
+              ],
+              [
+                "anchor",
+                "p.E4"
+              ]
+            ],
+            "_line": "E4 d=1/2 anchor=p.E4"
+          },
+          "surface": "E4",
+          "anchor": {
+            "pitch": "p.64",
+            "time": "t.1/2",
+            "explicit": "p.E4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:9"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        }
+      ],
+      "realizations": [],
+      "metadata": {
+        "title": "C 大调三音",
+        "lineCount": 9,
+        "key": "C Major",
+        "time": "4/4",
+        "tempo": "♩=96",
+        "clef": "Treble",
+        "anchor_note": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+      }
+    }
+  },
+  {
+    "id": "ir/invalid/sources-type",
+    "kind": "ir",
+    "expect": "invalid",
+    "violates": [
+      "array"
+    ],
+    "data": {
+      "irVersion": "2.0.0",
+      "profile": "cmn",
+      "createdAt": "2026-12-08T12:15:42+00:00",
+      "rule": {
+        "id": "cmn",
+        "version": "1.0.0",
+        "displayName": "通用五线谱（CMN）",
+        "family": "pitch",
+        "nodeType": "note",
+        "strategy": "regex",
+        "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+        "render": {
+          "rendererKind": "staff",
+          "badgeLabel": "CMN · 五线谱",
+          "requiredHeaderFields": [
+            "title",
+            "key",
+            "time",
+            "tempo",
+            "clef"
+          ],
+          "requiredEventFields": [
+            "pitch",
+            "duration",
+            "accidental",
+            "dynamic"
+          ],
+          "omittedDebugFields": [
+            "_line",
+            "_fallback",
+            "sha256",
+            "sourceRefs",
+            "provenance"
+          ]
+        }
+      },
+      "sources": "x",
+      "nodes": [
+        {
+          "id": "meta.0001",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "title",
+            "value": "C 大调三音"
+          },
+          "surface": "# title: C 大调三音",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:1"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0002",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "key",
+            "value": "C Major"
+          },
+          "surface": "# key: C Major",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:2"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0003",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "time",
+            "value": "4/4"
+          },
+          "surface": "# time: 4/4",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:3"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0004",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "tempo",
+            "value": "♩=96"
+          },
+          "surface": "# tempo: ♩=96",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:4"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0005",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "clef",
+            "value": "Treble"
+          },
+          "surface": "# clef: Treble",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:5"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "meta.0006",
+          "type": "header",
+          "system": "meta",
+          "analysis": {
+            "key": "anchor_note",
+            "value": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+          },
+          "surface": "# anchor_note: anchor= 为显式语义对齐标注，用于跨谱式训练",
+          "anchor": {},
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:6"
+            }
+          ],
+          "provenance": {},
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0007",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "C4",
+            "_literals": {},
+            "noteName": "C",
+            "accidental": "",
+            "octave": 4,
+            "midi": 60,
+            "d": "1/4",
+            "anchor": "p.C4",
+            "_kv": [
+              [
+                "d",
+                "1/4"
+              ],
+              [
+                "anchor",
+                "p.C4"
+              ]
+            ],
+            "_line": "C4 d=1/4 anchor=p.C4"
+          },
+          "surface": "C4",
+          "anchor": {
+            "pitch": "p.60",
+            "time": "t.1/4",
+            "explicit": "p.C4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:7"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0008",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "D4",
+            "_literals": {},
+            "noteName": "D",
+            "accidental": "",
+            "octave": 4,
+            "midi": 62,
+            "d": "1/4",
+            "anchor": "p.D4",
+            "_kv": [
+              [
+                "d",
+                "1/4"
+              ],
+              [
+                "anchor",
+                "p.D4"
+              ]
+            ],
+            "_line": "D4 d=1/4 anchor=p.D4"
+          },
+          "surface": "D4",
+          "anchor": {
+            "pitch": "p.62",
+            "time": "t.1/4",
+            "explicit": "p.D4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:8"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "id": "cmn.0009",
+          "type": "note",
+          "system": "cmn",
+          "analysis": {
+            "_surface": "E4",
+            "_literals": {},
+            "noteName": "E",
+            "accidental": "",
+            "octave": 4,
+            "midi": 64,
+            "d": "1/2",
+            "anchor": "p.E4",
+            "_kv": [
+              [
+                "d",
+                "1/2"
+              ],
+              [
+                "anchor",
+                "p.E4"
+              ]
+            ],
+            "_line": "E4 d=1/2 anchor=p.E4"
+          },
+          "surface": "E4",
+          "anchor": {
+            "pitch": "p.64",
+            "time": "t.1/2",
+            "explicit": "p.E4"
+          },
+          "sourceRefs": [
+            {
+              "uri": "corpus/scores/cmn/c-major-3.txt",
+              "locator": "line:9"
+            }
+          ],
+          "provenance": {
+            "rule": {
+              "id": "cmn",
+              "version": "1.0.0"
+            },
+            "createdBy": "engine.compile"
+          },
+          "confidence": 1.0,
+          "tags": []
+        }
+      ],
+      "realizations": [],
+      "metadata": {
+        "title": "C 大调三音",
+        "lineCount": 9,
+        "key": "C Major",
+        "time": "4/4",
+        "tempo": "♩=96",
+        "clef": "Treble",
+        "anchor_note": "anchor= 为显式语义对齐标注，用于跨谱式训练"
+      }
+    }
+  },
+  {
+    "id": "rule/invalid/missing-decoder",
+    "kind": "rule",
+    "expect": "invalid",
+    "violates": [
+      "'decoder'"
+    ],
+    "data": {
+      "id": "cmn",
+      "version": "1.0.0",
+      "displayName": "通用五线谱（CMN）",
+      "family": "pitch",
+      "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+      "nodeType": "note",
+      "line": {
+        "commentPrefix": "#",
+        "barline": "|",
+        "attribute": "^([A-Za-z_][A-Za-z0-9_]*)=(.*)$",
+        "macroPrefix": "%",
+        "macroTypes": [
+          "pattern",
+          "motif",
+          "motif_ref",
+          "repeat"
+        ]
+      },
+      "vocabularies": {},
+      "encoder": {
+        "template": "{noteName}{accidental}{octave}",
+        "inverse": {}
+      },
+      "anchors": {
+        "pitch": "p.{midi}",
+        "time": "t.{d}"
+      },
+      "aiHints": {
+        "semantics": "精确音高 + 时值",
+        "generationTips": "改 noteName 或 octave 即可移调；midi 由规则派生，勿手工填错。",
+        "examples": [
+          "C4 d=1/4",
+          "E4 d=1/4 a=staccato"
+        ]
+      },
+      "render": {
+        "rendererKind": "staff",
+        "badgeLabel": "CMN · 五线谱",
+        "requiredHeaderFields": [
+          "title",
+          "key",
+          "time",
+          "tempo",
+          "clef"
+        ],
+        "requiredEventFields": [
+          "pitch",
+          "duration",
+          "accidental",
+          "dynamic"
+        ],
+        "omittedDebugFields": [
+          "_line",
+          "_fallback",
+          "sha256",
+          "sourceRefs",
+          "provenance"
+        ]
+      }
+    }
+  },
+  {
+    "id": "rule/invalid/id-pattern",
+    "kind": "rule",
+    "expect": "invalid",
+    "violates": [
+      "pattern"
+    ],
+    "data": {
+      "id": "Bad ID!",
+      "version": "1.0.0",
+      "displayName": "通用五线谱（CMN）",
+      "family": "pitch",
+      "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+      "nodeType": "note",
+      "line": {
+        "commentPrefix": "#",
+        "barline": "|",
+        "attribute": "^([A-Za-z_][A-Za-z0-9_]*)=(.*)$",
+        "macroPrefix": "%",
+        "macroTypes": [
+          "pattern",
+          "motif",
+          "motif_ref",
+          "repeat"
+        ]
+      },
+      "vocabularies": {},
+      "decoder": {
+        "strategy": "regex",
+        "pattern": "^([A-G])([#b]?)(\\d)$",
+        "fields": [
+          {
+            "group": 1,
+            "field": "noteName"
+          },
+          {
+            "group": 2,
+            "field": "accidental"
+          },
+          {
+            "group": 3,
+            "field": "octave",
+            "cast": "int"
+          }
+        ],
+        "derive": [
+          {
+            "field": "midi",
+            "func": "name_to_midi",
+            "arg": "_surface"
+          }
+        ],
+        "alternates": [
+          {
+            "pattern": "^[Rr]$",
+            "nodeType": "rest",
+            "semantics": "休止符；时值由 d 给出，不占音高"
+          }
+        ]
+      },
+      "encoder": {
+        "template": "{noteName}{accidental}{octave}",
+        "inverse": {}
+      },
+      "anchors": {
+        "pitch": "p.{midi}",
+        "time": "t.{d}"
+      },
+      "aiHints": {
+        "semantics": "精确音高 + 时值",
+        "generationTips": "改 noteName 或 octave 即可移调；midi 由规则派生，勿手工填错。",
+        "examples": [
+          "C4 d=1/4",
+          "E4 d=1/4 a=staccato"
+        ]
+      },
+      "render": {
+        "rendererKind": "staff",
+        "badgeLabel": "CMN · 五线谱",
+        "requiredHeaderFields": [
+          "title",
+          "key",
+          "time",
+          "tempo",
+          "clef"
+        ],
+        "requiredEventFields": [
+          "pitch",
+          "duration",
+          "accidental",
+          "dynamic"
+        ],
+        "omittedDebugFields": [
+          "_line",
+          "_fallback",
+          "sha256",
+          "sourceRefs",
+          "provenance"
+        ]
+      }
+    }
+  },
+  {
+    "id": "rule/invalid/strategy-enum",
+    "kind": "rule",
+    "expect": "invalid",
+    "violates": [
+      "enum"
+    ],
+    "data": {
+      "id": "cmn",
+      "version": "1.0.0",
+      "displayName": "通用五线谱（CMN）",
+      "family": "pitch",
+      "description": "音名 + 八度 + 时值，音高与节奏精确；rest 等未匹配符号自动落入字面保底层。",
+      "nodeType": "note",
+      "line": {
+        "commentPrefix": "#",
+        "barline": "|",
+        "attribute": "^([A-Za-z_][A-Za-z0-9_]*)=(.*)$",
+        "macroPrefix": "%",
+        "macroTypes": [
+          "pattern",
+          "motif",
+          "motif_ref",
+          "repeat"
+        ]
+      },
+      "vocabularies": {},
+      "decoder": {
+        "strategy": "magic",
+        "pattern": "^([A-G])([#b]?)(\\d)$",
+        "fields": [
+          {
+            "group": 1,
+            "field": "noteName"
+          },
+          {
+            "group": 2,
+            "field": "accidental"
+          },
+          {
+            "group": 3,
+            "field": "octave",
+            "cast": "int"
+          }
+        ],
+        "derive": [
+          {
+            "field": "midi",
+            "func": "name_to_midi",
+            "arg": "_surface"
+          }
+        ],
+        "alternates": [
+          {
+            "pattern": "^[Rr]$",
+            "nodeType": "rest",
+            "semantics": "休止符；时值由 d 给出，不占音高"
+          }
+        ]
+      },
+      "encoder": {
+        "template": "{noteName}{accidental}{octave}",
+        "inverse": {}
+      },
+      "anchors": {
+        "pitch": "p.{midi}",
+        "time": "t.{d}"
+      },
+      "aiHints": {
+        "semantics": "精确音高 + 时值",
+        "generationTips": "改 noteName 或 octave 即可移调；midi 由规则派生，勿手工填错。",
+        "examples": [
+          "C4 d=1/4",
+          "E4 d=1/4 a=staccato"
+        ]
+      },
+      "render": {
+        "rendererKind": "staff",
+        "badgeLabel": "CMN · 五线谱",
+        "requiredHeaderFields": [
+          "title",
+          "key",
+          "time",
+          "tempo",
+          "clef"
+        ],
+        "requiredEventFields": [
+          "pitch",
+          "duration",
+          "accidental",
+          "dynamic"
+        ],
+        "omittedDebugFields": [
+          "_line",
+          "_fallback",
+          "sha256",
+          "sourceRefs",
+          "provenance"
+        ]
+      }
+    }
+  },
+  {
+    "id": "rule/valid/orchestra-kind",
+    "kind": "rule",
+    "expect": "valid",
+    "violates": [],
+    "data": {
+      "id": "orchestra",
+      "version": "1.0.0",
+      "displayName": "管弦乐总谱（多 part + 移调 + 打击乐 + 合唱）",
+      "family": "pitch",
+      "description": "五线谱的音名+八度体系，按 part 分段书写。每个 part 用 # part: <id> 开头，可带 # instrument: / # clef: 等分 part 谱头。乐器、移调、谱号、音域与总谱次序的唯一事实源是 scoreir/instruments.py —— 本规则只负责字面，不负责判断。",
+      "nodeType": "note",
+      "line": {
+        "commentPrefix": "#",
+        "barline": "|",
+        "attribute": "^([A-Za-z_][A-Za-z0-9_]*)=(.*)$",
+        "voiceKey": "part",
+        "macroPrefix": "%",
+        "macroTypes": [
+          "pattern",
+          "motif",
+          "motif_ref",
+          "repeat"
+        ],
+        "partHeaderKeys": [
+          "instrument",
+          "clef",
+          "transpose",
+          "name",
+          "abbrev",
+          "mute",
+          "doubling",
+          "unpitched",
+          "tacet"
+        ],
+        "__partHeaderKeys_note": "这些 key 属于「每个乐器一份」的谱头，只进 metadata.voiceHeaders，不进全局 headers。写错名字的头会退回全局头 —— 所以审计要核对「这个头是不是本来想写给 part 的」。"
+      },
+      "vocabularies": {},
+      "decoder": {
+        "strategy": "regex",
+        "pattern": "^([A-G])([#b]?)(\\d)$",
+        "stack": {
+          "separator": "+"
+        },
+        "fields": [
+          {
+            "group": 1,
+            "field": "noteName"
+          },
+          {
+            "group": 2,
+            "field": "accidental"
+          },
+          {
+            "group": 3,
+            "field": "octave",
+            "cast": "int"
+          }
+        ],
+        "derive": [
+          {
+            "field": "midi",
+            "func": "name_to_midi",
+            "arg": "_surface"
+          }
+        ],
+        "alternates": [
+          {
+            "pattern": "^[Rr]$",
+            "nodeType": "rest",
+            "semantics": "休止符；时值由 d 给出，不占音高"
+          }
+        ]
+      },
+      "encoder": {
+        "template": "{noteName}{accidental}{octave}",
+        "inverse": {}
+      },
+      "anchors": {
+        "pitch": "p.{midi}",
+        "time": "t.{d}"
+      },
+      "aiHints": {
+        "semantics": "音名+八度+时值；+ 并联为和弦；# part: <id> 切换乐器声部；分 part 谱头 # instrument: / # clef: 只作用于当前 part。",
+        "generationTips": "每个 part 每小节时值相加须等于拍号。**谱面文本一律写实音（音乐会音高）**，移调只在显示时做：分谱永远移调显示，总谱默认实音、写了 `# pitch: transposed` 才移调。打击乐用音名表示谱表位置，并在 part 头写 # unpitched: true（此时不画调号与升降号）。总谱自上而下的次序按 scoreir/instruments.py 的 score_order，不要按字母排。",
+        "examples": [
+          "A4 d=1/4",
+          "A3+C4+E4 d=1/2",
+          "R d=1"
+        ]
+      },
+      "render": {
+        "rendererKind": "orchestra",
+        "badgeLabel": "ORCHESTRA · 总谱",
+        "requiredHeaderFields": [
+          "title",
+          "key",
+          "time"
+        ],
+        "requiredEventFields": [
+          "noteName",
+          "octave",
+          "duration",
+          "voice"
+        ],
+        "omittedDebugFields": [
+          "_line",
+          "_fallback",
+          "sha256",
+          "sourceRefs",
+          "provenance"
+        ]
+      }
+    }
+  }
+]

@@ -123,6 +123,10 @@ def main() -> None:
     cr = sub.add_parser("create", help="B: 在 IR 层创作并输出任意谱式"); cr.add_argument("--system", required=True); cr.add_argument("--steps", type=int, default=4); cr.add_argument("--seed", type=int, default=7); cr.add_argument("--out")
     sub.add_parser("tools", help="B: 输出给大模型的工具定义")
     s = sub.add_parser("schema", help="输出规则 / IR 的 JSON Schema"); s.add_argument("--kind", default="rule", choices=["rule", "ir"])
+    sc = sub.add_parser("schema-check", help="G: 零依赖校验文件符合某 schema")
+    sc.add_argument("file"); sc.add_argument("--kind", default="ir", choices=["ir", "rule", "render", "visual"])
+    sf = sub.add_parser("schema-conformance", help="G: 跑一致性向量（第三方兼容自证）")
+    sf.add_argument("--verbose", action="store_true")
     rd = sub.add_parser("render", help="C: IR -> 统一乐谱图片"); rd.add_argument("bundle"); rd.add_argument("-o", "--out-dir", default="artifacts/rendered_scores"); rd.add_argument("-f", "--format", choices=["png", "svg"], default="png"); rd.add_argument("--stem")
     rb = sub.add_parser("render-batch", help="C: 批量渲染目录下全部 IR"); rb.add_argument("dir"); rb.add_argument("-o", "--out-dir", default="artifacts/rendered_scores"); rb.add_argument("-f", "--format", choices=["png", "svg"], default="png")
     th = sub.add_parser("theory", help="A+: 乐理校验（和声 / 终止式 / 声部进行）")
@@ -202,6 +206,7 @@ def main() -> None:
             "repo": "score-universal-ir", "irVersion": IR_VERSION,
             "A_lossless_codec": ["rules", "rule-add", "compile", "decompile", "roundtrip", "validate"],
             "B_ai_bridge": ["tokenize", "corpus-build", "train", "create", "tools", "schema"],
+            "G_schema_standard": ["schema", "schema-check", "schema-conformance"],
             "C_unified_image_output": ["render", "render-batch"],
             "D_ingress": ["theory", "omr-status", "musicxml", "ingest"],
             "F_structure": ["forms", "structure"],
@@ -345,6 +350,20 @@ def main() -> None:
         }, ensure_ascii=False, indent=2))
     elif a.cmd == "schema":
         print(json.dumps(rule_schema() if a.kind == "rule" else ir_schema(), ensure_ascii=False, indent=2))
+    elif a.cmd == "schema-check":
+        from .schema_conformance import validate_file
+        errs = validate_file(a.file, a.kind)
+        print(json.dumps({"ok": not errs, "kind": a.kind, "file": a.file,
+                          "errors": errs}, ensure_ascii=False, indent=2))
+        if errs:
+            raise SystemExit(1)
+    elif a.cmd == "schema-conformance":
+        from .schema_conformance import run_conformance
+        rep = run_conformance(verbose=a.verbose)
+        rep.pop("cases", None)
+        print(json.dumps(rep, ensure_ascii=False, indent=2))
+        if not rep["ok"]:
+            raise SystemExit(1)
     elif a.cmd == "render":
         data = json.loads(Path(a.bundle).read_text(encoding="utf-8"))
         res = AIResponseGuard(a.out_dir).render_image_payload(data, fmt=a.format, filename_stem=a.stem)
