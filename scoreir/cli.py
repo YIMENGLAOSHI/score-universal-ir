@@ -145,6 +145,11 @@ def main() -> None:
     cb.add_argument("file", nargs="?", help="观测矩阵 JSON（与 meta-audit 同格式）；省略则跑自检")
     cb.add_argument("--selftest", action="store_true", help="跑可证伪自检")
     cb.add_argument("--format", choices=["text", "json"], default="text")
+    sw = sub.add_parser("sweep", help="H: 阈值裕度审计（判据离翻判有多远）")
+    sw.add_argument("--selftest", action="store_true", help="跑可证伪自检")
+    sw.add_argument("--discover", action="store_true", help="列出从源码抽到的阈值")
+    cq = sub.add_parser("construct", help="H: 构念可比性（同一判据跨体裁是否同一把尺子）")
+    cq.add_argument("--selftest", action="store_true", help="跑可证伪自检")
     rd = sub.add_parser("render", help="C: IR -> 统一乐谱图片"); rd.add_argument("bundle"); rd.add_argument("-o", "--out-dir", default="artifacts/rendered_scores"); rd.add_argument("-f", "--format", choices=["png", "svg"], default="png"); rd.add_argument("--stem")
     rb = sub.add_parser("render-batch", help="C: 批量渲染目录下全部 IR"); rb.add_argument("dir"); rb.add_argument("-o", "--out-dir", default="artifacts/rendered_scores"); rb.add_argument("-f", "--format", choices=["png", "svg"], default="png")
     th = sub.add_parser("theory", help="A+: 乐理校验（和声 / 终止式 / 声部进行）")
@@ -225,7 +230,8 @@ def main() -> None:
             "A_lossless_codec": ["rules", "rule-add", "compile", "decompile", "roundtrip", "validate"],
             "B_ai_bridge": ["tokenize", "corpus-build", "train", "create", "tools", "schema"],
             "G_schema_standard": ["schema", "schema-check", "schema-conformance"],
-            "H_meta_and_playability": ["meta-audit", "playability", "mutation", "calibrate"],
+            "H_meta_and_playability": ["meta-audit", "playability", "mutation",
+                                      "calibrate", "sweep", "construct"],
             "C_unified_image_output": ["render", "render-batch"],
             "D_ingress": ["theory", "omr-status", "musicxml", "ingest"],
             "F_structure": ["forms", "structure"],
@@ -508,6 +514,12 @@ def main() -> None:
             if bad and raw.get("strict"):
                 print(f"\n{len(bad)} 条判据的漂移不能靠标定解决", file=sys.stderr)
                 raise SystemExit(1)
+    elif a.cmd == "sweep":
+        from . import threshold_sweep as TS
+        raise SystemExit(TS.main(["--discover"] if a.discover else ["--selftest"]))
+    elif a.cmd == "construct":
+        from . import construct as CT
+        raise SystemExit(CT.main(["--selftest"]))
     elif a.cmd == "render":
         data = json.loads(Path(a.bundle).read_text(encoding="utf-8"))
         res = AIResponseGuard(a.out_dir).render_image_payload(data, fmt=a.format, filename_stem=a.stem)
