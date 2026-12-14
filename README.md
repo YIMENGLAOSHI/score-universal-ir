@@ -2,7 +2,7 @@
 
 
 > [!NOTE]
-> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-12 · 107 次提交 · **独立工具产品**
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-14 · 110 次提交 · **独立工具产品**
 > 🏠 [账户主页](https://github.com/yimeng2026) ｜ 🗂 [全目录 garden-index](https://github.com/yimeng2026/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/yimeng2026/garden-registry)
 
 **任意乐谱 ⇄ 通用格式（无损）→ 统一乐谱图片，并可整库投喂大模型。**
@@ -26,6 +26,7 @@
 | **D · 入口层** | 文字 / MusicXML / 扫描件进得来，且只有合格的才入库 | `scoreir/omr/` |
 | **C⁵ · 语义审计** | 读谱面文本，判连音线 / 换气 / 力度的意思 | `scoreir/audit_sem.py` |
 | **F · 曲类档位与结构审计** | 不同篇幅 / 内容 / 风格 / 种类各有一套结构与尺子；判据默认全关 | `scoreir/forms.py` + `structure.py` |
+| **G · Schema 标准化** | 把参考实现变成开放标准：零依赖验证器 + 19 个一致性向量，别人可写兼容引擎并自证 | `scoreir/schema_conformance.py` + `docs/IR-SCHEMA-CONFORMANCE.md` |
 
 ## 各层如何衔接
 
@@ -1064,6 +1065,7 @@ scoreir/
   cli.py               主 CLI
   cli_render.py        独立渲染 CLI
 schema/                rule / ir / visual_output / rule_render_extension
+                       conformance/vectors.json —— 19 个开放一致性向量（G 组兼容判据）
 corpus/scores/         原始谱料（字面层源，56 份）
 corpus/quarantine/     未过门禁的外部谱（附拒绝原因，不参与训练）
 corpus/sources.json    每份谱料的来源与许可
