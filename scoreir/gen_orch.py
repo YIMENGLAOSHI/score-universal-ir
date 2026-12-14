@@ -90,6 +90,7 @@ class Block:
     # 「段内相对位置」，只有绝对小节号是算不出来的 —— 段落起点各不相同。
     section_bars: int = 0          # 所在段落共多少小节
     section_offset: int = 0        # 本块首小节在段落内的偏移
+    role: str = ""                 # 段落的和声角色（phrasing 句长同源）
 
     @property
     def progress(self) -> float:
@@ -238,6 +239,16 @@ def conform(part_text: str, grid: list[Fraction], bars: int,
             tok = "cresc=true" if hairpin == "cresc" else "dim=true"
             marks.setdefault(all_sounding[0], []).append(tok)
             marks.setdefault(all_sounding[-1], []).append("hairpinEnd=true")
+
+        # 第三梯队·乐句布局：呼吸点挂在句末小节**最后一个发声槽**上
+        # （呼吸记号跟着音走，不是挂在小节首拍）。空小节没有可挂的音 → 跳过。
+        for bb in expr.get("breath_bars") or []:
+            try:
+                bb = int(bb)
+            except Exception:
+                continue
+            if 0 <= bb < bars and sounding[bb]:
+                marks.setdefault((bb, sounding[bb][-1]), []).append("phrase=true")
 
     lines: list[str] = []
     dropped = 0

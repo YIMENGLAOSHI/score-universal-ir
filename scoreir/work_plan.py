@@ -454,7 +454,8 @@ def build_plan(*, movements: tuple[Movement, ...] = MOVEMENTS,
                     end_bar=bar_cursor + sec_start + lo + take,
                     key=f"{mv.tonic} {mv.mode}", time=mv.time,
                     chords=chords, texture=mv.texture, active=active,
-                    section_bars=n, section_offset=lo))
+                    section_bars=n, section_offset=lo,
+                    role=bp.role))
             sec_start += n
         bar_cursor += mv_bars
     return plan
@@ -546,8 +547,17 @@ def expression_for(block, part) -> dict:
         hairpin = "cresc"
     else:
         hairpin = ""
-    return {"slur_bars": slur_bars, "accent": accent,
-            "staccato": staccato, "hairpin": hairpin}
+    out = {"slur_bars": slur_bars, "accent": accent,
+           "staccato": staccato, "hairpin": hairpin}
+    # 第三梯队·乐句布局：领奏/旋律声部按确定性句法标呼吸点（phrasing.py
+    # 与 harmony_for_section 同源 —— 句长取进行条数，段末恒为全终止级）。
+    # 呼吸是音乐的属性不是声部的属性：只标领奏行，伴奏跟着换（audit_sem 注释）。
+    if lead:
+        from . import phrasing as PH
+        breath = PH.block_breath_bars(block)
+        if breath:
+            out["breath_bars"] = breath
+    return out
 
 
 def summary(plan: G.Plan) -> dict:

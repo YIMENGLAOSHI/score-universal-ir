@@ -316,3 +316,6 @@ print(','.join(p.id for p in W.part_plans() if p.id not in done))")"
 - 本次试验产物在 `artifacts/zhan_v310_dev/`（未进 git），可作 A/B 对照；不要拿它去覆盖
   `artifacts/zhan_v385/`，后者是已交付的那一套。
 
+## 附记 · 第三梯队进展（2026-12-14）
+
+- **第三梯队（乐句布局已完成，余两项未开始）**：乐句布局/呼吸点 **done** ——`scoreir/phrasing.py`（句法与 harmony_for_section 同源：句长=进行条数、句末终止级数、段末恒为全终止级）→ `expression_for` 只给领奏声部 → conform 附加 `phrase=true`；`phrase_missing` 判据在生成谱上由"永远沉默"变为激活。待做：调性张力驱动（按张力曲线决定和弦紧张度）、音乐性审计闭环扩展（把"难听"进一步拆成可数判据）。
