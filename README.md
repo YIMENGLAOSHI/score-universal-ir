@@ -1,5 +1,10 @@
 # Score Universal IR
 
+
+> [!NOTE]
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-12 · 107 次提交 · **独立工具产品**
+> 🏠 [账户主页](https://github.com/yimeng2026) ｜ 🗂 [全目录 garden-index](https://github.com/yimeng2026/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/yimeng2026/garden-registry)
+
 **任意乐谱 ⇄ 通用格式（无损）→ 统一乐谱图片，并可整库投喂大模型。**
 
 零依赖 Python 参考实现。核心主张不是再造一种乐谱，而是定义一套**转换、保存、加工与呈现的规则**：
