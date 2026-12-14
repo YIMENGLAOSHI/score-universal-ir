@@ -56,6 +56,8 @@ def _choir_ids(choir: str, parts) -> list[str]:
         return [x for x in STR_LIGHT if x in have]
     if choir == "str_solo":
         return [x for x in STR_SOLO if x in have]
+    if choir == "str_vn1":
+        return ["vn1"] if "vn1" in have else []
     if choir == "ww_solo":
         return [x for x in WW_SOLO if x in have]
     if choir == "brass_all":
@@ -411,6 +413,25 @@ def active_ids(section: str, movement: int, start_bar: int, parts, *,
         # 保底：撤到没有低音组时把铜管低位或低音弦补回来
         if not choirs:
             choirs = ["str_all"]
+        # —— 长段落音色轮换（Rimsky 第一原则）——
+        # 段落 ≥32 小节时按 32 小节窗口交替强调：奇数窗把弦乐（全组/轻组）
+        # 降为 vn1 独奏单声部——每声部出力 1/5 才能让木管按规模归一后翻
+        # 上来（str_solo 在部分编制里是 3 人组 0.6，仍恒压木管，实测不翻转）；
+        # 段内没有木管组时补 ww_main 点染，保证有对照音色
+        # （zhongming 300/400 小节段落实测：不轮换则同一族连续主导 150+ 小节）。
+        if span is not None and (hi - lo) >= 24:
+            w = ((start_bar - lo) // 24) % 2
+            if w and ("str_all" in choirs or "str_light" in choirs
+                      or "str_solo" in choirs):
+                have = {p.id for p in parts}
+                for c in ("str_all", "str_light", "str_solo"):
+                    if c in choirs:
+                        choirs = [x for x in choirs if x != c]
+                        break
+                if "vn1" in have:
+                    choirs.append("str_vn1")
+                if not any(c.startswith("ww") for c in choirs):
+                    choirs.append("ww_main")
 
     out: list[str] = []
     seen: set[str] = set()

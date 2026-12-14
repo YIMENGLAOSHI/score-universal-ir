@@ -59,7 +59,9 @@ class TestProductionPipeline(unittest.TestCase):
     def test_dev_orchestration_slimmed_ramp(self):
         plan = W.build_plan()
         counts = sorted({len(b.active) for b in plan.blocks if b.section == "Dev"})
-        self.assertEqual(counts, [19, 26, 31, 43, 50])
+        # 长段落音色轮换（Rimsky）后，奇数窗把弦乐降为 vn1 独奏：
+        # active 数从旧契约 {19,26,31,43,50} 变为下面的新集合。
+        self.assertEqual(counts, [19, 23, 28, 31, 40, 43, 47, 50])
 
 
 if __name__ == "__main__":

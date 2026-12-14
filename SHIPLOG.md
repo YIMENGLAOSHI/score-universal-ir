@@ -8,6 +8,34 @@
 
 ---
 
+## 2026-12-14 22:40 · feat(orchestration): 长段落音色轮换——奇数24小节窗把弦乐降为vn1独奏,主导家族强制交替(Rimsky第一原则)
+3 文件 · 873 项测试通过
+
+- active_ids 段内新逻辑:span>=24且奇数窗时 str_all/str_light/str_solo 降为 str_vn1 单声部(新choir),段内无木管组补 ww_main 点染;动机:zhongming 300/400小节段落实测同一族连续主导150+小节;计划层实测主导连续段 160→45(<=48 判据线);部分编制 str_solo=3人组出力0.6仍恒压木管7/21≈0.33,故必须单声部;test_dev_orchestration_slimmed_ramp 契约更新为8值集合(仍为varied ramp,意图不变);全量1038 passed+758 subtests;遗留:霜序谱面级审计仍余2条音色停滞+6条平行五八度+1条乐句接缝(warn级,起草层发声行为与计划层不一致,下一步治理)
+
+- 成品 `examples/rendered_scores/baroque-ornaments/baroque-ornaments.pdf` — 1 页，52 KB，对象图自检通过
+- 成品 `examples/rendered_scores/blues-12/blues-12.pdf` — 1 页，59 KB，对象图自检通过
+- 成品 `examples/rendered_scores/cross-staff/cross-staff.pdf` — 1 页，60 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4-engraved/december-rain-v4-engraved.pdf` — 3 页，219 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4/december-rain-v4.pdf` — 3 页，218 KB，对象图自检通过
+- 成品 `examples/rendered_scores/etude-ostinato/etude-ostinato.pdf` — 1 页，58 KB，对象图自检通过
+- 成品 `examples/rendered_scores/evening-star/evening-star.pdf` — 8 页，586 KB，对象图自检通过
+- 成品 `examples/rendered_scores/glazed-night/glazed-night.pdf` — 2 页，156 KB，对象图自检通过
+- 成品 `examples/rendered_scores/invention-c/invention-c.pdf` — 1 页，66 KB，对象图自检通过
+- 成品 `examples/rendered_scores/night-voyage/night-voyage.pdf` — 3 页，242 KB，对象图自检通过
+- 成品 `examples/rendered_scores/pedal-nocturne/pedal-nocturne.pdf` — 1 页，63 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv1.pdf` — 115 页，6043 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv2.pdf` — 60 页，3172 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-fl1.pdf` — 42 页，2501 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-sop.pdf` — 34 页，1090 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-timp.pdf` — 49 页，2447 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-fl1.pdf` — 32 页，2174 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-sop.pdf` — 25 页，857 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-timp.pdf` — 29 页，1074 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-fl1.pdf` — 32 页，2182 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-sop.pdf` — 25 页，847 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-vn1.pdf` — 32 页，2238 KB，对象图自检通过
+
 ## 2026-12-14 22:05 · feat(audio): 《霜序》音频三链路——ms4_audio.py 真音源管线产品化,合成器 v1/v2(合唱+音乐厅混响)
 4 文件 · 873 项测试通过
 
