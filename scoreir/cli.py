@@ -127,6 +127,14 @@ def main() -> None:
     sc.add_argument("file"); sc.add_argument("--kind", default="ir", choices=["ir", "rule", "render", "visual"])
     sf = sub.add_parser("schema-conformance", help="G: 跑一致性向量（第三方兼容自证）")
     sf.add_argument("--verbose", action="store_true")
+    ma = sub.add_parser("meta-audit", help="H: 判据元审计（审计判据本身是否过拟合/漂移/哑）")
+    ma.add_argument("file", nargs="?", help="观测矩阵 JSON；省略则跑可证伪自检")
+    ma.add_argument("--selftest", action="store_true", help="跑可证伪自检")
+    ma.add_argument("--format", choices=["text", "json"], default="text")
+    pl = sub.add_parser("playability", help="H: 演奏可行性（把位/呼吸/运弓/音域的物理极限）")
+    pl.add_argument("file", nargs="?", help="谱面文本文件；省略则跑自检")
+    pl.add_argument("--selftest", action="store_true", help="跑可证伪自检")
+    pl.add_argument("--format", choices=["text", "json"], default="text")
     rd = sub.add_parser("render", help="C: IR -> 统一乐谱图片"); rd.add_argument("bundle"); rd.add_argument("-o", "--out-dir", default="artifacts/rendered_scores"); rd.add_argument("-f", "--format", choices=["png", "svg"], default="png"); rd.add_argument("--stem")
     rb = sub.add_parser("render-batch", help="C: 批量渲染目录下全部 IR"); rb.add_argument("dir"); rb.add_argument("-o", "--out-dir", default="artifacts/rendered_scores"); rb.add_argument("-f", "--format", choices=["png", "svg"], default="png")
     th = sub.add_parser("theory", help="A+: 乐理校验（和声 / 终止式 / 声部进行）")
@@ -207,6 +215,7 @@ def main() -> None:
             "A_lossless_codec": ["rules", "rule-add", "compile", "decompile", "roundtrip", "validate"],
             "B_ai_bridge": ["tokenize", "corpus-build", "train", "create", "tools", "schema"],
             "G_schema_standard": ["schema", "schema-check", "schema-conformance"],
+            "H_meta_and_playability": ["meta-audit", "playability"],
             "C_unified_image_output": ["render", "render-batch"],
             "D_ingress": ["theory", "omr-status", "musicxml", "ingest"],
             "F_structure": ["forms", "structure"],
@@ -362,6 +371,53 @@ def main() -> None:
         rep = run_conformance(verbose=a.verbose)
         rep.pop("cases", None)
         print(json.dumps(rep, ensure_ascii=False, indent=2))
+    elif a.cmd == "meta-audit":
+        from .meta_audit import selftest, audit_all, Measurement
+        if a.selftest or not a.file:
+            rows = selftest()
+            n = sum(1 for _, ok, _ in rows if ok)
+            if a.format == "json":
+                print(json.dumps([{"name": nm, "ok": ok, "detail": d}
+                                  for nm, ok, d in rows], ensure_ascii=False, indent=2))
+            else:
+                for nm, ok, d in rows:
+                    print(f"{'PASS' if ok else 'FAIL'}  {nm}")
+                print(f"\n{n}/{len(rows)} passed")
+            if n != len(rows):
+                raise SystemExit(1)
+        else:
+            raw = json.loads(Path(a.file).read_text(encoding="utf-8"))
+            data = {crit: [Measurement(**m) for m in ms]
+                    for crit, ms in raw.get("measurements", raw).items()}
+            rep = audit_all(data,
+                            calibration_works=set(raw.get("calibrationWorks", []))
+                            if isinstance(raw, dict) else set(),
+                            thresholds=raw.get("thresholds") if isinstance(raw, dict) else None)
+            print(json.dumps(rep, ensure_ascii=False, indent=2))
+            if not rep["ok"]:
+                raise SystemExit(1)
+    elif a.cmd == "playability":
+        from .playability import audit, selftest
+        if a.selftest or not a.file:
+            rows = selftest()
+            n = sum(1 for _, ok, _ in rows if ok)
+            if a.format == "json":
+                print(json.dumps([{"name": nm, "ok": ok, "detail": d}
+                                  for nm, ok, d in rows], ensure_ascii=False, indent=2))
+            else:
+                for nm, ok, d in rows:
+                    print(f"{'PASS' if ok else 'FAIL'}  {nm}")
+                print(f"\n{n}/{len(rows)} passed")
+            if n != len(rows):
+                raise SystemExit(1)
+        else:
+            rep = audit(Path(a.file).read_text(encoding="utf-8"))
+            print(json.dumps(rep, ensure_ascii=False, indent=2)
+                  if a.format == "json" else
+                  f"演奏可行性：{'通过' if rep['ok'] else str(rep['count'])+' 处需复核'}"
+                  f"  ♩={rep['bpm']}  {rep['partCount']} 声部 / {rep['barCount']} 小节\n"
+                  + "\n".join(f"  [{d['level']}] {d['code']} @ {d['where']}: {d['detail']}"
+                              for d in rep["defects"]))
         if not rep["ok"]:
             raise SystemExit(1)
     elif a.cmd == "render":

@@ -27,6 +27,7 @@
 | **C⁵ · 语义审计** | 读谱面文本，判连音线 / 换气 / 力度的意思 | `scoreir/audit_sem.py` |
 | **F · 曲类档位与结构审计** | 不同篇幅 / 内容 / 风格 / 种类各有一套结构与尺子；判据默认全关 | `scoreir/forms.py` + `structure.py` |
 | **G · Schema 标准化** | 把参考实现变成开放标准：零依赖验证器 + 19 个一致性向量，别人可写兼容引擎并自证 | `scoreir/schema_conformance.py` + `docs/IR-SCHEMA-CONFORMANCE.md` |
+| **H · 元审计与演奏可行性** | 审计审计者（哑/过拟合/口径漂移）+ 判谱面物理极限（把位/呼吸/运弓/音域），均可证伪 | `scoreir/meta_audit.py` + `playability.py` + `docs/META-AUDIT-AND-PLAYABILITY.md` |
 
 ## 各层如何衔接
 
