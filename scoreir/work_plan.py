@@ -410,10 +410,15 @@ def _movement_bars(total_bars: int, spec_key: str = "symphony") -> list[int]:
 
 def build_plan(*, movements: tuple[Movement, ...] = MOVEMENTS,
                block_bars: int = BLOCK_BARS,
-               total_bars: int = TOTAL_BARS,
-               form_spec: str = "symphony",
+               total_bars: int | None = None,
+               form_spec: str | None = None,
                orch_profile: str = "default",
-               tension_drive: bool = False) -> G.Plan:
+               tension_drive: bool = False,
+               title: str | None = None) -> G.Plan:
+    # CLI 层传 None 表示"用缺省"：在这里归一化，不让 None 落进下游
+    total_bars = total_bars or TOTAL_BARS
+    form_spec = form_spec or "symphony"
+    title = title or ""
     """全局层：四乐章 → 段落 → 8 小节块。
 
     `form_spec` 选**顶层布局档位**（默认 `symphony`；v6 用 `symphony-guofeng` 改比例）。
@@ -426,7 +431,7 @@ def build_plan(*, movements: tuple[Movement, ...] = MOVEMENTS,
     from . import orchestration as ORCH
     ORCH.set_mv_profile(orch_profile)
 
-    plan = G.Plan(title="战无不胜", composer="ScoreIR")
+    plan = G.Plan(title=title or "战无不胜", composer="ScoreIR")
     plan.parts = part_plans()
     plan.form_spec = form_spec
     idx = 0

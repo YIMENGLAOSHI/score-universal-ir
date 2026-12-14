@@ -412,6 +412,10 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--out", default="artifacts/work")
     ap.add_argument("--drafter", default="pedal", choices=["model", "pedal", "rest", "llm"])
     ap.add_argument("--ckpt", default="")
+    ap.add_argument("--title", default="", help="作品标题（空=默认《战无不胜》）")
+    ap.add_argument("--total-bars", type=int, default=0,
+                    help="总小节数（0=默认 2000；新线小作品可给 600~900）")
+    ap.add_argument("--form-spec", default="", help="顶层布局档位（空=缺省 symphony）")
     ap.add_argument("--tension-drive", action="store_true",
                     help="调性张力驱动：目标曲线在两条候选进行间逐小节就近选（缺省关）")
     ap.add_argument("--lead", default="subject", choices=["subject", "llm"],
@@ -450,7 +454,9 @@ def main(argv: list[str]) -> int:
     t0 = time.time()
 
     # —— 1. 计划 ——
-    plan = W.build_plan(tension_drive=args.tension_drive)
+    plan = W.build_plan(tension_drive=a.tension_drive, title=(a.title or None),
+                        total_bars=(a.total_bars or 0) or None,
+                        form_spec=(a.form_spec or None))
     dens = W.densities(plan)
     if a.movements:
         want = {int(x) for x in a.movements.split(",") if x.strip()}
