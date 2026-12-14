@@ -62,6 +62,17 @@
 - 成品 `examples/rendered_scores/zhan-v7/part-sop.pdf` — 25 页，847 KB，对象图自检通过
 - 成品 `examples/rendered_scores/zhan-v7/part-vn1.pdf` — 32 页，2238 KB，对象图自检通过
 
+## 2026-12-14 19:35 · feat: 第三梯队·乐句布局——生成链首次确定性产出呼吸点
+8 文件 · 1025 项测试通过（pytest 口径）+ 758 子测试
+
+- scoreir/phrasing.py：句法与 harmony_for_section 同源——句长=进行条数、句末终止级数（_CADENCE_AT）、段末恒为全终止级（phrase_missing 的验收对象）；非整句段落段末强制补呼吸
+- Block 新增 role 字段（build_plan 从蓝图带出），expression_for 只给领奏声部 breath_bars（呼吸是音乐的属性不是声部的属性——只标旋律行）
+- conform 消费 expr['breath_bars']：句末小节最后一个发声槽挂 phrase=true（空小节跳过，不挂休止符）；phrase_missing 判据在生成谱上由"永远沉默"变为激活
+- 13 项新测试：句法数学（32/20/5 小节三档）、块级边界、expression_for 领奏/伴奏分流、conform token 落点（句中无/呼吸不挂休止）
+- 全量 1025 passed + 758 subtests 全绿；本条为手工流水——该提交未走 ship.py 门禁（凭据通道切换），测试已手动全量执行，下一笔交付恢复 ship.py 流程
+
+---
+
 ## 2026-12-14 17:40 · fix(mastering): e2e LRA 测试信号改双响度台阶——平滑渐强坡被门控+限幅压成单簇,LRA实测0.0
 2 文件 · 873 项测试通过
 
