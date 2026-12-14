@@ -351,7 +351,7 @@ def _rekey_header(text: str, key: str) -> str:
 
 def render_pdfs(score_text: str, plan, out: Path, *, movements: list[int],
                 parts: list[str], score_pdf: bool, part_pdf: bool,
-                score_page=None) -> dict:
+                score_page=None, merge: bool = False) -> dict:
     """谱面文本 → 总谱分册 PDF + 分谱 PDF。返回账。
 
     score_page 可传页面规格以容纳全编制总谱；缺省 SCORE_A2（55 行谱表在 A3 上
@@ -385,7 +385,8 @@ def render_pdfs(score_text: str, plan, out: Path, *, movements: list[int],
             bundle = engine.compile_score(sub, "orchestra", R)
             d = out / f"score-mv{mv}"
             res = RO.render_orchestra_png_pages(bundle, style, d, score_spec,
-                                                f"score-mv{mv}", pdf=True)
+                                                f"score-mv{mv}", pdf=True,
+                                                merge=merge)
             ledger["score"].append({"movement": mv, "bars": [lo, hi],
                                     "pages": res["pages"],
                                     "pdf": res["pdf"],

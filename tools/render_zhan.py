@@ -40,6 +40,13 @@ from scoreir import pdfmerge                             # noqa: E402
 from tools.compose import render_pdfs                    # noqa: E402
 
 
+def _score_page(name: str):
+    """总谱开本选择：a2 / a3 / a3tall（来自 paginate 既有规格）。"""
+    from scoreir import paginate as _pg
+    return {"a2": _pg.SCORE_A2, "a3": _pg.SCORE_A3,
+            "a3tall": _pg.SCORE_A3_TALL}.get(name, _pg.SCORE_A2)
+
+
 def is_score_done(out: Path, mv: int) -> bool:
     """判定某乐章总谱 PDF 是否已完整生成（存在成品 PDF 且无半截单页 *_p*.pdf）。"""
     mv_dir = out / f"score-mv{mv}"
@@ -60,9 +67,10 @@ def is_part_done(out: Path, pid: str) -> bool:
     return any(p.stat().st_size > 0 for p in pdfs) and not partials
 
 
-def _render_worker(task: tuple[str, str, int | None, str | None, str]) -> dict:
+def _render_worker(task: tuple[str, str, int | None, str | None, str,
+                          bool, object]) -> dict:
     """多进程渲染单任务：隔离 Inkscape 配置目录避免 ~/.config 互锁。"""
-    score_path, out_dir, mv, pid, profile_dir = task
+    score_path, out_dir, mv, pid, profile_dir, merge, page_spec = task
     os.makedirs(profile_dir, exist_ok=True)
     os.environ["INKSCAPE_PROFILE_DIR"] = profile_dir
     os.environ["XDG_CONFIG_HOME"] = profile_dir
@@ -73,7 +81,7 @@ def _render_worker(task: tuple[str, str, int | None, str | None, str]) -> dict:
             score, plan, Path(out_dir),
             movements=[mv], parts=[],
             score_pdf=True, part_pdf=False,
-            score_page=paginate.SCORE_A2,
+            score_page=page_spec, merge=merge,
         )
     return render_pdfs(
         score, plan, Path(out_dir),
@@ -111,6 +119,11 @@ def main(argv: list[str]) -> int:
                     help="断点续渲：跳过已完成且无残留 *_p*.pdf 的总谱/分谱")
     ap.add_argument("--workers", type=int, default=1,
                     help="并行进程数（默认 1；>1 时隔离各进程 Inkscape 配置目录）")
+    ap.add_argument("--merge-staves", action="store_true",
+                    help="同类乐器合并谱表（a2/a3 一行双声部）——行数变少，"
+                         "A3 竖版可回归；分谱导出不受影响")
+    ap.add_argument("--score-page", default="a2",
+                    help="总谱开本：a2（默认）/ a3 / a3tall")
     ap.add_argument("--verify", action="store_true",
                     help="渲染后逐份执行 pdfmerge.verify() 并写入 render-ledger.json")
     a = ap.parse_args(argv[1:])
@@ -144,8 +157,9 @@ def main(argv: list[str]) -> int:
     if a.workers <= 1:
         score = sp.read_text(encoding="utf-8")
         led = render_pdfs(score, plan, out, movements=mvs, parts=parts,
-                          score_pdf=not a.no_score, part_pdf=not a.no_parts,
-                          score_page=paginate.SCORE_A2)
+                          merge=a.merge_staves,
+                          score_page=_score_page(a.score_page),
+                          score_pdf=not a.no_score, part_pdf=not a.no_parts)
     else:
         led = {"score": [], "parts": []}
         tasks: list[tuple[str, str, int | None, str | None, str]] = []
@@ -153,11 +167,11 @@ def main(argv: list[str]) -> int:
         idx = 0
         if not a.no_score:
             for m in mvs:
-                tasks.append((str(sp), str(out), m, None, str(prof_root / f"w{idx % a.workers}")))
+                tasks.append((str(sp), str(out), m, None, str(prof_root / f"w{idx % a.workers}"), a.merge_staves, _score_page(a.score_page)))
                 idx += 1
         if not a.no_parts:
             for pid in parts:
-                tasks.append((str(sp), str(out), None, pid, str(prof_root / f"w{idx % a.workers}")))
+                tasks.append((str(sp), str(out), None, pid, str(prof_root / f"w{idx % a.workers}"), a.merge_staves, _score_page(a.score_page)))
                 idx += 1
         with ProcessPoolExecutor(max_workers=a.workers) as ex:
             futs = [ex.submit(_render_worker, t) for t in tasks]

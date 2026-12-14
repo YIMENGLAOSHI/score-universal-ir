@@ -2,7 +2,7 @@
 
 
 > [!NOTE]
-> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-14 · 117 次提交 · **独立工具产品**
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-14 · 120 次提交 · **独立工具产品**
 > 🏠 [账户主页](https://github.com/yimeng2026) ｜ 🗂 [全目录 garden-index](https://github.com/yimeng2026/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/yimeng2026/garden-registry)
 
 **任意乐谱 ⇄ 通用格式（无损）→ 统一乐谱图片，并可整库投喂大模型。**
@@ -30,6 +30,7 @@
 | **H · 元审计与演奏可行性** | 审计审计者（哑/过拟合/口径漂移/空转/未接线）+ 判谱面物理极限（把位/呼吸/运弓/音域）+ 变异对照 + **标定前提审计**（先证「能不能分体裁标定」，并量化标定会洗白多少真实缺陷）+ **阈值裕度**（阈值改多少就翻判）+ **构念可比性**（同一判据跨体裁是否同一把尺子）+ **规模支撑算术**（「补一部作品就够」要多大、换锚/换口径后结论反不反）；13 个变异算子自动生成故障对照，判据是否真会响应由实测决定 | `scoreir/meta_audit.py` + `playability.py` + `mutation.py` + `calibration.py` + `threshold_sweep.py` + `construct.py` + `support.py` + `docs/META-AUDIT-AND-PLAYABILITY.md` |
 | **I · 母带链** | 把"导出音频"升级为制度化流程：measure → gain-stage → EQ → soft-limit → export；TP≤−1 dBTP、−16 LUFS、LRA 留痕，全链纯 numpy/scipy/soundfile 可复现 | `scoreir/mastering.py` |
 | **J · 复现胶囊** | AI 产物怎么来的被封成 zip：生成命令 + 事实源 + 判据锚点 + 产物哈希；verify 逐文件 SHA-256，replay 换机器重跑并比对哈希，配方不完整就如实报"不可重放" | `scoreir/capsule.py` + `tools/capsule.py` + `docs/CAPSULE.md` |
+| **K · 同类乐器合并谱表** | a2/a3 合一行双声部（符干上/下），行数变少让 A3 竖版总谱回归；规划器是唯一一份"谁跟谁合并"的契约，落单/不合并都给原因；分谱导出不受影响 | `scoreir/staff_merge.py` + `render_orchestra.py`（`render_orchestra_pages(..., merge=True)`） |
 
 ## 各层如何衔接
 

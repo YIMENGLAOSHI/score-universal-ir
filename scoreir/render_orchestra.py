@@ -389,29 +389,97 @@ def _acc_text(acc: int) -> str:
 # 版面
 # ---------------------------------------------------------------------------
 
-def _rows_of(score: OScore, parts: Sequence[OPart]) -> List[Tuple[OPart, int, str]]:
-    """把 part 摊成谱表行：(part, 行号, 该行谱号)。"""
-    rows: List[Tuple[OPart, int, str]] = []
-    for p in parts:
-        if p.staves <= 1:
-            rows.append((p, 0, p.clef))
+class _StaffRow:
+    """一条谱表线：渲染与版面的最小单位。
+
+    items 是画在这条线上的声部：常规 = 1 个（无符干强制）；
+    同类乐器合并（staff_merge.plan_merges 的 pair）= 2 个，
+    上声部 force_up=True、下声部 force_up=False。
+    两行谱表乐器（钢琴）= 两条线，brace_span=True 的那条向下一行画花括号。
+    """
+
+    __slots__ = ("items", "label", "family", "group_key", "brace_span")
+
+    def __init__(self, items, label, family, group_key, brace_span=False):
+        self.items = items            # List[Tuple[OPart, int, str, Optional[bool]]]
+        self.label = label            # None = 用 part.name/abbrev 旧逻辑
+        self.family = family
+        self.group_key = group_key
+        self.brace_span = brace_span
+
+
+def _rows_of(score: OScore, parts: Sequence[OPart],
+             merge: bool = False) -> List[_StaffRow]:
+    """把 part 摊成谱表线（一条 = 一个 y 坐标）。
+
+    merge=False：旧行为逐字复刻 —— 每行 1 个声部、无符干强制、标签走旧逻辑。
+    merge=True：按 staff_merge.plan_merges 把成对的同类 a2/a3 合成一条线。
+    """
+    from . import staff_merge as sm  # 局部 import 防循环
+
+    lines: List[_StaffRow] = []
+    if not merge:
+        for p in parts:
+            if p.staves <= 1:
+                lines.append(_StaffRow([(p, 0, p.clef, None)], None, p.family,
+                                       f"p:{p.id}", False))
+            else:
+                lines.append(_StaffRow([(p, 0, "treble", None)], None, p.family,
+                                       f"p:{p.id}", True))
+                lines.append(_StaffRow([(p, 1, "bass", None)], None, p.family,
+                                       f"p:{p.id}", False))
+        return lines
+
+    for g in sm.plan_merges(parts):
+        if g.kind == "pair":
+            p1, p2 = g.parts
+            lines.append(_StaffRow(
+                [(p1, 0, p1.clef, True), (p2, 0, p2.clef, False)],
+                g.label, p1.family, f"m:{g.label}", False))
         else:
-            rows.append((p, 0, "treble"))
-            rows.append((p, 1, "bass"))
-    return rows
+            p = g.parts[0]
+            if p.staves <= 1:
+                lines.append(_StaffRow([(p, 0, p.clef, None)], None,
+                                       p.family, f"p:{p.id}", False))
+            else:
+                lines.append(_StaffRow([(p, 0, "treble", None)], None,
+                                       p.family, f"p:{p.id}", True))
+                lines.append(_StaffRow([(p, 1, "bass", None)], None,
+                                       p.family, f"p:{p.id}", False))
+    return lines
 
 
-def _row_layout(parts: Sequence[OPart], gap_scale: float = 1.0
+def _row_layout(parts: Sequence[Any], gap_scale: float = 1.0
                 ) -> Tuple[List[float], float]:
     """每行谱表底线的 y（相对系统顶），以及系统总高。
 
     `gap_scale` 只压缩**行间空隙**，不缩谱表本身 —— 谱表缩到看不清比放不下更糟。
+
+    接受两种输入：`Sequence[OPart]`（旧行为，逐字不变）或
+    `_StaffRow` 线列表（合并谱表时）。同一组内（同一 part / 同一合并对）
+    用 row_gap，组之间用 part_gap，族变化加 family_gap。
     """
     row_gap = ROW_GAP * gap_scale
     part_gap = PART_GAP * gap_scale
     family_gap = FAMILY_GAP * gap_scale
     ys: List[float] = []
     y = SYS_TOP_PAD
+    if parts and getattr(parts[0], "items", None) is not None:
+        prev = None
+        for ln in parts:
+            if prev is not None:
+                if ln.family != prev.family:
+                    y += family_gap
+                elif ln.group_key != prev.group_key:
+                    y += part_gap
+                else:
+                    y += row_gap
+            prev = ln
+            for _it in ln.items:
+                y += STAFF_H
+                ys.append(y)
+        total = (ys[-1] + SYS_BOT_PAD) if ys else SYS_TOP_PAD + SYS_BOT_PAD
+        return ys, total
     prev_family = None
     for p in parts:
         if prev_family is not None and p.family != prev_family:
@@ -427,7 +495,7 @@ def _row_layout(parts: Sequence[OPart], gap_scale: float = 1.0
     return ys, total
 
 
-def _fit(parts: Sequence[OPart], page: Any) -> Tuple[float, float]:
+def _fit(parts_or_rows: Sequence[Any], page: Any) -> Tuple[float, float]:
     """找出能把这套编制放进一页的最小空隙压缩比；放不下就**报错**。
 
     静默截断是最坏的结果：谱面下半截没了，而 PDF 看起来一切正常。
@@ -435,28 +503,35 @@ def _fit(parts: Sequence[OPart], page: Any) -> Tuple[float, float]:
     压缩比有下限 `MIN_GAP_SCALE`：`ROW_GAP * 0.28` 只剩 8px，比谱表线距（12px）
     还窄，谱号与调号上下咬在一起 —— 页面"放得下"，但读不出来，缩略图上还看不出。
     55 行谱表的总谱在 A3 上就是这种情况（实测整页压字），必须换 A2 而不是继续压。
+
+    接受 `Sequence[OPart]` 或 `_StaffRow` 线列表（合并谱表时行数变少，同一套
+    搜索逻辑直接生效）。
     """
+    rows = parts_or_rows
+    n_units = (len(parts_or_rows) if not (parts_or_rows and
+               getattr(parts_or_rows[0], "items", None) is not None)
+               else sum(len(r.items) for r in parts_or_rows))
     avail = (page.height - page.margin_top - page.header_height
              - page.margin_bottom - page.footer_height - 20)
     # 先按 1.0 倍算一次基准：它是「不放大也不压缩」的自然行距。
-    _, base = _row_layout(parts, 1.0)
+    _, base = _row_layout(parts_or_rows, 1.0)
     base_per_page = page.systems_per_page(base) if hasattr(page, "systems_per_page") else 1
     # 放大只用于「一页本来只放得下一个系统」的场合（55 行谱表的总谱就是这样，
     # 不放大就空半个版面）。若放大后会挤掉一个系统（A3 上 20 行的谱本来能放 3 个），
     # 那就宁可不放大 —— 大页的意义是装更多系统，不是把行距吹开。
     if base_per_page <= 1:
         for scale in (1.9, 1.6, 1.35, 1.2):
-            _ys, total = _row_layout(parts, scale)
+            _ys, total = _row_layout(parts_or_rows, scale)
             if total <= avail:
                 return scale, total
     last = 0.0
     for scale in (1.0, 0.85, 0.7, 0.6, MIN_GAP_SCALE):
-        _ys, total = _row_layout(parts, scale)
+        _ys, total = _row_layout(parts_or_rows, scale)
         last = total
         if total <= avail:
             return scale, total
     raise ValueError(
-        f"这一页放不下 {len(parts)} 个 part：压缩到可读下限（{MIN_GAP_SCALE:.2f} 倍，"
+        f"这一页放不下 {n_units} 个谱表行：压缩到可读下限（{MIN_GAP_SCALE:.2f} 倍，"
         f"行距 {ROW_GAP * MIN_GAP_SCALE:.0f}px）仍需 {last:.0f}px，页面只给 {avail:.0f}px。"
         f"请改用更大的页面（{getattr(page, 'name', '')} → score-a2）"
         f"或减少同时出现的 part。")
@@ -513,7 +588,10 @@ def _measure_positions(parts: Sequence[OPart], mi: int, avail: float) -> Dict[fl
 def _draw_row_notes(pen: _Pen, events: List[PEvent], part: OPart, clef: str,
                     bottom_step: int, bot: float, x_of, fifths: int,
                     transposed: bool, dyn_y: float,
-                    expr_items: Optional[list] = None) -> None:
+                    expr_items: Optional[list] = None,
+                    force_up: Optional[bool] = None) -> None:
+    """force_up：合并谱表行的符干方向（True=上/False=下）。
+    None = 旧行为（按音区与谱表中点比较）。"""
     acc_state: Dict[Tuple[str, int], int] = {}
     beams = _beam_groups_local(events)
     placed: List[Tuple[int, float, bool, float, float, float]] = []
@@ -529,7 +607,10 @@ def _draw_row_notes(pen: _Pen, events: List[PEvent], part: OPart, clef: str,
             continue
         steps = [n.step for n in notes]
         mid = bottom_step + 4
-        up = (max(steps) - mid) <= (mid - min(steps))
+        # 合并行：符干方向由声部角色定（上声部一律朝上、下声部一律朝下），
+        # 不再按音区判断 —— 两个声部各自往中间挤会让分奏读成一团。
+        up = force_up if force_up is not None else (
+            (max(steps) - mid) <= (mid - min(steps)))
         offsets = _chord_offsets(steps, up)
         ys = [_y_of(n.step, bottom_step, bot, LG) for n in notes]
         y_top, y_bot = min(ys), max(ys)
@@ -700,12 +781,13 @@ def _svg_head(W: int, H: int, st: UnifiedScoreStyle, score: OScore, sha: str,
 def _render_page(score: OScore, parts: Sequence[OPart], st: UnifiedScoreStyle,
                  systems: List[List[int]], page: Any, page_index: int,
                  page_count: int, bundle: Any, *, part_mode: bool,
-                 first_system: bool, gap_scale: float = 1.0) -> str:
+                 first_system: bool, gap_scale: float = 1.0,
+                 merge: bool = False) -> str:
     W = int(page.width)
     H = int(page.height)
     mx = st.margin_x
-    rows = _rows_of(score, parts)
-    ys, sys_h = _row_layout(parts, gap_scale)
+    rows = _rows_of(score, parts, merge)
+    ys, sys_h = _row_layout(rows, gap_scale)
 
     pen = _Pen(st)
     sha = ""
@@ -780,25 +862,26 @@ def _render_page(score: OScore, parts: Sequence[OPart], st: UnifiedScoreStyle,
         pen.line(staff_x0 - 2, row_bots[0] - STAFF_H, staff_x0 - 2, row_bots[-1],
                  1.2, st.barline_color)
         if not part_mode:
-            _draw_brackets(pen, parts, row_bots, staff_x0)
+            _draw_brackets_rows(pen, rows, row_bots, staff_x0)
 
         # 谱表线 + 谱号 + 调号 + 拍号。头部右边界要**按最宽的那一行**算：
         # 降号多的行调号更宽，按固定宽度留白会让首小节的音符压在调号上。
         header_x = staff_x0 + 6
-        row_iter = list(zip(rows, row_bots))
+        row_iter = [(ln, bot) for ln, bot in zip(rows, row_bots)]
         head_end = staff_x0 + 6
-        # 分谱一律移调显示（演奏者读的是写谱音高）；总谱看 # pitch: 头。
+        # 分谱一律移调显示（演奏者读的是写谱音高）；
         transposed = score.transposed or part_mode
-        for (part, row_i, clef), bot in row_iter:
-            pen.part = part.id
+        for line, bot in row_iter:
+            p0, r0, clef0, _f = line.items[0]
+            pen.part = p0.id
             _draw_staff(pen, staff_x0, staff_x1, bot)
-            _draw_clef(pen, header_x, clef, bot, LG)
+            _draw_clef(pen, header_x, clef0, bot, LG)
             fifths = sys_fifths
             if transposed:
                 fifths = inst_mod.written_fifths(
-                    sys_fifths, score.minor, **_transpose_of(part))
-            kx = _key_signature(pen, header_x + 30, clef, fifths, bot, LG)
-            if part.unpitched:
+                    sys_fifths, score.minor, **_transpose_of(p0))
+            kx = _key_signature(pen, header_x + 30, clef0, fifths, bot, LG)
+            if p0.unpitched:
                 # 无音高打击乐不画调号：打击乐谱表上的「音名」是**位置**，
                 # 不是音高，画上调号等于宣称它有调性。
                 kx = header_x + 30
@@ -807,13 +890,17 @@ def _render_page(score: OScore, parts: Sequence[OPart], st: UnifiedScoreStyle,
                 _draw_time_sig(pen, kx + 4, t_num, t_den, bot, LG)
                 end = kx + 4 + 34
             head_end = max(head_end, end)
-            if row_i == 0 and not part_mode:
-                label = part.name if (sys_idx == 0 and first_system) else part.abbrev
-                # **右对齐**到谱表左侧。第一版用默认 anchor="start" 从 staff_x0-26
-                # 向右画，「Klarinette in B」宽 122px，x1=306 直接压过谱号位置（216）——
-                # 压在谱号上的乐器名等于没写，读者不知道这一行是谁的。
-                # 留 16px：谱号的外框从 staff_x0-2 起（0.5em 宽、居中于 +6），
-                # 名字右边界再往右就会与它相交。
+            if not part_mode:
+                if line.label is not None:
+                    # 合并行：标签来自 staff_merge 规划器（"Fl. 2/3"），
+                    # 本身已短，首系统与续页都用同一个。
+                    label = line.label
+                elif r0 == 0:
+                    label = p0.name if (sys_idx == 0 and first_system) else p0.abbrev
+                else:
+                    continue  # 两行谱表的第二行不重复印名
+                # **右对齐**到谱表左侧（详见下一块的宽度注释：外框在 staff_x0-2 起，
+                # 名字右边界再往右就会与它相交）。
                 pen.text(staff_x0 - 16, bot - 2 * LG + 5, label, cls="inst",
                          anchor="end")
 
@@ -857,39 +944,53 @@ def _render_page(score: OScore, parts: Sequence[OPart], st: UnifiedScoreStyle,
                 near = min(_snap, key=lambda t: abs(t - float(onset)))
                 return _left + _pos[near]
 
-            for (part, row_i, clef), bot in row_iter:
-                pen.part = part.id
-                evs = part.measures[mi].get(row_i, [])
-                if not evs:
-                    _whole_rest(pen, (x0 + x1) / 2, bot)
-                    continue
-                # 整小节休止要**居中**，不能按起音位置画在左边缘：全休止符挂在
-                # 小节中间是记谱惯例，贴着小节线画会被读成"某种起音"。
-                bar_beats = (score.measure_beats[mi]
-                             if mi < len(score.measure_beats) else score.beats)
-                if (len(evs) == 1 and evs[0].rest
-                        and evs[0].dur >= bar_beats - 1e-6):
-                    _whole_rest(pen, (x0 + x1) / 2, bot)
-                    continue
-                bottom_step = inst_mod.CLEF_BOTTOM_STEP.get(clef, 30)
-                _mf = score.fifths_of(mi)
-                fifths = _mf
-                if transposed:
-                    fifths = inst_mod.written_fifths(
-                        _mf, score.minor, **_transpose_of(part))
-                _draw_row_notes(pen, evs, part, clef, bottom_step, bot, _x_of,
-                                fifths, transposed, bot + 24,
-                                expr_items=sys_expr.setdefault((part.id, row_i), []))
-                rows_meta[(part.id, row_i)] = (bot, clef)
+            for line, bot in row_iter:
+                merged = line.label is not None
+                any_evs = any(p.measures[mi].get(r) for (p, r, _c, _f) in line.items)
+                first_item = True
+                for (part, row_i, clef, fup) in line.items:
+                    pen.part = part.id
+                    evs = part.measures[mi].get(row_i, [])
+                    if not evs:
+                        if merged:
+                            # 合并行的空声部不画整小节休止：另一声部在响，
+                            # 两份休止比一份空白更不像分奏记谱。
+                            # 但整行都没人响 → 只画一个（画在第一个声部上）。
+                            if not any_evs and first_item:
+                                _whole_rest(pen, (x0 + x1) / 2, bot)
+                            first_item = False
+                            continue
+                        _whole_rest(pen, (x0 + x1) / 2, bot)
+                        continue
+                    first_item = False
+                    # 整小节休止要**居中**，不能按起音位置画在左边缘：全休止符挂在
+                    # 小节中间是记谱惯例，贴着小节线画会被读成"某种起音"。
+                    bar_beats = (score.measure_beats[mi]
+                                 if mi < len(score.measure_beats) else score.beats)
+                    if (len(evs) == 1 and evs[0].rest
+                            and evs[0].dur >= bar_beats - 1e-6):
+                        _whole_rest(pen, (x0 + x1) / 2, bot)
+                        continue
+                    bottom_step = inst_mod.CLEF_BOTTOM_STEP.get(clef, 30)
+                    _mf = score.fifths_of(mi)
+                    fifths = _mf
+                    if transposed:
+                        fifths = inst_mod.written_fifths(
+                            _mf, score.minor, **_transpose_of(part))
+                    _draw_row_notes(pen, evs, part, clef, bottom_step, bot, _x_of,
+                                    fifths, transposed, bot + 24,
+                                    expr_items=sys_expr.setdefault((part.id, row_i), []),
+                                    force_up=fup)
+                    rows_meta[(part.id, row_i)] = (bot, clef)
 
-            # 小节线：只跨本乐器的谱表行
-            for (part, row_i, clef), bot in row_iter:
-                pen.part = part.id
+            # 小节线：每条谱表线一根（合并行也是一条线一根）
+            for line, bot in row_iter:
+                pen.part = line.items[0][0].id
                 pen.line(x1, bot - STAFF_H, x1, bot, BARLINE_W, st.barline_color)
             last = (sys_idx == len(systems) - 1) and (k == n_m - 1)
             if last:
-                for (part, row_i, clef), bot in row_iter:
-                    pen.part = part.id
+                for line, bot in row_iter:
+                    pen.part = line.items[0][0].id
                     pen.line(x1 + 5, bot - STAFF_H, x1 + 5, bot, 4.0, st.barline_color)
 
         # 系统级的东西不归任何一个 part
@@ -971,6 +1072,33 @@ def _draw_expr_items(pen: _Pen, items: list, bot: float, clef: str) -> None:
     # 大弧（比缺一条连音线更糟）。宁缺勿错。
 
 
+def _draw_brackets_rows(pen: _Pen, rows: Sequence[_StaffRow],
+                        row_bots: List[float], staff_x0: float) -> None:
+    """家族方括号 + 两行谱表乐器的花括号（行版：消费 _StaffRow）。"""
+    spans: List[Tuple[int, int]] = []
+    start = 0
+    for i, r in enumerate(rows):
+        if i and r.family != rows[i - 1].family:
+            spans.append((start, i - 1))
+            start = i
+    if rows:
+        spans.append((start, len(rows) - 1))
+
+    for a, b in spans:
+        if b <= a:
+            continue
+        top = row_bots[a] - STAFF_H
+        bot = row_bots[b]
+        x = staff_x0 - 12
+        pen.line(x, top, x, bot, 2.4, pen.ink, role="bracket")
+        pen.line(x, top, x + 8, top, 2.4, pen.ink, role="bracket")
+        pen.line(x, bot, x + 8, bot, 2.4, pen.ink, role="bracket")
+
+    for i, r in enumerate(rows):
+        if r.brace_span and i + 1 < len(rows):
+            _draw_brace(pen, staff_x0 - 10, row_bots[i] - STAFF_H, row_bots[i + 1])
+
+
 def _draw_brackets(pen: _Pen, parts: Sequence[OPart], row_bots: List[float],
                    staff_x0: float) -> None:
     """家族方括号 + 两行谱表乐器的花括号。"""
@@ -1009,22 +1137,26 @@ def _draw_brackets(pen: _Pen, parts: Sequence[OPart], row_bots: List[float],
             _draw_brace(pen, staff_x0 - 10, row_bots[ra] - STAFF_H, row_bots[rb])
 
 
-def _pages_for(score: OScore, parts: Sequence[OPart], page: Any
+def _pages_for(score: OScore, parts: Sequence[OPart], page: Any,
+               merge: bool = False
                ) -> Tuple[float, List[List[List[int]]]]:
     systems = _system_plan(score, parts)
-    gap_scale, sys_h = _fit(parts, page)
+    rows = _rows_of(score, parts, merge)
+    gap_scale, sys_h = _fit(rows, page)
     per = page.systems_per_page(int(sys_h))
     from . import paginate
     spans = paginate.plan_pages(len(systems), per)
     return gap_scale, [systems[a:b] for a, b in spans]
 
 
-def render_orchestra_pages(bundle: Any, style: UnifiedScoreStyle, page: Any) -> List[str]:
+def render_orchestra_pages(bundle: Any, style: UnifiedScoreStyle, page: Any,
+                           merge: bool = False) -> List[str]:
     score = build_oscore(bundle)
     parts = score.parts
-    gap_scale, pages = _pages_for(score, parts, page)
+    gap_scale, pages = _pages_for(score, parts, page, merge)
     return [_render_page(score, parts, style, syss, page, i, len(pages), bundle,
-                         part_mode=False, first_system=(i == 0), gap_scale=gap_scale)
+                         part_mode=False, first_system=(i == 0),
+                         gap_scale=gap_scale, merge=merge)
             for i, syss in enumerate(pages)]
 
 
@@ -1079,11 +1211,12 @@ def _png_pages(svgs: List[str], out_dir: str | Path, page: Any, stem: str,
 
 def render_orchestra_png_pages(bundle: Any, style: UnifiedScoreStyle,
                                out_dir: str | Path, page: Any = None,
-                               stem: str = "score", pdf: bool = True) -> dict:
+                               stem: str = "score", pdf: bool = True,
+                               merge: bool = False) -> dict:
     from . import paginate
     spec = page or paginate.SCORE_A3      # 总谱默认大页
-    return _png_pages(render_orchestra_pages(bundle, style, spec), out_dir, spec,
-                      stem, pdf)
+    return _png_pages(render_orchestra_pages(bundle, style, spec, merge),
+                      out_dir, spec, stem, pdf)
 
 
 def render_part_png_pages(bundle: Any, part_id: str, style: UnifiedScoreStyle,

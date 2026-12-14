@@ -8,6 +8,33 @@
 
 ---
 
+## 2026-12-14 19:06 · feat(orchestra): 同类乐器合并谱表——a2/a3 一行双声部,A3 竖版总谱回归(HANDOVER §8.3)
+8 文件 · 873 项测试通过
+
+- scoreir/staff_merge.py:唯一一份合并契约(成对/序号>=2连续/同乐器同族同谱号/相邻;三把取前两合一=分奏a2惯例;落单给原因;MAX_VOICES=2);render_orchestra 行模型 _StaffRow(_rows_of/_row_layout/_fit 双态分派,_draw_row_notes force_up,合并行空声部不画双份休止,_draw_brackets_rows)
+- tools:render_zhan --merge-staves --score-page a2/a3/a3tall(单进程+worker 两路透传),compose.render_pdfs merge 参数;实测:MINI 三长笛 3行→2行/系统高 308→278,SVG 含 Fl. 2/3 双声部;新测试 18 项(规划器9+行模型4+渲染5),全量 1012 passed+758 subtests;默认 merge=False 旧行为逐字不变(对照断言)
+
+- 成品 `examples/rendered_scores/baroque-ornaments/baroque-ornaments.pdf` — 1 页，52 KB，对象图自检通过
+- 成品 `examples/rendered_scores/blues-12/blues-12.pdf` — 1 页，59 KB，对象图自检通过
+- 成品 `examples/rendered_scores/cross-staff/cross-staff.pdf` — 1 页，60 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4-engraved/december-rain-v4-engraved.pdf` — 3 页，219 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4/december-rain-v4.pdf` — 3 页，218 KB，对象图自检通过
+- 成品 `examples/rendered_scores/etude-ostinato/etude-ostinato.pdf` — 1 页，58 KB，对象图自检通过
+- 成品 `examples/rendered_scores/evening-star/evening-star.pdf` — 8 页，586 KB，对象图自检通过
+- 成品 `examples/rendered_scores/glazed-night/glazed-night.pdf` — 2 页，156 KB，对象图自检通过
+- 成品 `examples/rendered_scores/invention-c/invention-c.pdf` — 1 页，66 KB，对象图自检通过
+- 成品 `examples/rendered_scores/night-voyage/night-voyage.pdf` — 3 页，242 KB，对象图自检通过
+- 成品 `examples/rendered_scores/pedal-nocturne/pedal-nocturne.pdf` — 1 页，63 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-fl1.pdf` — 42 页，2501 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-sop.pdf` — 34 页，1090 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-timp.pdf` — 49 页，2447 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-fl1.pdf` — 32 页，2174 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-sop.pdf` — 25 页，857 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-timp.pdf` — 29 页，1074 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-fl1.pdf` — 32 页，2182 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-sop.pdf` — 25 页，847 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-vn1.pdf` — 32 页，2238 KB，对象图自检通过
+
 ## 2026-12-14 17:55 · docs(readme): 同步仓库实态——补 I 母带链/J 复现胶囊两子系统行、测试数 495→994+758 子测试、117 次提交
 2 文件 · 873 项测试通过
 
