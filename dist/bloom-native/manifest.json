@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T13:38:46+00:00",
-  "repo_commit": "166308c3db0487452366b17bd1ec4d11e2cb1ccd",
-  "tool": "tools/bloom_midi_audit.py --dist",
+  "generated_at": "2026-12-15T15:09:48+00:00",
+  "repo_commit": "b55358dd4f46f32327d45f1b16f48c5d21942651",
+  "tool": "tools/bloom_midi_audit.py --dist --merge-dist",
   "suites": [
     {
       "suite": "承",
@@ -168,6 +168,18 @@
       "tracks": 61,
       "notes": 26215,
       "duration_seconds": 2066.666,
+      "tempo_bpm": 72.0,
+      "tempo_changes": 1,
+      "pitchless_notes": 0
+    },
+    {
+      "suite": "未定域",
+      "file": "dist/bloom-native/weiding.mid",
+      "sha256": "e19eb576fe1cfe6bcaa85696253f417471865899f2f1ad47ece3a5eb0c48f5d9",
+      "bytes": 79626,
+      "tracks": 61,
+      "notes": 8840,
+      "duration_seconds": 400.0,
       "tempo_bpm": 72.0,
       "tempo_changes": 1,
       "pitchless_notes": 0

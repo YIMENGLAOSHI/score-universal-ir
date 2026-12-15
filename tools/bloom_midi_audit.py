@@ -27,6 +27,8 @@ bloom-scores 只读：只以 "rb" 打开既有 .mid，不写、不覆盖、不�
     python tools/bloom_midi_audit.py --bloom-repo ../bloom-scores
     python tools/bloom_midi_audit.py --only 承,衡 --skip-generate
     python tools/bloom_midi_audit.py --dist dist/bloom-native        # 同时产出可交付 MIDI
+    python tools/bloom_midi_audit.py --native 未定域=compositions/weiding.py \
+        --dist dist/bloom-native --merge-dist                       # 原生套件并入已有 manifest
 """
 from __future__ import annotations
 
@@ -379,21 +381,26 @@ def audit_suite(suite: str, generator: str, mapping: str, bloom_repo: Path,
         remarks.append(f"IR 里有 {entry['pitchless_notes']} 个没有音高的 note 节点")
     entry["remarks"] = remarks
 
-    path, reason = bloom_midi(bloom_repo, suite)
-    if path is None:
+    if mapping == "native_only":
+        # 原生套件不在 bloom-scores 清单里，没有既有成品可对账 —— 不去找，也不报"缺失"。
         entry["bloom"] = None
-        entry["bloom_error"] = reason
-        entry["remarks"].append(f"既有成品缺失：{reason}")
+        entry["remarks"].append("原生套件：不在 bloom-scores 清单内，无既有成品对账")
     else:
-        try:
-            stats = midi_stats(path)
-            stats["path"] = str(path.relative_to(bloom_repo))
-            entry["bloom"] = stats
-            entry["diff"] = diff_stats(entry["new"], stats, expected)
-        except Exception as exc:
+        path, reason = bloom_midi(bloom_repo, suite)
+        if path is None:
             entry["bloom"] = None
-            entry["bloom_error"] = f"{type(exc).__name__}: {exc}"
-            entry["remarks"].append(f"既有成品解析失败：{entry['bloom_error']}")
+            entry["bloom_error"] = reason
+            entry["remarks"].append(f"既有成品缺失：{reason}")
+        else:
+            try:
+                stats = midi_stats(path)
+                stats["path"] = str(path.relative_to(bloom_repo))
+                entry["bloom"] = stats
+                entry["diff"] = diff_stats(entry["new"], stats, expected)
+            except Exception as exc:
+                entry["bloom"] = None
+                entry["bloom_error"] = f"{type(exc).__name__}: {exc}"
+                entry["remarks"].append(f"既有成品解析失败：{entry['bloom_error']}")
 
     if dist_dir is not None:
         dist_dir.mkdir(parents=True, exist_ok=True)
@@ -447,6 +454,11 @@ def main(argv=None) -> int:
                     help="已有 artifacts/<name>/score.txt 时跳过生成阶段")
     ap.add_argument("--dist", default=None,
                     help="把最终 MIDI 复制到这个目录（可交付产物），并写 manifest.json")
+    ap.add_argument("--native", default=None,
+                    help="额外审计不在 bloom-scores 清单里的原生套件：名称=生成器路径，逗号分隔可多个")
+    ap.add_argument("--merge-dist", action="store_true",
+                    help="把本次结果并入 dist 目录已有的 manifest.json（按 file 覆盖/追加），"
+                         "其它套件的条目原样保留")
     args = ap.parse_args(argv)
 
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
@@ -456,6 +468,11 @@ def main(argv=None) -> int:
     only = {s.strip() for s in args.only.split(",")} if args.only else None
     if only:
         entries = [e for e in entries if e[0] in only]
+    for item in (args.native.split(",") if args.native else []):
+        name, _, gen = item.partition("=")
+        if not name.strip() or not gen.strip():
+            ap.error(f"--native 的写法是 名称=生成器路径，收到 {item!r}")
+        entries.append((name.strip(), gen.strip(), "native_only"))
 
     bloom_repo = Path(args.bloom_repo).resolve()
     dist_dir = Path(args.dist).resolve() if args.dist else None
@@ -514,25 +531,39 @@ def main(argv=None) -> int:
     }
 
     if dist_dir is not None:
+        new_suites = [{
+            "suite": s["suite"],
+            "file": s["dist"]["path"],
+            "sha256": s["dist"]["sha256"],
+            "bytes": s["dist"]["bytes"],
+            "tracks": s["new"]["tracks"],
+            "notes": s["new"]["notes"],
+            "duration_seconds": s["new"]["duration_seconds"],
+            "tempo_bpm": s["new"]["tempo_bpm"],
+            "tempo_changes": s["new"]["tempo_changes"],
+            "pitchless_notes": s["pitchless_notes"],
+        } for s in ok if s.get("dist")]
+        tool = "tools/bloom_midi_audit.py --dist"
+        suites = new_suites
+        manifest_path = dist_dir / "manifest.json"
+        if args.merge_dist and manifest_path.is_file():
+            # 并入：已有条目保持原次序、原内容；本次新增的接在后面，同名 file 覆盖。
+            existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+            by_file = {e["file"]: e for e in existing.get("suites", [])}
+            for entry in new_suites:
+                by_file[entry["file"]] = entry
+            suites = [by_file[e["file"]] for e in existing.get("suites", [])]
+            known = {e["file"] for e in existing.get("suites", [])}
+            suites += [e for e in new_suites if e["file"] not in known]
+            tool += " --merge-dist"
         dist_manifest = {
             "schema": SCHEMA,
             "generated_at": report["generated_at"],
             "repo_commit": report["repo_commit"],
-            "tool": "tools/bloom_midi_audit.py --dist",
-            "suites": [{
-                "suite": s["suite"],
-                "file": s["dist"]["path"],
-                "sha256": s["dist"]["sha256"],
-                "bytes": s["dist"]["bytes"],
-                "tracks": s["new"]["tracks"],
-                "notes": s["new"]["notes"],
-                "duration_seconds": s["new"]["duration_seconds"],
-                "tempo_bpm": s["new"]["tempo_bpm"],
-                "tempo_changes": s["new"]["tempo_changes"],
-                "pitchless_notes": s["pitchless_notes"],
-            } for s in ok if s.get("dist")],
+            "tool": tool,
+            "suites": suites,
         }
-        (dist_dir / "manifest.json").write_text(
+        manifest_path.write_text(
             json.dumps(dist_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     out = Path(args.out)
