@@ -1,0 +1,8 @@
+# 运行与测试所需第三方依赖；版本为保守下界，未锁定精确版本。
+numpy>=1.24
+scipy>=1.10
+soundfile>=0.12
+pyloudnorm>=0.1.1
+Pillow>=10.0
+# 仅 scoreir/gen_orch.py、scoreir/model_orch.py、tools/ 使用；测试不导入。
+torch>=2.0
