@@ -20,7 +20,7 @@ import soundfile as sf
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-REPO = r"D:\score-universal-ir"
+REPO = str(__import__("pathlib").Path(__file__).resolve().parents[1])
 SRC = REPO + r"\artifacts\river\master\score.wav"
 DST = REPO + r"\artifacts\river\master\score-arc.wav"
 

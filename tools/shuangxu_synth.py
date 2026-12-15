@@ -8,7 +8,7 @@ import sys, io, os, re
 from fractions import Fraction
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-REPO = r"D:\score-universal-ir"
+REPO = str(__import__("pathlib").Path(__file__).resolve().parents[1])
 sys.path.insert(0, REPO)
 
 from scoreir import instruments as I

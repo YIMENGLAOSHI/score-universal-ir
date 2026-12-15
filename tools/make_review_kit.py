@@ -14,8 +14,8 @@ from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8",
                               errors="replace")
 
-REPO = Path(r"D:\score-universal-ir")
-OUT = Path(r"D:\评审材料包")
+REPO = Path(__file__).resolve().parents[1]
+OUT = Path(os.environ.get("REVIEW_OUT", str(REPO / "artifacts" / "review-kit")))
 OUT.mkdir(exist_ok=True)
 
 WORKS = [

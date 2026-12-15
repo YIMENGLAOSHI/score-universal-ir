@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""GitHub Release 创建 + 资产上传（token 取自 .git-credentials，绝不回显）。"""
+"""GitHub Release 创建 + 资产上传（token 只读 GH_TOKEN/GITHUB_TOKEN，绝不回显）。"""
 import io
 import json
 import sys
@@ -8,17 +8,18 @@ import urllib.request
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8",
                               errors="replace")
 
-REPO = "yimeng2026/score-universal-ir"
-TAG = "v1.0.0-seven-works"
-ASSET = r"D:\score-universal-ir\artifacts\release-v1.zip"
+import argparse
+import os
 
-cred = ""
-for line in open(r"C:\Users\一梦\.git-credentials", encoding="utf-8"):
-    if "github.com" in line:
-        cred = line.strip()
-        break
-token = cred.replace("https://", "").split("@")[0].split(":", 1)[1]
-assert token, "no token"
+_ap = argparse.ArgumentParser(description="创建/更新 GitHub Release 并上传资产（token 只读环境变量）")
+_ap.add_argument("--repo", default=os.environ.get("GITHUB_REPO", "yimeng2026/score-universal-ir"))
+_ap.add_argument("--tag", default="v1.0.0-seven-works")
+_ap.add_argument("--asset", required=True, help="要上传的 zip 路径")
+_ap.add_argument("--name", default="自然生长的正统 · 八部作品 v1.0")
+_a = _ap.parse_args()
+REPO, TAG, ASSET, NAME = _a.repo, _a.tag, _a.asset, _a.name
+token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+assert token, "缺少 GH_TOKEN（不再从 .git-credentials 读明文令牌）"
 
 BODY = """## 八部全原创管弦乐作品（母带 FLAC + MIDI + report）
 
@@ -84,13 +85,13 @@ except urllib.error.HTTPError as e:
 if not rel.get("id"):
     rel = api(f"https://api.github.com/repos/{REPO}/releases", "POST", {
         "tag_name": TAG, "target_commitish": "main",
-        "name": "自然生长的正统 · 八部作品 v1.0",
+        "name": NAME,
         "body": BODY, "draft": False, "prerelease": False})
     print("created:", rel["html_url"])
 else:
     # 已存在的 release：正文与最新读数同步（PATCH 只动 name/body）
     api(f"https://api.github.com/repos/{REPO}/releases/{rel['id']}", "PATCH",
-        {"name": "自然生长的正统 · 八部作品 v1.0", "body": BODY})
+        {"name": NAME, "body": BODY})
     print("existing release body updated:", rel["html_url"])
 
 # 刷新语义：旧资产存在则删除（GitHub 不支持原位覆盖），然后始终重传
@@ -112,7 +113,7 @@ for attempt in range(4):
     try:
         req = urllib.request.Request(
             f"https://uploads.github.com/repos/{REPO}/releases/{rel['id']}/assets"
-            f"?name=seven-works-v1.0.zip", method="POST", data=data,
+            f"?name={os.path.basename(ASSET)}", method="POST", data=data,
             headers={"Authorization": f"Bearer {token}",
                      "Content-Type": "application/zip",
                      "Content-Length": str(len(data))})

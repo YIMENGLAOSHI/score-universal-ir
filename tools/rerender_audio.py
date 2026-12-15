@@ -5,9 +5,9 @@
 import sys, io, os, subprocess
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-REPO = r"D:\score-universal-ir"
+REPO = str(__import__("pathlib").Path(__file__).resolve().parents[1])
 MS = r"C:\Program Files\MuseScore 4\bin\MuseScore4.exe"
-PY = r"D:\AiRevitRefactored\.venv311\Scripts\python.exe"
+PY = os.environ.get("PYTHON", sys.executable)
 
 ARC = {"jieqi": "jieqi_arc", "river": "river_arc", "cheng": "cheng_arc",
        "zhongming": None, "yan": "yan_arc"}   # zhongming 用 echo_lift 单独处理

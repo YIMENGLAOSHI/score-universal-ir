@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "work": "evening-star-demo",
+  "description": "最小可复现流水线：谱面文本 → IR → 出版级分页；用于 CI 双跑比对。",
+  "stages": [
+    {
+      "id": "compile",
+      "cmd": ["{python}", "-m", "scoreir.cli", "compile", "corpus/scores/piano/evening-star.txt", "--system", "piano", "--out", "{out}/score.json"],
+      "outputs": ["score.json"]
+    },
+    {
+      "id": "pages",
+      "cmd": ["{python}", "-m", "scoreir.cli", "render-pages", "{out}/score.json", "-o", "{out}/pages", "--page", "A4"],
+      "outputs": ["pages/*.svg", "pages/*.pdf", "pages/*.png"]
+    }
+  ]
+}

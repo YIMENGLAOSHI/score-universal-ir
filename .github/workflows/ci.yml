@@ -31,3 +31,20 @@ jobs:
             --deselect tests/test_mutation.py::test_selftest_all_pass \
             --deselect tests/test_mutation.py::test_every_mutation_changes_text_and_parses \
             --deselect tests/test_playability.py::test_real_published_scores_no_regression
+
+      - name: pipeline (build twice, compare, verify)
+        run: |
+          python tools/pipeline.py run pipelines/piano-demo.json --out artifacts/pipe-a
+          python tools/pipeline.py run pipelines/piano-demo.json --out artifacts/pipe-b
+          python tools/pipeline.py compare artifacts/pipe-a/pipeline.json artifacts/pipe-b/pipeline.json
+          python tools/pipeline.py verify artifacts/pipe-a/pipeline.json
+
+      - name: upload pipeline manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-manifest
+          path: |
+            artifacts/pipe-a/pipeline.json
+            artifacts/pipe-a/logs/*.log
+          if-no-files-found: ignore

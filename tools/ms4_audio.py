@@ -10,8 +10,8 @@ import sys, os, subprocess, argparse
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-REPO = Path(r"D:\score-universal-ir")
-MS4 = r"C:\Program Files\MuseScore 4\bin\MuseScore4.exe"
+REPO = Path(__file__).resolve().parents[1]
+MS4 = os.environ.get("MUSESCORE_BIN", r"C:\Program Files\MuseScore 4\bin\MuseScore4.exe")
 
 
 def main():

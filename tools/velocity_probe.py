@@ -4,7 +4,7 @@ import sys, io, struct
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-path = sys.argv[1] if len(sys.argv) > 1 else r"D:\score-universal-ir\artifacts\river\master\score.midi"
+path = sys.argv[1] if len(sys.argv) > 1 else str(__import__("pathlib").Path(__file__).resolve().parents[1] / "artifacts" / "river" / "master" / "score.midi")
 data = open(path, "rb").read()
 
 # 粗解：跳过头块，遍历所有 track 的 MIDI 事件，收集 (绝对tick, note_on velocity)
