@@ -39,9 +39,8 @@ jobs:
           python tools/pipeline.py compare artifacts/pipe-a/pipeline.json artifacts/pipe-b/pipeline.json
           python tools/pipeline.py verify artifacts/pipe-a/pipeline.json
 
-      # 14 套件：生成 → 补欠拍休止 → 每声部每小节总时值必须等于拍号。
-      # 超拍小节（只能改音符时值才能对齐）登记在 tools/score_lint_baseline.json，
-      # 超出基线即失败；欠拍小节基线里一个都没有，出现就是失败。
+      # 14 套件：生成 → 补欠拍休止 → 拆超拍（跨线音符用连线续段）→ 每声部每小节总时值必须等于拍号。
+      # 基线 tools/score_lint_baseline.json 已清零：欠拍、超拍出现任何一条即失败。
       - name: score lint (14 suites: 每小节时值 == 拍号)
         run: |
           mkdir -p artifacts
@@ -49,9 +48,15 @@ jobs:
           printf '%s\n' $suites | xargs -P 4 -I{} sh -c 'python compositions/{}.py > artifacts/{}.log 2>&1'
           for name in $suites; do
             python tools/score_fix_bars.py artifacts/$name/score.txt
+            python tools/score_split_bars.py artifacts/$name/score.fixed.txt \
+              -o artifacts/$name/score.split.txt
           done
-          python tools/score_lint.py artifacts/*/score.fixed.txt \
+          python tools/score_lint.py artifacts/*/score.split.txt \
             --baseline tools/score_lint_baseline.json
+
+      # 交付物体检：轨名 / GM program / 力度 / 乐章 tempo / 悬音 / manifest 对照。
+      - name: midi qa (dist/bloom-native)
+        run: python tools/midi_qa.py dist/bloom-native
 
       - name: upload pipeline manifest
         if: always()

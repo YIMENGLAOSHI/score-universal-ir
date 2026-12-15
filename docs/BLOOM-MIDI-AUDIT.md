@@ -1,7 +1,8 @@
 # bloom-scores 14 套件：原生 MIDI 重出与既有成品对账
 
-> **后续（2026-12-15）**：归因 E（编译器丢音高）已修，归因 D 里的**欠拍**小节已补齐（只加休止），
-> 超拍小节仍然保留并登记进 lint 基线。最终交付版与逐套件校验和见
+> **后续（2026-12-15）**：归因 E（编译器丢音高）已修；归因 D 的欠拍小节已补休止，
+> **超拍小节也已按小节线拆开（跨线音符切成连线续段，拆前后 note-on/off 时间线逐音符一致）**，
+> lint 基线豁免已清零。最终交付版与逐套件校验和见
 > [BLOOM-NATIVE-MIDI.md](BLOOM-NATIVE-MIDI.md)；本文其余结论（既有成品 ÷4 等）仍然成立。
 
 - 重跑：`python tools/bloom_midi_audit.py --bloom-repo ../bloom-scores`
@@ -101,7 +102,8 @@
 
 ## 未做 / 待确认
 
-- 归因 D 的**超拍**小节（7 个套件 10128 小节）只能改 `compositions/*.py` 的时值写法才能对齐，
-  本次原样保留并登记进 `tools/score_lint_baseline.json`。
+- 归因 D 的**超拍**小节（7 个套件 10128 小节）已在后续按小节线拆开：跨线音符切成连线续段，
+  拆前后 note-on/off 时间线逐音符一致，`tools/score_lint_baseline.json` 的豁免已清零。
+  谱面生成侧（`compositions/*.py` 把整小节写成 `d=1` / `d=4`）本身仍然没改。
 - 移调乐器按记谱音高写出，不做移调；打击乐声部不占 10 号通道；`pic1` 这类声部名没命中 GM 表，仍是钢琴 ——
   都不影响本次对账的四项统计，已写进 `scoreir/midi.py` 的 `LIMITATIONS`。

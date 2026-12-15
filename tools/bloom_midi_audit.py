@@ -2,14 +2,16 @@
 # -*- coding: utf-8 -*-
 """bloom-scores 14 套件 → 原生 MIDI 全量重出，并与既有成品逐套件对账。
 
-零依赖（只用标准库），不调用 MuseScore。每套件四段流水：
+零依赖（只用标准库），不调用 MuseScore。每套件五段流水：
 
     python compositions/<name>.py                       # 生成 artifacts/<name>/score.txt
     tools/score_fix_bars.py                             # 欠拍小节补休止 → score.fixed.txt
-    python -m scoreir.cli compile <score.fixed.txt> --system orchestra --out <name>.json
+    tools/score_split_bars.py                           # 超拍小节按小节线拆开 → score.split.txt
+    python -m scoreir.cli compile <score.split.txt> --system orchestra --out <name>.json
     python -m scoreir.cli midi <name>.json -o <name>.mid
 
-编译的是补齐后的谱面：补休止只加行、不动任何音符，欠拍小节的 MIDI 输出逐字节不变。
+编译的是拆完的谱面；拆开只加连线续段与 late/at 标注，不移动、不改写任何音符，
+所以拆前拆后的 note-on/off 时间线必须逐音符一致 —— 不一致就判该套件失败，不硬改。
 新导出的 MIDI 与 bloom-scores/suites/<套件>/*.mid 用**同一套统计口径**解析
 （轨数 / 音符数 / 时长 / tempo），差异写进 `artifacts/bloom-midi-audit.json`。
 bloom-scores 只读：只以 "rb" 打开既有 .mid，不写、不覆盖、不重排。
@@ -45,6 +47,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from score_fix_bars import fix_score  # noqa: E402
 from score_lint import _bar_length, lint, parse_score  # noqa: E402
+from score_split_bars import split_score  # noqa: E402
+from midi_timeline import compare as midi_compare  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "corpus" / "bloom_scores_manifest.json"
@@ -269,7 +273,7 @@ def audit_suite(suite: str, generator: str, mapping: str, bloom_repo: Path,
     if not score_txt.is_file():
         return _fail(entry, started, "generate", f"generator did not write {score_txt}")
 
-    # 欠拍小节补休止：只加行，不动任何音符；超拍小节原样保留并记进报告。
+    # 欠拍小节补休止：只加行，不动任何音符。
     try:
         score = parse_score(score_txt)
         fixed_text, fix_report = fix_score(score)
@@ -281,8 +285,41 @@ def audit_suite(suite: str, generator: str, mapping: str, bloom_repo: Path,
     except Exception as exc:
         return _fail(entry, started, "fix-bars", f"{type(exc).__name__}: {exc}")
 
+    # 超拍小节按小节线拆开：跨线音符切成连线续段，线后起音的事件标注 late/at。
+    split_txt = work / "score.split.txt"
+    try:
+        split_text, split_report = split_score(fixed_txt)
+        split_txt.write_text(split_text, encoding="utf-8")
+        entry["stages"].append({"id": "split-bars", "status": "ok",
+                                "split_notes": split_report["split_notes"],
+                                "late_events": split_report["late_events"],
+                                "continuation_lines": split_report["continuation_lines"],
+                                "out": str(split_txt.relative_to(ROOT))})
+    except Exception as exc:
+        return _fail(entry, started, "split-bars", f"{type(exc).__name__}: {exc}")
+
+    # 拆前 MIDI：只用于等价性验证（拆前后 note-on/off 时间线必须完全一致）。
+    pre_mid: Path | None = None
+    if split_report["changed"]:
+        pre_bundle = work / f"{stem}.presplit.json"
+        pre_mid = work / f"{stem}.presplit.mid"
+        result = run_stage("compile-presplit", [sys.executable, "-m", "scoreir.cli", "compile",
+                                                str(fixed_txt.relative_to(ROOT)), "--system",
+                                                "orchestra", "--out",
+                                                str(pre_bundle.relative_to(ROOT))])
+        entry["stages"].append(result)
+        if result["status"] != "ok":
+            return _fail(entry, started, "compile-presplit", result.get("reason", ""))
+        result = run_stage("midi-presplit", [sys.executable, "-m", "scoreir.cli", "midi",
+                                             str(pre_bundle.relative_to(ROOT)),
+                                             "-o", str(pre_mid.relative_to(ROOT))])
+        entry["stages"].append(result)
+        if result["status"] != "ok":
+            return _fail(entry, started, "midi-presplit", result.get("reason", ""))
+        pre_bundle.unlink(missing_ok=True)      # 200MB 级中间产物，用完即删
+
     result = run_stage("compile", [sys.executable, "-m", "scoreir.cli", "compile",
-                                   str(fixed_txt.relative_to(ROOT)), "--system", "orchestra",
+                                   str(split_txt.relative_to(ROOT)), "--system", "orchestra",
                                    "--out", str(bundle_json.relative_to(ROOT))])
     entry["stages"].append(result)
     if result["status"] != "ok":
@@ -297,18 +334,27 @@ def audit_suite(suite: str, generator: str, mapping: str, bloom_repo: Path,
     if not mid_path.is_file():
         return _fail(entry, started, "midi", f"exporter did not write {mid_path}")
 
+    if pre_mid is not None:
+        equivalence = midi_compare(pre_mid, mid_path)
+        entry["equivalence"] = equivalence
+        if not equivalence["identical"]:
+            # 拆完听感变了就是改了音乐 —— 停下报告，不硬改。
+            return _fail(entry, started, "equivalence",
+                         f"拆前后 note-on/off 时间线不一致：{equivalence['diffs'][:3]}")
+
     try:
         entry["new"] = midi_stats(mid_path)
         entry["new"]["path"] = str(mid_path.relative_to(ROOT))
     except Exception as exc:  # 解析失败也是失败，不吞
         return _fail(entry, started, "stats", f"{type(exc).__name__}: {exc}")
 
-    fixed_score = parse_score(fixed_txt)
-    expected = expected_ticks(fixed_score)
+    split_score_doc = parse_score(split_txt)
+    expected = expected_ticks(split_score_doc)
     entry["expected_ticks"] = expected
-    entry["score"] = {"parts": len(fixed_score.bars), "bars": fixed_score.total_bars(),
-                      "movements": fixed_score.movements,
-                      "bar_fix": fix_report, "lint": lint(fixed_score)}
+    entry["score"] = {"parts": len(split_score_doc.bars), "bars": split_score_doc.total_bars(),
+                      "movements": split_score_doc.movements,
+                      "bar_fix": fix_report, "bar_split": split_report,
+                      "lint": lint(split_score_doc)}
     remarks: list[str] = []
     if entry["new"]["end_tick"] != expected:
         remarks.append(
@@ -319,10 +365,14 @@ def audit_suite(suite: str, generator: str, mapping: str, bloom_repo: Path,
     if fix_report["added_rests"]["bars"]:
         remarks.append(f"欠拍小节已补 {fix_report['added_rests']['bars']} 条休止"
                        f"（{fix_report['added_rests']['parts']} 声部，未动任何音符）")
-    if fix_report["unfixable_over"]["bars"]:
+    if split_report["split_notes"] or split_report["late_events"]:
         remarks.append(
-            f"超拍 {fix_report['unfixable_over']['bars']} 小节 / "
-            f"{fix_report['unfixable_over']['parts']} 声部无法在不改音符的前提下对齐，原样保留")
+            f"超拍小节已拆：{split_report['split_notes']} 个跨线音符切成连线续段"
+            f"（{split_report['continuation_lines']} 行），"
+            f"{split_report['late_events']} 个线后事件标注 late/at")
+    if pre_mid is not None:
+        remarks.append("拆前后 note-on/off 时间线逐音符一致"
+                       f"（{entry['equivalence']['notes'][1]} 个音符）")
     pitchless = (result.get("json") or {}).get("pitchless_notes")
     entry["pitchless_notes"] = pitchless if pitchless is not None else 0
     if entry["pitchless_notes"]:
@@ -452,9 +502,14 @@ def main(argv=None) -> int:
         "pitchless_notes": sum(s.get("pitchless_notes", 0) for s in ok),
         "added_rests": sum(s.get("score", {}).get("bar_fix", {}).get("added_rests", {}).get("bars", 0)
                            for s in ok),
-        "unfixable_over_bars": sum(
-            s.get("score", {}).get("bar_fix", {}).get("unfixable_over", {}).get("bars", 0)
-            for s in ok),
+        "split_notes": sum(s.get("score", {}).get("bar_split", {}).get("split_notes", 0)
+                           for s in ok),
+        "late_events": sum(s.get("score", {}).get("bar_split", {}).get("late_events", 0)
+                           for s in ok),
+        "continuation_lines": sum(
+            s.get("score", {}).get("bar_split", {}).get("continuation_lines", 0) for s in ok),
+        "equivalence_checked": sum(1 for s in ok if s.get("equivalence")),
+        "equivalence_identical": sum(1 for s in ok if s.get("equivalence", {}).get("identical")),
         "seconds": round(sum(s.get("seconds", 0) for s in report["suites"]), 2),
     }
 

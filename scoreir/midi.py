@@ -153,6 +153,14 @@ def _velocity(dyn: str | None, fallback: int) -> int:
     return DYN_VELOCITY.get((dyn or "").strip().lower(), fallback)
 
 
+_FALSE = {"0", "false", "no", "off", "none", "-", ""}
+
+
+def _flag(value) -> bool:
+    """`tieStart=true` 这类开关属性的真值判断。"""
+    return value is not None and str(value).strip().lower() not in _FALSE
+
+
 def _node_duration(node) -> Fraction:
     """节点时值，单位是全音符。`d=1` / `d=3/8` / `d=1.5` 都按字面解析。
 
@@ -289,6 +297,8 @@ def bundle_to_midi(bundle: IRBundle, ppq: int = PPQ, report: dict | None = None)
     bar_start_by_voice: dict[str, int] = {}
     onset_by_voice: dict[str, int] = {}
     velocity_by_voice: dict[str, int] = {}
+    # 连线：{voice: {pitch: deque[{"end": tick}]}}，FIFO 匹配续段。
+    open_ties: dict[str, dict[int, list[dict]]] = {}
     current_voice: str | None = None
     for node in bundle.nodes:
         voice = node.analysis.get("voice")
@@ -313,12 +323,29 @@ def bundle_to_midi(bundle: IRBundle, ppq: int = PPQ, report: dict | None = None)
             onset_by_voice[voice] = 0
             velocity_by_voice[voice] = 80
             events_by_voice[voice] = []
+            open_ties[voice] = {}
             if voice not in voices:
                 voices.append(voice)
-        tick = bar_start_by_voice[voice] + onset_by_voice[voice]
+        # 连线续段（tieEnd）落在小节线处、不占本小节时值，也不重新触发；
+        # late 事件在本小节线之后才起音，位置由 at= 显式给出，同样不占本小节时值。
+        continuation = _flag(node.analysis.get("tieEnd"))
+        tie_start = _flag(node.analysis.get("tieStart"))
+        late = _flag(node.analysis.get("late"))
         duration = int(round(float(_node_duration(node)) * ticks_per_whole))
-        velocity = _velocity(node.analysis.get("dyn"), velocity_by_voice[voice])
-        velocity_by_voice[voice] = velocity
+        if continuation:
+            # 续段不改力度状态：note-on 的力度在连线起点就已经定了。
+            velocity = velocity_by_voice[voice]
+            tick = bar_start_by_voice[voice]
+        elif late:
+            velocity = _velocity(node.analysis.get("dyn"), velocity_by_voice[voice])
+            velocity_by_voice[voice] = velocity
+            at = node.analysis.get("at")
+            offset = int(round(float(Fraction(str(at))) * ticks_per_whole)) if at not in (None, "") else 0
+            tick = bar_start_by_voice[voice] + offset
+        else:
+            velocity = _velocity(node.analysis.get("dyn"), velocity_by_voice[voice])
+            velocity_by_voice[voice] = velocity
+            tick = bar_start_by_voice[voice] + onset_by_voice[voice]
         if node.type == "note":
             pitches = _node_pitches(node)
             if not pitches:
@@ -326,9 +353,27 @@ def bundle_to_midi(bundle: IRBundle, ppq: int = PPQ, report: dict | None = None)
                 pitchless_sample = pitchless_sample or (
                     f"{node.id} surface={node.analysis.get('_surface')!r}")
             for pitch in sorted(set(pitches)):
+                if continuation:
+                    chain = open_ties[voice].get(pitch)
+                    if not chain:
+                        raise ValueError(
+                            f"tie continuation for pitch {pitch} in voice {voice} has no "
+                            f"open tie (node {node.id})")
+                    head = chain.pop(0)
+                    head["end"] = tick + max(duration, 1)
+                    if tie_start:
+                        chain.append(head)               # 仍然开着，排回队尾等下一段
+                    else:
+                        events_by_voice[voice].append((head["end"], 0, pitch, 0))
+                    continue
                 events_by_voice[voice].append((tick, 2, pitch, velocity))
-                events_by_voice[voice].append((tick + max(duration, 1), 0, pitch, 0))
-        onset_by_voice[voice] += duration
+                if tie_start:
+                    open_ties[voice].setdefault(pitch, []).append(
+                        {"end": tick + max(duration, 1)})
+                else:
+                    events_by_voice[voice].append((tick + max(duration, 1), 0, pitch, 0))
+        if not continuation and not late:
+            onset_by_voice[voice] += duration
 
     if report is not None:
         report["pitchless_notes"] = pitchless_notes
@@ -337,6 +382,11 @@ def bundle_to_midi(bundle: IRBundle, ppq: int = PPQ, report: dict | None = None)
         raise ValueError(
             f"{pitchless_notes} note node(s) have no pitch (first: {pitchless_sample}); "
             f"the compiler must not emit pitch-less notes")
+    dangling = [(voice, pitch) for voice, chains in open_ties.items()
+                for pitch, chain in chains.items() if chain]
+    if dangling:
+        raise ValueError(
+            f"tie started but never closed: {dangling[:5]} — 谱面里的连线缺收尾")
 
     conductor = [(0, _text(0x03, headers.get("title", "ScoreIR")))]
     if movements:

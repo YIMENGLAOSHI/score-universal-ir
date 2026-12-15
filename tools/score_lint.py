@@ -29,16 +29,19 @@ from pathlib import Path
 
 SCHEMA = 1
 D_TOKEN = re.compile(r"\bd=(\S+)")
+TIE_END = re.compile(r"(?:^|\s)tieEnd(?:\s|=|$)")
+LATE = re.compile(r"(?:^|\s)late(?:\s|=|$)")
 
 
 @dataclass
 class Bar:
     part: str
     index: int                     # 该声部的第几小节（0 起）
-    total: Fraction                # 小节内所有 d= 之和（单位：全音符）
+    total: Fraction                # 小节**自有**事件所有 d= 之和（单位：全音符）
     expected: Fraction             # 拍号换算出的整小节长度（单位：全音符）
     start_line: int                # 小节第一条事件行的行号（0 起）
     end_line: int                  # 结束该小节的小节线行号（0 起）
+    continuations: int = 0         # 本小节里的连线续段数（tieEnd，不占小节时值）
 
 
 @dataclass
@@ -74,6 +77,7 @@ def parse_score(path: Path) -> Score:
     bar_index = 0
     bar_start = 0
     acc = Fraction(0)
+    continuations = 0
     for number, raw in enumerate(lines):
         s = raw.strip()
         if s.startswith("# parts:"):
@@ -96,18 +100,25 @@ def parse_score(path: Path) -> Score:
             score.bars.setdefault(current, [])
             bar_index = 0
             acc = Fraction(0)
+            continuations = 0
             bar_start = number + 1
         elif s == "|":
             if current is None:
                 continue
             score.bars[current].append(Bar(
                 part=current, index=bar_index, total=acc,
-                expected=_expected_bar(score, bar_index),
-                start_line=bar_start, end_line=number))
+                expected=bar_length_at(score, bar_index),
+                start_line=bar_start, end_line=number,
+                continuations=continuations))
             bar_index += 1
             acc = Fraction(0)
+            continuations = 0
             bar_start = number + 1
         elif s and not s.startswith("#") and current is not None:
+            if TIE_END.search(s) or LATE.search(s):
+                # 连线续段（tieEnd）与小节线之后才起音的事件（late）都不占本小节时值。
+                continuations += 1
+                continue
             for token in D_TOKEN.findall(s):
                 try:
                     acc += Fraction(token)
@@ -116,7 +127,8 @@ def parse_score(path: Path) -> Score:
     return score
 
 
-def _expected_bar(score: Score, bar_index: int) -> Fraction:
+def bar_length_at(score: Score, bar_index: int) -> Fraction:
+    """该小节应占的全音符数：按覆盖它的乐章拍号（与导出器同一口径）。"""
     meter = score.time
     for mv in score.movements:
         if mv["start_bar"] <= bar_index:
@@ -149,6 +161,7 @@ def lint(score: Score) -> dict:
         "parts": len(score.bars),
         "bars": score.total_bars(),
         "unparsable_d": score.unparsable_d,
+        "tie_continuations": sum(b.continuations for bars in score.bars.values() for b in bars),
         "under": {"bars": sum(under.values()), "parts": len({k[0] for k in under}),
                   "detail": detail(under)},
         "over": {"bars": sum(over.values()), "parts": len({k[0] for k in over}),
@@ -206,7 +219,8 @@ def print_report(report: dict, verbose: bool, state: str | None = None) -> None:
         state = "OK" if not under["bars"] and not over["bars"] else "FAIL"
     print(f"[{state}] {report['name']}  parts={report['parts']} bars={report['bars']} "
           f"欠拍={under['bars']} 小节/{under['parts']} 声部  "
-          f"超拍={over['bars']} 小节/{over['parts']} 声部")
+          f"超拍={over['bars']} 小节/{over['parts']} 声部  "
+          f"连线续段={report['tie_continuations']}")
     if report["unparsable_d"]:
         print(f"       ! {report['unparsable_d']} 个 d= 无法解析")
     if not verbose:
