@@ -31,6 +31,7 @@
 
 ## 现状
 
-- 已接入 CI：`piano-demo`（compile → render-pages），9 个产物双跑哈希一致。
+- 已接入 CI：`piano-demo`（compile → render-pages → midi），10 个产物双跑哈希一致。
+- MIDI 由 `scoreir/midi.py` 原生写出，不再依赖 MuseScore；MuseScore 只剩音频渲染这一条外部链路，用 `"requires": "musescore"` 显式声明。
 - 尚未接入：14 套件的生成 stage 仍依赖 `compositions/*.py` 的历史脚本；它们会在后续
   逐步改成 spec，而不是继续加一次性工具。

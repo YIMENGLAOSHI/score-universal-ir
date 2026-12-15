@@ -92,6 +92,9 @@ python -m scoreir.cli decompile x.json
 python -m scoreir.cli roundtrip corpus/scores/jianzipu/xianweng.txt --system jianzipu
 python -m scoreir.cli validate x.json
 
+# A：MIDI 导出（原生 SMF，零依赖；不调用 MuseScore）
+python -m scoreir.cli midi x.json -o x.mid
+
 # B：语料与创作
 python -m scoreir.cli corpus-build
 python -m scoreir.cli train --task translate --limit 2

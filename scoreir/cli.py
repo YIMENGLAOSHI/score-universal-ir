@@ -112,6 +112,8 @@ def main() -> None:
     sub.add_parser("rules", help="列出全部记谱法规则")
     q = sub.add_parser("rule-add", help="零代码接入一种新乐谱"); q.add_argument("file")
     c = sub.add_parser("compile", help="A: 乐谱 -> 通用 IR"); c.add_argument("file"); c.add_argument("--system", required=True); c.add_argument("--out")
+    md = sub.add_parser("midi", help="A: 通用 IR -> 标准 MIDI（零依赖，不调用 MuseScore）")
+    md.add_argument("bundle"); md.add_argument("-o", "--out", required=True); md.add_argument("--ppq", type=int, default=480)
     d = sub.add_parser("decompile", help="A: 通用 IR -> 乐谱"); d.add_argument("bundle"); d.add_argument("--out")
     r = sub.add_parser("roundtrip", help="A: 双向无损校验"); r.add_argument("file"); r.add_argument("--system", required=True)
     v = sub.add_parser("validate", help="A: 校验 bundle"); v.add_argument("bundle")
@@ -257,6 +259,9 @@ def main() -> None:
         write(a.out, json.dumps(b.to_dict(), ensure_ascii=False, indent=2))
         if a.out:
             print(json.dumps({"system": a.system, "nodes": len(b.nodes)}, ensure_ascii=False))
+    elif a.cmd == "midi":
+        from .midi import write_midi
+        print(json.dumps(write_midi(load_bundle(a.bundle), a.out, ppq=a.ppq), ensure_ascii=False))
     elif a.cmd == "decompile":
         write(a.out, engine.decompile(load_bundle(a.bundle), reg))
     elif a.cmd == "roundtrip":
