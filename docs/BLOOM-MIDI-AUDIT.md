@@ -1,5 +1,9 @@
 # bloom-scores 14 套件：原生 MIDI 重出与既有成品对账
 
+> **后续（2026-12-15）**：归因 E（编译器丢音高）已修，归因 D 里的**欠拍**小节已补齐（只加休止），
+> 超拍小节仍然保留并登记进 lint 基线。最终交付版与逐套件校验和见
+> [BLOOM-NATIVE-MIDI.md](BLOOM-NATIVE-MIDI.md)；本文其余结论（既有成品 ÷4 等）仍然成立。
+
 - 重跑：`python tools/bloom_midi_audit.py --bloom-repo ../bloom-scores`
 - 产物：`artifacts/bloom-midi-audit.json`（`artifacts/` 是可再生产物，不入库；本文数字取自该文件）
 - 口径：新导出与既有 MIDI 走同一个解析器 `tools/bloom_midi_audit.py::midi_stats` —— 轨数（MTrk 块数）、
@@ -58,7 +62,7 @@
 初始 tempo 与速度点个数 14/14 一致；速度**数值**只有丝路行第 II 乐章不同：谱面写 `♩.=132`，
 新导出按 MIDI 口径换算成四分音符 **198**，既有成品照字面写 **132**。这是既有成品的 tempo 处理问题，不是新导出的。
 
-### D. 谱面生成侧的小节时值缺陷 —— 8 个套件（本次未修）
+### D. 谱面生成侧的小节时值缺陷 —— 8 个套件（欠拍已补齐，超拍未修）
 
 这些套件有部分声部把整小节写成了与拍号不符的时值（`d=1`、`d=4`、12 个 `d=1/2`）：
 
@@ -77,11 +81,13 @@
 但小节本身仍然是错的（`scoreir.cli validate --strict-bars` 的口径也认为超拍是错误）。**修它要改
 `compositions/*.py`，属于谱面生成侧，不在本次 MIDI 流水线范围内。**
 
-### E. 编译器丢音高 —— 节气八阕
+### E. 编译器丢音高 —— 节气八阕（已修）
 
 `compositions/jieqi.py` 有 40 行把多个事件写在一行（`d=1/8 d=1/8 A5 d=1/8 …`），而谱面格式是"一行一个事件"：
-编译器产出 40 个没有音高的 note 节点，**同一行里的 A5/B5/D5 在编译阶段就丢了**。导出器按休止写出并计数
-（`write_midi` 返回 `pitchless_notes=40`，审计 JSON 里记了数），不吞时值、也不让整份导出失败。
+编译器产出 40 个没有音高的 note 节点，**同一行里的 A5/B5/D5 在编译阶段就丢了**。
+
+后续修复：编译器改为按行内多事件拆分（`scoreir/engine.py::split_events`），没有 surface 的片段按休止写出；
+导出器遇到 pitchless note 直接报错。14 套实测 pitchless = 0，详见 [BLOOM-NATIVE-MIDI.md](BLOOM-NATIVE-MIDI.md)。
 
 ## 本次修的导出器缺陷（`scoreir/midi.py`，均补了测试）
 
@@ -91,10 +97,11 @@
 | 2 | `int(node.analysis["midi"])` | Unicode 升号 `♯` 的音符 `midi=None`，导出直接崩 | 从 `_surface` 补算音高（`F♯5`→78），补不出就报错 |
 | 3 | 只读全局 `tempo` 头 | 管弦乐谱没有 `tempo` 头，一律默认 80，时长全错 | 解析 `movements` 头，按乐章起点写速度与拍号；`♩.=NN` 换算成四分音符速度 |
 | 4 | 时值一路累加 | 一个声部小节时值写错，后面整条轨带偏（流导出成 4 倍长） | 按小节定位，与 `render_orchestra` 在 barline 处把 onset 归零一致；时值正确的谱面输出逐字节不变 |
-| 5 | 没有音高的 note 节点 | 节气八阕整份导出失败 | 按休止写出并计数回填到 `write_midi` 返回值 |
+| 5 | 没有音高的 note 节点 | 节气八阕整份导出失败 | 按休止写出并计数回填到 `write_midi` 返回值（后续改为**直接报错**，编译器已修） |
 
 ## 未做 / 待确认
 
-- 归因 D、E 是 `compositions/*.py` 的问题，需要单独决定是否修（改了会动谱面本身）。
+- 归因 D 的**超拍**小节（7 个套件 10128 小节）只能改 `compositions/*.py` 的时值写法才能对齐，
+  本次原样保留并登记进 `tools/score_lint_baseline.json`。
 - 移调乐器按记谱音高写出，不做移调；打击乐声部不占 10 号通道；`pic1` 这类声部名没命中 GM 表，仍是钢琴 ——
   都不影响本次对账的四项统计，已写进 `scoreir/midi.py` 的 `LIMITATIONS`。

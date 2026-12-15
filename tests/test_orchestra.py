@@ -217,6 +217,55 @@ class EnginePartHeaderTest(unittest.TestCase):
         self.assertNotIn("voiceOrder", b.metadata)
 
 
+class MultiEventLineTest(unittest.TestCase):
+    """一行多事件：旧解析只取第一个 token 当 surface，同行后面的音高整段丢掉。"""
+
+    HEAD = ("# title: 多事件\n# parts: vn1\n# time: 4/4\n# part: vn1\n")
+
+    def _events(self, body: str):
+        b = engine.compile_score(self.HEAD + body, "orchestra", REG)
+        return [n for n in b.nodes if n.type in ("note", "rest")]
+
+    def test_every_pitch_on_the_line_becomes_a_node(self) -> None:
+        nodes = self._events("D5+E5 d=1/4 A5 d=1/4 B5 d=1/4 D5 d=1/4 dyn=mf\n|\n")
+        self.assertEqual([n.surface for n in nodes], ["D5+E5", "A5", "B5", "D5"])
+        self.assertEqual([n.analysis["d"] for n in nodes], ["1/4"] * 4)
+        self.assertEqual([n.analysis["midi"] for n in nodes], [74, 81, 83, 74])
+
+    def test_trailing_attribute_applies_to_the_whole_line(self) -> None:
+        nodes = self._events("D5 d=1/4 A5 d=1/4 dyn=mf\n|\n")
+        self.assertEqual([n.analysis.get("dyn") for n in nodes], ["mf", "mf"])
+        # 字面层仍然只记在它原本所在的那个事件上，往返才逐字相等。
+        self.assertEqual(nodes[0].analysis["_kv"], [["d", "1/4"]])
+        self.assertEqual(nodes[1].analysis["_kv"], [["d", "1/4"], ["dyn", "mf"]])
+
+    def test_repeated_duration_starts_a_pitchless_rest(self) -> None:
+        nodes = self._events("d=1/8 d=1/8 A5 d=1/8 d=1/8 dyn=ff\n|\n")
+        self.assertEqual([n.type for n in nodes], ["rest", "rest", "note", "rest"])
+        self.assertEqual([n.analysis["d"] for n in nodes], ["1/8"] * 4)
+        self.assertTrue(all(n.analysis.get("_orphan") for n in nodes if n.type == "rest"))
+        self.assertFalse(any(n.analysis.get("midi") is None for n in nodes if n.type == "note"))
+
+    def test_repeated_non_duration_attribute_stays_on_one_event(self) -> None:
+        nodes = self._events("C7 d=3/2 artic=staccato artic=staccato dyn=mp\n|\n")
+        self.assertEqual(len(nodes), 1)
+        self.assertEqual(nodes[0].analysis["_kv"],
+                         [["d", "3/2"], ["artic", "staccato"], ["artic", "staccato"], ["dyn", "mp"]])
+
+    def test_single_event_line_is_unchanged(self) -> None:
+        nodes = self._events("C4 d=1 dyn=f\n|\n")
+        self.assertEqual(len(nodes), 1)
+        self.assertEqual(nodes[0].id, "orchestra.0005")
+        self.assertNotIn("_lineIndex", nodes[0].analysis)
+        self.assertNotIn("_orphan", nodes[0].analysis)
+
+    def test_round_trip_is_byte_identical(self) -> None:
+        body = ("D5+E5 d=1/4 A5 d=1/4 B5 d=1/4 D5 d=1/4 dyn=mf\n|\n"
+                "d=1/8 d=1/8 A5 d=1/8 d=1/8 dyn=ff\n|\n"
+                "C7 d=3/2 artic=staccato artic=staccato dyn=mp\n|\n")
+        self.assertTrue(engine.roundtrip(self.HEAD + body, "orchestra", REG)["ok"])
+
+
 class OrchestraRenderTest(unittest.TestCase):
     def setUp(self) -> None:
         self.bundle = engine.compile_score(MINI, "orchestra", REG)

@@ -357,17 +357,46 @@ class RuleRegistry:
         return errors
 
 
-def split_line(line: str, rule: Rule) -> tuple[str, list[list[str]]]:
-    parts = line.strip().split()
-    if not parts:
-        return "", []
-    surface = parts[0]
-    pairs = []
-    for item in parts[1:]:
-        if "=" in item:
-            k, v = item.split("=", 1)
-            pairs.append([k, v])
-    return surface, pairs
+def split_events(line: str) -> tuple[list[dict], dict[str, str]]:
+    """把一行拆成事件：返回 ([{"surface": str, "pairs": [[k, v]]}], 行级属性)。
+
+    谱面格式名义上是"一行一个事件"，但生成器确实会写出"一行多个事件"
+    （`D5+E5 d=1/4 A5 d=1/4 B5 d=1/4 dyn=mf`）。旧解析只把第一个 token 当 surface、
+    其余 token 一律当属性 —— 同一行后面的音高被整段丢掉。
+
+    拆分规则（确定性，不猜音高）：
+    - 不含 `=` 的 token 是 surface，开一个新事件；
+    - `d` 是事件级属性：一个事件只有一个时值，重复出现说明上一个事件已经结束，
+      下一个事件没有 surface（`surface == ""`，编译时按休止写出）；
+    - 其余属性归当前事件；出现在最后一个 surface 之后的（行尾）非 `d` 属性是
+      整行的（力度、表情），会传播到该行所有事件。
+
+    单事件行的拆分结果与旧 `split_line` 逐字相同。
+    """
+    tokens = line.split()
+    if not tokens:
+        return [], {}
+    last_surface = -1
+    for i, token in enumerate(tokens):
+        if "=" not in token:
+            last_surface = i
+    events: list[dict] = []
+    line_attrs: dict[str, str] = {}
+    current: dict | None = None
+    for i, token in enumerate(tokens):
+        if "=" not in token:
+            current = {"surface": token, "pairs": []}
+            events.append(current)
+            continue
+        key, value = token.split("=", 1)
+        if current is None or (key == "d" and any(k == "d" for k, _ in current["pairs"])):
+            # 没有 surface 可挂 / 这个事件已经有时值了 —— 开一个无音高事件。
+            current = {"surface": "", "pairs": []}
+            events.append(current)
+        current["pairs"].append([key, value])
+        if key != "d" and i > last_surface:
+            line_attrs[key] = value
+    return events, line_attrs
 
 
 def compile_score(text: str, system: str, registry: RuleRegistry,
@@ -450,25 +479,38 @@ def compile_score(text: str, system: str, registry: RuleRegistry,
                             "createdBy": "engine.compile.macro"},
             ))
             continue
-        surface, pairs = split_line(stripped, rule)
-        typ, analysis = rule.decode(surface)
-        for k, v in pairs:
-            analysis[k] = v
-        analysis["_kv"] = pairs
-        analysis["_line"] = stripped
-        if current_voice:
-            analysis["voice"] = current_voice
-        anchor = dict(rule.anchors_for(analysis))
-        if "anchor" in analysis:
-            anchor["explicit"] = analysis["anchor"]
-        if analysis.get("_stack") and analysis.get("midiList"):
-            anchor["chord"] = "c." + "-".join(str(m) for m in analysis["midiList"] if m is not None)
-        nodes.append(IRNode(
-            id=f"{system}.{idx:04d}", type=typ, system=system,
-            analysis=analysis, surface=surface, anchor=anchor,
-            sourceRefs=[{"uri": source_uri, "locator": f"line:{idx}"}],
-            provenance={"rule": {"id": rule.id, "version": rule.version}, "createdBy": "engine.compile"},
-        ))
+        events, line_attrs = split_events(stripped)
+        for position, event in enumerate(events):
+            orphan = not event["surface"]
+            # 只有属性没有音高的片段按休止写出（规则没有休止写法时仍是保底节点）。
+            surface = event["surface"] or "R"
+            typ, analysis = rule.decode(surface)
+            for k, v in event["pairs"]:
+                analysis[k] = v
+            for k, v in line_attrs.items():
+                # 行级属性（力度/表情）传播到该行所有事件；事件自己写了就以自己的为准。
+                analysis.setdefault(k, v)
+            analysis["_kv"] = event["pairs"]
+            analysis["_line"] = stripped
+            if orphan:
+                # 反编译时不补 token：这一段在原文里就只有属性。
+                analysis["_orphan"] = True
+            if len(events) > 1:
+                analysis["_lineIndex"] = idx
+            if current_voice:
+                analysis["voice"] = current_voice
+            anchor = dict(rule.anchors_for(analysis))
+            if "anchor" in analysis:
+                anchor["explicit"] = analysis["anchor"]
+            if analysis.get("_stack") and analysis.get("midiList"):
+                anchor["chord"] = "c." + "-".join(str(m) for m in analysis["midiList"] if m is not None)
+            nodes.append(IRNode(
+                id=f"{system}.{idx:04d}" if position == 0 else f"{system}.{idx:04d}.{position}",
+                type=typ, system=system,
+                analysis=analysis, surface=surface, anchor=anchor,
+                sourceRefs=[{"uri": source_uri, "locator": f"line:{idx}"}],
+                provenance={"rule": {"id": rule.id, "version": rule.version}, "createdBy": "engine.compile"},
+            ))
 
     meta = {"title": title or "", "lineCount": len(nodes), **headers}
     if part_keys:                      # 只有声明了分 part 谱头的规则才带这份
@@ -500,19 +542,31 @@ def _voice_order(nodes: list[IRNode]) -> list[str]:
 
 def decompile(bundle: IRBundle, registry: RuleRegistry) -> str:
     lines: list[str] = []
+    line_index: int | None = None
     for node in bundle.nodes:
         if node.type == "header":
             lines.append(f"# {node.analysis.get('key', '')}: {node.analysis.get('value', '')}")
+            line_index = None
         elif node.type == "barline":
             lines.append("|")
+            line_index = None
         elif node.analysis.get("_macro"):
             # 宏指令原样吐回：字面往返逐字相等，展开层另有 sha256
             lines.append(node.surface)
+            line_index = None
         else:
             rule = registry.get(node.system)
-            token = rule.encode(node)
+            # 无音高片段在原文里只有属性，不补 token。
+            token = "" if node.analysis.get("_orphan") else rule.encode(node)
             extra = " ".join(f"{k}={v}" for k, v in node.analysis.get("_kv", []))
-            lines.append(f"{token} {extra}".strip())
+            piece = f"{token} {extra}".strip()
+            node_line = node.analysis.get("_lineIndex")
+            if node_line is not None and node_line == line_index and lines:
+                # 同一行拆出来的多个事件拼回一行，字面往返仍然逐字相等。
+                lines[-1] = f"{lines[-1]} {piece}"
+            else:
+                lines.append(piece)
+            line_index = node_line
     return "\n".join(lines) + ("\n" if lines else "")
 
 

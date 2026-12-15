@@ -203,19 +203,16 @@ class SurfacePitchFallbackTest(unittest.TestCase):
         ]))
         self.assertEqual(sorted(ev[4] for ev in _note_ons(data)), [78, 81])
 
-    def test_pitchless_note_is_written_as_a_rest_and_counted(self):
-        """谱面一行写多个事件时，编译器会产出没有音高的 note 节点。"""
+    def test_pitchless_note_is_an_error(self):
+        """没有音高的 note 节点是编译器的 bug，导出层不替它兜底成休止。"""
         report: dict = {}
-        data = bundle_to_midi(_bundle([
-            _header("time", "4/4"),
-            _note("d=1/8", "1/8", midi=None, _fallback=True),
-            _note("C4", "1/2", midi=60, node_id="n2"),
-            _barline(),
-        ]), report=report)
+        with self.assertRaises(ValueError):
+            bundle_to_midi(_bundle([
+                _header("time", "4/4"),
+                _note("d=1/8", "1/8", midi=None, _fallback=True),
+                _barline(),
+            ]), report=report)
         self.assertEqual(report["pitchless_notes"], 1)
-        self.assertEqual(len(_note_ons(data)), 1)
-        # 时值照算：下一个音落在 1/8 全音符之后。
-        self.assertEqual([ev[0] for ev in _note_ons(data)], [240])
 
     def test_unreadable_pitch_surface_raises(self):
         with self.assertRaises(ValueError):

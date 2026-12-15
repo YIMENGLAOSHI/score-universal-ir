@@ -14,8 +14,7 @@
 - 力度取节点 `dyn`（ppp..fff），未标注时沿用该 voice 上一个力度，缺省 mf。
 - header 有 `movements`（`序号|名|调|拍|速度|起始小节`，`;` 分隔）时，按小节边界
   在各乐章起点写速度与拍号元事件；`♩.=NN` 这类附点拍换算成四分音符速度。
-- IR 里没有音高的 note 节点（谱面一行写多个事件时编译器会产出这种节点）按休止
-  写出并计数，不吞时值、也不让整份导出失败。
+- IR 里没有音高的 note 节点一律报错（那是编译器的 bug，导出层不替它兜底成休止）。
 - 已知未做：连音线（tie）会重新起音；装饰音按普通时值写出；调式仅写调号元事件，
   不转调、不做等音重写；移调乐器按记谱音高写出，不做移调。这些限制写在
   `LIMITATIONS`，不假装支持。
@@ -199,11 +198,7 @@ def _surface_pitches(surface: str, node_id: str = "") -> list[int]:
 
 
 def _node_pitches(node) -> list[int]:
-    """节点音高列表；空列表表示这是个没有音高的 note 节点（按休止处理）。
-
-    编译器在"一行写多个事件"的谱面上会产出 `midi=None` 且 `_surface` 只有
-    `d=...` 这类属性的 note 节点 —— 它没有可弹的音高，只能按休止写出并计数。
-    """
+    """节点音高列表；空列表表示这是个没有音高的 note 节点（调用方必须报错）。"""
     analysis = node.analysis
     surface = analysis.get("_surface") or node.surface or ""
     tokens = [token for token in surface.split() if "=" not in token]
@@ -265,8 +260,8 @@ def _meter_at(bar: int, movements: list[dict], default_time: str) -> str:
 def bundle_to_midi(bundle: IRBundle, ppq: int = PPQ, report: dict | None = None) -> bytes:
     """把 IRBundle 写成 SMF Type-1 字节串；同一 bundle 输出恒定。
 
-    `report` 传入 dict 时回填 `pitchless_notes`：IR 里没有音高的 note 节点数
-    （它们按休止写出，不丢时值，但必须让调用方看见）。
+    `report` 传入 dict 时回填 `pitchless_notes`：IR 里没有音高的 note 节点数。
+    只要这个数不为 0 就抛错 —— 没有音高的 note 是编译器的 bug，导出层不替它兜底。
     """
     headers: dict[str, str] = {}
     for node in bundle.nodes:
@@ -284,6 +279,7 @@ def bundle_to_midi(bundle: IRBundle, ppq: int = PPQ, report: dict | None = None)
     default_time = headers.get("time", "4/4")
     movements = _movements(headers.get("movements", ""))
     pitchless_notes = 0
+    pitchless_sample = ""
     # 单遍扫描：按 voice 归集事件。原来每个 voice 重扫一遍全谱，60 个声部要扫 60 遍。
     # 时间轴按**小节**定位：barline 把该 voice 的时钟拨到下一小节的起点，
     # 小节内再按时值累加 —— 与渲染器（render_orchestra 在 barline 处把 onset 归零）
@@ -327,10 +323,20 @@ def bundle_to_midi(bundle: IRBundle, ppq: int = PPQ, report: dict | None = None)
             pitches = _node_pitches(node)
             if not pitches:
                 pitchless_notes += 1
+                pitchless_sample = pitchless_sample or (
+                    f"{node.id} surface={node.analysis.get('_surface')!r}")
             for pitch in sorted(set(pitches)):
                 events_by_voice[voice].append((tick, 2, pitch, velocity))
                 events_by_voice[voice].append((tick + max(duration, 1), 0, pitch, 0))
         onset_by_voice[voice] += duration
+
+    if report is not None:
+        report["pitchless_notes"] = pitchless_notes
+    if pitchless_notes:
+        # 没有音高的 note 节点是编译器的 bug，不该由导出层悄悄当成休止。
+        raise ValueError(
+            f"{pitchless_notes} note node(s) have no pitch (first: {pitchless_sample}); "
+            f"the compiler must not emit pitch-less notes")
 
     conductor = [(0, _text(0x03, headers.get("title", "ScoreIR")))]
     if movements:
@@ -352,8 +358,6 @@ def bundle_to_midi(bundle: IRBundle, ppq: int = PPQ, report: dict | None = None)
         conductor.append((0, _meta(0x58, bytes([num, den.bit_length() - 1, 24, 8]))))
     conductor.append((0, _meta(0x59, struct.pack(">bB", _key_signature(headers.get("key", "C")), 1 if "minor" in headers.get("key", "").lower() else 0))))
     tracks = [_track_chunk(conductor)]
-    if report is not None:
-        report["pitchless_notes"] = pitchless_notes
 
     # program -> channel（跳过 9）
     channel_of: dict[int, int] = {}

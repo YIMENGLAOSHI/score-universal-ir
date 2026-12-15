@@ -2,12 +2,14 @@
 # -*- coding: utf-8 -*-
 """bloom-scores 14 套件 → 原生 MIDI 全量重出，并与既有成品逐套件对账。
 
-零依赖（只用标准库），不调用 MuseScore。三段流水 per suite：
+零依赖（只用标准库），不调用 MuseScore。每套件四段流水：
 
     python compositions/<name>.py                       # 生成 artifacts/<name>/score.txt
-    python -m scoreir.cli compile <score.txt> --system orchestra --out <name>.json
+    tools/score_fix_bars.py                             # 欠拍小节补休止 → score.fixed.txt
+    python -m scoreir.cli compile <score.fixed.txt> --system orchestra --out <name>.json
     python -m scoreir.cli midi <name>.json -o <name>.mid
 
+编译的是补齐后的谱面：补休止只加行、不动任何音符，欠拍小节的 MIDI 输出逐字节不变。
 新导出的 MIDI 与 bloom-scores/suites/<套件>/*.mid 用**同一套统计口径**解析
 （轨数 / 音符数 / 时长 / tempo），差异写进 `artifacts/bloom-midi-audit.json`。
 bloom-scores 只读：只以 "rb" 打开既有 .mid，不写、不覆盖、不重排。
@@ -22,6 +24,7 @@ bloom-scores 只读：只以 "rb" 打开既有 .mid，不写、不覆盖、不�
 用法：
     python tools/bloom_midi_audit.py --bloom-repo ../bloom-scores
     python tools/bloom_midi_audit.py --only 承,衡 --skip-generate
+    python tools/bloom_midi_audit.py --dist dist/bloom-native        # 同时产出可交付 MIDI
 """
 from __future__ import annotations
 
@@ -29,7 +32,7 @@ import argparse
 import hashlib
 import json
 import platform
-import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -37,6 +40,11 @@ import time
 from datetime import datetime, timezone
 from fractions import Fraction
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from score_fix_bars import fix_score  # noqa: E402
+from score_lint import _bar_length, lint, parse_score  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "corpus" / "bloom_scores_manifest.json"
@@ -179,107 +187,21 @@ def midi_stats(path: Path) -> dict:
 # 谱面期望长度
 # --------------------------------------------------------------------------
 
-def _ticks_per_bar(time_signature: str, ppq: int = PPQ) -> Fraction:
-    try:
-        num, den = (int(x) for x in time_signature.split("/"))
-    except ValueError:
-        return Fraction(4 * ppq)
-    if den <= 0:
-        return Fraction(4 * ppq)
-    return Fraction(num * 4 * ppq, den)
+def expected_ticks(score) -> int:
+    """谱面全长（ticks）：各乐章小节数 × 该乐章拍号，ppq=480。
 
-
-def score_summary(score_path: Path) -> tuple[int | None, dict]:
-    """读谱面文本：算谱面全长（ticks），并数出"小节时值与拍号不符"的声部。
-
-    导出长度对不上全长，就说明导出器或谱面时值有问题 —— 不能只看"和旧成品像不像"。
+    导出长度对不上这个数，就说明导出器或谱面时值有问题 —— 不能只看"和旧成品像不像"。
     """
-    parts: list[str] = []
-    movements: list[dict] = []
-    time_header = "4/4"
-    bars_by_part: dict[str, list[Fraction]] = {}
-    unparsable_d = 0
-    current: str | None = None
-    acc = Fraction(0)
-    with score_path.open(encoding="utf-8") as fh:
-        for line in fh:
-            s = line.strip()
-            if s == "|":
-                if current is not None:
-                    bars_by_part.setdefault(current, []).append(acc)
-                acc = Fraction(0)
-            elif s.startswith("# parts:"):
-                parts = [p.strip() for p in s.split(":", 1)[1].split(",") if p.strip()]
-            elif s.startswith("# part:"):
-                current = s.split(":", 1)[1].strip()
-            elif s.startswith("# time:"):
-                time_header = s.split(":", 1)[1].strip()
-            elif s.startswith("# movements:"):
-                for row in s.split(":", 1)[1].split(";"):
-                    cols = [c.strip() for c in row.split("|")]
-                    if len(cols) < 6:
-                        continue
-                    try:
-                        start = int(cols[5])
-                    except ValueError:
-                        continue
-                    movements.append({"index": cols[0], "label": cols[1], "key": cols[2],
-                                      "time": cols[3], "tempo": cols[4], "start_bar": start})
-            elif s and not s.startswith("#"):
-                for token in re.findall(r"\bd=(\S+)", s):
-                    try:
-                        acc += Fraction(token)
-                    except (ValueError, ZeroDivisionError):
-                        unparsable_d += 1
-
-    barlines = sum(len(v) for v in bars_by_part.values())
-    detail: dict = {"parts": len(parts), "barlines": barlines, "movements": movements}
-    if unparsable_d:
-        detail["unparsable_d"] = unparsable_d
-    if not parts or not barlines:
-        return None, {**detail, "reason": "score has no # parts header or no barlines"}
-    if barlines % len(parts):
-        return None, {**detail, "reason": f"{barlines} barlines not divisible by {len(parts)} parts"}
-    total_bars = barlines // len(parts)
-    detail["total_bars"] = total_bars
-
-    def bar_length(bar: int) -> Fraction:
-        """该小节应占的全音符数：num/den。"""
-        meter = time_header
-        for mv in movements:
-            if mv["start_bar"] <= bar:
-                meter = mv["time"]
-        num, den = (int(x) for x in meter.split("/")) if "/" in meter else (4, 4)
-        return Fraction(num, den) if den else Fraction(1)
-
-    mismatch_parts: dict[str, dict[str, int]] = {}
-    mismatch_bars = 0
-    for part, bars in bars_by_part.items():
-        counts: dict[str, int] = {}
-        for index, dur in enumerate(bars):
-            expected = bar_length(index)
-            if dur != expected:
-                counts[f"{expected}→{dur}"] = counts.get(f"{expected}→{dur}", 0) + 1
-                mismatch_bars += 1
-        if counts:
-            mismatch_parts[part] = counts
-    detail["bar_duration_mismatch"] = {
-        "parts": len(mismatch_parts),
-        "bars": mismatch_bars,
-        "examples": [{"part": p, "expected→got": c} for p, c in
-                     sorted(mismatch_parts.items(), key=lambda kv: -sum(kv[1].values()))[:6]],
-    }
-
-    if not movements:
-        return int(total_bars * _ticks_per_bar(time_header)), detail
+    total_bars = score.total_bars()
+    if not score.movements:
+        return int(total_bars * _bar_length(score.time) * 4 * PPQ)
     total = Fraction(0)
-    for idx, mv in enumerate(movements):
+    for idx, mv in enumerate(score.movements):
         start = mv["start_bar"]
-        end = movements[idx + 1]["start_bar"] if idx + 1 < len(movements) else total_bars
-        if end < start:
-            return None, {**detail, "reason": f"movement {mv['index']} has a negative span"}
-        total += (end - start) * _ticks_per_bar(mv["time"])
-    return int(total), detail
+        end = score.movements[idx + 1]["start_bar"] if idx + 1 < len(score.movements) else total_bars
+        if end > start:
+            total += (end - start) * _bar_length(mv["time"]) * 4 * PPQ
+    return int(total)
 
 
 # --------------------------------------------------------------------------
@@ -325,10 +247,11 @@ def bloom_midi(bloom_repo: Path, suite: str) -> tuple[Path | None, str]:
 
 
 def audit_suite(suite: str, generator: str, mapping: str, bloom_repo: Path,
-                skip_generate: bool) -> dict:
+                skip_generate: bool, dist_dir: Path | None = None) -> dict:
     stem = Path(generator).stem
     work = ROOT / "artifacts" / stem
     score_txt = work / "score.txt"
+    fixed_txt = work / "score.fixed.txt"
     bundle_json = work / f"{stem}.json"
     mid_path = work / f"{stem}.mid"
     entry: dict = {"suite": suite, "generator": generator, "mapping": mapping,
@@ -346,8 +269,20 @@ def audit_suite(suite: str, generator: str, mapping: str, bloom_repo: Path,
     if not score_txt.is_file():
         return _fail(entry, started, "generate", f"generator did not write {score_txt}")
 
+    # 欠拍小节补休止：只加行，不动任何音符；超拍小节原样保留并记进报告。
+    try:
+        score = parse_score(score_txt)
+        fixed_text, fix_report = fix_score(score)
+        fixed_txt.write_text(fixed_text, encoding="utf-8")
+        entry["stages"].append({"id": "fix-bars", "status": "ok",
+                                "added_rests": fix_report["added_rests"]["bars"],
+                                "unfixable_over": fix_report["unfixable_over"]["bars"],
+                                "out": str(fixed_txt.relative_to(ROOT))})
+    except Exception as exc:
+        return _fail(entry, started, "fix-bars", f"{type(exc).__name__}: {exc}")
+
     result = run_stage("compile", [sys.executable, "-m", "scoreir.cli", "compile",
-                                   str(score_txt.relative_to(ROOT)), "--system", "orchestra",
+                                   str(fixed_txt.relative_to(ROOT)), "--system", "orchestra",
                                    "--out", str(bundle_json.relative_to(ROOT))])
     entry["stages"].append(result)
     if result["status"] != "ok":
@@ -368,27 +303,30 @@ def audit_suite(suite: str, generator: str, mapping: str, bloom_repo: Path,
     except Exception as exc:  # 解析失败也是失败，不吞
         return _fail(entry, started, "stats", f"{type(exc).__name__}: {exc}")
 
-    expected, detail = score_summary(score_txt)
+    fixed_score = parse_score(fixed_txt)
+    expected = expected_ticks(fixed_score)
     entry["expected_ticks"] = expected
-    entry["score"] = detail
+    entry["score"] = {"parts": len(fixed_score.bars), "bars": fixed_score.total_bars(),
+                      "movements": fixed_score.movements,
+                      "bar_fix": fix_report, "lint": lint(fixed_score)}
     remarks: list[str] = []
-    if expected is None:
-        remarks.append(f"谱面期望长度无法计算：{detail.get('reason', '')}")
-    elif entry["new"]["end_tick"] != expected:
+    if entry["new"]["end_tick"] != expected:
         remarks.append(
             f"新导出长度 {entry['new']['end_tick']} ticks 与谱面全长 {expected} ticks 不一致"
             f"（最长轨 {entry['new']['longest_track']}）")
     else:
         remarks.append("新导出长度与谱面全长一致")
-    mismatch = detail.get("bar_duration_mismatch") or {}
-    if mismatch.get("bars"):
+    if fix_report["added_rests"]["bars"]:
+        remarks.append(f"欠拍小节已补 {fix_report['added_rests']['bars']} 条休止"
+                       f"（{fix_report['added_rests']['parts']} 声部，未动任何音符）")
+    if fix_report["unfixable_over"]["bars"]:
         remarks.append(
-            f"谱面有 {mismatch['parts']} 个声部共 {mismatch['bars']} 个小节的时值与拍号不符"
-            f"（谱面生成侧问题，导出按小节定位，不带偏后面的音）")
-    pitchless = (result.get("json") or {}).get("pitchless_notes") or 0
-    entry["pitchless_notes"] = pitchless
-    if pitchless:
-        remarks.append(f"IR 里有 {pitchless} 个没有音高的 note 节点，已按休止写出")
+            f"超拍 {fix_report['unfixable_over']['bars']} 小节 / "
+            f"{fix_report['unfixable_over']['parts']} 声部无法在不改音符的前提下对齐，原样保留")
+    pitchless = (result.get("json") or {}).get("pitchless_notes")
+    entry["pitchless_notes"] = pitchless if pitchless is not None else 0
+    if entry["pitchless_notes"]:
+        remarks.append(f"IR 里有 {entry['pitchless_notes']} 个没有音高的 note 节点")
     entry["remarks"] = remarks
 
     path, reason = bloom_midi(bloom_repo, suite)
@@ -406,6 +344,18 @@ def audit_suite(suite: str, generator: str, mapping: str, bloom_repo: Path,
             entry["bloom"] = None
             entry["bloom_error"] = f"{type(exc).__name__}: {exc}"
             entry["remarks"].append(f"既有成品解析失败：{entry['bloom_error']}")
+
+    if dist_dir is not None:
+        dist_dir.mkdir(parents=True, exist_ok=True)
+        target = dist_dir / f"{stem}.mid"
+        shutil.copyfile(mid_path, target)
+        try:
+            shown = str(target.relative_to(ROOT))
+        except ValueError:
+            shown = str(target)
+        entry["dist"] = {"path": shown,
+                         "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+                         "bytes": target.stat().st_size}
 
     entry["seconds"] = round(time.time() - started, 2)
     return entry
@@ -445,6 +395,8 @@ def main(argv=None) -> int:
     ap.add_argument("--only", default=None, help="逗号分隔的套件名，只跑这些")
     ap.add_argument("--skip-generate", action="store_true",
                     help="已有 artifacts/<name>/score.txt 时跳过生成阶段")
+    ap.add_argument("--dist", default=None,
+                    help="把最终 MIDI 复制到这个目录（可交付产物），并写 manifest.json")
     args = ap.parse_args(argv)
 
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
@@ -456,6 +408,7 @@ def main(argv=None) -> int:
         entries = [e for e in entries if e[0] in only]
 
     bloom_repo = Path(args.bloom_repo).resolve()
+    dist_dir = Path(args.dist).resolve() if args.dist else None
     report = {
         "schema": SCHEMA,
         "tool": "tools/bloom_midi_audit.py",
@@ -472,14 +425,15 @@ def main(argv=None) -> int:
 
     for suite, generator, mapping in entries:
         print(f"== {suite}  ({generator})", flush=True)
-        entry = audit_suite(suite, generator, mapping, bloom_repo, args.skip_generate)
+        entry = audit_suite(suite, generator, mapping, bloom_repo, args.skip_generate, dist_dir)
         report["suites"].append(entry)
         if entry["status"] != "ok":
             print(f"   FAILED at {entry['error']['stage']}: {entry['error']['reason'][:400]}", flush=True)
             continue
         new, bloom = entry["new"], entry.get("bloom")
         line = (f"   new: tracks={new['tracks']} notes={new['notes']} "
-                f"dur={new['duration_seconds']}s tempo={new['tempo_bpm']} bytes={new['bytes']}")
+                f"dur={new['duration_seconds']}s tempo={new['tempo_bpm']} bytes={new['bytes']} "
+                f"pitchless={entry['pitchless_notes']}")
         print(line, flush=True)
         if bloom:
             print(f"   bloom: tracks={bloom['tracks']} notes={bloom['notes']} "
@@ -495,8 +449,36 @@ def main(argv=None) -> int:
         "failed": len(report["suites"]) - len(ok),
         "identical_stats": sum(1 for s in ok if s.get("diff", {}).get("identical")),
         "with_bloom": sum(1 for s in ok if s.get("bloom")),
+        "pitchless_notes": sum(s.get("pitchless_notes", 0) for s in ok),
+        "added_rests": sum(s.get("score", {}).get("bar_fix", {}).get("added_rests", {}).get("bars", 0)
+                           for s in ok),
+        "unfixable_over_bars": sum(
+            s.get("score", {}).get("bar_fix", {}).get("unfixable_over", {}).get("bars", 0)
+            for s in ok),
         "seconds": round(sum(s.get("seconds", 0) for s in report["suites"]), 2),
     }
+
+    if dist_dir is not None:
+        dist_manifest = {
+            "schema": SCHEMA,
+            "generated_at": report["generated_at"],
+            "repo_commit": report["repo_commit"],
+            "tool": "tools/bloom_midi_audit.py --dist",
+            "suites": [{
+                "suite": s["suite"],
+                "file": s["dist"]["path"],
+                "sha256": s["dist"]["sha256"],
+                "bytes": s["dist"]["bytes"],
+                "tracks": s["new"]["tracks"],
+                "notes": s["new"]["notes"],
+                "duration_seconds": s["new"]["duration_seconds"],
+                "tempo_bpm": s["new"]["tempo_bpm"],
+                "tempo_changes": s["new"]["tempo_changes"],
+                "pitchless_notes": s["pitchless_notes"],
+            } for s in ok if s.get("dist")],
+        }
+        (dist_dir / "manifest.json").write_text(
+            json.dumps(dist_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
