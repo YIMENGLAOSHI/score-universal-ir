@@ -7,7 +7,7 @@
 
 **任意乐谱 ⇄ 通用格式（无损）→ 统一乐谱图片，并可整库投喂大模型。**
 
-零依赖 Python 参考实现。核心主张不是再造一种乐谱，而是定义一套**转换、保存、加工与呈现的规则**：
+核心为零依赖 Python 参考实现（编解码 / 校验 / 渲染）；母带链另需 `numpy/scipy/soundfile`，训练与模型采样是可选 `torch` extra。核心主张不是再造一种乐谱，而是定义一套**转换、保存、加工与呈现的规则**：
 
 | 子系统 | 解决的问题 | 代码 |
 | :--- | :--- | :--- |
@@ -31,6 +31,8 @@
 | **I · 母带链** | 把"导出音频"升级为制度化流程：measure → gain-stage → EQ → soft-limit → export；TP≤−1 dBTP、−16 LUFS、LRA 留痕，全链纯 numpy/scipy/soundfile 可复现 | `scoreir/mastering.py` |
 | **J · 复现胶囊** | AI 产物怎么来的被封成 zip：生成命令 + 事实源 + 判据锚点 + 产物哈希；verify 逐文件 SHA-256，replay 换机器重跑并比对哈希，配方不完整就如实报"不可重放" | `scoreir/capsule.py` + `tools/capsule.py` + `docs/CAPSULE.md` |
 | **K · 同类乐器合并谱表** | a2/a3 合一行双声部（符干上/下），行数变少让 A3 竖版总谱回归；规划器是唯一一份"谁跟谁合并"的契约，落单/不合并都给原因；分谱导出不受影响 | `scoreir/staff_merge.py` + `render_orchestra.py`（`render_orchestra_pages(..., merge=True)`） |
+
+**配套仓库**：[bloom-scores](https://github.com/yimeng2026/bloom-scores)（十四套件工程源，本仓 `compositions/*.py` 的产出仓）· [seam-audit](https://github.com/yimeng2026/seam-audit)（把本仓 `phrase_continuation` 判据泛化到一切分块产物）。
 
 ## 各层如何衔接
 

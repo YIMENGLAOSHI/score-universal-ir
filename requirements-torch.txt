@@ -1,0 +1,3 @@
+# 可选：训练与模型采样（scoreir/model_orch.py、scoreir/gen_orch.py 的 torch 分支）。
+# 不装 torch 也能跑引擎、审计、渲染与全部测试。
+torch>=2.0
