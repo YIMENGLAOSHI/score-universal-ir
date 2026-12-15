@@ -8,6 +8,38 @@
 
 ---
 
+## 2026-12-15 15:10 · fix(export): MusicXML 时值单位×4修正——音频不再被压成 1/4 时长
+3 文件 · 873 项测试通过
+
+- OEvent.dur 全音符比例此前按四分乘 divisions,每小节只剩 1/4 拍(霜序7.5min/雪线2.75min根因);修复与 theory._dur_q 同源;MINI 夹具/奇数时值用例按真实语义重写;验证 雪线10.8min 霜序29.8min,全量1038 passed
+
+- 成品 `examples/rendered_scores/baroque-ornaments/baroque-ornaments.pdf` — 1 页，52 KB，对象图自检通过
+- 成品 `examples/rendered_scores/blues-12/blues-12.pdf` — 1 页，59 KB，对象图自检通过
+- 成品 `examples/rendered_scores/cross-staff/cross-staff.pdf` — 1 页，60 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4-engraved/december-rain-v4-engraved.pdf` — 3 页，219 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4/december-rain-v4.pdf` — 3 页，218 KB，对象图自检通过
+- 成品 `examples/rendered_scores/etude-ostinato/etude-ostinato.pdf` — 1 页，58 KB，对象图自检通过
+- 成品 `examples/rendered_scores/evening-star/evening-star.pdf` — 8 页，586 KB，对象图自检通过
+- 成品 `examples/rendered_scores/glazed-night/glazed-night.pdf` — 2 页，156 KB，对象图自检通过
+- 成品 `examples/rendered_scores/invention-c/invention-c.pdf` — 1 页，66 KB，对象图自检通过
+- 成品 `examples/rendered_scores/night-voyage/night-voyage.pdf` — 3 页，242 KB，对象图自检通过
+- 成品 `examples/rendered_scores/pedal-nocturne/pedal-nocturne.pdf` — 1 页，63 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv1.pdf` — 115 页，5946 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv2.pdf` — 60 页，3060 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv1.pdf` — 78 页，4200 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv2.pdf` — 25 页，1226 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv3.pdf` — 17 页，870 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv4.pdf` — 17 页，785 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-fl1.pdf` — 42 页，2501 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-sop.pdf` — 34 页，1090 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-timp.pdf` — 49 页，2447 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-fl1.pdf` — 32 页，2174 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-sop.pdf` — 25 页，857 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-timp.pdf` — 29 页，1074 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-fl1.pdf` — 32 页，2182 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-sop.pdf` — 25 页，847 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-vn1.pdf` — 32 页，2238 KB，对象图自检通过
+
 ## 2026-12-15 13:45 · feat(new-piece)+fix(render): 新作品《雪线》(jieqi-xue 四乐章300小节,0缺陷)+渲染器乐章区间取自谱面头+档位音域夹紧生成层
 8 文件 · 873 项测试通过
 

@@ -20,6 +20,9 @@ def score(text: str) -> audit_orch.OScoreDoc:
     return audit_orch.parse(text)
 
 
+# 单位契约：`d` 是**全音符比例**——4/4 一小节合计 d=1（四个四分 = 4×1/4）。
+# 旧夹具按「拍」写（一小节四个 d=1），恰好被旧导出器的单位错误掩盖；
+# 导出 ×4 修正后必须按真实语义重写，否则小节超载会被导入器正确拒收。
 MINI = """# title: t
 # key: C major
 # time: 4/4
@@ -27,20 +30,20 @@ MINI = """# title: t
 # part: fl
 # instrument: flute
 # clef: treble
-C5 d=1
-D5 d=1
-E5 d=1
-F5 d=1
+C5 d=1/4
+D5 d=1/4
+E5 d=1/4
+F5 d=1/4
 |
-G5 d=4
+G5 d=1
 |
 # part: cl
 # instrument: clarinet
 # clef: treble
-C5 d=2
-R d=2
+C5 d=1/2
+R d=1/2
 |
-E5 d=4
+E5 d=1
 |
 """
 
@@ -145,8 +148,9 @@ class TestNoSilentDegradation(unittest.TestCase):
         doc.parts[0].events[0].dur = Fraction(1, 7)
         res = X.export(doc, transposed=False)
         self.assertEqual(res.errors, [])
-        self.assertIn("<divisions>7</divisions>", res.xml)
-        self.assertIn("<duration>1</duration>", res.xml)
+        # 1/7 全音符 = 4/7 拍；divisions 取全部时值分母的 lcm=28 → 16 tick
+        self.assertIn("<divisions>28</divisions>", res.xml)
+        self.assertIn("<duration>16</duration>", res.xml)
 
     def test_absurd_duration_reported_not_rounded(self):
         """分母大到超过 divisions 上限时报错，不许悄悄取整。
@@ -214,7 +218,7 @@ class TestEmptyBars(unittest.TestCase):
 class TestChorus(unittest.TestCase):
     def test_lyric_exported(self):
         """合唱终曲是硬要求，歌词必须进 XML，否则分谱没法唱。"""
-        text = MINI.replace("C5 d=1\nD5", "C5 d=1 lyric=啊 syll=begin\nD5")
+        text = MINI.replace("C5 d=1/4\nD5", "C5 d=1/4 lyric=啊 syll=begin\nD5")
         doc = score(text)
         res = X.export(doc, transposed=False, part_ids=["fl"])
         self.assertIn("<lyric>", res.xml)

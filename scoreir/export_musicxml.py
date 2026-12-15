@@ -117,7 +117,12 @@ def _duration_xml(dur: Fraction, divisions: int, out: list[str],
 
     表示不了的时值**不猜**：记进 errors。宁可整份谱导出失败，也不能给出一份
     「能打开但时值是错的」谱。
+
+    **单位**：`OEvent.dur` 是**全音符比例**（`d=1/4`=四分、`d=1`=整小节），
+    而 `divisions` 是**每四分音符**的 tick 数——必须先 ×4 换成四分单位。
+    （曾用错单位：整谱被压成 1/4 时长，MS4 渲染 30 分钟的谱只出 7.5 分钟。）
     """
+    dur = dur * 4      # 全音符比例 → 四分音符单位
     ticks = dur * divisions
     if ticks.denominator != 1:
         errors.append(f"{where}: 时值 {dur} 拍在 divisions={divisions} 下不是整数 tick")
