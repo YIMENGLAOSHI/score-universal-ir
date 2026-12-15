@@ -41,7 +41,7 @@ jobs:
 
       # 14 套件：生成 → 补欠拍休止 → 拆超拍（跨线音符用连线续段）→ 每声部每小节总时值必须等于拍号。
       # 基线 tools/score_lint_baseline.json 已清零：欠拍、超拍出现任何一条即失败。
-      - name: score lint (14 suites: 每小节时值 == 拍号)
+      - name: "score lint (14 suites: 每小节时值 == 拍号)"
         run: |
           mkdir -p artifacts
           suites="cheng heng hui liu dian yan bian shanhe silkroad yue jieqi electro zhongming river"
