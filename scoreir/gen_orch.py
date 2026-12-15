@@ -357,6 +357,17 @@ def rest_drafter(block: Block, part: PartPlan, grid: list[Fraction]) -> str:
 # 在接缝处被「丢弃重写」（phrase_continuation 判据实测一次 50% 重启率）。
 _LAST_PITCH: dict[str, int] = {}
 
+# 档位音域（forms 判据同源）：None = 不夹紧。乐器表的音域是**物理可行域**，
+# 档位 register_range 是**该曲式的审美域**——钟琴物理到 G8，但《大雪》只许
+# 到 C8（register_range 实测 55 音越界）。生成层必须夹到审美域，否则
+# 「判据拿审美域打生成器的脸」。build_plan 经 work_plan 设置。
+_REGISTER: tuple[int, int] | None = None
+
+
+def set_register(lo: int | None, hi: int | None) -> None:
+    global _REGISTER
+    _REGISTER = (lo, hi) if lo is not None and hi is not None else None
+
 
 def pedal_drafter(block: Block, part: PartPlan, grid: list[Fraction]) -> str:
     """持续音：每小节第一个格放音，其余休止/延音。
@@ -412,7 +423,12 @@ def _chord_root(chord: str, part: PartPlan, *, anchor: int | None = None) -> str
     if inst is None:
         return ""
     name = m.group(1)
-    mid = (inst.low + inst.high) // 2
+    lo, hi = inst.low, inst.high
+    if _REGISTER is not None:
+        lo, hi = max(lo, _REGISTER[0]), min(hi, _REGISTER[1])
+        if lo > hi:
+            return ""
+    mid = (lo + hi) // 2
     if anchor is None:
         anchor = mid
     elif getattr(part, "role", "") != "bass":
@@ -430,7 +446,7 @@ def _chord_root(chord: str, part: PartPlan, *, anchor: int | None = None) -> str
     for octave in range(0, 9):
         cand = f"{name}{octave}"
         midi = I.name_to_midi(cand)
-        if midi is None or not (inst.low <= midi <= inst.high):
+        if midi is None or not (lo <= midi <= hi):
             continue
         d = abs(midi - anchor)
         if best_d is None or d < best_d:

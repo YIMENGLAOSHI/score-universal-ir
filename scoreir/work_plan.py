@@ -430,6 +430,11 @@ def build_plan(*, movements: tuple[Movement, ...] = MOVEMENTS,
     from . import forms
     from . import orchestration as ORCH
     ORCH.set_mv_profile(orch_profile)
+    # 档位音域接线生成层（register_range 判据同源，见 gen_orch._REGISTER）
+    from . import gen_orch as _GO
+    _sp = forms.get(form_spec)
+    _GO.set_register(int(_sp.param("register_range", "lo", 21) or 21),
+                    int(_sp.param("register_range", "hi", 108) or 108))
 
     plan = G.Plan(title=title or "战无不胜", composer="ScoreIR")
     plan.parts = part_plans()

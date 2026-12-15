@@ -8,6 +8,38 @@
 
 ---
 
+## 2026-12-15 13:45 · feat(new-piece)+fix(render): 新作品《雪线》(jieqi-xue 四乐章300小节,0缺陷)+渲染器乐章区间取自谱面头+档位音域夹紧生成层
+8 文件 · 873 项测试通过
+
+- render_zhan._plan_from_score:从 # movements:/# parts: 头重建最小计划对象替换 worker 里的默认 build_plan()——曾用 2000 小节默认区间切 300 小节的雪线,mv2-4 区间错位渲染 0 页判失败(雪线实测三连炸);gen_orch._REGISTER+work_plan.build_plan 接线:register_range 判据的审美域(如节气 21-108)夹到八度选择,钟琴物理 G8 不再越档(雪线 register_range 55 音越界→0);《雪线》审计 0 缺陷,双跑 SHA256 一致,4 册总谱 A2 合并谱表 3/3+1/1 PDF 校验全过,ms4_audio 全链母带 AUDIT PASS;examples/rendered_scores/xuexian 四册入库
+
+- 成品 `examples/rendered_scores/baroque-ornaments/baroque-ornaments.pdf` — 1 页，52 KB，对象图自检通过
+- 成品 `examples/rendered_scores/blues-12/blues-12.pdf` — 1 页，59 KB，对象图自检通过
+- 成品 `examples/rendered_scores/cross-staff/cross-staff.pdf` — 1 页，60 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4-engraved/december-rain-v4-engraved.pdf` — 3 页，219 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4/december-rain-v4.pdf` — 3 页，218 KB，对象图自检通过
+- 成品 `examples/rendered_scores/etude-ostinato/etude-ostinato.pdf` — 1 页，58 KB，对象图自检通过
+- 成品 `examples/rendered_scores/evening-star/evening-star.pdf` — 8 页，586 KB，对象图自检通过
+- 成品 `examples/rendered_scores/glazed-night/glazed-night.pdf` — 2 页，156 KB，对象图自检通过
+- 成品 `examples/rendered_scores/invention-c/invention-c.pdf` — 1 页，66 KB，对象图自检通过
+- 成品 `examples/rendered_scores/night-voyage/night-voyage.pdf` — 3 页，242 KB，对象图自检通过
+- 成品 `examples/rendered_scores/pedal-nocturne/pedal-nocturne.pdf` — 1 页，63 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv1.pdf` — 115 页，5946 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv2.pdf` — 60 页，3060 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv1.pdf` — 78 页，4200 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv2.pdf` — 25 页，1226 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv3.pdf` — 17 页，870 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv4.pdf` — 17 页，785 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-fl1.pdf` — 42 页，2501 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-sop.pdf` — 34 页，1090 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-timp.pdf` — 49 页，2447 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-fl1.pdf` — 32 页，2174 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-sop.pdf` — 25 页，857 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-timp.pdf` — 29 页，1074 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-fl1.pdf` — 32 页，2182 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-sop.pdf` — 25 页，847 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-vn1.pdf` — 32 页，2238 KB，对象图自检通过
+
 ## 2026-12-15 01:35 · docs(handover): 起草层治理完成记录+pedal路由事实
 2 文件 · 873 项测试通过
 

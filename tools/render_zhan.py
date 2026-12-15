@@ -47,6 +47,53 @@ def _score_page(name: str):
             "a3tall": _pg.SCORE_A3_TALL}.get(name, _pg.SCORE_A2)
 
 
+def _plan_from_score(text: str):
+    """从谱面头重建 render 所需的最小计划对象。
+
+    曾经的坑：worker 里 `W.build_plan()` 拿的是**默认 2000 小节交响曲**的
+    乐章区间，去切任意作品的 `score.txt`——《雪线》300 小节的 mv2-4 区间
+    (67/167/234 起) 被默认区间 (460/805/1081) 完全错开，渲染出 0 页判失败。
+    乐章区间必须来自这份谱自己：`# movements: idx|label|key|time|?=bpm|start;...`
+    """
+    import re as _re
+    from types import SimpleNamespace
+    mv_line = None
+    total = 0
+    parts: list[str] = []
+    for ln in text.splitlines():
+        if ln.startswith("# movements:"):
+            mv_line = ln.split(":", 1)[1].strip()
+        elif ln.startswith("# parts:"):
+            parts = [x.strip() for x in ln.split(":", 1)[1].split(",") if x.strip()]
+    if not mv_line:
+        return None
+    # 小节总数：各分谱 '|' 数的最大值
+    cur_bars = 0
+    seen_any = False
+    bars = 0
+    for ln in text.splitlines():
+        if ln.startswith("# part:"):
+            bars = max(bars, cur_bars) if seen_any else 0
+            cur_bars = 0
+            seen_any = True
+        elif ln.strip() == "|":
+            cur_bars += 1
+    bars = max(bars, cur_bars)
+    entries = []
+    for seg in mv_line.split(";"):
+        f = seg.strip().split("|")
+        if len(f) >= 6:
+            entries.append((int(f[0]), f[2], f[3], int(f[5])))
+    entries.sort(key=lambda e: e[3])
+    blocks = []
+    for i, (idx, key, time_, start) in enumerate(entries):
+        end = entries[i + 1][3] if i + 1 < len(entries) else bars
+        blocks.append(SimpleNamespace(movement=idx, key=key, time=time_,
+                                      start_bar=start, end_bar=end))
+    return SimpleNamespace(blocks=blocks,
+                           parts=[SimpleNamespace(id=x) for x in parts])
+
+
 def is_score_done(out: Path, mv: int) -> bool:
     """判定某乐章总谱 PDF 是否已完整生成（存在成品 PDF 且无半截单页 *_p*.pdf）。"""
     mv_dir = out / f"score-mv{mv}"
@@ -75,7 +122,7 @@ def _render_worker(task: tuple[str, str, int | None, str | None, str,
     os.environ["INKSCAPE_PROFILE_DIR"] = profile_dir
     os.environ["XDG_CONFIG_HOME"] = profile_dir
     score = Path(score_path).read_text(encoding="utf-8")
-    plan = W.build_plan()
+    plan = _plan_from_score(score) or W.build_plan()
     if mv is not None:
         return render_pdfs(
             score, plan, Path(out_dir),
@@ -135,7 +182,7 @@ def main(argv: list[str]) -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    plan = W.build_plan()
+    plan = _plan_from_score(sp.read_text(encoding="utf-8")) or W.build_plan()
     mvs = ([int(x) for x in a.movements.split(",") if x.strip()]
            or sorted({b.movement for b in plan.blocks}))
     parts = ([x.strip() for x in a.parts.split(",") if x.strip()]
