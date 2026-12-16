@@ -1,0 +1,56 @@
+{
+  "pack_version": "pilot-v0.1.0",
+  "generated_at": "2026-12-16",
+  "seed": 20261216,
+  "lufs_target": -16.0,
+  "true_peak_dbtp": -1.0,
+  "min_segment_seconds": 30.0,
+  "rater_id": "R1",
+  "blinding": "UNSEALED — 本文件只含盲编号与音频处理信息；真实作品映射在密封文件中。",
+  "clips": [
+    {
+      "blind_id": "P3",
+      "blind_audio": null,
+      "audio_status": "missing_source",
+      "processor": null,
+      "duration_seconds": null,
+      "segment_start_s": null,
+      "segment_end_s": null,
+      "integrated_lufs_before": null,
+      "integrated_lufs_after": null
+    },
+    {
+      "blind_id": "P4",
+      "blind_audio": null,
+      "audio_status": "missing_source",
+      "processor": null,
+      "duration_seconds": null,
+      "segment_start_s": null,
+      "segment_end_s": null,
+      "integrated_lufs_before": null,
+      "integrated_lufs_after": null
+    },
+    {
+      "blind_id": "P2",
+      "blind_audio": null,
+      "audio_status": "missing_source",
+      "processor": null,
+      "duration_seconds": null,
+      "segment_start_s": null,
+      "segment_end_s": null,
+      "integrated_lufs_before": null,
+      "integrated_lufs_after": null
+    },
+    {
+      "blind_id": "P1",
+      "blind_audio": null,
+      "audio_status": "missing_source",
+      "processor": null,
+      "duration_seconds": null,
+      "segment_start_s": null,
+      "segment_end_s": null,
+      "integrated_lufs_before": null,
+      "integrated_lufs_after": null
+    }
+  ]
+}

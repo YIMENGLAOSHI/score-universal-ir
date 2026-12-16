@@ -1,0 +1,72 @@
+{
+  "pack_version": "pilot-v0.1.0",
+  "generated_at": "2026-12-16",
+  "seed": 20261216,
+  "lufs_target": -16.0,
+  "true_peak_dbtp": -1.0,
+  "min_segment_seconds": 30.0,
+  "rater_id": "R1",
+  "warning": "SEALED — 评分全部完成前请勿打开。本文件含真实槽位、来源路径与音频 sha256。",
+  "clips": [
+    {
+      "blind_id": "P3",
+      "slot": "autumn-monologue",
+      "title_hint": "《秋日独白》",
+      "source_path": null,
+      "blind_audio": null,
+      "audio_status": "missing_source",
+      "processor": null,
+      "segment_start_s": null,
+      "segment_end_s": null,
+      "duration_seconds": null,
+      "integrated_lufs_before": null,
+      "integrated_lufs_after": null,
+      "source_sha256": null
+    },
+    {
+      "blind_id": "P4",
+      "slot": "tape-a",
+      "title_hint": "样带 A",
+      "source_path": null,
+      "blind_audio": null,
+      "audio_status": "missing_source",
+      "processor": null,
+      "segment_start_s": null,
+      "segment_end_s": null,
+      "duration_seconds": null,
+      "integrated_lufs_before": null,
+      "integrated_lufs_after": null,
+      "source_sha256": null
+    },
+    {
+      "blind_id": "P2",
+      "slot": "tape-b",
+      "title_hint": "样带 B",
+      "source_path": null,
+      "blind_audio": null,
+      "audio_status": "missing_source",
+      "processor": null,
+      "segment_start_s": null,
+      "segment_end_s": null,
+      "duration_seconds": null,
+      "integrated_lufs_before": null,
+      "integrated_lufs_after": null,
+      "source_sha256": null
+    },
+    {
+      "blind_id": "P1",
+      "slot": "tape-c",
+      "title_hint": "样带 C",
+      "source_path": null,
+      "blind_audio": null,
+      "audio_status": "missing_source",
+      "processor": null,
+      "segment_start_s": null,
+      "segment_end_s": null,
+      "duration_seconds": null,
+      "integrated_lufs_before": null,
+      "integrated_lufs_after": null,
+      "source_sha256": null
+    }
+  ]
+}

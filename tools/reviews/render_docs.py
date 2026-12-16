@@ -171,7 +171,7 @@ def render_report(sources_doc, audit, summary, metrics, rubric, manifest_sha: st
     L.append("# 合规乐评语料库与「好听度」基线 — 试点报告\n")
     L.append("- 仓库：`yimeng2026/score-universal-ir`（scoreir 符号音乐生成器）")
     L.append("- 试点日期：2026-12-16；语料版本：`review-pilot-v0.1.0`；标注版本：`weak-rule-v1`")
-    L.append("- 语料正文**不进 git**；本报告所有数字来自 `reviews/manifest/` 下提交的 JSON/CSV，可由 `tools/reviews/` 重跑复现。\n")
+    L.append("- 语料正文**不进 git，且已于 2026-12-16 应用户口令从本地永久删除**（仅保留 manifest/聚合统计/模型参数与许可义务项，见 [RETENTION.md](RETENTION.md)）；本报告所有数字来自 `reviews/manifest/` 下提交的 JSON/CSV，可由 `tools/reviews/` 重跑复现。\n")
 
     L.append("## 1. 结论摘要\n")
     L.append(f"- 试点共 **{summary['total_records']} 条**，"
@@ -239,10 +239,26 @@ def render_report(sources_doc, audit, summary, metrics, rubric, manifest_sha: st
     L.append(_table(["aspect", "合计", "MusicCaps(en)", "Wikipedia(zh)"], rows))
     L.append("")
     L.append(f"- 时间范围（retrieved_at）：{summary['date_range']['min']} ~ {summary['date_range']['max']}")
-    L.append(f"- 全量正文 `corpus.jsonl` sha256：`{summary['corpus_sha256']}`（仅本地 artifacts，不提交）")
+    L.append(f"- 历史 corpus.jsonl sha256（删除前记录）：`{summary['corpus_sha256']}`")
     L.append(f"- 提交的去正文 manifest：[`manifest/review_manifest.csv`](manifest/review_manifest.csv) "
              f"（{summary['total_records']} 行，sha256 `{manifest_sha}`）")
-    L.append("- 许可分布：" + ", ".join(f"{k}={v}" for k, v in summary.get("license_counts", {}).items()) + "\n")
+    L.append("- 许可分布：" + ", ".join(f"{k}={v}" for k, v in summary.get("license_counts", {}).items()))
+    L.append("")
+    purge_path = REVIEWS_DIR / "retention" / "purge-log-2026-12-16.json"
+    if purge_path.exists():
+        purge = _read_json(purge_path)
+        L.append("### 3.4 正文留存状态（2026-12-16 应用户口令清理后）\n")
+        L.append("**当前 git 分支与全部历史均不含乐评摘录正文**（`reviews/` 仅在一个提交中新增，"
+                 "manifest 无 `excerpt` 列；`artifacts/` 始终被 gitignore）。本地原始正文、归一化 JSONL、"
+                 "MusicCaps CSV 与 5 个维基分片共 "
+                 f"{sum(e.get('bytes', 0) for e in purge['deleted']):,} 字节已永久删除，"
+                 "删除清单（含逐文件 sha256）见 "
+                 "[`retention/purge-log-2026-12-16.json`](retention/purge-log-2026-12-16.json) 与 "
+                 "[RETENTION.md](RETENTION.md)。")
+        L.append("")
+        L.append("保留：去正文 manifest、聚合统计、基线指标、模型参数（joblib）、署名/许可标识/"
+                 "许可证全文（[`licenses/CC-BY-SA-4.0.txt`](licenses/CC-BY-SA-4.0.txt)）、"
+                 "采集与审计代码。正文可由第 4 节命令从原始许可源重建，但重建产物仍只允许留在本地 artifacts。\n")
 
     L.append("## 4. 采集与复现\n")
     L.append("所有命令在仓库根目录、Python venv 中执行（`pip install scikit-learn requests pyarrow jieba joblib`）：\n")
@@ -367,7 +383,7 @@ def render_report(sources_doc, audit, summary, metrics, rubric, manifest_sha: st
         ("源清单/报告/Dataset Card", "reviews/SOURCES.md, reviews/PILOT_REPORT.md, reviews/DATASET_CARD.md", "✅"),
         ("采集/审计/训练/渲染代码", "tools/reviews/", "✅"),
         ("单元测试", "tests/test_reviews_pipeline.py", "✅"),
-        ("语料正文与原始分片", "artifacts/review-corpus/（含 corpus.jsonl、raw/、模型）", "⛔ gitignore"),
+        ("语料正文与原始分片", "artifacts/review-corpus/（corpus/normalized/raw 正文已于 2026-12-16 删除；仅留模型与指标）", "⛔ 已删除/ gitignore"),
     ]:
         L.append(f"| {name} | `{path}` | {tracked} |")
     L.append("")

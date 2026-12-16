@@ -1,0 +1,34 @@
+{
+  "warning": "SEALED — 评分全部完成前请勿打开。打开即破坏盲听。",
+  "seed": 20261216,
+  "mapping": [
+    {
+      "blind_id": "P3",
+      "slot": "autumn-monologue",
+      "title": "《秋日独白》",
+      "source_path": null,
+      "source_sha256": null
+    },
+    {
+      "blind_id": "P4",
+      "slot": "tape-a",
+      "title": "样带 A",
+      "source_path": null,
+      "source_sha256": null
+    },
+    {
+      "blind_id": "P2",
+      "slot": "tape-b",
+      "title": "样带 B",
+      "source_path": null,
+      "source_sha256": null
+    },
+    {
+      "blind_id": "P1",
+      "slot": "tape-c",
+      "title": "样带 C",
+      "source_path": null,
+      "source_sha256": null
+    }
+  ]
+}

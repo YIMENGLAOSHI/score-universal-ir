@@ -2,7 +2,7 @@
 
 - 仓库：`yimeng2026/score-universal-ir`（scoreir 符号音乐生成器）
 - 试点日期：2026-12-16；语料版本：`review-pilot-v0.1.0`；标注版本：`weak-rule-v1`
-- 语料正文**不进 git**；本报告所有数字来自 `reviews/manifest/` 下提交的 JSON/CSV，可由 `tools/reviews/` 重跑复现。
+- 语料正文**不进 git，且已于 2026-12-16 应用户口令从本地永久删除**（仅保留 manifest/聚合统计/模型参数与许可义务项，见 [RETENTION.md](RETENTION.md)）；本报告所有数字来自 `reviews/manifest/` 下提交的 JSON/CSV，可由 `tools/reviews/` 重跑复现。
 
 ## 1. 结论摘要
 
@@ -63,9 +63,15 @@
 | 人声 `vocals` | 1651 | 1165 | 486 |
 
 - 时间范围（retrieved_at）：2026-12-16T10:44:52Z ~ 2026-12-16T10:45:05Z
-- 全量正文 `corpus.jsonl` sha256：`7d804f476439490da81930fc9934d64a8a63645952916639e9ac9df9c30e556f`（仅本地 artifacts，不提交）
+- 历史 corpus.jsonl sha256（删除前记录）：`7d804f476439490da81930fc9934d64a8a63645952916639e9ac9df9c30e556f`
 - 提交的去正文 manifest：[`manifest/review_manifest.csv`](manifest/review_manifest.csv) （3000 行，sha256 `f60f4ef65d18b5c4626336cd2dde9169b4f885e4ed7e02aab6cb4d1f51e34790`）
 - 许可分布：CC-BY-SA-4.0=3000
+
+### 3.4 正文留存状态（2026-12-16 应用户口令清理后）
+
+**当前 git 分支与全部历史均不含乐评摘录正文**（`reviews/` 仅在一个提交中新增，manifest 无 `excerpt` 列；`artifacts/` 始终被 gitignore）。本地原始正文、归一化 JSONL、MusicCaps CSV 与 5 个维基分片共 1,147,899,653 字节已永久删除，删除清单（含逐文件 sha256）见 [`retention/purge-log-2026-12-16.json`](retention/purge-log-2026-12-16.json) 与 [RETENTION.md](RETENTION.md)。
+
+保留：去正文 manifest、聚合统计、基线指标、模型参数（joblib）、署名/许可标识/许可证全文（[`licenses/CC-BY-SA-4.0.txt`](licenses/CC-BY-SA-4.0.txt)）、采集与审计代码。正文可由第 4 节命令从原始许可源重建，但重建产物仍只允许留在本地 artifacts。
 
 ## 4. 采集与复现
 
@@ -200,7 +206,7 @@ python -m pytest tests/test_reviews_pipeline.py -q
 | 源清单/报告/Dataset Card | `reviews/SOURCES.md, reviews/PILOT_REPORT.md, reviews/DATASET_CARD.md` | ✅ |
 | 采集/审计/训练/渲染代码 | `tools/reviews/` | ✅ |
 | 单元测试 | `tests/test_reviews_pipeline.py` | ✅ |
-| 语料正文与原始分片 | `artifacts/review-corpus/（含 corpus.jsonl、raw/、模型）` | ⛔ gitignore |
+| 语料正文与原始分片 | `artifacts/review-corpus/（corpus/normalized/raw 正文已于 2026-12-16 删除；仅留模型与指标）` | ⛔ 已删除/ gitignore |
 
 **前后差异（本试点为首次建库）**：
 

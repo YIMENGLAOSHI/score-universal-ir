@@ -11,7 +11,7 @@
 
 为 scoreir 符号音乐生成器的「好听度」方面建模建立的**合规试点**语料：3000 条音乐评论/音乐描述摘录，中英双语（en 2000 / zh 1000），按 8 个方面（旋律 melody、和声 harmony、节奏 rhythm、配器 orchestration、混音 mixing、音色 timbre、情绪反应 emotion、人声 vocals）做多标签弱标注，并带 polarity（positive/negative/neutral/mixed）。
 
-**语料正文不分发、不进 git。** 全量正文 `artifacts/review-corpus/corpus.jsonl`（sha256 见 `summary.json`）与原始下载分片仅保存在本机 `artifacts/`（已被 `.gitignore` 忽略）或团队共享盘；git 只提交去正文 manifest、采集/审计/训练代码、schema、审计证据与文档。
+**语料正文不分发、不进 git，且已于 2026-12-16 应用户口令从本机永久删除。** 删除前的全量正文 `artifacts/review-corpus/corpus.jsonl` sha256 为 `7d804f476439490da81930fc9934d64a8a63645952916639e9ac9df9c30e556f`（与 `summary.json` 记录一致）；逐文件删除清单（含原始 CSV 与 5 个维基分片的 sha256）见 [RETENTION.md](RETENTION.md) 与 [`retention/purge-log-2026-12-16.json`](retention/purge-log-2026-12-16.json)。当前仅保留去正文 manifest、聚合统计、基线指标、模型参数（joblib）、署名/许可标识与 CC BY-SA 4.0 许可证全文（[`licenses/`](licenses/)），以及采集/审计/训练代码、schema、审计证据与文档。正文可按 [PILOT_REPORT.md 第 4 节](PILOT_REPORT.md) 从原始许可源重建，重建产物仍仅限本地 `artifacts/`（已被 `.gitignore` 忽略）。
 
 ## 2. 数据来源与许可
 
