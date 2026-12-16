@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-16",
+  "subject_work_id": "autumn-monologue-v1",
+  "provenance": "以下外部评审数值由用户在 2026-12-16 任务指令中提供（74/100；8.1/10 及八个维度分）。当前仓库与已清理的乐评 manifest 中均无这两份评审原文，故不臆造评审者、链接或评语；本文件只登记可计算的数值与维度映射，供模型分对照。",
+  "license_status": "UNVERIFIED：仓内没有评审原文、作者、链接或许可证；不得将这些数值用于对外宣称或再发布。",
+  "conversion": {
+    "100_scale": "score_1_to_5 = raw / 100 * 5",
+    "10_scale": "score_1_to_5 = raw / 10 * 5"
+  },
+  "reviews": [
+    {
+      "review_id": "external-review-74",
+      "kind": "total_only",
+      "scale_max": 100,
+      "overall_raw": 74,
+      "note": "第一份外部评审，仅有总分 74/100。"
+    },
+    {
+      "review_id": "external-review-81",
+      "kind": "total_and_dimensions",
+      "scale_max": 10,
+      "overall_raw": 8.1,
+      "note": "第二份外部评审，总分 8.1/10，并给出八个维度分；维度名按用户提供原样登记。",
+      "dimensions": [
+        {"external_id": "melody", "zh": "旋律", "raw": 8.5, "mapped_dimension": "melody_memorability", "mapping_confidence": "direct", "note": "外部『旋律』与本体系旋律记忆性语义最接近，但外部可能还包含旋律优美度。"},
+        {"external_id": "harmony", "zh": "和声", "raw": 8.0, "mapped_dimension": "harmonic_direction", "mapping_confidence": "direct", "note": "和声进行/色彩 ≈ 和声方向感。"},
+        {"external_id": "emotion", "zh": "情绪", "raw": 8.6, "mapped_dimension": "emotion_communication", "mapping_confidence": "direct", "note": "情绪感染力 ≈ 情绪传达。"},
+        {"external_id": "form", "zh": "曲式", "raw": 8.0, "mapped_dimension": "dynamics_breath", "mapping_confidence": "weak-proxy", "note": "本体系无独立曲式维度；曲式中的分句/弧线/呼吸与动态呼吸部分重叠，但结构逻辑、材料发展无法由动态指标覆盖。"},
+        {"external_id": "texture", "zh": "织体", "raw": 8.1, "mapped_dimension": "orchestration_balance", "mapping_confidence": "proxy", "note": "织体层次/厚薄 ≈ 配器平衡，但织体还包含写法形态（分解/柱式/复调），不等同平衡。"},
+        {"external_id": "rhythm", "zh": "节奏", "raw": 7.8, "mapped_dimension": "rhythmic_groove", "mapping_confidence": "direct", "note": "节奏/律动直接对应。"},
+        {"external_id": "personality", "zh": "个性", "raw": 7.9, "mapped_dimension": null, "mapping_confidence": "unmapped", "note": "本体系八维不含个性/原创性/辨识度，无法对照；不得塞入整体喜好冒充。"},
+        {"external_id": "mixing", "zh": "混音", "raw": 8.3, "mapped_dimension": "timbral_comfort", "mapping_confidence": "proxy", "note": "本体系无独立混音维度；外部混音分含频响/平衡/音质，与音色舒适度部分重叠，而声像/动态分别在配器平衡与动态呼吸中覆盖。"}
+      ]
+    }
+  ]
+}

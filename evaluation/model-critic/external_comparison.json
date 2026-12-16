@@ -1,0 +1,181 @@
+{
+  "subject_work_id": "autumn-monologue-v1",
+  "overall": [
+    {
+      "review_id": "external-review-74",
+      "kind": "total_only",
+      "raw": 74,
+      "scale_max": 100,
+      "external_score_5": 3.7,
+      "model_total_5": 3.986,
+      "gap_model_minus_external": 0.286
+    },
+    {
+      "review_id": "external-review-81",
+      "kind": "total_and_dimensions",
+      "raw": 8.1,
+      "scale_max": 10,
+      "external_score_5": 4.05,
+      "model_total_5": 3.986,
+      "gap_model_minus_external": -0.064
+    }
+  ],
+  "dimension_rows": [
+    {
+      "review_id": "external-review-81",
+      "external_id": "melody",
+      "external_zh": "旋律",
+      "external_raw": 8.5,
+      "scale_max": 10,
+      "external_score_5": 4.25,
+      "mapped_dimension": "melody_memorability",
+      "mapping_confidence": "direct",
+      "mapping_note": "外部『旋律』与本体系旋律记忆性语义最接近，但外部可能还包含旋律优美度。",
+      "model_score": 4,
+      "model_raw": 4.174,
+      "gap_model_minus_external": -0.076
+    },
+    {
+      "review_id": "external-review-81",
+      "external_id": "harmony",
+      "external_zh": "和声",
+      "external_raw": 8.0,
+      "scale_max": 10,
+      "external_score_5": 4.0,
+      "mapped_dimension": "harmonic_direction",
+      "mapping_confidence": "direct",
+      "mapping_note": "和声进行/色彩 ≈ 和声方向感。",
+      "model_score": 3,
+      "model_raw": 3.39,
+      "gap_model_minus_external": -0.61
+    },
+    {
+      "review_id": "external-review-81",
+      "external_id": "emotion",
+      "external_zh": "情绪",
+      "external_raw": 8.6,
+      "scale_max": 10,
+      "external_score_5": 4.3,
+      "mapped_dimension": "emotion_communication",
+      "mapping_confidence": "direct",
+      "mapping_note": "情绪感染力 ≈ 情绪传达。",
+      "model_score": 4,
+      "model_raw": 4.12,
+      "gap_model_minus_external": -0.18
+    },
+    {
+      "review_id": "external-review-81",
+      "external_id": "form",
+      "external_zh": "曲式",
+      "external_raw": 8.0,
+      "scale_max": 10,
+      "external_score_5": 4.0,
+      "mapped_dimension": "dynamics_breath",
+      "mapping_confidence": "weak-proxy",
+      "mapping_note": "本体系无独立曲式维度；曲式中的分句/弧线/呼吸与动态呼吸部分重叠，但结构逻辑、材料发展无法由动态指标覆盖。",
+      "model_score": 5,
+      "model_raw": 4.588,
+      "gap_model_minus_external": 0.588
+    },
+    {
+      "review_id": "external-review-81",
+      "external_id": "texture",
+      "external_zh": "织体",
+      "external_raw": 8.1,
+      "scale_max": 10,
+      "external_score_5": 4.05,
+      "mapped_dimension": "orchestration_balance",
+      "mapping_confidence": "proxy",
+      "mapping_note": "织体层次/厚薄 ≈ 配器平衡，但织体还包含写法形态（分解/柱式/复调），不等同平衡。",
+      "model_score": 4,
+      "model_raw": 4.143,
+      "gap_model_minus_external": 0.093
+    },
+    {
+      "review_id": "external-review-81",
+      "external_id": "rhythm",
+      "external_zh": "节奏",
+      "external_raw": 7.8,
+      "scale_max": 10,
+      "external_score_5": 3.9,
+      "mapped_dimension": "rhythmic_groove",
+      "mapping_confidence": "direct",
+      "mapping_note": "节奏/律动直接对应。",
+      "model_score": 4,
+      "model_raw": 3.891,
+      "gap_model_minus_external": -0.009
+    },
+    {
+      "review_id": "external-review-81",
+      "external_id": "personality",
+      "external_zh": "个性",
+      "external_raw": 7.9,
+      "scale_max": 10,
+      "external_score_5": 3.95,
+      "mapped_dimension": null,
+      "mapping_confidence": "unmapped",
+      "mapping_note": "本体系八维不含个性/原创性/辨识度，无法对照；不得塞入整体喜好冒充。",
+      "model_score": null,
+      "model_raw": null,
+      "gap_model_minus_external": null
+    },
+    {
+      "review_id": "external-review-81",
+      "external_id": "mixing",
+      "external_zh": "混音",
+      "external_raw": 8.3,
+      "scale_max": 10,
+      "external_score_5": 4.15,
+      "mapped_dimension": "timbral_comfort",
+      "mapping_confidence": "proxy",
+      "mapping_note": "本体系无独立混音维度；外部混音分含频响/平衡/音质，与音色舒适度部分重叠，而声像/动态分别在配器平衡与动态呼吸中覆盖。",
+      "model_score": 4,
+      "model_raw": 3.594,
+      "gap_model_minus_external": -0.556
+    }
+  ],
+  "top3": [
+    {
+      "review_id": "external-review-81",
+      "external_id": "harmony",
+      "external_zh": "和声",
+      "external_raw": 8.0,
+      "scale_max": 10,
+      "external_score_5": 4.0,
+      "mapped_dimension": "harmonic_direction",
+      "mapping_confidence": "direct",
+      "mapping_note": "和声进行/色彩 ≈ 和声方向感。",
+      "model_score": 3,
+      "model_raw": 3.39,
+      "gap_model_minus_external": -0.61
+    },
+    {
+      "review_id": "external-review-81",
+      "external_id": "form",
+      "external_zh": "曲式",
+      "external_raw": 8.0,
+      "scale_max": 10,
+      "external_score_5": 4.0,
+      "mapped_dimension": "dynamics_breath",
+      "mapping_confidence": "weak-proxy",
+      "mapping_note": "本体系无独立曲式维度；曲式中的分句/弧线/呼吸与动态呼吸部分重叠，但结构逻辑、材料发展无法由动态指标覆盖。",
+      "model_score": 5,
+      "model_raw": 4.588,
+      "gap_model_minus_external": 0.588
+    },
+    {
+      "review_id": "external-review-81",
+      "external_id": "mixing",
+      "external_zh": "混音",
+      "external_raw": 8.3,
+      "scale_max": 10,
+      "external_score_5": 4.15,
+      "mapped_dimension": "timbral_comfort",
+      "mapping_confidence": "proxy",
+      "mapping_note": "本体系无独立混音维度；外部混音分含频响/平衡/音质，与音色舒适度部分重叠，而声像/动态分别在配器平衡与动态呼吸中覆盖。",
+      "model_score": 4,
+      "model_raw": 3.594,
+      "gap_model_minus_external": -0.556
+    }
+  ]
+}

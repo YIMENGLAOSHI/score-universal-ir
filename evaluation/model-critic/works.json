@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-16",
+  "purpose": "model_critic 评分作品注册表：登记五首待评音频在远端分支的来源路径与 blob sha256。音频/MIDI 不进本仓；运行前用 git show 提取到本地 --inputs 目录，文件名必须为 <work_id>.flac/.wav 与 <work_id>.mid。",
+  "extraction_example": "git show origin/<source_branch>:<flac_path> > <inputs_dir>/<work_id>.flac",
+  "license": {
+    "repository_license": "MIT；见仓库根 LICENSE",
+    "asset_level_license_status": "UNVERIFIED",
+    "note": "FLAC/MIDI 是远端作品分支内的仓内资产，未在 sketches/ 下发现单独素材许可文件；此处只记录来源分支、路径与 sha256，不把仓库 MIT 自动解释为音频著作权/商业使用授权。外部评审数值的原文与许可亦不在仓内，见 external_reviews.json。"
+  },
+  "works": [
+    {
+      "work_id": "autumn-monologue-v1",
+      "title": "秋日独白",
+      "version": "v1",
+      "source_branch": "trae/agent-19431455b2eade0e",
+      "source_branch_head": "421e436eede455f0237149dde84e06465a2f874b",
+      "flac_path": "sketches/autumn_monologue-master.flac",
+      "flac_sha256": "a10a47b49e14a7a326ac3dd585ecf0fd927603e9d8e504c871b1852396d3db62",
+      "midi_path": "sketches/autumn_monologue.mid",
+      "midi_sha256": "07ac214e258349bb9865a5caa9e5002afd5ec399337f347fb09a9949b9b972cd"
+    },
+    {
+      "work_id": "autumn-monologue-v2",
+      "title": "秋日独白",
+      "version": "v2",
+      "source_branch": "autumn-monologue-v2",
+      "source_branch_head": "4b8fb3ff6f1600e1cb4a5fc6419373dbd3680c82",
+      "flac_path": "sketches/autumn_monologue-v2-master.flac",
+      "flac_sha256": "cacce228313c944f94c461b489ade3be77669f3703ad2dccb41121c5fa0d52d3",
+      "midi_path": "sketches/autumn_monologue-v2.mid",
+      "midi_sha256": "0ef2a544d49f5f42a79af36e1aa2034091de419bb5924c73459f2b8124225271"
+    },
+    {
+      "work_id": "tape-a-piano",
+      "title": "样带 A（钢琴版）",
+      "version": "A",
+      "source_branch": "trae/agent-19431455b2eade0e",
+      "source_branch_head": "421e436eede455f0237149dde84e06465a2f874b",
+      "flac_path": "sketches/A-piano-master.flac",
+      "flac_sha256": "fe3a5da6fd363c41e4876e9ab95d4c7e5f22ab634df0b00501044ad20296ca40",
+      "midi_path": "sketches/A-piano.mid",
+      "midi_sha256": "c8d8f17797f8760a3ff2b834bb3ed11f51f7e00e25d43e33981d9cf529362987"
+    },
+    {
+      "work_id": "tape-b-strings",
+      "title": "样带 B（弦乐版）",
+      "version": "B",
+      "source_branch": "trae/agent-19431455b2eade0e",
+      "source_branch_head": "421e436eede455f0237149dde84e06465a2f874b",
+      "flac_path": "sketches/B-strings-master.flac",
+      "flac_sha256": "66927259fd152b5a7ba1d0303115db7d56ffbaed2ec0d50e0d5c3089b6d419a9",
+      "midi_path": "sketches/B-strings.mid",
+      "midi_sha256": "50ca98ee5049cfbfbed525cd0504f6f4b3e82ffb26e33bb869c7e5057925d282"
+    },
+    {
+      "work_id": "tape-c-lightorch",
+      "title": "样带 C（轻管弦版）",
+      "version": "C",
+      "source_branch": "trae/agent-19431455b2eade0e",
+      "source_branch_head": "421e436eede455f0237149dde84e06465a2f874b",
+      "flac_path": "sketches/C-lightorch-master.flac",
+      "flac_sha256": "a43a95bcaad5a79a693524546f6ab5bbe6317ef4868338618b18fd0428aa4d38",
+      "midi_path": "sketches/C-lightorch.mid",
+      "midi_sha256": "9dd09b78e0782578a8e09f4d99cd3e8fda0776aed34806ebcbf9139ba6f7f098"
+    }
+  ]
+}

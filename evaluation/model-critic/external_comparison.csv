@@ -1,0 +1,9 @@
+review_id,external_id,external_zh,external_raw,scale_max,external_score_5,mapped_dimension,mapping_confidence,model_score,model_raw,gap_model_minus_external,mapping_note
+external-review-81,melody,旋律,8.5,10,4.25,melody_memorability,direct,4,4.174,-0.076,外部『旋律』与本体系旋律记忆性语义最接近，但外部可能还包含旋律优美度。
+external-review-81,harmony,和声,8.0,10,4.0,harmonic_direction,direct,3,3.39,-0.61,和声进行/色彩 ≈ 和声方向感。
+external-review-81,emotion,情绪,8.6,10,4.3,emotion_communication,direct,4,4.12,-0.18,情绪感染力 ≈ 情绪传达。
+external-review-81,form,曲式,8.0,10,4.0,dynamics_breath,weak-proxy,5,4.588,0.588,本体系无独立曲式维度；曲式中的分句/弧线/呼吸与动态呼吸部分重叠，但结构逻辑、材料发展无法由动态指标覆盖。
+external-review-81,texture,织体,8.1,10,4.05,orchestration_balance,proxy,4,4.143,0.093,织体层次/厚薄 ≈ 配器平衡，但织体还包含写法形态（分解/柱式/复调），不等同平衡。
+external-review-81,rhythm,节奏,7.8,10,3.9,rhythmic_groove,direct,4,3.891,-0.009,节奏/律动直接对应。
+external-review-81,personality,个性,7.9,10,3.95,,unmapped,,,,本体系八维不含个性/原创性/辨识度，无法对照；不得塞入整体喜好冒充。
+external-review-81,mixing,混音,8.3,10,4.15,timbral_comfort,proxy,4,3.594,-0.556,本体系无独立混音维度；外部混音分含频响/平衡/音质，与音色舒适度部分重叠，而声像/动态分别在配器平衡与动态呼吸中覆盖。
