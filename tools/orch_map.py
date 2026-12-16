@@ -93,6 +93,10 @@ DRUM_NOTE: dict[str, int] = {
 PRACTICAL_OVERRIDE: dict[str, tuple[int, int]] = {
     "piccolo": (86, 108),        # 实音 D6–C8（记谱 D5–C7）
     "glockenspiel": (91, 108),   # 实音 G6–C8（标准钟琴上限 C8）
+    # ★ v4 Open Mix：恐怖联想音色收窄极端音域（作曲层内部用，不影响 v3 已导出产物）
+    "celesta": (72, 96),         # 钢片琴 72-108 → 上限 96，避免金属冷极端
+    "toy-piano": (72, 96),       # 玩具钢琴 72-108 → 上限 96
+    "tubular-bells": (48, 76),   # 管钟 48-84 → 上限 76
 }
 
 
@@ -253,11 +257,11 @@ DYN_BASE: dict[str, int] = {
 }
 
 #: 家族 → 声部平衡偏移（让旋律族略靠前、键盘略退后）
-#: ★ v3 把 percussion 从 +4 降到 0：避免打击乐整体偏高（contour 修复后），
-#: 不同打击乐器的力度梯度由作曲层 dyn 与滚奏/重音标记拉开。
+#: ★ v3 percussion 从 +4 降到 0：避免打击乐整体偏高（contour 修复后）。
+#: ★ v4 Open Mix percussion 从 0 → 2：给温暖基调加一点厚度。
 BALANCE: dict[str, int] = {
     "strings": 0, "woodwind": 0, "brass": 2,
-    "percussion": 0, "keyboard": -4, "voice": 2,
+    "percussion": 2, "keyboard": -4, "voice": 2,
 }
 
 #: 家族 → 表情档案：CC11 基准与拱幅、CC1 颤音深度
