@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T15:09:48+00:00",
-  "repo_commit": "b55358dd4f46f32327d45f1b16f48c5d21942651",
+  "generated_at": "2026-12-16T03:02:51+00:00",
+  "repo_commit": "1dda64d43679961809476a2d3992e9f30a11df5a",
   "tool": "tools/bloom_midi_audit.py --dist --merge-dist",
   "suites": [
     {
@@ -183,6 +183,24 @@
       "tempo_bpm": 72.0,
       "tempo_changes": 1,
       "pitchless_notes": 0
+    },
+    {
+      "suite": "未定域v2",
+      "file": "dist/bloom-native/weiding_v2.mid",
+      "sha256": "a28a4a42699b4084a9d219391cd8f9957954e1abdac6897b484dfd02edcff31e",
+      "bytes": 119168,
+      "tracks": 61,
+      "notes": 5501,
+      "duration_seconds": 471.711,
+      "tempo_bpm": 72.0,
+      "tempo_changes": 16,
+      "pitchless_notes": 0,
+      "stems": [
+        "dist/bloom-native/weiding_v2.stems/port1.mid",
+        "dist/bloom-native/weiding_v2.stems/port2.mid",
+        "dist/bloom-native/weiding_v2.stems/port3.mid",
+        "dist/bloom-native/weiding_v2.stems/port4.mid"
+      ]
     }
   ]
 }

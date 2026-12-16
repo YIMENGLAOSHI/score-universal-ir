@@ -29,6 +29,10 @@ bloom-scores 只读：只以 "rb" 打开既有 .mid，不写、不覆盖、不�
     python tools/bloom_midi_audit.py --dist dist/bloom-native        # 同时产出可交付 MIDI
     python tools/bloom_midi_audit.py --native 未定域=compositions/weiding.py \
         --dist dist/bloom-native --merge-dist                       # 原生套件并入已有 manifest
+    python tools/bloom_midi_audit.py --only 未定域v2 \
+        --native 未定域v2=compositions/weiding_v2.py \
+        --exporter tools.midi_orchestra --stems \
+        --dist dist/bloom-native --merge-dist                       # 多端口导出 + 分端口 stem
 """
 from __future__ import annotations
 
@@ -253,7 +257,8 @@ def bloom_midi(bloom_repo: Path, suite: str) -> tuple[Path | None, str]:
 
 
 def audit_suite(suite: str, generator: str, mapping: str, bloom_repo: Path,
-                skip_generate: bool, dist_dir: Path | None = None) -> dict:
+                skip_generate: bool, dist_dir: Path | None = None,
+                exporter: str = "scoreir.cli midi", stems: bool = False) -> dict:
     stem = Path(generator).stem
     work = ROOT / "artifacts" / stem
     score_txt = work / "score.txt"
@@ -312,7 +317,7 @@ def audit_suite(suite: str, generator: str, mapping: str, bloom_repo: Path,
         entry["stages"].append(result)
         if result["status"] != "ok":
             return _fail(entry, started, "compile-presplit", result.get("reason", ""))
-        result = run_stage("midi-presplit", [sys.executable, "-m", "scoreir.cli", "midi",
+        result = run_stage("midi-presplit", [sys.executable, "-m", *exporter.split(),
                                              str(pre_bundle.relative_to(ROOT)),
                                              "-o", str(pre_mid.relative_to(ROOT))])
         entry["stages"].append(result)
@@ -327,9 +332,10 @@ def audit_suite(suite: str, generator: str, mapping: str, bloom_repo: Path,
     if result["status"] != "ok":
         return _fail(entry, started, "compile", result.get("reason", ""))
 
-    result = run_stage("midi", [sys.executable, "-m", "scoreir.cli", "midi",
+    result = run_stage("midi", [sys.executable, "-m", *exporter.split(),
                                 str(bundle_json.relative_to(ROOT)),
-                                "-o", str(mid_path.relative_to(ROOT))])
+                                "-o", str(mid_path.relative_to(ROOT))]
+                       + (["--stems-dir", str((work / "stems").relative_to(ROOT))] if stems else []))
     entry["stages"].append(result)
     if result["status"] != "ok":
         return _fail(entry, started, "midi", result.get("reason", ""))
@@ -413,6 +419,20 @@ def audit_suite(suite: str, generator: str, mapping: str, bloom_repo: Path,
         entry["dist"] = {"path": shown,
                          "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
                          "bytes": target.stat().st_size}
+        # 导出器自己声明的 stem（分端口文件）：不支持多端口的播放器靠它们发声。
+        stem_paths = (result.get("json") or {}).get("stems") or []
+        if stem_paths:
+            stem_dir = dist_dir / f"{stem}.stems"
+            stem_dir.mkdir(parents=True, exist_ok=True)
+            copied = []
+            for src in stem_paths:
+                src_path = Path(src)
+                if not src_path.is_absolute():
+                    src_path = ROOT / src_path
+                dst = stem_dir / src_path.name
+                shutil.copyfile(src_path, dst)
+                copied.append(str(dst.relative_to(ROOT)) if dst.is_relative_to(ROOT) else str(dst))
+            entry["dist"]["stems"] = copied
 
     entry["seconds"] = round(time.time() - started, 2)
     return entry
@@ -459,6 +479,11 @@ def main(argv=None) -> int:
     ap.add_argument("--merge-dist", action="store_true",
                     help="把本次结果并入 dist 目录已有的 manifest.json（按 file 覆盖/追加），"
                          "其它套件的条目原样保留")
+    ap.add_argument("--exporter", default="scoreir.cli midi",
+                    help="MIDI 导出命令（`python -m <这里>`），默认 scoreir.cli midi；"
+                         "管弦乐多端口导出用 tools.midi_orchestra")
+    ap.add_argument("--stems", action="store_true",
+                    help="导出器支持 --stems-dir 时同时产出分端口 stem，并复制进 dist")
     args = ap.parse_args(argv)
 
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
@@ -492,7 +517,8 @@ def main(argv=None) -> int:
 
     for suite, generator, mapping in entries:
         print(f"== {suite}  ({generator})", flush=True)
-        entry = audit_suite(suite, generator, mapping, bloom_repo, args.skip_generate, dist_dir)
+        entry = audit_suite(suite, generator, mapping, bloom_repo, args.skip_generate, dist_dir,
+                            exporter=args.exporter, stems=args.stems)
         report["suites"].append(entry)
         if entry["status"] != "ok":
             print(f"   FAILED at {entry['error']['stage']}: {entry['error']['reason'][:400]}", flush=True)
@@ -542,6 +568,7 @@ def main(argv=None) -> int:
             "tempo_bpm": s["new"]["tempo_bpm"],
             "tempo_changes": s["new"]["tempo_changes"],
             "pitchless_notes": s["pitchless_notes"],
+            **({"stems": s["dist"]["stems"]} if s["dist"].get("stems") else {}),
         } for s in ok if s.get("dist")]
         tool = "tools/bloom_midi_audit.py --dist"
         suites = new_suites
