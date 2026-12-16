@@ -33,7 +33,7 @@
   "vocabularies": {},
   "decoder": {
     "strategy": "regex",
-    "pattern": "^([A-G])([#b]?)(\\d)$",
+    "pattern": "^([A-G])([#b]?)(\\d+)$",
     "stack": {
       "separator": "+"
     },
