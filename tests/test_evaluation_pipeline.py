@@ -15,6 +15,7 @@ import json
 import shutil
 import subprocess
 import sys
+import wave
 from itertools import combinations
 from pathlib import Path
 
@@ -31,7 +32,7 @@ from evaluation.evalkit.krippendorff import krippendorff_alpha_ordinal  # noqa: 
 from evaluation.evalkit.loaders import (  # noqa: E402
     RATING_FIELDS, PAIR_FIELDS, dimension_ids, load_ratings_csv,
 )
-from evaluation.prepare_pilot_pack import build_pack  # noqa: E402
+from evaluation.prepare_pilot_pack import build_pack, main as prepare_main  # noqa: E402
 
 PACK_DIR = ROOT / "evaluation" / "pilot-pack"
 
@@ -191,10 +192,38 @@ def test_committed_pilot_pack_has_no_prefilled_human_scores():
         assert "title_hint" not in clip
         assert "source_path" not in clip
         assert "source_sha256" not in clip
+        assert clip["audio_status"] == "processed"
+        assert clip["blind_audio"]
+        audio_path = PACK_DIR / clip["blind_audio"]
+        assert audio_path.exists()
+        with wave.open(str(audio_path), "rb") as wf:
+            assert wf.getframerate() == 44100
+            assert wf.getnchannels() == 2
+            assert wf.getnframes() / wf.getframerate() >= 30.0
+        assert clip["integrated_lufs_after"] is not None
+        assert -16.5 <= clip["integrated_lufs_after"] <= -15.5
 
     sealed = json.loads((PACK_DIR / "sealed_clip_key.json").read_text("utf-8"))
     assert len(sealed["mapping"]) == 4
     assert (PACK_DIR / "sealed_audio_manifest.json").exists()
+    sealed_manifest = json.loads((PACK_DIR / "sealed_audio_manifest.json").read_text("utf-8"))
+    assert len(sealed_manifest["clips"]) == 4
+    for clip in sealed_manifest["clips"]:
+        assert clip["source_sha256"]
+        assert clip["source_ref"].startswith("trae/agent-19431455b2eade0e@")
+        assert clip["source_path"].startswith("sketches/")
+        assert clip["source_uri"].startswith("https://github.com/")
+
+
+def test_prepare_cli_does_not_print_sealed_mapping(tmp_path, capsys):
+    rc = prepare_main(["--pack-dir", str(tmp_path / "pack"), "--rater", "R9"])
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "autumn-monologue" not in out
+    assert "tape-a" not in out
+    assert "tape-b" not in out
+    assert "tape-c" not in out
+    assert "blind mapping 未打印" in out
 
 
 def test_cli_analyze_empty_committed_pack(tmp_path):

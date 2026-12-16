@@ -47,11 +47,11 @@ DEFAULT_SLOTS = [
 AUDIO_README = """# audio/ — 盲听音频目录
 
 盲听文件命名为 `blind/P1.wav … P4.wav`，**文件名不含作品信息**。
-当前生成包时未在运行环境中找到《秋日独白》与 A/B/C 三个样带的音频文件
-（已检查：workspace 全部目录、git 全部分支历史、GitHub Releases v1.0.0 / weiding-v2-audio），
-因此 `blind/` 暂为空，表单与协议已就绪。
+当前包的 `../clips.json` 是盲听安全清单；若四个片段的 `audio_status` 均为 `processed`，
+则 `blind/` 中已有四段经响度归一的 45 秒代表段。真实作品名、来源分支、原始路径与
+sha256 都在 `../sealed_audio_manifest.json`，**评分完成前不要打开**。
 
-## 如何导入并生成盲听音频
+## 如何重新导入并生成盲听音频
 
 1. 把四份音频（wav/flac/m4a/mp3 均可，建议无损）放到 `audio/inbox/`。
 2. 在 `audio/inbox/clips_inbox.json` 写明槽位与文件（可选 start_s/end_s 选段）：
@@ -154,6 +154,41 @@ def _python_process(src: Path, dst: Path, start: float | None,
             "sample_rate": sr}
 
 
+def _measure_integrated_lufs(path: Path) -> float | None:
+    try:
+        import soundfile as sf
+        import pyloudnorm as pyln
+    except ImportError:
+        return None
+    data, sr = sf.read(str(path), always_2d=True)
+    if data.shape[1] == 1:
+        data = data.repeat(2, axis=1)
+    value = float(pyln.Meter(sr).integrated_loudness(data))
+    return value if value == value else None
+
+
+def _enforce_integrated_lufs(path: Path) -> tuple[float | None, float | None]:
+    """在 ffmpeg 单遍 loudnorm 后用积分响度做一次保守增益校正。"""
+    before = _measure_integrated_lufs(path)
+    if before is None:
+        return None, None
+    gain = 10 ** ((LUFS_TARGET - before) / 20.0)
+    try:
+        import numpy as np
+        import soundfile as sf
+    except ImportError:
+        return before, None
+    data, sr = sf.read(str(path), always_2d=True)
+    if data.shape[1] == 1:
+        data = np.repeat(data, 2, axis=1)
+    ceiling = 10 ** (TRUE_PEAK / 20.0)
+    sample_peak = float(np.max(np.abs(data))) if data.size else 0.0
+    if gain > 1.0 and sample_peak * gain > ceiling:
+        gain = ceiling / max(sample_peak, 1e-12)
+    sf.write(str(path), data * gain, sr, subtype="PCM_16")
+    return before, _measure_integrated_lufs(path)
+
+
 def process_audio(clip: dict, src: Path, out_dir: Path,
                   segment_seconds: float) -> dict:
     """返回更新后的 clip 条目字段。失败抛异常由调用方记录。"""
@@ -176,12 +211,21 @@ def process_audio(clip: dict, src: Path, out_dir: Path,
     if shutil.which("ffmpeg"):
         proc = _ffmpeg_process(src, dst, start, seg_len)
         after_info = sf.info(str(dst))
-        result = {**proc, "duration_seconds": after_info.duration}
+        lufs_before, lufs_after = _enforce_integrated_lufs(dst)
+        result = {
+            **proc,
+            "duration_seconds": after_info.duration,
+            "integrated_lufs_before": lufs_before,
+            "integrated_lufs_after": lufs_after,
+        }
     else:
         result = _python_process(src, dst, start, end, seg_len)
         result["duration_seconds"] = seg_len
     result.update({
-        "source_path": str(src),
+        "source_path": clip.get("source_path") or str(src),
+        "source_import_path": str(src),
+        "source_ref": clip.get("source_ref"),
+        "source_uri": clip.get("source_uri"),
         "blind_audio": str(Path("audio/blind") / dst.name),
         "audio_status": "processed",
         "segment_start_s": start,
@@ -293,7 +337,8 @@ def build_pack(pack_dir: Path = DEFAULT_PACK,
             if not src.exists():
                 raise FileNotFoundError(f"{slot} 音频不存在：{src}")
             clip = by_slot[slot]
-            clip.update({k: v for k, v in spec.items() if k in ("start_s", "end_s")})
+            clip.update({k: v for k, v in spec.items() if k in (
+                "start_s", "end_s", "source_path", "source_ref", "source_uri")})
             info = process_audio(clip, src, pack_dir / "audio" / "blind", segment_seconds)
             clip.update(info)
             audio_results.append(clip["blind_audio"])
@@ -308,6 +353,9 @@ def build_pack(pack_dir: Path = DEFAULT_PACK,
         c.setdefault("integrated_lufs_before", None)
         c.setdefault("integrated_lufs_after", None)
         c.setdefault("source_sha256", None)
+        c.setdefault("source_import_path", None)
+        c.setdefault("source_ref", None)
+        c.setdefault("source_uri", None)
 
     audio_ready = all(c["audio_status"] == "processed" for c in clips)
 
@@ -345,7 +393,8 @@ def build_pack(pack_dir: Path = DEFAULT_PACK,
         **common_manifest,
         "warning": "SEALED — 评分全部完成前请勿打开。本文件含真实槽位、来源路径与音频 sha256。",
         "clips": [{k: c.get(k) for k in (
-            "blind_id", "slot", "title_hint", "source_path", "blind_audio",
+            "blind_id", "slot", "title_hint", "source_path", "source_import_path",
+            "source_ref", "source_uri", "blind_audio",
             "audio_status", "processor", "segment_start_s", "segment_end_s",
             "duration_seconds", "integrated_lufs_before", "integrated_lufs_after",
             "source_sha256")}
@@ -359,7 +408,8 @@ def build_pack(pack_dir: Path = DEFAULT_PACK,
         "warning": "SEALED — 评分全部完成前请勿打开。打开即破坏盲听。",
         "seed": seed,
         "mapping": [{"blind_id": c["blind_id"], "slot": c["slot"], "title": c["title_hint"],
-                     "source_path": c["source_path"], "source_sha256": c["source_sha256"]}
+                     "source_path": c["source_path"], "source_ref": c["source_ref"],
+                     "source_uri": c["source_uri"], "source_sha256": c["source_sha256"]}
                     for c in clips],
     }
     (pack_dir / "sealed_clip_key.json").write_text(
@@ -439,6 +489,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--audio-map-json", help="clips_inbox.json 路径")
     ap.add_argument("--force-forms", action="store_true",
                     help="覆盖已存在的评分/成对表单（会丢弃已填内容，慎用）")
+    ap.add_argument("--show-sealed-mapping", action="store_true",
+                    help="在 stdout 打印盲编号↔真实槽位；若你本人是评分者，不要使用")
     args = ap.parse_args(argv)
 
     audio_map: dict[str, dict] = {}
@@ -459,8 +511,12 @@ def main(argv: list[str] | None = None) -> int:
                         segment_seconds=args.segment_seconds, force_forms=args.force_forms)
     print(json.dumps({k: v for k, v in result.items() if k != "clips"},
                      ensure_ascii=False, indent=2))
-    print("blind mapping (sealed):",
-          {c["blind_id"]: c["slot"] for c in result["clips"]})
+    if args.show_sealed_mapping:
+        print("blind mapping (sealed):",
+              {c["blind_id"]: c["slot"] for c in result["clips"]})
+    else:
+        print("blind mapping 未打印以保护盲听；需要操作者核对时加 --show-sealed-mapping，"
+              "或评分结束后查看 sealed_clip_key.json。")
     return 0
 
 

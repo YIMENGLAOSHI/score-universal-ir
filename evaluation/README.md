@@ -76,7 +76,9 @@ evaluation/
     ├── ratings_R1.csv            # 32 行结构预填，score 全空
     ├── pairwise_R1.csv           # 6 对，choice 全空
     ├── abx_template.csv
-    ├── audio/README_音频放置说明.md
+    ├── audio/
+    │   ├── README_音频放置说明.md
+    │   └── blind/P1.wav … P4.wav # 已归一的 45 秒盲听代表段
     └── analysis/                 # analyze 输出目录
 ```
 
@@ -110,16 +112,23 @@ python -m evaluation.analyze analyze \
 后续评分者：`python -m evaluation.prepare_pilot_pack --rater R2` 生成其专属随机顺序表单，
 回收后把多人长表合并为一个 CSV（相同列）再运行 analyze。
 
-## 5. 试点音频的当前状态（诚实声明）
+## 5. 试点音频来源与当前状态
 
-任务指定的《秋日独白》与「A/B/C 三个样带」在本运行环境中**不存在**：
-已搜索 workspace 全部文件名与文件内容（含 Unicode 转义）、git 全部分支与历史、
-GitHub Releases（`v1.0.0-seven-works`、`weiding-v2-audio`，后者 154 MB 压缩包
-已下载核对，内容仅为《未定域》v2 母带与 4 个 stem，随后删除该临时下载）。
-因此试点包目前**表单/协议/锚点/密封映射齐备且可直接填写，但 `audio/blind/` 为空**；
-按 `pilot-pack/audio/README_音频放置说明.md` 投入四份音频并重跑导入命令即可补齐。
-我们没有用仓库中其他作品（如《未定域》或 seven-works 里的 A/B/C 编号作品）
-冒充指定样带——名称与素材的对应关系必须由任务方确认。
+四份指定素材已在远端分支 `trae/agent-19431455b2eade0e@421e436eede455f0237149dde84e06465a2f874b`
+的 `sketches/` 目录找到，并由生成器从该 git ref 提取 FLAC 母带、截取前 45 秒、
+统一到约 −16 LUFS / ≤ −1 dBTP 后写入 `pilot-pack/audio/blind/P1.wav … P4.wav`。
+
+来源素材为：`autumn_monologue-master.flac`（《秋日独白》）与
+`A-piano-master.flac`、`B-strings-master.flac`、`C-lightorch-master.flac`
+（同一 D 小调主题种子的钢琴/弦乐/轻管弦三版样带；见该分支
+`sketches/build_sketches.py` 顶部说明）。盲编号↔槽位映射、来源 git ref、
+原始仓库路径、导入临时路径与源文件 sha256 均在
+`pilot-pack/sealed_audio_manifest.json` / `sealed_clip_key.json`；评分完成前不要打开。
+
+本包**没有预填任何人耳评分或试听结论**；音频存在只代表评分包已可播放，不代表
+《秋日独白》或 A/B/C 已通过听感验证。若需要更换选段或素材，按
+`pilot-pack/audio/README_音频放置说明.md` 重跑导入命令；若你本人是 R1 评分者，
+不要使用 `--show-sealed-mapping`，以免终端输出提前揭盲。
 
 ## 6. 与 scoreir 生成器的关系
 

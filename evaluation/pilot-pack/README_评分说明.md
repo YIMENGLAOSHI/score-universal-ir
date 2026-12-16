@@ -12,7 +12,7 @@
 - `校准锚点.md`：八个维度 1/3/5 分锚点，**开始前必读**
 - `clips.json`：盲听安全机器清单，只含 P 编号、音频状态与响度/时长处理记录
 - `sealed_clip_key.json`、`sealed_audio_manifest.json`：盲编号↔真实作品、来源路径与 sha256 的密封映射，**全部评分提交前不要打开**
-- `audio/blind/`：盲听音频（-16 LUFS 归一、每段 ≥30 秒）；**当前为空——运行环境未找到四份样带，按 `audio/README_音频放置说明.md` 导入后生成**。
+- `audio/blind/`：盲听音频（-16 LUFS 归一、每段 ≥30 秒）；当前已就绪。
 - `analysis/`：评分回收后由 `python -m evaluation.analyze analyze ...` 写入。
 
 ## 评分流程（约 40–60 分钟）

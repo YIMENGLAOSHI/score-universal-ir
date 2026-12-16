@@ -1,11 +1,11 @@
 # audio/ — 盲听音频目录
 
 盲听文件命名为 `blind/P1.wav … P4.wav`，**文件名不含作品信息**。
-当前生成包时未在运行环境中找到《秋日独白》与 A/B/C 三个样带的音频文件
-（已检查：workspace 全部目录、git 全部分支历史、GitHub Releases v1.0.0 / weiding-v2-audio），
-因此 `blind/` 暂为空，表单与协议已就绪。
+当前包的 `../clips.json` 是盲听安全清单；若四个片段的 `audio_status` 均为 `processed`，
+则 `blind/` 中已有四段经响度归一的 45 秒代表段。真实作品名、来源分支、原始路径与
+sha256 都在 `../sealed_audio_manifest.json`，**评分完成前不要打开**。
 
-## 如何导入并生成盲听音频
+## 如何重新导入并生成盲听音频
 
 1. 把四份音频（wav/flac/m4a/mp3 均可，建议无损）放到 `audio/inbox/`。
 2. 在 `audio/inbox/clips_inbox.json` 写明槽位与文件（可选 start_s/end_s 选段）：
