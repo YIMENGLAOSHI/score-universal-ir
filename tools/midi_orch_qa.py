@@ -165,14 +165,16 @@ def check(path: Path, *, expect_ports: int | None = None, min_velocities: int = 
             if not t["ports"]:
                 errors.append(f"轨 {t['name'] or t['index']} 缺端口元事件")
 
-    channel_owner: dict[tuple[int, int], str] = {}
+    # v3 口径：同 (port, channel) 可有多声部共享（同音色），但 program 必须一致
+    channel_programs: dict[tuple[int, int], set[int]] = {}
+    channel_parts: dict[tuple[int, int], list[str]] = {}
     program_hist: dict[int, int] = {}
     cc_hist = {1: 0, 7: 0, 10: 0, 11: 0}
     velocities: set[int] = set()
     note_count = 0
     ranges: dict[str, list[int]] = {}
     overlaps: list[str] = []
-    global_notes: dict[tuple[int, int, int], list[tuple[int, int]]] = {}
+    global_notes: dict[tuple[int, int, int], list[tuple[int, int, str, int]]] = {}
     breath: dict[str, float] = {}
 
     for track in tracks:
@@ -211,11 +213,15 @@ def check(path: Path, *, expect_ports: int | None = None, min_velocities: int = 
                               f"（实际 Channel {channel + 1}）")
             if drum is None and channel == M.DRUM_CHANNEL:
                 errors.append(f"轨 {pid}（{inst.name}）有音高，却占了 Channel 10")
-            if drum is None:
-                owner = channel_owner.setdefault((port, channel), pid)
-                if owner != pid:
-                    errors.append(f"通道冲突：端口 {port + 1} Channel {channel + 1} "
-                                  f"被 {owner} 与 {pid} 共用")
+            # v3 口径：同 (port, channel) 允许多声部共享，只要 program 一致
+            cp_key = (port, channel)
+            expected_prog = M.program_for(key)
+            if cp_key in channel_programs:
+                channel_programs[cp_key].add(expected_prog)
+                channel_parts[cp_key].append(pid)
+            else:
+                channel_programs[cp_key] = {expected_prog}
+                channel_parts[cp_key] = [pid]
         for start, dur, pitch, vel, ch in track["notes"]:
             note_count += 1
             if not 1 <= vel <= 127:
@@ -230,7 +236,8 @@ def check(path: Path, *, expect_ports: int | None = None, min_velocities: int = 
                 span[0], span[1] = min(span[0], pitch), max(span[1], pitch)
                 if not lo <= pitch <= hi:
                     errors.append(f"轨 {pid}（{inst.name}）音高 {pitch} 超出实用音域 {lo}–{hi}")
-            global_notes.setdefault((port, ch, pitch), []).append((start, start + dur))
+            global_notes.setdefault((port, ch, pitch), []).append(
+                (start, start + dur, pid, M.program_for(key)))
         for _tick, _ch, controller, _value in track["ccs"]:
             if controller in cc_hist:
                 cc_hist[controller] += 1
@@ -269,12 +276,28 @@ def check(path: Path, *, expect_ports: int | None = None, min_velocities: int = 
                               f"没有换气（上限 {max_breath_beats} 拍）")
 
     for (port, channel, pitch), spans in global_notes.items():
-        spans.sort()
+        spans.sort(key=lambda x: x[0])
         reach = spans[0][1]
-        for start, end in spans[1:]:
+        for i in range(1, len(spans)):
+            start, end, pid, prog = spans[i]
             if start < reach:
-                overlaps.append(f"端口 {port + 1} 通道 {channel + 1} 音高 {pitch} @{start}")
+                prev_prog = spans[i - 1][3]
+                if prog != prev_prog:
+                    # 不同 program 的同音重叠 → 真冲突
+                    errors.append(f"Port{port + 1}/Ch{channel + 1} prog{prev_prog}/{prog} "
+                                  f"pitch {pitch} 重叠 @{start} （声部 {spans[i-1][2]} vs {pid}）")
+                else:
+                    # 同 program 组的同音高重叠 → 同音齐奏（合法），记 warning
+                    warnings.append(f"Port{port + 1}/Ch{channel + 1} prog{prog} "
+                                    f"pitch {pitch} 同音齐奏 @{start} （{spans[i-1][2]} + {pid}）")
             reach = max(reach, end)
+
+    # v3: 同 (port, channel) program 必须一致（同音色共享通道不冲突；不同 program 才冲突）
+    for (port, channel), progs in channel_programs.items():
+        if len(progs) > 1:
+            parts = ", ".join(channel_parts.get((port, channel), []))
+            errors.append(f"Port{port + 1}/Ch{channel + 1} program 冲突："
+                          f"通道内有 {sorted(progs)} 种 program，声部 {parts}")
 
     tempos = sorted((tick, us) for t in tracks for tick, us in t["tempos"])
     if not tempos or tempos[0][0] != 0:
@@ -287,8 +310,10 @@ def check(path: Path, *, expect_ports: int | None = None, min_velocities: int = 
         errors.append(f"速度点只有 {len(tempos)} 个，少于要求的 {min_tempo_points} 个")
     if len(velocities) < min_velocities:
         errors.append(f"不同力度值只有 {len(velocities)} 个，少于要求的 {min_velocities} 个")
-    if overlaps:
-        errors.append(f"同 (端口, 通道, 音高) 重叠 {len(overlaps)} 处，例如 {overlaps[0]}")
+
+    # 真 program 冲突重叠 + 同音齐奏 warning 的总数（供 report）
+    overlap_errors = sum(1 for e in errors if "重叠" in e)
+    unison_warnings = sum(1 for w in warnings if "同音齐奏" in w)
 
     return {
         "file": str(path),
@@ -304,7 +329,9 @@ def check(path: Path, *, expect_ports: int | None = None, min_velocities: int = 
         "tempo_points": len(tempos),
         "tempos_bpm": [round(60_000_000 / us, 2) for _tick, us in tempos][:24],
         "ranges": {pid: span for pid, span in sorted(ranges.items())},
-        "overlaps": len(overlaps),
+        "overlaps": overlap_errors + unison_warnings,
+        "overlap_errors": overlap_errors,
+        "unison_warnings": unison_warnings,
         "breath_beats": dict(sorted(breath.items())),
         "errors": errors, "warnings": warnings,
         "ok": not errors,

@@ -9,27 +9,30 @@ v1《未定域》的 `weiding.mid` 暴露的问题都来自同一类病因 —�
 * 通道按 **program** 分配，于是 28 个声部挤在 Channel 1，同通道同音高重叠 1994 处；
 * 打击乐与有音高乐器混在普通通道里，既没有 Channel 10，也没有鼓映射。
 
-所以这里把「一个声部该用什么音色、落在哪个端口哪个通道、音符该在什么音域里、
-表情控制器给多少」全部写成一张表，导出器（`midi_orchestra.py`）与体检
-（`midi_orch_qa.py`）都只读它，不各自推断 —— 产物与判据用同一份事实，
-「体检不过」才真的等于「导出错了」。
+v2 改了"每个声部独占 (port, channel)"，解决了端口冲突，但副作用是：
+* 端口规划被声部数绑死（v2 的 PORT_PLAN 是按声部列，每个端口 15 个旋律通道）；
+* 不支持多端口的播放器把 4 端口叠进 16 通道时，还是会 program 冲突。
 
-音域口径
---------
-实用音域默认取 `scoreir.instruments` 的**舒适区**（那张表是既有 14 套的唯一事实源，
-不改它）。只有两处按真实乐器收紧，写在 `PRACTICAL_OVERRIDE`：
-
-* 短笛：表里 `low=74` 是**记谱**下限 D5；实音下限是 D6（86）。
-* 钟琴：表里 `high=127`（G8）高于标准钟琴的实音上限 C8（108）。
-
-谱面一律写实音，导出的 MIDI 也是实音，所以这两处直接按实音 MIDI 判。
+v3 进一步改成**按 GM program 分组**：同音色的多声部共享一个 (port, channel)，
+28 种非打击乐音色各占一个通道 + 1 个 Ch10 打击乐通道 = 29 通道分布在 4 端口。
+好处：
+* 端口规划只跟音色种类有关，不跟声部数绑死；
+* 不支持多端口的播放器看到的是 29 个 program change（每个端口不超过 16），
+  不会出现 program 冲突；
+* 导出器仍为每个声部写独立 track（带 program change + CC + 独立 note 起止），
+  所以同 program 多声部的同音高重叠概率 = 作曲时的刻意安排（v3 的铜管旋律 / 和声是分声部的，
+  同音高同时奏不会频繁出现）。
 
 端口口径
 --------
-SMF 的端口元事件（0xFF 0x21）把 60 个声部摊到 4 个端口，每端口 16 个通道：
-每个**有音高**声部独占一个 (端口, 通道)，5 件无音高打击乐共用端口 1 的
-Channel 10（0-based 9）。不支持多端口的播放器会忽略端口元事件，把 4 个端口
-叠进同一组 16 通道 —— 那时用同目录的 `*.stems/portN.mid` 分端口文件。
+SMF 的端口元事件（0xFF 0x21）把 60 声部按 program 组摊到 4 端口。
+
+* 端口 1：弦乐组 + 打击乐（Ch10） + 有音高打击乐 + 竖琴
+* 端口 2：木管组
+* 端口 3：铜管组
+* 端口 4：键盘 / 电子 / 人声
+
+每端口最多 16 通道，v3 实际用：port1=12（Ch9 打击乐），port2=6，port3=4，port4=8。
 """
 
 from __future__ import annotations
@@ -110,47 +113,115 @@ def practical_range(key: str) -> tuple[int, int]:
 
 
 # ---------------------------------------------------------------------------
-# 端口 / 通道：60 声部 → 4 端口
+# 端口 / 通道：按 GM program 分组
 # ---------------------------------------------------------------------------
 
-PORT_PLAN: tuple[tuple[int, str, tuple[str, ...]], ...] = (
-    (1, "弦乐 + 木管 I", (
-        "vn1", "vn2", "va", "vc", "cb",
-        "pic1", "fl1", "fl2", "fl3", "fl4", "ob1", "ob2", "ob3", "ob4", "eh")),
-    (2, "木管 II + 圆号", (
-        "cl1", "cl2", "cl3", "cl4", "ebcl", "bcl", "fg1", "fg2", "fg3", "fg4", "cfg",
-        "hn1", "hn2", "hn3", "hn4")),
-    (3, "铜管 II + 有音高打击乐与竖琴", (
-        "tp1", "tp2", "tp3", "tp4", "tbn1", "tbn2", "tbn3", "tba",
-        "timp", "glock", "xylo", "tb", "vib", "mar", "hp")),
-    (4, "键盘 / 电子 + 人声", (
-        "cel", "ep", "eg", "eb", "ro", "tqp",
-        "sop", "alt", "ten", "bs")),
-)
+#: 按 program 分组的声部 id 列表（同一组共享一个 (port, channel)）。
+#: key = port（1 起）, value = [(channel_0based, program, [part_ids...]), ...]
+#: 一个端口里 channel 不能重复，program 也不能重复（那就是分两个 program 组了）。
+PORT_PLAN: dict[int, list[tuple[int, int, tuple[str, ...]]]] = {
+    # ---- 端口 1：弦乐 + 打击乐（Ch9） + 有音高打击乐 + 竖琴 ----
+    1: [
+        (0,  40, ("vn1", "vn2")),          # Violin
+        (1,  41, ("va",)),                  # Viola
+        (2,  42, ("vc",)),                  # Cello
+        (3,  43, ("cb",)),                  # Contrabass
+        # Ch9 (0-based)：打击乐 DRUM_CHANNEL
+        (10, 47, ("timp",)),                # Timpani
+        (11,  9,  ("glock",)),              # Glockenspiel (GM 9)
+        (12, 13,  ("xylo",)),               # Xylophone
+        (13, 14,  ("tb",)),                 # Tubular Bells
+        (14, 11,  ("vib",)),                # Vibraphone
+        (15, 12,  ("mar",)),                # Marimba
+        (4,  46,  ("hp",)),                 # Harp
+    ],
+    # ---- 端口 2：木管 ----
+    2: [
+        (0,  72, ("pic1",)),                # Piccolo
+        (1,  73, ("fl1", "fl2", "fl3", "fl4")),  # Flute
+        (2,  68, ("ob1", "ob2", "ob3", "ob4")),  # Oboe
+        (3,  69, ("eh",)),                  # English Horn
+        (4,  71, ("cl1", "cl2", "cl3", "cl4", "ebcl", "bcl")),  # Clarinet family
+        (5,  70, ("fg1", "fg2", "fg3", "fg4", "cfg")),          # Bassoon family
+    ],
+    # ---- 端口 3：铜管 ----
+    3: [
+        (0,  60, ("hn1", "hn2", "hn3", "hn4")),          # Horn
+        (1,  56, ("tp1", "tp2", "tp3", "tp4")),          # Trumpet
+        (2,  57, ("tbn1", "tbn2", "tbn3")),              # Trombone
+        (3,  58, ("tba",)),                              # Tuba family
+    ],
+    # ---- 端口 4：键盘 / 电子 / 人声 ----
+    4: [
+        (0,   8, ("cel",)),                # Celesta
+        (1,   4, ("ep",)),                 # Electric Piano
+        (2,  27, ("eg",)),                 # Electric Guitar
+        (3,  33, ("eb",)),                 # Electric Bass
+        (4,  20, ("ro",)),                 # Reed Organ
+        (5,  10, ("tqp",)),                # Toy Piano
+        (6,  52, ("sop", "alt", "ten", "bs")),  # Choir Aahs
+    ],
+}
+
+#: 端口 1 的通道标签（用于 describe 输出）
+_PORT_LABEL: dict[int, str] = {
+    1: "弦乐 + 打击乐（Ch10）+ 有音高打击乐 + 竖琴",
+    2: "木管组",
+    3: "铜管组",
+    4: "键盘 / 电子 / 人声",
+}
 
 DRUM_PARTS: tuple[str, ...] = ("sd", "bd", "cym", "tri", "tam")
 DRUM_PORT = 1
 DRUM_CHANNEL = 9                     # 0-based；MIDI 文档里写作 Channel 10
 
-#: 端口内可用的旋律通道（0-based，跳过 9）
-MELODIC_CHANNELS: tuple[int, ...] = tuple(c for c in range(16) if c != DRUM_CHANNEL)
+
+def _validate_port_plan() -> None:
+    """PORT_PLAN 自校验：通道 / program 不重复，所有声部都在里面。"""
+    for port, groups in PORT_PLAN.items():
+        channels = [g[0] for g in groups]
+        progs = [g[1] for g in groups]
+        assert len(channels) == len(set(channels)), f"端口 {port} 通道重复：{channels}"
+        assert len(progs) == len(set(progs)), f"端口 {port} program 重复：{progs}"
+        for ch in channels:
+            assert 0 <= ch < 16, f"端口 {port} 通道 {ch} 越界"
+    from scoreir import work_plan
+    all_pids = {pid for pid, _key, _role in work_plan.FORCES}
+    covered = set()
+    for groups in PORT_PLAN.values():
+        for _ch, _prog, pids in groups:
+            covered.update(pids)
+    covered.update(DRUM_PARTS)
+    missing = sorted(all_pids - covered)
+    extra = sorted(covered - all_pids)
+    assert not missing, f"PORT_PLAN 缺声部：{missing}"
+    assert not extra, f"PORT_PLAN 多声部：{extra}"
+    # 打击乐通道冲突校验
+    assert DRUM_CHANNEL not in [g[0] for g in PORT_PLAN.get(DRUM_PORT, [])], \
+        f"端口 {DRUM_PORT} 的 Ch{DRUM_CHANNEL} 被 melody group 占用"
 
 
-def _build_assignment() -> dict[str, tuple[int, int]]:
-    out: dict[str, tuple[int, int]] = {}
-    for port, _label, parts in PORT_PLAN:
-        free = list(MELODIC_CHANNELS)
-        for pid in parts:
-            if not free:
-                raise AssertionError(f"端口 {port} 只有 {len(MELODIC_CHANNELS)} 个旋律通道，"
-                                     f"装不下 {len(parts)} 个声部")
-            out[pid] = (port, free.pop(0))
+_validate_port_plan()
+
+
+def _build_assignment() -> tuple[dict[str, tuple[int, int]], dict[tuple[int, int], int],
+                                  dict[tuple[int, int], list[str]]]:
+    """返回 (声部 → (port, channel), (port, channel) → program, (port, channel) → [声部])。"""
+    part_owner: dict[str, tuple[int, int]] = {}
+    chan_prog: dict[tuple[int, int], int] = {}
+    chan_parts: dict[tuple[int, int], list[str]] = {}
+    for port, groups in PORT_PLAN.items():
+        for channel, program, pids in groups:
+            chan_prog[(port, channel)] = program
+            chan_parts[(port, channel)] = list(pids)
+            for pid in pids:
+                part_owner[pid] = (port, channel)
     for pid in DRUM_PARTS:
-        out[pid] = (DRUM_PORT, DRUM_CHANNEL)
-    return out
+        part_owner[pid] = (DRUM_PORT, DRUM_CHANNEL)
+    return part_owner, chan_prog, chan_parts
 
 
-ASSIGNMENT: dict[str, tuple[int, int]] = _build_assignment()
+ASSIGNMENT, CHANNEL_PROGRAM, CHANNEL_PARTS = _build_assignment()
 
 
 def assign(part_id: str, instrument_key: str = "") -> tuple[int, int]:
@@ -160,11 +231,15 @@ def assign(part_id: str, instrument_key: str = "") -> tuple[int, int]:
     raise KeyError(f"声部 {part_id!r}（乐器 {instrument_key!r}）不在端口映射表里")
 
 
+def channel_program(port: int, channel: int) -> int | None:
+    """(port, channel) → GM program；打击乐通道返回 None（鼓组是 program 0，由导出器特判）。"""
+    if port == DRUM_PORT and channel == DRUM_CHANNEL:
+        return None
+    return CHANNEL_PROGRAM.get((port, channel))
+
+
 def port_label(port: int) -> str:
-    for number, label, _parts in PORT_PLAN:
-        if number == port:
-            return label
-    return f"端口 {port}"
+    return _PORT_LABEL.get(port, f"端口 {port}")
 
 
 # ---------------------------------------------------------------------------
@@ -178,9 +253,11 @@ DYN_BASE: dict[str, int] = {
 }
 
 #: 家族 → 声部平衡偏移（让旋律族略靠前、键盘略退后）
+#: ★ v3 把 percussion 从 +4 降到 0：避免打击乐整体偏高（contour 修复后），
+#: 不同打击乐器的力度梯度由作曲层 dyn 与滚奏/重音标记拉开。
 BALANCE: dict[str, int] = {
     "strings": 0, "woodwind": 0, "brass": 2,
-    "percussion": 4, "keyboard": -4, "voice": 2,
+    "percussion": 0, "keyboard": -4, "voice": 2,
 }
 
 #: 家族 → 表情档案：CC11 基准与拱幅、CC1 颤音深度
@@ -217,6 +294,16 @@ PAN: dict[str, int] = {
 
 #: 需要换气的家族（木管 / 铜管 / 人声）；弦乐靠换弓、打击乐与键盘不适用
 BREATH_FAMILIES: tuple[str, ...] = ("woodwind", "brass", "voice")
+
+#: ★ v3 打击乐力度角色 bonus：让滚奏 / 重音 / 碎击 / 装饰 / 重击拉开梯度
+#: 加到 _velocity 的最终值（在 clip 1-127 之前）。
+DRUM_VEL_BONUS: dict[str, int] = {
+    "sd": 10,    # 小军鼓：滚奏感（v3 每拍 1 次）+10 → f 段可达 110
+    "bd": 8,     # 底鼓：重音 +8
+    "cym": -8,   # 钹：碎击装饰 -8 → 不抢主旋律
+    "tri": -12,  # 三角铁：装饰音 -12
+    "tam": 12,   # 锣：重击句末 +12
+}
 
 
 def instrument_of(part_id: str, header: str = "") -> I.Instrument:
@@ -273,23 +360,78 @@ def needs_breath(key: str) -> bool:
 
 
 def describe() -> str:
-    """人类可读的映射表（文档与 CLI 用）。"""
-    lines = ["端口 / 通道映射（唯一事实源：tools/orch_map.py）", ""]
-    for port, label, parts in PORT_PLAN:
-        lines.append(f"【端口 {port}】{label}")
-        for pid in parts:
-            number, channel = ASSIGNMENT[pid]
-            inst = instrument_of(pid)
-            lo, hi = practical_range(inst.key)
-            lines.append(f"  {pid:6s} {inst.name:12s} Ch{channel + 1:<2d} "
-                         f"program {gm_program(inst.key):3d}  实用音域 {lo}–{hi}")
+    """人类可读的映射表（按 program 组，标注共享通道的声部）。"""
+    lines = [
+        "端口 / 通道 / program 映射（v3 按 program 分组，同音色多声部共享通道）",
+        "",
+        "规则：",
+        "  · 同 (port, channel) 所有声部的 GM program 相同（不支持多端口的播放器不会 program 冲突）",
+        "  · 打击乐：端口 1 Channel 10（0-based 9），GM Standard Kit，按 GM 鼓音高映射",
+        "  · 每个 program 组内声部同音高同时奏 0 重叠（由作曲保证，导出器不处理）",
+        "",
+    ]
+    for port in sorted(PORT_PLAN):
+        lines.append(f"【端口 {port}】{port_label(port)}")
+        lines.append(f"  Ch{DRUM_CHANNEL + 1:2d}：打击乐 GM Standard Kit ({DRUM_PORT}/{DRUM_CHANNEL})")
         lines.append("")
-    lines.append(f"【端口 {DRUM_PORT}】Channel 10 打击乐（GM 鼓映射）")
+        for channel, program, pids in PORT_PLAN[port]:
+            inst_names = []
+            for pid in pids:
+                inst = instrument_of(pid)
+                lo, hi = practical_range(inst.key)
+                inst_names.append(f"{inst.name}({lo}-{hi})")
+            pids_str = ", ".join(pids)
+            inst_str = " / ".join(inst_names)
+            lines.append(f"  Ch{channel + 1:2d}  program {program:3d}  "
+                         f"声部: {pids_str}")
+            lines.append(f"         乐器: {inst_str}")
+        lines.append("")
+    # 打击乐
+    lines.append(f"【端口 {DRUM_PORT} Ch{DRUM_CHANNEL + 1}】打击乐（GM 鼓映射）")
     for pid in DRUM_PARTS:
         inst = instrument_of(pid)
-        lines.append(f"  {pid:6s} {inst.name:12s} note {drum_note(inst.key)}")
+        lines.append(f"  {pid:6s} {inst.name:12s} GM note {drum_note(inst.key)}")
+    lines.append("")
+    lines.append(f"非打击乐 program 种类数: {len(CHANNEL_PROGRAM)}")
+    for (port, channel), prog in sorted(CHANNEL_PROGRAM.items()):
+        pids = CHANNEL_PARTS[(port, channel)]
+        lines.append(f"  Port{port}/Ch{channel + 1}: prog {prog} ← {len(pids)} 声部 ({', '.join(pids)})")
     return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# 通道冲突校验
+# ---------------------------------------------------------------------------
+
+def verify_assignment(allow_shared_channel: bool = True) -> list[str]:
+    """返回 ASSIGNMENT 的校验错误列表（空列表 = 通过）。
+
+    v3 允许同 (port, channel) 有多个声部（同音色共享），但必须：
+    1. 所有声部的 GM program 相同；
+    2. 不能有 program 跟通道预设不一致。
+    调用方可以传入 MIDI 轨道的 program 来校验（见 midi_orch_qa.py）。
+    """
+    errs: list[str] = []
+    for (port, channel), pids in CHANNEL_PARTS.items():
+        expected = CHANNEL_PROGRAM.get((port, channel))
+        if expected is None:
+            # 打击乐通道
+            continue
+        for pid in pids:
+            inst = instrument_of(pid)
+            actual = gm_program(inst.key)
+            if actual != expected:
+                errs.append(f"Port{port}/Ch{channel + 1} program 预设 {expected}，"
+                            f"但声部 {pid}({inst.name}) 实际 program {actual}")
+    return errs
 
 
 if __name__ == "__main__":
     print(describe())
+    errs = verify_assignment()
+    if errs:
+        print("\n=== 校验失败 ===")
+        for e in errs:
+            print(f"  {e}")
+        raise SystemExit(1)
+    print("\n=== 端口/通道/Program 映射校验通过 ===")

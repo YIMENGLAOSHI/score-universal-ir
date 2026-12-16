@@ -156,7 +156,13 @@ def collect(bundle: IRBundle, ppq: int = PPQ) -> dict:
 
 
 def _velocity(note: dict, part_id: str, family: str, lo: int, hi: int) -> int:
-    """dyn 基准 + 拍位重音 + 乐句拱 + 音高轮廓 + 家族平衡 + 确定性抖动。"""
+    """dyn 基准 + 拍位重音 + 乐句拱 + 音高轮廓 + 家族平衡 + 确定性抖动。
+
+    ★ v3 修复：打击乐（family=percussion 且 lo==hi，因为 build_tracks 对 drum
+    把 pitched=[] → lo=hi=0，再被 `lo or drum_note` 覆盖）contour 固定为 0。
+    旧逻辑里 note["pitch"]（score 里的 PERC_PITCH，如 sd=60）和 lo（GM drum note=38）
+    不匹配，导致 contour=172 → velocity 截断到 127。
+    """
     base = M.DYN_BASE.get(note["dyn"], 76)
     beat = float(note["beat"])
     if beat == 0:
@@ -169,10 +175,15 @@ def _velocity(note: dict, part_id: str, family: str, lo: int, hi: int) -> int:
         accent = -4
     arch = 6.0 * math.sin(math.pi * ((note["bar"] % 4) + beat / 4.0) / 4.0)
     span = max(hi - lo, 1)
-    contour = 8.0 * ((note["pitch"] - lo) / span - 0.5)
+    if family == "percussion" and lo == hi:
+        contour = 0.0
+    else:
+        contour = 8.0 * ((note["pitch"] - lo) / span - 0.5)
     balance = M.BALANCE.get(family, 0)
     jitter = zlib.crc32(f"{part_id}:{note['bar']}:{note['tick']}".encode("utf-8")) % 7 - 3
-    return max(1, min(127, int(round(base + accent + arch + contour + balance + jitter))))
+    # ★ v3 打击乐力度角色 bonus：滚奏/重音 +8~12，碎击/装饰 -8~12
+    drum_bonus = M.DRUM_VEL_BONUS.get(part_id, 0) if family == "percussion" else 0
+    return max(1, min(127, int(round(base + accent + arch + contour + balance + jitter + drum_bonus))))
 
 
 def _phrases(notes: list[dict]) -> list[tuple[int, int]]:
