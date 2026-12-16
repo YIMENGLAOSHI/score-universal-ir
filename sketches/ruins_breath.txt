@@ -1,0 +1,521 @@
+# title: ruin_breath
+# composer: ScoreIR AI
+# key: B-flat natural minor + B-flat dorian (V2)
+# time: 3/8
+# tempo_map: 1:39;2:38;3:38;4:38;5:39;6:38;7:38;8:38;9:39;10:38;11:38;12:38;13:39;14:38;15:38;16:38;17:40;18:40;19:40;20:40;21:40;22:40;23:40;24:40;25:40;26:40;27:40;28:40;29:40;30:40;31:40;32:40;33:40;34:40;35:40;36:40;37:40;38:40;39:40;40:40;41:40;42:40;43:40;44:40;45:40;46:40;47:40;48:40;49:42;50:42;51:42;52:42;53:42;54:42;55:42;56:42;57:42;58:42;59:42;60:42;61:42;62:42;63:42;64:42;65:42;66:42;67:42;68:42;69:42;70:42;71:42;72:42;73:42;74:42;75:42;76:42;77:42;78:42;79:42;80:42;81:44;82:44;83:44;84:44;85:44;86:44;87:44;88:44;89:44;90:44;91:44;92:44;93:44;94:44;95:44;96:44;97:44;98:44;99:44;100:44;101:44;102:44;103:44;104:44;105:44;106:44;107:44;108:44;109:44;110:44;111:44;112:44;113:36;114:36;115:36;116:36;117:36;118:36;119:36;120:36;121:36;122:36;123:36;124:36;125:36;126:36;127:36;128:36
+# part: cel
+# instrument: piano
+Bb2 d=1/8 Bb3+Db3 d=1/8 F3 d=1/8
+|
+Bb2 d=1/8 Bb3+Db3 d=1/8 F3 d=1/8
+|
+F2 d=1/8 F3+Ab3 d=1/8 C4 d=1/8
+|
+Gb2 d=1/8 Gb3+Bb3 d=1/8 Db4 d=1/8
+|
+Bb2 d=1/8 Bb3+Db3 d=1/8 F3 d=1/8
+|
+Bb2 d=1/8 Bb3+Db3 d=1/8 F3 d=1/8
+|
+Ab2 d=1/8 Ab3+Db3 d=1/8 Eb4 d=1/8
+|
+F2 d=1/8 F3+Ab3 d=1/8 Bb3 d=1/8
+|
+Bb2 d=1/8 Bb3+Db3 d=1/8 F3 d=1/8
+|
+Bb2 d=1/8 Bb3+Db3 d=1/8 F3 d=1/8
+|
+Ab2 d=1/8 Ab3+Db3 d=1/8 Eb4 d=1/8
+|
+F2 d=1/8 F3+Ab3 d=1/8 Bb3 d=1/8
+|
+Bb2 d=1/8 Bb3+Db3 d=1/8 F3 d=1/8
+|
+F2 d=1/8 F3+Ab3 d=1/8 Bb3 d=1/8
+|
+Ab2 d=1/8 Ab3+Eb3 d=1/8 Db4 d=1/8
+|
+F2 d=1/8 F3+Ab3 d=1/8 Bb3 d=1/8
+|
+Bb2 d=1/16 Db3 d=1/16 F3 d=1/16 Db3 d=1/16 Bb3 d=1/16 Db4 d=1/16 F4 d=1/16 Db4 d=1/16
+|
+Bb2 d=1/16 Db3 d=1/16 F3 d=1/16 Db3 d=1/16 Bb3 d=1/16 Db4 d=1/16 F4 d=1/16 Db4 d=1/16
+|
+F2 d=1/16 Ab3 d=1/16 C4 d=1/16 Ab3 d=1/16 F3 d=1/16 Ab4 d=1/16 C5 d=1/16 Ab4 d=1/16
+|
+F2 d=1/16 Ab3 d=1/16 C4 d=1/16 Ab3 d=1/16 F3 d=1/16 Ab4 d=1/16 C5 d=1/16 Ab4 d=1/16
+|
+Gb2 d=1/16 Bb3 d=1/16 Db4 d=1/16 Bb3 d=1/16 Gb3 d=1/16 Bb4 d=1/16 Db5 d=1/16 Bb4 d=1/16
+|
+Ab2 d=1/16 Db3 d=1/16 Eb3 d=1/16 Db3 d=1/16 Ab3 d=1/16 Db4 d=1/16 Eb4 d=1/16 Db4 d=1/16
+|
+F2 d=1/16 Ab3 d=1/16 C4 d=1/16 Ab3 d=1/16 F3 d=1/16 Ab4 d=1/16 C5 d=1/16 Ab4 d=1/16
+|
+R d=1/8 R d=1/8 R d=1/8
+|
+Bb2 d=1/16 Db3 d=1/16 F3 d=1/16 Db3 d=1/16 Bb3 d=1/16 Db4 d=1/16 F4 d=1/16 Db4 d=1/16
+|
+Bb2 d=1/16 Db3 d=1/16 F3 d=1/16 Db3 d=1/16 Bb3 d=1/16 Db4 d=1/16 F4 d=1/16 Db4 d=1/16
+|
+F2 d=1/16 Ab3 d=1/16 C4 d=1/16 Ab3 d=1/16 F3 d=1/16 Ab4 d=1/16 C5 d=1/16 Ab4 d=1/16
+|
+F2 d=1/16 Ab3 d=1/16 C4 d=1/16 Ab3 d=1/16 F3 d=1/16 Ab4 d=1/16 C5 d=1/16 Ab4 d=1/16
+|
+Bb2 d=1/8 Bb3+Db3 d=1/8 F3 d=1/8
+|
+Gb2 d=1/8 Gb3+Bb3 d=1/8 Db4 d=1/8
+|
+Ab2 d=1/8 Ab3+Db3 d=1/8 Eb4 d=1/8
+|
+F2 d=1/8 F3+Ab3 d=1/8 Bb3 d=1/8
+|
+Bb2 d=1/16 Db3 d=1/16 F3 d=1/16 Db3 d=1/16 Bb3 d=1/16 Db4 d=1/16 F4 d=1/16 Db4 d=1/16
+|
+F2 d=1/16 Ab3 d=1/16 C4 d=1/16 Ab3 d=1/16 F3 d=1/16 Ab4 d=1/16 C5 d=1/16 Ab4 d=1/16
+|
+Gb2 d=1/8 Gb3+Bb3 d=1/8 Db4 d=1/8
+|
+Ab2 d=1/8 Ab3+Db3 d=1/8 Eb4 d=1/8
+|
+F2 d=1/8 F3+Ab3 d=1/8 C4 d=1/8
+|
+R d=1/8 R d=1/8 R d=1/8
+|
+Bb2 d=1/8 Bb3+Db3 d=1/8 F3 d=1/8
+|
+F2 d=1/8 F3+Ab3 d=1/8 Bb3 d=1/8
+|
+Bb2 d=1/16 Db3 d=1/16 F3 d=1/16 Db3 d=1/16 Bb3 d=1/16 Db4 d=1/16 F4 d=1/16 Db4 d=1/16
+|
+F2 d=1/16 Ab3 d=1/16 C4 d=1/16 Ab3 d=1/16 F3 d=1/16 Ab4 d=1/16 C5 d=1/16 Ab4 d=1/16
+|
+Bb2 d=1/8 Bb3+Db3 d=1/8 F3 d=1/8
+|
+F2 d=1/8 F3+Ab3 d=1/8 Bb3 d=1/8
+|
+Bb2 d=1/8 Bb3+Db3 d=1/8 F3 d=1/8
+|
+Gb2 d=1/8 Gb3+Bb3 d=1/8 Db4 d=1/8
+|
+Ab2 d=1/8 Ab3+Db3 d=1/8 Eb4 d=1/8
+|
+F2 d=1/8 F3+Ab3 d=1/8 Bb3 d=1/8
+|
+Bb1+Bb2 d=1/8 Bb3+Db3+F3 d=1/8 Db4+F4 d=1/8
+|
+F1+F2 d=1/8 F3+Ab3+C4 d=1/8 Ab4+C4 d=1/8
+|
+Bb1+Bb2 d=1/8 Bb3+Db3+F3 d=1/8 Db4+F4 d=1/8
+|
+Gb1+Gb2 d=1/8 Gb3+Bb3+Db4 d=1/8 Bb4+Db4 d=1/8
+|
+Ab1+Ab2 d=1/8 Ab3+Db3+Eb4 d=1/8 Db4+Eb4 d=1/8
+|
+F1+F2 d=1/8 F3+Ab3+C4 d=1/8 Ab4+C4 d=1/8
+|
+Db1+Db2 d=1/8 Db3+Ab3+Eb4 d=1/8 Ab4+Eb4 d=1/8
+|
+F1+F2 d=1/8 F3+Ab3+Bb3 d=1/8 Ab4+Bb4 d=1/8
+|
+Bb1+Bb2 d=1/8 Bb3+Db3+F3 d=1/8 Db4+F4 d=1/8
+|
+Bb1+Bb2 d=1/8 Bb3+Db3+F3 d=1/8 Db4+F4 d=1/8
+|
+F1+F2 d=1/8 F3+Ab3+C4 d=1/8 Ab4+C4 d=1/8
+|
+Gb1+Gb2 d=1/8 Gb3+Bb3+Db4 d=1/8 Bb4+Db4 d=1/8
+|
+Ab1+Ab2 d=1/8 Ab3+Db3+Eb4 d=1/8 Db4+Eb4 d=1/8
+|
+F1+F2 d=1/8 F3+Ab3+C4 d=1/8 Ab4+C4 d=1/8
+|
+Db1+Db2 d=1/8 Db3+Ab3+Eb4 d=1/8 Ab4+Eb4 d=1/8
+|
+F1+F2 d=1/8 F3+Ab3+Bb3 d=1/8 Ab4+Bb4 d=1/8
+|
+Bb1+Bb2 d=1/8 Bb3+Db3+F3 d=1/8 Db4+F4 d=1/8
+|
+Gb1+Gb2 d=1/8 Gb3+Bb3+Db4 d=1/8 Bb4+Db4 d=1/8
+|
+F1+F2 d=1/8 F3+Ab3+C4 d=1/8 Ab4+C4 d=1/8
+|
+Ab1+Ab2 d=1/8 Ab3+Db3+Eb4 d=1/8 Db4+Eb4 d=1/8
+|
+Bb1+Bb2 d=1/8 Bb3+Db3+F3 d=1/8 Db4+F4 d=1/8
+|
+Gb1+Gb2 d=1/8 Gb3+Bb3+Db4 d=1/8 Bb4+Db4 d=1/8
+|
+F1+F2 d=1/8 F3+Ab3+C4 d=1/8 Ab4+C4 d=1/8
+|
+Ab1+Ab2 d=1/8 Ab3+Db3+Eb4 d=1/8 Db4+Eb4 d=1/8
+|
+Bb1+Bb2 d=1/8 Bb3+Db3+F3 d=1/8 Db4+F4 d=1/8
+|
+Bb1+Bb2 d=1/8 Bb3+Db3+F3 d=1/8 Db4+F4 d=1/8
+|
+F1+F2 d=1/8 F3+Ab3+C4 d=1/8 Ab4+C4 d=1/8
+|
+Gb1+Gb2 d=1/8 Gb3+Bb3+Db4 d=1/8 Bb4+Db4 d=1/8
+|
+Ab1+Ab2 d=1/8 Ab3+Db3+Eb4 d=1/8 Db4+Eb4 d=1/8
+|
+F1+F2 d=1/8 F3+Ab3+C4 d=1/8 Ab4+C4 d=1/8
+|
+Db1+Db2 d=1/8 Db3+Ab3+Eb4 d=1/8 Ab4+Eb4 d=1/8
+|
+F1+F2 d=1/8 F3+Ab3+Bb3 d=1/8 Ab4+Bb4 d=1/8
+|
+Bb2 d=1/8 Db3+F3+Bb3 d=1/8 Db4+F4 d=1/8
+|
+F2 d=1/8 Ab3+C4+F3 d=1/8 Ab4+C4 d=1/8
+|
+Gb2 d=1/8 Bb3+Db4+Gb3 d=1/8 Bb4+Db4 d=1/8
+|
+F2 d=1/8 F3+Ab3+Bb3 d=1/8 Ab4+Bb4 d=1/8
+|
+Bb1+Bb2 d=1/8 Db3+F3 d=1/8 Bb3 d=1/8
+|
+F1+F2 d=1/8 Ab3+C4 d=1/8 F3 d=1/8
+|
+C2+C3 d=1/8 Eb3+Gb3 d=1/8 C4 d=1/8
+|
+Gb2+Gb3 d=1/8 Db3+Bb3 d=1/8 Gb4 d=1/8
+|
+Bb1+Bb2 d=1/8 Db3+F3 d=1/8 Bb3 d=1/8
+|
+F1+F2 d=1/8 Ab3+C4 d=1/8 F3 d=1/8
+|
+C1+C2 d=1/8 Eb3+Gb3 d=1/8 C4 d=1/8
+|
+Gb1+Gb2 d=1/8 Db3+Bb3 d=1/8 Gb4 d=1/8
+|
+Db1+Db2 d=1/8 Ab3+Eb4 d=1/8 Db4 d=1/8
+|
+Bb1+Bb2 d=1/8 Db3+F3 d=1/8 Bb3 d=1/8
+|
+F1+F2 d=1/8 Ab3+C4 d=1/8 F3 d=1/8
+|
+Bb1+Bb2 d=1/8 Db3+F3 d=1/8 Bb3 d=1/8
+|
+Bb1+Bb2 d=1/8 Db3+F3 d=1/8 Bb3 d=1/8
+|
+Ab1+Ab2 d=1/8 Db3+Eb3 d=1/8 Ab3 d=1/8
+|
+Gb1+Gb2 d=1/8 Bb3+Db4 d=1/8 Gb4 d=1/8
+|
+F1+F2 d=1/8 Ab3+C4 d=1/8 F3 d=1/8
+|
+Bb1+Bb2 d=1/8 Db3+F3 d=1/8 Bb3 d=1/8
+|
+Bb2 d=1/4 Db3+F3 d=1/8
+|
+Ab2 d=1/4 Db3+Eb3 d=1/8
+|
+F2 d=1/4 Ab3+C4 d=1/8
+|
+Bb1+Bb2 d=1/8 Db3+F3 d=1/8 Bb3 d=1/8
+|
+F2 d=1/8 F3+Ab3+Bb3 d=1/8 Ab4+Bb4 d=1/8
+|
+Bb2 d=1/8 Db3+F3 d=1/8 Bb3 d=1/8
+|
+F2 d=1/4 Ab3+Bb3 d=1/8
+|
+Bb1+Bb2 d=1/8 Db3+F3 d=1/8 Bb3 d=1/8
+|
+F2 d=1/8 F3+Ab3+Bb3 d=1/8 Ab4+Bb4 d=1/8
+|
+Bb2 d=1/8 Db3+F3 d=1/8 Bb3 d=1/8
+|
+F2 d=1/4 Ab3+Bb3 d=1/8
+|
+Bb2 d=1/8 Db3 d=1/8 F3 d=1/8
+|
+Ab2 d=1/8 Db3 d=1/8 Eb3 d=1/8
+|
+Gb2 d=1/8 Bb3 d=1/8 Db4 d=1/8 dyn=p
+|
+F2 d=1/8 Ab3 d=1/8 Bb3 d=1/8
+|
+Bb2 d=1/4 Db3+F3 d=1/8 dyn=pp
+|
+F2 d=1/8 Ab3 d=1/8 Bb3 d=1/8
+|
+Bb2 d=1/8 Db3+F3+Bb3 d=1/8 R d=1/8 dyn=ppp
+|
+R d=1/8 R d=1/8 R d=1/8
+|
+Bb1+Bb2 d=1/8 Db3+F3+Bb3 d=1/8 Bb3+Db4+F4+Bb4 d=1/8 dyn=f
+|
+R d=1/8 R d=1/8 F1+F2 d=1/8
+|
+F1+F2 d=1/8 Ab3+C4 d=1/8 F3 d=1/8 dyn=mf
+|
+Bb1+Bb2 d=1/8 Db3+F3+Bb3 d=1/8 Bb3+Db4+F4 d=1/8 dyn=p
+|
+R d=1/8 R d=1/8 R d=1/8
+|
+Bb2 d=1/4 Db3+F3 d=1/8 dyn=pp
+|
+R d=1/8 R d=1/8 R d=1/8
+|
+Bb1+Bb2 d=1/8 Db3+F3+Bb3 d=1/8 Bb3+Db4+F4 d=1/8 dyn=mp
+|
+# part: hp
+# instrument: piano
+R d=1/8 F4 d=1/8 Ab4 d=1/8
+|
+Bb4 d=1/8 Db5 d=1/8 R d=1/8
+|
+F5 d=1/8 Ab5 d=1/8 Bb5 d=1/8 dyn=p
+|
+Db6 d=1/8 C6 d=1/8 Bb5 d=1/8
+|
+F5 d=1/8 Ab5 d=1/8 Bb5 d=1/8 dyn=p
+|
+Db6 d=1/8 Eb6 d=1/8 F6 d=1/8
+|
+Gb6 d=1/8 Ab6 d=1/8 Bb6 d=1/8
+|
+Bb6 d=1/4 R d=1/8
+|
+F6 d=1/8 Ab6 d=1/8 Bb6 d=1/8 dyn=mp
+|
+Db7 d=1/8 C7 d=1/8 Bb6 d=1/8
+|
+Eb6 d=1/8 Gb6 d=1/8 Bb6 d=1/8
+|
+Ab6 d=1/4 R d=1/8
+|
+F6 d=1/8 Ab6 d=1/8 Bb6 d=1/8 dyn=p
+|
+Db7 d=1/8 R d=1/8 R d=1/8
+|
+Ab6 d=1/8 F6 d=1/8 Db6 d=1/8
+|
+Bb6 d=1/4 R d=1/8
+|
+F5 d=1/16 Ab5 d=1/16 Bb5 d=1/16 Db6 d=1/16 C6 d=1/16 Bb5 d=1/16 Ab5 d=1/16 F5 d=1/16 dyn=mp
+|
+Ab5 d=1/16 Bb5 d=1/16 Db6 d=1/16 C6 d=1/16 Bb5 d=1/16 Ab5 d=1/16 F5 d=1/16 Eb5 d=1/16
+|
+F6 d=1/16 Ab6 d=1/16 Bb6 d=1/16 Db7 d=1/16 C7 d=1/16 Bb6 d=1/16 Ab6 d=1/16 F6 d=1/16 dyn=mf
+|
+Ab6 d=1/16 Bb6 d=1/16 Db7 d=1/16 C7 d=1/16 Bb6 d=1/16 Ab6 d=1/16 F6 d=1/16 Eb6 d=1/16
+|
+Gb6 d=1/16 Ab6 d=1/16 Bb6 d=1/16 Db7 d=1/16 Eb7 d=1/16 Db7 d=1/16 Bb6 d=1/16 Ab6 d=1/16 dyn=f
+|
+F7 d=1/16 Ab7 d=1/16 Bb7 d=1/16 Db8 d=1/16 C8 d=1/16 Bb7 d=1/16 Ab7 d=1/16 F7 d=1/16
+|
+Eb7 d=1/16 Db7 d=1/16 Bb6 d=1/16 Ab6 d=1/16 F6 d=1/16 Eb6 d=1/16 Db6 d=1/16 Bb5 d=1/16 dyn=mf
+|
+R d=1/8 R d=1/8 R d=1/8
+|
+F6 d=1/16 Gb6 d=1/16 Ab6 d=1/16 Bb6 d=1/16 Db7 d=1/16 C7 d=1/16 Bb6 d=1/16 Ab6 d=1/16 dyn=mp
+|
+Ab6 d=1/16 Gb6 d=1/16 F6 d=1/16 Eb6 d=1/16 Db6 d=1/16 C6 d=1/16 Bb5 d=1/16 Ab5 d=1/16
+|
+F5 d=1/16 Ab5 d=1/16 Bb5 d=1/16 Db6 d=1/16 C6 d=1/16 Bb5 d=1/16 Ab5 d=1/16 F5 d=1/16 dyn=mf
+|
+Eb5 d=1/16 Db5 d=1/16 C5 d=1/16 Bb4 d=1/16 Ab4 d=1/16 Gb4 d=1/16 F4 d=1/16 Eb4 d=1/16
+|
+F4 d=1/8 Ab4 d=1/8 Bb4 d=1/8 dyn=p
+|
+Db5 d=1/8 C5 d=1/8 Bb4 d=1/8
+|
+Ab4 d=1/8 F4 d=1/8 Db4 d=1/8
+|
+Bb4 d=1/8 R d=1/8 R d=1/8
+|
+Db5 d=1/16 Eb5 d=1/16 F5 d=1/16 Gb5 d=1/16 Ab5 d=1/16 Bb5 d=1/16 Db6 d=1/16 C6 d=1/16 dyn=mf
+|
+Bb5 d=1/16 Ab5 d=1/16 Gb5 d=1/16 F5 d=1/16 Eb5 d=1/16 Db5 d=1/16 Bb4 d=1/16 Ab4 d=1/16
+|
+Db4 d=1/8 Bb4 d=1/8 Ab4 d=1/8 dyn=p
+|
+F4 d=1/8 Ab4 d=1/8 Bb4 d=1/8
+|
+Db5 d=1/8 F5 d=1/8 Ab5 d=1/8
+|
+R d=1/8 R d=1/8 R d=1/8
+|
+F4 d=1/8 Ab4 d=1/8 Bb4 d=1/8 dyn=mp
+|
+Db5 d=1/8 R d=1/8 R d=1/8
+|
+F5 d=1/16 Ab5 d=1/16 Bb5 d=1/16 Db6 d=1/16 C6 d=1/16 Bb5 d=1/16 Ab5 d=1/16 F5 d=1/16 dyn=mf
+|
+Ab5 d=1/16 Gb5 d=1/16 F5 d=1/16 Eb5 d=1/16 Db5 d=1/16 C5 d=1/16 Bb4 d=1/16 Ab4 d=1/16
+|
+F4 d=1/8 Ab4 d=1/8 Bb4 d=1/8 dyn=p
+|
+Db5 d=1/8 R d=1/8 R d=1/8
+|
+F4 d=1/8 Ab4 d=1/8 Bb4 d=1/8 dyn=mp
+|
+Db5 d=1/8 C5 d=1/8 Bb4 d=1/8
+|
+Ab4 d=1/8 F4 d=1/8 Db4 d=1/8
+|
+Bb4 d=1/8 R d=1/8 R d=1/8
+|
+G4 d=1/8 Ab4 d=1/8 Bb4 d=1/8 dyn=mp
+|
+Db5 d=1/8 F5 d=1/8 G5 d=1/8
+|
+Ab5 d=1/8 Bb5 d=1/8 Db6 d=1/8 dyn=f
+|
+F6 d=1/8 Ab6 d=1/8 Bb6 d=1/8
+|
+Gb6 d=1/8 G6 d=1/8 Ab6 d=1/8 dyn=mf
+|
+Bb6 d=1/8 Db7 d=1/8 F7 d=1/8
+|
+Ab6 d=1/8 F6 d=1/8 Db6 d=1/8 dyn=p
+|
+R d=1/8 R d=1/8 R d=1/8
+|
+F5 d=1/8 G5 d=1/8 Ab5 d=1/8 dyn=mp
+|
+Bb5 d=1/8 Db6 d=1/8 F6 d=1/8
+|
+G6 d=1/8 Ab6 d=1/8 Bb6 d=1/8 dyn=f
+|
+Db7 d=1/8 F7 d=1/8 G7 d=1/8
+|
+Ab7 d=1/8 Bb7 d=1/8 Db8 d=1/8 dyn=mf
+|
+F8 d=1/8 Ab8 d=1/8 Bb8 d=1/8
+|
+Ab7 d=1/8 F7 d=1/8 Db7 d=1/8 dyn=p
+|
+R d=1/8 R d=1/8 R d=1/8
+|
+F6 d=1/8 Ab6 d=1/8 Bb6 d=1/8 dyn=mp
+|
+Db7 d=1/8 G7 d=1/8 F7 d=1/8
+|
+Eb7 d=1/8 Gb7 d=1/8 Ab7 d=1/8 dyn=f
+|
+Bb7 d=1/8 Db8 d=1/8 F8 d=1/8
+|
+Ab7 d=1/8 Bb7 d=1/8 Db8 d=1/8 dyn=mf
+|
+G7 d=1/8 F7 d=1/8 Eb7 d=1/8
+|
+Db7 d=1/8 Bb7 d=1/8 F7 d=1/8 dyn=p
+|
+Ab6 d=1/4 R d=1/8
+|
+F5 d=1/8 Ab5 d=1/8 Bb5 d=1/8 dyn=mp
+|
+Db6 d=1/8 C6 d=1/8 Bb5 d=1/8
+|
+Gb5 d=1/8 Ab5 d=1/8 Bb5 d=1/8 dyn=mf
+|
+Db6 d=1/8 F6 d=1/8 Ab6 d=1/8
+|
+F6 d=1/8 Eb6 d=1/8 Db6 d=1/8 dyn=p
+|
+Bb5 d=1/4 R d=1/8
+|
+F5 d=1/8 Ab5 d=1/8 Bb5 d=1/8 dyn=mp
+|
+Db6 d=1/8 R d=1/8 R d=1/8
+|
+F6 d=1/8 Ab6 d=1/8 Bb6 d=1/8 dyn=mf
+|
+Db7 d=1/8 C7 d=1/8 Bb6 d=1/8
+|
+Ab6 d=1/8 F6 d=1/8 Db6 d=1/8 dyn=f
+|
+R d=1/8 Bb6 d=1/8 Bb7 d=1/8
+|
+F7 d=1/8 Ab7 d=1/8 Bb7 d=1/8 dyn=ff
+|
+Db8 d=1/8 F8 d=1/8 Ab8 d=1/8
+|
+R d=1/8 Bb7 d=1/8 Bb8 d=1/8 dyn=ff
+|
+Db9 d=1/8 Ab8 d=1/8 F8 d=1/8
+|
+Bb6+Bb7 d=1/8 Db7 d=1/8 F7 d=1/8 dyn=ff
+|
+Bb7+Bb8 d=1/8 Db8 d=1/8 F8 d=1/8
+|
+F7+F8 d=1/8 Ab8 d=1/8 Bb8 d=1/8
+|
+Bb8+Bb9 d=1/8 Db9 d=1/8 F9 d=1/8
+|
+Gb7+Gb8 d=1/8 Bb8 d=1/8 Db9 d=1/8 dyn=f
+|
+Ab8+Ab9 d=1/8 Db9 d=1/8 Eb9 d=1/8
+|
+F8+F9 d=1/8 Ab9 d=1/8 C10 d=1/8 dyn=ff
+|
+Bb9+Bb10 d=1/8 R d=1/8 R d=1/8
+|
+Bb8+Bb9 d=1/8 Db9 d=1/8 F9 d=1/8 dyn=mf
+|
+Ab9+Ab10 d=1/8 Db10 d=1/8 Eb10 d=1/8
+|
+Gb9+Gb10 d=1/8 Bb10 d=1/8 Db11 d=1/8 dyn=f
+|
+F10+F11 d=1/8 Ab11 d=1/8 C11 d=1/8
+|
+Bb10+Bb11 d=1/8 Db11 d=1/8 F11 d=1/8 dyn=p
+|
+Ab11 d=1/8 F11 d=1/8 Db11 d=1/8
+|
+Gb11 d=1/8 Bb11 d=1/8 Db12 d=1/8 dyn=mf
+|
+F11 d=1/8 Ab11 d=1/8 C12 d=1/8
+|
+Bb10+Bb11 d=1/8 Db11 d=1/8 F11 d=1/8 dyn=p
+|
+Ab11 d=1/4 R d=1/8
+|
+F10 d=1/8 Ab10 d=1/8 Bb10 d=1/8 dyn=mp
+|
+Db11 d=1/8 R d=1/8 R d=1/8
+|
+Bb10+Bb11 d=1/8 Db11 d=1/8 F11 d=1/8 dyn=p
+|
+Ab11 d=1/4 R d=1/8
+|
+F10 d=1/8 Ab10 d=1/8 Bb10 d=1/8 dyn=mp
+|
+Db11 d=1/8 R d=1/8 R d=1/8
+|
+Bb7+Bb8 d=1/8 Db8 d=1/8 F8 d=1/8 dyn=f
+|
+Ab8+Ab9 d=1/8 Db9 d=1/8 Eb9 d=1/8
+|
+Gb8+Gb9 d=1/8 Bb9 d=1/8 Db10 d=1/8 dyn=p
+|
+F9 d=1/8 Ab9 d=1/8 Bb9 d=1/8
+|
+F8 d=1/8 Ab8 d=1/8 Bb8 d=1/8 dyn=pp
+|
+Db9 d=1/8 R d=1/8 R d=1/8
+|
+R d=1/8 Ab8 d=1/8 F8 d=1/8
+|
+R d=1/8 R d=1/8 Bb8 d=1/8 dyn=ppp
+|
+Bb3+Db4+F4+Bb4 d=1 dyn=f
+|
+R d=1/8 F2 d=1/8
+|
+F3+Ab3+C4 d=1 dyn=mf
+|
+Bb3+Db3+F3 d=1 dyn=p
+|
+R d=1/8 R d=1/8 R d=1/8
+|
+R d=1/8 R d=1/8 Bb4 d=1/8 dyn=pp
+|
+R d=1/8 R d=1/8 R d=1/8
+|
+Bb2+Db2+F2+Bb3 d=1 dyn=mp
+|
