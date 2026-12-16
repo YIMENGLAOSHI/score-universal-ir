@@ -1,0 +1,48 @@
+{
+  "before": {
+    "sr": 44100,
+    "duration_s": 269.31,
+    "true_peak_dbtp": -5.11,
+    "lufs_integrated": -24.44,
+    "lra_lu": 15.7,
+    "rms_dbfs": -27.4,
+    "clipping_ratio": 0.0,
+    "stereo_corr": 0.869,
+    "spectrum": {
+      "low_pct": 36.6,
+      "mid_pct": 62.5,
+      "high_pct": 0.9
+    },
+    "silence_gaps": []
+  },
+  "after": {
+    "sr": 44100,
+    "duration_s": 269.31,
+    "true_peak_dbtp": -1.0,
+    "lufs_integrated": -19.57,
+    "lra_lu": 15.6,
+    "rms_dbfs": -22.52,
+    "clipping_ratio": 0.0,
+    "stereo_corr": 0.87,
+    "spectrum": {
+      "low_pct": 37.0,
+      "mid_pct": 62.1,
+      "high_pct": 0.9
+    },
+    "silence_gaps": []
+  },
+  "spec": {
+    "target_lufs": -18.0,
+    "ceiling_dbtp": -1.0,
+    "high_shelf_db": 0.8,
+    "high_f": 6000.0,
+    "mid_cut_db": -0.2,
+    "mid_f": 1200.0
+  },
+  "checks": {
+    "peak_ok": true,
+    "no_new_clipping": true,
+    "loudness_in_range": true,
+    "dynamic_preserved": true
+  }
+}
