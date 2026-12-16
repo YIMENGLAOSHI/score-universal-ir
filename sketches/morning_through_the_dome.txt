@@ -1,0 +1,361 @@
+# title: Morning Through the Dome
+# composer: ScoreIR AI
+# key: E-flat major
+# time: 4/4
+# tempo_map: 1:70;3:72;5:70;7:72;9:72;11:72;13:74;15:70;17:72;19:72;21:74;23:70;25:76;27:76;29:78;31:74;33:76;35:78;37:74;39:76;41:70;43:70;45:72;47:70;49:72;51:70;53:72;55:70;57:72;59:74;61:76;63:78;65:80;67:80;69:82;71:82;73:78;75:74;77:72;79:70;81:72;83:70;85:70;87:68
+# part: hp
+# instrument: piano
+R d=1 R d=1 R d=1 R d=1
+|
+R d=1 R d=1 R d=1 R d=1
+|
+Eb4 d=1/4 G4 d=1/4 Bb4 d=1/4 Eb5 d=1/4 dyn=pp
+|
+D5 d=1/4 Bb4 d=1/4 G4 d=1/4 Eb4 d=1/4
+|
+Eb5 d=1/4 G5 d=1/4 Bb5 d=1/4 Eb6 d=1/4 dyn=p
+|
+D6 d=1/4 Bb5 d=1/4 G5 d=1/4 Eb5 d=1/4
+|
+F5 d=1/4 A5 d=1/4 D6 d=1/2
+|
+Eb5 d=1/2 R d=1/2
+|
+Eb5 d=1/4 G5 d=1/4 Bb5 d=1/4 Eb6 d=1/4 dyn=mp
+|
+D6 d=1/4 Bb5 d=1/4 G5 d=1/4 Eb5 d=1/4
+|
+Eb6 d=1/4 G6 d=1/4 Bb6 d=1/4 Eb7 d=1/4
+|
+D7 d=1/2 R d=1/2
+|
+F6 d=1/4 A6 d=1/4 D7 d=1/4 A7 d=1/4 dyn=mf
+|
+Eb7 d=1/4 Bb6 d=1/4 G6 d=1/4 Eb6 d=1/4
+|
+A6 d=1/4 D7 d=1/4 F7 d=1/4 A7 d=1/4 dyn=f
+|
+Bb7 d=1/2 R d=1/2
+|
+D7 d=1/4 Bb6 d=1/4 G6 d=1/4 Eb6 d=1/4 dyn=mf
+|
+G6 d=1/4 Bb6 d=1/4 Eb7 d=1/4 G7 d=1/4
+|
+Bb6 d=1/4 Eb7 d=1/4 G7 d=1/4 Bb7 d=1/4 dyn=f
+|
+F7 d=1/4 D7 d=1/4 Bb6 d=1/4 G6 d=1/4
+|
+Eb6 d=1/4 G6 d=1/4 Bb6 d=1/4 Eb7 d=1/4 dyn=mf
+|
+D7 d=1/4 Bb6 d=1/4 G6 d=1/4 Eb6 d=1/4
+|
+Eb6 d=1/4 Bb6 d=1/4 Eb7 d=1/4 R d=1/4
+|
+Bb6 d=1/2 Eb7 d=1/2
+|
+G4 d=1/4 A4 d=1/4 Bb4 d=1/4 C5 d=1/4 dyn=mp
+|
+D5 d=1/4 C5 d=1/4 Bb4 d=1/4 A4 d=1/4
+|
+G5 d=1/4 A5 d=1/4 Bb5 d=1/4 C6 d=1/4 dyn=mf
+|
+D6 d=1/4 C6 d=1/4 Bb5 d=1/4 A5 d=1/4
+|
+E5 d=1/4 G5 d=1/4 Bb5 d=1/4 D6 d=1/4 dyn=f
+|
+D6 d=1/4 Bb5 d=1/4 G5 d=1/4 E5 d=1/4
+|
+C6 d=1/4 E6 d=1/4 G6 d=1/4 C7 d=1/4 dyn=mf
+|
+D7 d=1/2 R d=1/2
+|
+E5 d=1/4 F#5 d=1/4 A5 d=1/4 C6 d=1/4 dyn=f
+|
+D6 d=1/4 C6 d=1/4 Bb5 d=1/4 A5 d=1/4
+|
+G5 d=1/4 A5 d=1/4 Bb5 d=1/4 C6 d=1/4 dyn=mf
+|
+D6 d=1/2 R d=1/2
+|
+Bb5 d=1/4 D6 d=1/4 F6 d=1/4 Bb6 d=1/4 dyn=mp
+|
+F6 d=1/4 D6 d=1/4 Bb5 d=1/4 G5 d=1/4
+|
+Eb6 d=1/4 G6 d=1/4 Bb6 d=1/4 Eb7 d=1/4 dyn=mf
+|
+Bb7 d=1/2 R d=1/2
+|
+Eb6 d=1/8 G6 d=1/8 Bb6 d=1/8 Eb7 d=1/8 D7 d=1/8 Bb6 d=1/8 G6 d=1/8 dyn=mf
+|
+Eb6 d=1/8 G6 d=1/8 Bb6 d=1/8 Eb7 d=1/8 D7 d=1/8 Bb6 d=1/8 G6 d=1/8
+|
+F6 d=1/8 A6 d=1/8 D7 d=1/8 A7 d=1/8 G7 d=1/8 D7 d=1/8 A7 d=1/8 dyn=f
+|
+Eb7 d=1/8 G7 d=1/8 Bb7 d=1/8 Eb8 d=1/8 D8 d=1/8 Bb7 d=1/8 G7 d=1/8
+|
+R d=1/4 G7 d=1/4 Bb7 d=1/4 Eb8 d=1/4 dyn=p
+|
+Eb7 d=1/4 G7 d=1/4 Bb7 d=1/4 Eb8 d=1/4 dyn=mf
+|
+Ab7 d=1/4 C8 d=1/8 Eb8 d=1/8 C8 d=1/4 G7 d=1/4
+|
+Eb7 d=1/2 R d=1/2
+|
+Bb6 d=1/4 Eb7 d=1/4 G7 d=1/4 Bb7 d=1/4 dyn=f
+|
+Ab7 d=1/4 C8 d=1/4 Eb8 d=1/4 Ab8 d=1/4
+|
+G7 d=1/4 Bb7 d=1/4 Eb8 d=1/4 G8 d=1/4 dyn=mf
+|
+F7 d=1/2 R d=1/2
+|
+Eb7 d=1/4 D7 d=1/4 Bb6 d=1/4 G6 d=1/4 dyn=mp
+|
+Eb6 d=1/4 G6 d=1/4 Bb6 d=1/4 Eb7 d=1/4 dyn=mf
+|
+Bb6 d=1/4 D7 d=1/4 F7 d=1/4 Bb7 d=1/4
+|
+Eb7 d=1/2 R d=1/2
+|
+Eb7 d=1/4 G7 d=1/4 Bb7 d=1/4 Eb8 d=1/4 dyn=mf
+|
+D8 d=1/4 Bb7 d=1/4 G7 d=1/4 Eb7 d=1/4
+|
+F7 d=1/4 A7 d=1/4 D8 d=1/4 F8 d=1/4 dyn=f
+|
+Eb8 d=1/2 R d=1/2
+|
+Eb6+Eb7+G7 d=1/4 Bb7 d=1/4 Eb8 d=1/4 G8 d=1/4 dyn=ff
+|
+D8+D9 d=1/4 Bb7 d=1/4 G7 d=1/4 Eb7 d=1/4
+|
+Eb7+Eb8 d=1/4 G8 d=1/4 Bb8 d=1/4 Eb9 d=1/4
+|
+Bb8+Bb9 d=1/4 G8 d=1/4 Eb8 d=1/4 R d=1/4
+|
+Ab7+Ab8 d=1/4 C8 d=1/4 Eb8 d=1/4 Ab9 d=1/4 dyn=f
+|
+G8+G9 d=1/4 Eb8 d=1/4 D8 d=1/4 Bb7 d=1/4
+|
+F8+F9 d=1/4 Eb8 d=1/4 G8 d=1/4 Bb8 d=1/4 dyn=ff
+|
+Eb9 d=1/2 R d=1/2
+|
+D8 d=1/4 Bb7 d=1/4 G7 d=1/4 Eb7 d=1/4 dyn=mf
+|
+G7 d=1/4 Bb7 d=1/4 Eb8 d=1/4 G8 d=1/4
+|
+Bb7 d=1/4 Eb8 d=1/4 G8 d=1/4 Bb8 d=1/4 dyn=p
+|
+Eb8 d=1/2 R d=1/2
+|
+Eb7+Eb8 d=1/4 G8 d=1/4 Bb8 d=1/4 Eb9 d=1/4 dyn=f
+|
+D8+D9 d=1/4 Bb8 d=1/4 G8 d=1/4 Eb8 d=1/4
+|
+Eb8+Eb9 d=1/4 G9 d=1/4 Bb9 d=1/4 Eb10 d=1/4 dyn=mf
+|
+Bb9 d=1/2 R d=1/2
+|
+Eb7+G7+Bb7+Eb8 d=1 dyn=mp
+|
+R d=1
+|
+Eb8 d=1/4 G8 d=1/4 Bb8 d=1/4 Eb9 d=1/4 dyn=p
+|
+D9 d=1/4 Bb8 d=1/4 G8 d=1/4 Eb8 d=1/4
+|
+Eb9 d=1/4 G9 d=1/4 Bb9 d=1/4 Eb10 d=1/4 dyn=pp
+|
+Bb9 d=1/4 G9 d=1/4 Eb9 d=1/4 D9 d=1/4
+|
+Eb8+G8+Bb8+D9 d=1 dyn=ppp
+|
+R d=1
+|
+Eb4+G4+Bb4 d=1 dyn=f
+|
+Eb3+G3+Bb3+Eb4 d=1 dyn=ff
+|
+Eb3 d=1/2 G3 d=1/2
+|
+Eb3+G3+Bb3 d=1
+|
+# part: cel
+# instrument: piano
+Eb2 d=1/2 Bb3 d=1/2
+|
+Gb2 d=1/2 Bb2 d=1/2
+|
+Eb2 d=1/2 Eb3+G3 d=1/2
+|
+Bb2 d=1/2 Bb3 d=1/2
+|
+Eb2 d=1/2 Eb3+G3 d=1/2
+|
+Bb2 d=1/2 Bb3 d=1/2
+|
+F2 d=1/2 F3 d=1/2
+|
+Bb2 d=1/2 Eb3 d=1/2
+|
+Eb2 d=1/2 Eb3+G3 d=1/2
+|
+Bb2 d=1/2 Bb3 d=1/2
+|
+Eb2 d=1/2 Eb3+G3 d=1/2
+|
+F2 d=1/2 Bb2 d=1/2
+|
+Bb2 d=1/2 Eb3 d=1/2
+|
+Eb2 d=1/2 Eb3+G3 d=1/2
+|
+G2 d=1/2 G3 d=1/2
+|
+C3 d=1/2 Bb2 d=1/2
+|
+Eb2 d=1/2 Eb3+G3 d=1/2
+|
+Bb2 d=1/2 Bb3 d=1/2
+|
+Eb2 d=1/2 Eb3+G3 d=1/2
+|
+Ab2 d=1/2 Ab3 d=1/2
+|
+Bb2 d=1/2 Eb3 d=1/2
+|
+F2 d=1/2 F3 d=1/2
+|
+C3 d=1/2 Bb2 d=1/2
+|
+Eb2+Bb2+Eb3+G3 d=1
+|
+G2 d=1/8 B2 d=1/8 D3 d=1/8 B2 d=1/8 G3 d=1/8 B3 d=1/8 D4 d=1/8
+|
+G2 d=1/8 B2 d=1/8 D3 d=1/8 B2 d=1/8 G3 d=1/8 B3 d=1/8 D4 d=1/8
+|
+E2+G2+B2 d=1/8 G3 d=1/8 B3 d=1/8 G3 d=1/8 E3 d=1/8 G3 d=1/8 B3 d=1/8
+|
+E2+G2+B2 d=1/8 G3 d=1/8 B3 d=1/8 G3 d=1/8 E3 d=1/8 G3 d=1/8 B3 d=1/8
+|
+C3 d=1/8 E3 d=1/8 G3 d=1/8 E3 d=1/8 C4 d=1/8 E4 d=1/8 G4 d=1/8
+|
+C3 d=1/8 E3 d=1/8 G3 d=1/8 E3 d=1/8 C4 d=1/8 E4 d=1/8 G4 d=1/8
+|
+D3 d=1/8 F#3 d=1/8 A3 d=1/8 F#3 d=1/8 D4 d=1/8 F#4 d=1/8 A4 d=1/8
+|
+D3 d=1/8 F#3 d=1/8 A3 d=1/8 F#3 d=1/8 D4 d=1/8 F#4 d=1/8 A4 d=1/8
+|
+B2 d=1/8 D3 d=1/8 F#3 d=1/8 D3 d=1/8 B3 d=1/8 D4 d=1/8 F#4 d=1/8
+|
+B2 d=1/8 D3 d=1/8 F#3 d=1/8 D3 d=1/8 B3 d=1/8 D4 d=1/8 F#4 d=1/8
+|
+C3 d=1/8 E3 d=1/8 G3 d=1/8 E3 d=1/8 C4 d=1/8 E4 d=1/8 G4 d=1/8
+|
+C3 d=1/8 E3 d=1/8 G3 d=1/8 E3 d=1/8 C4 d=1/8 E4 d=1/8 G4 d=1/8
+|
+D3 d=1/8 F3 d=1/8 Ab3 d=1/8 F3 d=1/8 D4 d=1/8 F4 d=1/8 Ab4 d=1/8
+|
+Ab2 d=1/8 C3 d=1/8 Eb3 d=1/8 C3 d=1/8 Ab3 d=1/8 C4 d=1/8 Eb4 d=1/8
+|
+Bb2 d=1/8 D3 d=1/8 F3 d=1/8 D3 d=1/8 Bb3 d=1/8 D4 d=1/8 F4 d=1/8
+|
+Bb2 d=1/8 D3 d=1/8 F3 d=1/8 D3 d=1/8 Bb3 d=1/8 D4 d=1/8 F4 d=1/8
+|
+Eb2 d=1/16 Bb2 d=1/16 G3 d=1/16 Bb2 d=1/16 Eb3 d=1/16 Bb3 d=1/16 G4 d=1/16 Bb3 d=1/16
+|
+Eb2 d=1/16 Bb2 d=1/16 G3 d=1/16 Bb2 d=1/16 Eb3 d=1/16 Bb3 d=1/16 G4 d=1/16 Bb3 d=1/16
+|
+F2 d=1/16 C3 d=1/16 A3 d=1/16 C3 d=1/16 F3 d=1/16 C4 d=1/16 A4 d=1/16 C4 d=1/16
+|
+Bb2 d=1/16 F3 d=1/16 D4 d=1/16 F3 d=1/16 Bb3 d=1/16 F4 d=1/16 D5 d=1/16 F4 d=1/16
+|
+Eb2 d=1/16 Bb2 d=1/16 G3 d=1/16 Bb2 d=1/16 Eb3 d=1/16 Bb3 d=1/16 G4 d=1/16 Bb3 d=1/16
+|
+Eb2 d=1/16 Bb2 d=1/16 G3 d=1/16 Bb2 d=1/16 Eb3 d=1/16 Bb3 d=1/16 G4 d=1/16 Bb3 d=1/16
+|
+Ab2 d=1/16 Eb3 d=1/16 C4 d=1/16 Eb3 d=1/16 Ab3 d=1/16 Eb4 d=1/16 C5 d=1/16 Eb4 d=1/16
+|
+Bb2 d=1/16 F3 d=1/16 D4 d=1/16 F3 d=1/16 Bb3 d=1/16 F4 d=1/16 D5 d=1/16 F4 d=1/16
+|
+Eb2 d=1/16 Bb2 d=1/16 G3 d=1/16 Bb2 d=1/16 Eb3 d=1/16 Bb3 d=1/16 G4 d=1/16 Bb3 d=1/16
+|
+Ab2 d=1/16 Eb3 d=1/16 C4 d=1/16 Eb3 d=1/16 Ab3 d=1/16 Eb4 d=1/16 C5 d=1/16 Eb4 d=1/16
+|
+Eb2 d=1/16 Bb2 d=1/16 G3 d=1/16 Bb2 d=1/16 Eb3 d=1/16 Bb3 d=1/16 G4 d=1/16 Bb3 d=1/16
+|
+Bb2 d=1/16 F3 d=1/16 D4 d=1/16 F3 d=1/16 Bb3 d=1/16 F4 d=1/16 D5 d=1/16 F4 d=1/16
+|
+Eb2 d=1/16 Bb2 d=1/16 G3 d=1/16 Bb2 d=1/16 Eb3 d=1/16 Bb3 d=1/16 G4 d=1/16 Bb3 d=1/16
+|
+Eb2 d=1/16 Bb2 d=1/16 G3 d=1/16 Bb2 d=1/16 Eb3 d=1/16 Bb3 d=1/16 G4 d=1/16 Bb3 d=1/16
+|
+Ab2 d=1/16 Eb3 d=1/16 C4 d=1/16 Eb3 d=1/16 Ab3 d=1/16 Eb4 d=1/16 C5 d=1/16 Eb4 d=1/16
+|
+Bb2 d=1/16 F3 d=1/16 D4 d=1/16 F3 d=1/16 Bb3 d=1/16 F4 d=1/16 D5 d=1/16 F4 d=1/16
+|
+Eb2 d=1/16 Bb2 d=1/16 G3 d=1/16 Bb2 d=1/16 Eb3 d=1/16 Bb3 d=1/16 G4 d=1/16 Bb3 d=1/16
+|
+Eb2 d=1/16 Bb2 d=1/16 G3 d=1/16 Bb2 d=1/16 Eb3 d=1/16 Bb3 d=1/16 G4 d=1/16 Bb3 d=1/16
+|
+F2 d=1/16 C3 d=1/16 A3 d=1/16 C3 d=1/16 F3 d=1/16 C4 d=1/16 A4 d=1/16 C4 d=1/16
+|
+Bb2 d=1/16 F3 d=1/16 D4 d=1/16 F3 d=1/16 Bb3 d=1/16 F4 d=1/16 D5 d=1/16 F4 d=1/16
+|
+Eb2+Bb2 d=1/8 G3+Eb3 d=1/8 Bb3 d=1/8 G3 d=1/8
+|
+Bb2+F3 d=1/8 D4+Bb3 d=1/8 F4 d=1/8 D4 d=1/8
+|
+F2+C3 d=1/8 A3+F3 d=1/8 C4 d=1/8 A3 d=1/8
+|
+C2+G3 d=1/8 E4+C3 d=1/8 G4 d=1/8 E4 d=1/8
+|
+Ab2+Eb3 d=1/8 C4+Ab3 d=1/8 Eb4 d=1/8 C4 d=1/8
+|
+Eb2+Bb2 d=1/8 G3+Eb3 d=1/8 Bb3 d=1/8 G3 d=1/8
+|
+Bb2+F3 d=1/8 D4+Bb3 d=1/8 F4 d=1/8 D4 d=1/8
+|
+C2+G3 d=1/8 E4+C3 d=1/8 G4 d=1/8 E4 d=1/8
+|
+Eb2 d=1/2 G3 d=1/2
+|
+Bb2 d=1/2 Eb3 d=1/2
+|
+Eb2 d=1/2 G3 d=1/2
+|
+Bb2 d=1/2 Eb3 d=1/2
+|
+Eb2+Bb2 d=1/2 Eb3+G3 d=1/2
+|
+Bb2+F3 d=1/2 Bb3+D4 d=1/2
+|
+Eb2+Bb2 d=1/2 Eb3+G3 d=1/2
+|
+Bb2+F3 d=1/2 Eb3+G3 d=1/2
+|
+Eb2+G2+Bb2+Eb3 d=1
+|
+R d=1
+|
+Eb2 d=1/2 Bb2+Eb3 d=1/2
+|
+F2 d=1/2 Bb2+Eb3 d=1/2
+|
+Eb2 d=1/2 G3+Bb3 d=1/2
+|
+Ab2 d=1/2 Eb3+G3 d=1/2
+|
+Eb2+G2+Bb2+Eb3 d=1
+|
+R d=1
+|
+Eb2+G2+Bb2+Eb3 d=1
+|
+Eb1+Eb2+G2+Bb2 d=1
+|
+Eb2 d=1/2 Bb2+Eb3 d=1/2
+|
+Eb1+Eb2+G2+Bb2+Eb3 d=1
+|
