@@ -2,17 +2,34 @@
   "schema_version": "1.0",
   "model_version": "model-critic-v0.1.0",
   "rule_version": "model-critic-rules-v0.1",
-  "generated_at": "2026-12-16T12:35:02Z",
+  "generated_at": "2026-12-16T13:25:24Z",
   "work": {
     "work_id": "tape-b-strings",
     "title": "样带 B（弦乐版）",
     "version": "B",
     "source_branch": "trae/agent-19431455b2eade0e",
     "source_branch_head": "421e436eede455f0237149dde84e06465a2f874b",
-    "flac_path_in_branch": "sketches/B-strings-master.flac",
-    "midi_path_in_branch": "sketches/B-strings.mid",
-    "local_audio_used": "/tmp/scoreir-model-critic-src/tape-b-strings.flac",
-    "local_midi_used": "/tmp/scoreir-model-critic-src/tape-b-strings.mid"
+    "flac_path": "sketches/B-strings-master.flac",
+    "flac_sha256": "66927259fd152b5a7ba1d0303115db7d56ffbaed2ec0d50e0d5c3089b6d419a9",
+    "midi_path": "sketches/B-strings.mid",
+    "midi_sha256": "50ca98ee5049cfbfbed525cd0504f6f4b3e82ffb26e33bb869c7e5057925d282",
+    "request_groups": [
+      "autumn-or-tapes"
+    ],
+    "catalog_source": "evaluation/model-critic/works.json",
+    "audio_available_in_scope": true,
+    "midi_available_in_scope": true,
+    "audio_source_branch": "trae/agent-19431455b2eade0e",
+    "midi_source_branch": "trae/agent-19431455b2eade0e",
+    "audio_source_path": "sketches/B-strings-master.flac",
+    "midi_source_path": "sketches/B-strings.mid",
+    "missing_assets": [],
+    "local_audio_path": "/tmp/scoreir-full-corpus/tape-b-strings.flac",
+    "local_midi_path": "/tmp/scoreir-full-corpus/tape-b-strings.mid",
+    "local_audio_used": "/tmp/scoreir-full-corpus/tape-b-strings.flac",
+    "local_midi_used": "/tmp/scoreir-full-corpus/tape-b-strings.mid",
+    "audio_measured": true,
+    "midi_measured": true
   },
   "sha256_checks": {
     "flac_sha256_expected": "66927259fd152b5a7ba1d0303115db7d56ffbaed2ec0d50e0d5c3089b6d419a9",
@@ -28,7 +45,7 @@
   "disclaimer": "模型规则评审（model critic），不是人耳评分；规则阈值未经人耳校准，不能替代 R1 等人类评分者，不得写入 evaluation/pilot-pack 人类评分表；分数仅用于排序、定位问题与复算，不用于对外宣称或发布。",
   "features": {
     "audio": {
-      "path": "/tmp/scoreir-model-critic-src/tape-b-strings.flac",
+      "path": "/tmp/scoreir-full-corpus/tape-b-strings.flac",
       "sha256": "66927259fd152b5a7ba1d0303115db7d56ffbaed2ec0d50e0d5c3089b6d419a9",
       "format": "FLAC",
       "subtype": "PCM_16",
@@ -71,7 +88,7 @@
       ]
     },
     "midi": {
-      "path": "/tmp/scoreir-model-critic-src/tape-b-strings.mid",
+      "path": "/tmp/scoreir-full-corpus/tape-b-strings.mid",
       "sha256": "50ca98ee5049cfbfbed525cd0504f6f4b3e82ffb26e33bb869c7e5057925d282",
       "format": 1,
       "ticks_per_quarter": 480,
@@ -182,14 +199,14 @@
       "tempo_map_range_bpm": 0.0,
       "n_notes": 195,
       "note_density_per_s": 3.431,
-      "poly_mean": 4.472,
+      "poly_mean": 4.306,
       "poly_p50": 4.0,
-      "poly_p95": 6.0,
-      "poly_max": 11,
-      "harmonic_changes": 48,
-      "harmonic_changes_per_s": 0.8444,
-      "harmonic_segment_cv": 0.6199,
-      "harmonic_mean_segment_s": 1.16,
+      "poly_p95": 5.0,
+      "poly_max": 6,
+      "harmonic_changes": 50,
+      "harmonic_changes_per_s": 0.8796,
+      "harmonic_segment_cv": 0.6335,
+      "harmonic_mean_segment_s": 1.115,
       "tonal_entropy_bits": 2.2993,
       "tonal_clarity": 0.3586,
       "top_pitch_class_share": 0.3065,
@@ -204,13 +221,33 @@
       "lead_gap_seconds": 0.79,
       "velocity_arc_p95_p5": 8.49,
       "pan_spread_std": 14.31,
-      "dissonance_mean": 0.0728,
-      "dissonance_std": 0.1244,
+      "dissonance_mean": 0.1082,
+      "dissonance_std": 0.1511,
       "pitch_range_p05_p95": [
         38.0,
         77.0
-      ]
+      ],
+      "formulaicity": {
+        "eight_bar_block_count": 3,
+        "eight_bar_exact_loop_ratio": 0.0,
+        "eight_bar_near_loop_ratio": 0.5,
+        "eight_bar_repeat_threshold_cosine": 0.92,
+        "top_repeated_block_pairs": [
+          {
+            "block_a_1based": 1,
+            "block_b_1based": 2,
+            "cosine": 0.9481
+          }
+        ],
+        "bar_count": 18,
+        "bass_root_top_share": 0.3889,
+        "bass_root_adjacent_repeat_rate": 0.0588,
+        "rhythm_bar_pattern_repeat_rate": 0.8333,
+        "rhythm_bar_4gram_repeat_rate": 0.0,
+        "method_note": "按 4/4 代理：一小节=4 个四分音符，八小节=32 个四分音符，16 分音符量化；近重复用音级时值直方图与 128 个 16 分起音槽的余弦。该组指标只描述重复/常见模板接近度，不判断好坏，也不把任何商业或自动作曲软件偏好作为目标。"
+      }
     },
+    "audio_used": true,
     "midi_used": true
   },
   "dimension_scores": {
@@ -228,6 +265,7 @@
       "zh": "旋律记忆性",
       "score": 3,
       "raw": 3.12,
+      "measurement_status": "MEASURED_AUDIO_MIDI_PROXY",
       "indicators": [
         {
           "indicator": "motif_interval_repeat_4gram",
@@ -254,6 +292,7 @@
           "weight": 0.3
         }
       ],
+      "missing_indicators": [],
       "basis": "旋律记忆性无法由音频直接识别；这里只测量动机/节奏型重复与级进可唱性等结构相关量。",
       "validity_note": "low：重复动机是记忆性的必要非充分条件；音色、曝光、文化熟悉度均未建模，不能替代人耳哼唱测试。",
       "source_aspect": "melody",
@@ -271,13 +310,14 @@
     "harmonic_direction": {
       "zh": "和声方向感",
       "score": 4,
-      "raw": 3.953,
+      "raw": 3.916,
+      "measurement_status": "MEASURED_AUDIO_MIDI_PROXY",
       "indicators": [
         {
           "indicator": "harmonic_changes_per_s",
-          "value": 0.8444,
+          "value": 0.8796,
           "unit": "去抖后和声状态变化/秒",
-          "sub_score": 3.889,
+          "sub_score": 3.801,
           "weight": 0.35
         },
         {
@@ -296,12 +336,13 @@
         },
         {
           "indicator": "harmonic_segment_cv",
-          "value": 0.6199,
+          "value": 0.6335,
           "unit": "和声段时长 CV",
-          "sub_score": 3.54,
+          "sub_score": 3.5,
           "weight": 0.15
         }
       ],
+      "missing_indicators": [],
       "basis": "用和声变化频率、调性集中度、低音四五度进行与和声节奏规则性做方向感代理。",
       "validity_note": "medium-low：能识别停滞/混乱等极端形态，但无法判断和弦色彩、转调说服力与终止的审美效果。",
       "source_aspect": "harmony",
@@ -319,6 +360,7 @@
       "zh": "节奏律动",
       "score": 4,
       "raw": 4.191,
+      "measurement_status": "MEASURED_AUDIO_MIDI_PROXY",
       "indicators": [
         {
           "indicator": "beat_clarity_autocorr",
@@ -342,6 +384,7 @@
           "weight": 0.2
         }
       ],
+      "missing_indicators": [],
       "basis": "节拍清晰度 + 速度稳定性（含 rubato 容忍带）+ 事件密度。",
       "validity_note": "medium：周期稳定可测，但『摇摆/弹性/身体跟随』等人耳律动维度无法从自相关峰推出；本批素材无打击乐，证据更弱。",
       "source_aspect": "rhythm",
@@ -358,7 +401,8 @@
     "orchestration_balance": {
       "zh": "配器平衡",
       "score": 4,
-      "raw": 4.34,
+      "raw": 4.339,
+      "measurement_status": "MEASURED_AUDIO_MIDI_PROXY",
       "indicators": [
         {
           "indicator": "part_count",
@@ -370,12 +414,12 @@
         {
           "indicator": "polyphony_health",
           "value": {
-            "poly_mean": 4.472,
-            "poly_p95": 6.0,
-            "poly_max": 11
+            "poly_mean": 4.306,
+            "poly_p95": 5.0,
+            "poly_max": 6
           },
           "unit": "同时发声数",
-          "sub_score": 4.669,
+          "sub_score": 4.667,
           "weight": 0.3
         },
         {
@@ -398,6 +442,7 @@
           "weight": 0.25
         }
       ],
+      "missing_indicators": [],
       "basis": "声部数量、复音拥挤度、音域分层与立体声/声像实现（含 MIDI 声像意图与渲染结果差异）。",
       "validity_note": "medium：能发现声部拥挤、单声道堆叠、左右失衡；但主旋律是否被淹没、织体色彩是否恰当仍需人耳。",
       "source_aspect": "orchestration",
@@ -415,6 +460,7 @@
       "zh": "音色舒适度",
       "score": 4,
       "raw": 3.509,
+      "measurement_status": "MEASURED_AUDIO_MIDI_PROXY",
       "indicators": [
         {
           "indicator": "air_band_6000_plus_pct",
@@ -455,6 +501,7 @@
           "weight": 0.15
         }
       ],
+      "missing_indicators": [],
       "basis": "频带平衡、空气感、频谱结构度与削波安全；不识别具体乐器音色的真实质感。",
       "validity_note": "low-medium：本批为 GM 合成渲染且频带受限，规则能捕捉闷/刺耳/削波等技术问题，但无法评价真实乐器质感、混响品味与合成器音色设计。",
       "source_aspect": "timbre",
@@ -472,6 +519,7 @@
       "zh": "动态与呼吸",
       "score": 4,
       "raw": 3.578,
+      "measurement_status": "MEASURED_AUDIO_MIDI_PROXY",
       "indicators": [
         {
           "indicator": "frame_dynamic_range_db",
@@ -509,6 +557,7 @@
           "weight": 0.2
         }
       ],
+      "missing_indicators": [],
       "basis": "音频动态/响度/留白 + MIDI 力度弧与 rubato 速度范围。",
       "validity_note": "medium：能量化起伏与留白时长，但乐句呼吸是否自然、留白是否有表现力仍属人耳判断。",
       "source_aspect": "mixing",
@@ -525,7 +574,8 @@
     "emotion_communication": {
       "zh": "情绪传达",
       "score": 3,
-      "raw": 3.402,
+      "raw": 3.412,
+      "measurement_status": "MEASURED_AUDIO_MIDI_PROXY",
       "indicators": [
         {
           "indicator": "arc_range_db",
@@ -543,9 +593,9 @@
         },
         {
           "indicator": "dissonance_std",
-          "value": 0.1244,
+          "value": 0.1511,
           "unit": "刺耳音程比例随时间的波动（张力变化弱代理）",
-          "sub_score": 4.591,
+          "sub_score": 4.692,
           "weight": 0.1
         },
         {
@@ -570,6 +620,7 @@
           "weight": 0.15
         }
       ],
+      "missing_indicators": [],
       "basis": "仅把动态弧、高潮位置、张力变化、音域/力度/速度表情作为结构唤醒度代理。",
       "validity_note": "very-low：规则无法识别情绪类别、真实感染力或共鸣；悲伤的音乐也可能得高分，本维分数不得解读为『模型听出了感情』。",
       "source_aspect": "emotion",
@@ -586,34 +637,129 @@
     "overall_liking": {
       "zh": "整体喜好",
       "score": 4,
-      "raw": 3.728,
+      "raw": 3.724,
       "indicators": [
         {
-          "indicator": "equal_weight_mean_of_seven_dimension_raw",
+          "indicator": "equal_weight_mean_of_7_available_independent_dimension_raw",
           "value": {
             "melody_memorability": 3.12,
-            "harmonic_direction": 3.953,
+            "harmonic_direction": 3.916,
             "rhythmic_groove": 4.191,
-            "orchestration_balance": 4.34,
+            "orchestration_balance": 4.339,
             "timbral_comfort": 3.509,
             "dynamics_breath": 3.578,
-            "emotion_communication": 3.402
+            "emotion_communication": 3.412
           },
           "unit": "1–5",
-          "sub_score": 3.728,
+          "sub_score": 3.724,
           "weight": 1.0
         }
       ],
-      "basis": "语料没有整体喜好真值；该分是前七维原始分的等权平均，不是独立评审。",
-      "validity_note": "low：合成指标继承前七维全部效度缺陷，且不含任何独立喜好证据。",
+      "measurement_status": "SYNTHETIC_MEAN_OF_SEVEN",
+      "measured_component_count": 7,
+      "basis": "语料没有整体喜好真值；该分是可用独立指标维原始分的等权平均，不是独立评审。",
+      "validity_note": "low：合成指标继承当前可用独立维的全部效度缺陷，且不含任何独立喜好证据；MIDI-only 作品还缺少音色维。",
       "source_aspect": null,
       "aspect_trace": null,
       "rubric_proxy": []
     }
   },
   "total_score": 4,
-  "total_raw": 3.728,
-  "total_100": 74.55,
+  "total_raw": 3.724,
+  "core_midi_raw": 3.759,
+  "total_100": 74.47,
+  "measurement_coverage": {
+    "measured_dimensions": [
+      "melody_memorability",
+      "harmonic_direction",
+      "rhythmic_groove",
+      "orchestration_balance",
+      "timbral_comfort",
+      "dynamics_breath",
+      "emotion_communication"
+    ],
+    "not_measured_dimensions": [],
+    "independent_dimension_count": 7,
+    "audio_measured": true,
+    "midi_measured": true
+  },
+  "novelty_nonformulaic": {
+    "score": 4,
+    "raw": 3.549,
+    "formulaicity_index": 0.3628,
+    "status": "MEASURED_MIDI_DESCRIPTIVE_ONLY",
+    "used_in_total": false,
+    "interpretation": "分数越高表示重复模板/语料高频进行的痕迹越少；它只描述结构偏离程度，不代表好坏、创意或人耳喜好。",
+    "components": {
+      "eight_bar_loop": {
+        "formulaic_value": 0.25,
+        "weight": 0.25
+      },
+      "bass_root_repetition": {
+        "formulaic_value": 0.2569,
+        "weight": 0.2
+      },
+      "rhythm_pattern_repetition": {
+        "formulaic_value": 0.5833,
+        "weight": 0.2
+      },
+      "harmonic_corpus_proximity": {
+        "formulaic_value": 0.3778,
+        "weight": 0.35
+      }
+    },
+    "evidence": {
+      "eight_bar_exact_loop_ratio": 0.0,
+      "eight_bar_near_loop_ratio": 0.5,
+      "eight_bar_block_count": 3,
+      "top_repeated_block_pairs": [
+        {
+          "block_a_1based": 1,
+          "block_b_1based": 2,
+          "cosine": 0.9481
+        }
+      ],
+      "bass_root_top_share": 0.3889,
+      "bass_root_adjacent_repeat_rate": 0.0588,
+      "rhythm_bar_pattern_repeat_rate": 0.8333,
+      "rhythm_bar_4gram_repeat_rate": 0.0,
+      "harmonic_corpus": {
+        "harmonic_familiarity": 0.3778,
+        "bigram_commonness": 0.203,
+        "trigram_coverage": 0.7857,
+        "bar_chord_root_count": 18,
+        "top_shared_bigrams": [
+          {
+            "bigram_pc": "2>9",
+            "own_count": 3,
+            "other_corpus_count": 428
+          },
+          {
+            "bigram_pc": "2>5",
+            "own_count": 2,
+            "other_corpus_count": 31
+          },
+          {
+            "bigram_pc": "5>2",
+            "own_count": 2,
+            "other_corpus_count": 14
+          },
+          {
+            "bigram_pc": "9>2",
+            "own_count": 2,
+            "other_corpus_count": 581
+          },
+          {
+            "bigram_pc": "10>2",
+            "own_count": 2,
+            "other_corpus_count": 29
+          }
+        ],
+        "method": "leave-one-out：当前作品的小节根音二/三 gram 不计入对照语料计数"
+      }
+    },
+    "policy_note": "不拿商业口味或现成自动作曲软件偏好作为目标；开源软件常见偏好若在报告中出现，仅作对照说明，不进入本指标权重。"
+  },
   "calibration": {
     "dimensions_doc_version": "1.0",
     "dimension_zh": {
@@ -717,5 +863,9 @@
       "input_surface": "字符串文本（en: word 8401 + char_wb 8643 词表；zh: jieba word 特征）",
       "why_not_applied_to_audio": "特征空间是 Token n-gram 而非采样音频；pickle 反序列化依赖 train_baseline.zh_tokenize；对 float 音频数组调用 predict 会在向量化阶段失败；且没有任何人类 1–5 评分作为训练目标。强行把音频统计量喂给它属于跨模态错配，因此只复用其 aspect 分类法、manifest 分布与 rubric 代理。"
     }
+  },
+  "cluster": {
+    "cluster_id": "C1",
+    "label": "音域宽、声部少、织体较稀疏"
   }
 }

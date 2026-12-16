@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-16",
+  "purpose": "全量模型代理评分清单：dist/bloom-native/manifest.json 的 16 首、未定域 v3、秋日独白 v1/v2 与样带 A/B/C。dist 16 首已包含未定域 v1/v2，因此去重后为 22 首。",
+  "existing_works_manifest": "evaluation/model-critic/works.json",
+  "dist_manifest": "dist/bloom-native/manifest.json",
+  "audio_policy": "有 FLAC/WAV 的作品运行音频八维规则；只有 MIDI 的作品仅使用 MIDI 可测特征，timbral_comfort 与音频专属指标标 NOT_MEASURED；不得调用合成器渲染补音频。",
+  "formula_policy": "个性/非套路指标独立列示且不计入总分；和声高频进行仅使用本批 MIDI 小节根音代理的留一法统计，不使用商业口味或自动作曲软件偏好作为评分目标。",
+  "extra_works": [
+    {
+      "work_id": "weiding-v3",
+      "title": "未定域",
+      "version": "v3",
+      "request_groups": [
+        "weiding",
+        "v3"
+      ],
+      "catalog_note": "用户要求的 weiding v3；只纳入 v3，不纳入 origin/v3 上可能存在的 weiding_v4.mid。",
+      "source_kind": "git_ref",
+      "source_branch": "origin/v3",
+      "source_branch_head": "8c36ab004521ee177eb3abb0bb6ac617373929d2",
+      "flac_path": null,
+      "midi_path": "dist/bloom-native/weiding_v3.mid",
+      "flac_sha256": null,
+      "midi_sha256": "50c3afa06a8f098c3770b21a7c12a9c70c01711867fb68c3c0e7da86164d0ce0",
+      "missing_assets": [
+        "FLAC"
+      ]
+    }
+  ],
+  "explicitly_not_included": [
+    {
+      "work_id": "weiding-v4",
+      "reason": "用户范围仅指定 weiding v1/v2/v3；origin/v3 中的 v4 不纳入本次评分。"
+    },
+    {
+      "work_id": "weiding_v2.stems",
+      "reason": "dist/bloom-native/weiding_v2.stems/port1-4.mid 是分轨 stem，不是额外作品。"
+    }
+  ]
+}

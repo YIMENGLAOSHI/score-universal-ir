@@ -259,3 +259,93 @@ def test_cli_run_writes_scorecards_without_human_sheet(tmp_path: Path, monkeypat
     assert card["human_rating"] is False
     assert card["written_to_human_sheet"] is False
     assert card["review_type"] == "MODEL_CRITIC_RULE_BASED"
+
+
+def test_full_inventory_covers_22_deduplicated_requested_works():
+    inventory = mc.build_full_inventory(mc.FULL_CORPUS_SPEC, inputs_dir=None)
+
+    assert inventory["counts"]["unique_works"] == 22
+    assert inventory["counts"]["dist_works"] == 16
+    assert inventory["counts"]["with_flac_or_wav"] == 5
+    assert inventory["counts"]["with_midi"] == 22
+    assert inventory["counts"]["midi_only"] == 17
+
+    ids = [w["work_id"] for w in inventory["works"]]
+    assert len(ids) == len(set(ids)) == 22
+    for wid in ["weiding", "weiding_v2", "weiding-v3",
+                "autumn-monologue-v1", "autumn-monologue-v2",
+                "tape-a-piano", "tape-b-strings", "tape-c-lightorch"]:
+        assert wid in ids
+    assert "weiding_v4" not in ids
+
+    dist_items = [w for w in inventory["works"]
+                  if w.get("catalog_source", "").endswith("manifest.json")]
+    assert len(dist_items) == 16
+    assert all(w["midi_sha256_match"] is True for w in dist_items)
+    assert all(w["audio_available_in_scope"] is False for w in dist_items)
+
+
+def test_midi_only_dimension_not_measured_and_novelty_excluded(tmp_path: Path):
+    midi_path = write_minimal_midi(tmp_path / "midi-only-demo.mid")
+    ctx = mc.load_calibration_context()
+    work = {"work_id": "midi-only-demo", "title": "仅 MIDI 测试曲", "version": "test"}
+
+    card = mc.score_work(work, tmp_path, ctx)
+
+    assert card["features"]["audio"] == {}
+    timbral = card["dimension_detail"]["timbral_comfort"]
+    assert timbral["raw"] is None
+    assert timbral["score"] is None
+    assert timbral["measurement_status"] == "NOT_MEASURED"
+    assert timbral["missing_indicators"]
+
+    for dim_id in mc.CORE_MIDI_DIMENSIONS:
+        assert card["dimension_detail"][dim_id]["raw"] is not None
+        assert card["dimension_detail"][dim_id]["score"] is not None
+    assert card["measurement_coverage"]["not_measured_dimensions"] == ["timbral_comfort"]
+    assert card["measurement_coverage"]["independent_dimension_count"] == 6
+    assert card["core_midi_raw"] is not None
+    assert card["novelty_nonformulaic"]["used_in_total"] is False
+    overall = card["dimension_detail"]["overall_liking"]
+    assert overall["measured_component_count"] == 6
+    assert "timbral_comfort" not in overall["indicators"][0]["value"]
+    assert overall["indicators"][0]["indicator"] == (
+        "equal_weight_mean_of_6_available_independent_dimension_raw")
+    assert midi_path.exists()
+
+
+def test_formula_leave_one_out_excludes_current_work_counts():
+    features = {
+        "a": {"midi": {"formulaicity": {"bar_chord_root_sequence": [0, 1, 0, 1]}}},
+        "b": {"midi": {"formulaicity": {"bar_chord_root_sequence": [0, 1, 2, 3]}}},
+    }
+
+    loo = mc.compute_formula_leave_one_out(features)
+
+    shared = next(x for x in loo["a"]["top_shared_bigrams"] if x["bigram_pc"] == "0>1")
+    assert shared["own_count"] == 2
+    assert shared["other_corpus_count"] == 1
+    assert 0.0 <= loo["a"]["harmonic_familiarity"] <= 1.0
+    assert loo["b"]["bar_chord_root_count"] == 4
+
+
+def test_formulaicity_uses_true_4_4_bars_and_detects_repeated_8bar_blocks():
+    import numpy as np
+
+    tpq = 480
+    starts = np.array([bar * 4 * tpq for bar in range(16)], dtype=np.int64)
+    ends = starts + tpq
+    pitches = np.full(16, 60, dtype=np.int64)
+    pcs = np.zeros(16, dtype=np.int64)
+    notes = [{"start": int(s), "end": int(e), "pitch": 60}
+             for s, e in zip(starts, ends)]
+
+    result = mc._formulaicity_features(
+        notes, starts, ends, pitches, pcs, tpq,
+        active_pc_bins=np.zeros((1, 12)), bin_step=0.25)
+
+    assert result["bar_count"] == 16
+    assert result["eight_bar_block_count"] == 2
+    assert result["eight_bar_exact_loop_ratio"] == 0.5
+    assert result["eight_bar_near_loop_ratio"] == 1.0
+    assert result["top_repeated_block_pairs"][0]["cosine"] == pytest.approx(1.0)
