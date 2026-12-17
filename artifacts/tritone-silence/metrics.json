@@ -1,0 +1,17 @@
+{
+  "true_peak_dbfs": -1.93,
+  "integrated_lufs": null,
+  "lra": null,
+  "silence_ratio": 0.0004,
+  "longest_silence_sec": 0.087,
+  "spectral_centroid_hz": 1455.4,
+  "lr_rms_diff_db": 0.0,
+  "duration_sec": 240.1,
+  "time_signature": "7/8",
+  "mode": "D Dorian → F Lydian (中段)",
+  "motive_intervals": [
+    -7,
+    3,
+    2
+  ]
+}

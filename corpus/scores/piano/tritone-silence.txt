@@ -1,0 +1,7 @@
+# 三全音静默（Tritone Silence）
+# 拍号 7/8  调式 D Dorian → F Lydian  速度 ♩.=56
+# 时长 240.1s  (2147 条 MIDI 事件)
+# 动机 DNA: 纯五度下行(-7) → 小三度上行(+3) → 大二度上行(+2)
+# 核心细胞: [-7, 3, 2]  collision=False
+# 指标: -1.93 dBFS TP, None LUFS, 静音占比 0.0004
+# 报告: /workspace/score-universal-ir-pc565hwm/artifacts/tritone-silence/score_report.json

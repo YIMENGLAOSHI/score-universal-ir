@@ -1,0 +1,39 @@
+{
+  "time_signature": {
+    "value": "7/8",
+    "pass": true,
+    "reason": "非 4/4，每小节 2+2+3 分组，不对称有呼吸"
+  },
+  "motive_independence": {
+    "pass": true,
+    "core_intervals": [
+      -7,
+      3,
+      2
+    ],
+    "collision_with_previous_core": false,
+    "core_used_in_work": true,
+    "note": "旧作未定义 3 音主动机细胞，仅使用通用 2 音形态（叹息 -1/-2、呼唤 +5/+7）作为表情细胞，不构成独立动机 DNA。"
+  },
+  "second_theme": {
+    "pass": true,
+    "description": "F Lydian（升四级 B、E♯），五声新旋律 (F A B D E)"
+  },
+  "silence_constraint": {
+    "pass": true,
+    "silence_ratio": 0.0004,
+    "longest_silence_sec": 0.087,
+    "reason": "过渡用织体/pedal 和声解决，无硬切"
+  },
+  "audio_quality": {
+    "pass": true,
+    "true_peak_dbfs": -1.93,
+    "spectral_centroid_hz": 1455.4,
+    "lr_rms_diff_db": 0.0
+  },
+  "climax_dynamics": {
+    "pass": true,
+    "peak_velocity": 120,
+    "texture": "八度开放排列（D6-D7-D8 + 内声部）"
+  }
+}
