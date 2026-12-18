@@ -321,6 +321,31 @@
       "file": "piano/changming.txt",
       "source": "原创《长明》，compositions/changming.py 生成：136 小节 4/4 奏鸣曲（F 小调→F 大调 / ♩=104 / 约 5 分 17 秒，演奏层含 tempo map）",
       "license": "CC0"
+    },
+    {
+      "file": "piano/ripples.txt",
+      "source": "《涟漪》G 大调 3/4 轻快小品（77 小节，六连八分流动琶音）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/fireflies.txt",
+      "source": "《流萤》E 小调 4/4 轻快小品（72 小节，高音点描）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/sunlit-window.txt",
+      "source": "《晴窗》D 大调 2/4 轻快小品（96 小节，四音回环）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/wind-chime.txt",
+      "source": "《风铃》A 大调 6/8 轻盈小品（65 小节，六连音分解 + 卡农回声）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/morning-dew.txt",
+      "source": "《晨露》B 大调 4/4 二声部模仿小品（80 小节）",
+      "license": "CC0"
     }
   ],
   "external": {
