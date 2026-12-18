@@ -1,6 +1,6 @@
-"""《苔痕》的交付测试：56 小节浪漫小品的结构、时值、判据与生成确定性。
+"""《苔痕》的交付测试：80 小节钢琴小品的结构、时值、判据与生成确定性。
 
-本曲 56 小节，超出 `romantic-miniature`（1–16）的篇幅，故**不声明 form-spec**：
+本曲 80 小节，超出 `romantic-miniature`（1–16）的篇幅，故**不声明 form-spec**：
 结构审计按谱面事实推断（实测落到 nocturne-medium），只跑通用判据，蓝图不核对。
 测试因此盯三件事：段落与时长写对、材料（动机/高点/踏板）没走样、判据全绿。
 """
@@ -20,8 +20,8 @@ PIANO = ROOT / "corpus" / "scores" / "piano"
 NAME = "taihen.txt"
 REG = engine.RuleRegistry(ROOT / "rules")
 
-SECTIONS = [("A", 10), ("T", 4), ("A'", 10), ("B", 10),
-            ("T'", 4), ("A''", 8), ("Coda", 10)]
+SECTIONS = [("A", 16), ("A'", 14), ("B", 16), ("Dev", 16),
+            ("A''", 10), ("Coda", 8)]
 
 
 class FormTest(unittest.TestCase):
@@ -29,7 +29,7 @@ class FormTest(unittest.TestCase):
         text = (PIANO / NAME).read_text(encoding="utf-8")
         sc = audit_sem.parse(text)
         self.assertNotIn("form-spec", sc.headers)
-        self.assertEqual(sc.bars, 56)
+        self.assertEqual(sc.bars, 80)
         self.assertEqual([(n, b - a + 1) for n, a, b in sc.form], SECTIONS)
 
     def test_generator_is_deterministic(self) -> None:
@@ -43,7 +43,7 @@ class ScoreTest(unittest.TestCase):
     def test_every_measure_fills_four_beats(self) -> None:
         text = (PIANO / NAME).read_text(encoding="utf-8")
         ps = build_pscore(engine.compile_score(text, "piano", REG))
-        self.assertEqual(len(ps.measures), 56)
+        self.assertEqual(len(ps.measures), 80)
         self.assertAlmostEqual(ps.beats, 4.0)
         for m in ps.measures:
             for voice, evs in m.voices.items():
@@ -61,13 +61,13 @@ class ScoreTest(unittest.TestCase):
         for k in ("form", "key", "time"):
             self.assertIn(k, bundle.metadata or {})
 
-    def test_melody_peak_occurs_once(self) -> None:
-        """最高音 B5 只在第 31 小节出现 —— 4 分钟里只有一个顶点。"""
+    def test_melody_peak_is_a_single_climax(self) -> None:
+        """最高音 C♯6 只在 54–55 小节（climax），再现段不再回到它。"""
         sc = audit_sem.parse((PIANO / NAME).read_text(encoding="utf-8"))
         peaks = [(e.measure + 1, p) for e in sc.voices["rh"]
-                 for p in e.pitches if p == "B5"]
-        self.assertEqual(len(peaks), 1, peaks)
-        self.assertEqual(peaks[0][0], 31)
+                 for p in e.pitches if p == "C#6"]
+        self.assertEqual(len(peaks), 2, peaks)
+        self.assertEqual({b for b, _p in peaks}, {54, 55})
 
 
 class JudgeTest(unittest.TestCase):
