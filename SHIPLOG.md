@@ -8,6 +8,169 @@
 
 ---
 
+## 2026-12-18 20:36 · feat(changming): 《长明》136 小节 4/4 奏鸣曲（F 小调→F 大调）
+23 文件 · 970 项测试通过
+
+- 呈示（F 小调 / A♭ 大调）–展开（B♭ 小调 / D♭ 大调 / G 小调）–再现（第二主题转 F 大调）–尾声
+- 高潮 81–88：第一主题头 F–A♭–C–B♭ 扩大时值（四分→二分）后向上模进，F6 只在第 86 小节出现一次
+- 4/4 十六分琶音织体；尾声把 A♭ 抬成 A♮，完成同主音大调转换
+- 谱面 136 小节 / 2086 事件，演奏 5:17，音频 5:21，−18.1 LUFS
+
+- 成品 `examples/rendered_scores/baroque-ornaments/baroque-ornaments.pdf` — 1 页，52 KB，对象图自检通过
+- 成品 `examples/rendered_scores/blues-12/blues-12.pdf` — 1 页，59 KB，对象图自检通过
+- 成品 `examples/rendered_scores/changming/changming.pdf` — 7 页，1096 KB，对象图自检通过
+- 成品 `examples/rendered_scores/cross-staff/cross-staff.pdf` — 1 页，60 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4-engraved/december-rain-v4-engraved.pdf` — 3 页，219 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4/december-rain-v4.pdf` — 3 页，218 KB，对象图自检通过
+- 成品 `examples/rendered_scores/etude-ostinato/etude-ostinato.pdf` — 1 页，58 KB，对象图自检通过
+- 成品 `examples/rendered_scores/evening-star/evening-star.pdf` — 8 页，586 KB，对象图自检通过
+- 成品 `examples/rendered_scores/glazed-night/glazed-night.pdf` — 2 页，156 KB，对象图自检通过
+- 成品 `examples/rendered_scores/invention-c/invention-c.pdf` — 1 页，66 KB，对象图自检通过
+- 成品 `examples/rendered_scores/jinse/jinse.pdf` — 4 页，639 KB，对象图自检通过
+- 成品 `examples/rendered_scores/liuguang/liuguang.pdf` — 4 页，580 KB，对象图自检通过
+- 成品 `examples/rendered_scores/liuli/liuli.pdf` — 5 页，594 KB，对象图自检通过
+- 成品 `examples/rendered_scores/night-voyage/night-voyage.pdf` — 3 页，242 KB，对象图自检通过
+- 成品 `examples/rendered_scores/pedal-nocturne/pedal-nocturne.pdf` — 1 页，63 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv1.pdf` — 115 页，5946 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv2.pdf` — 60 页，3060 KB，对象图自检通过
+- 成品 `examples/rendered_scores/taihen/taihen.pdf` — 3 页，269 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xueji/xueji.pdf` — 8 页，857 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv1.pdf` — 78 页，4200 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv2.pdf` — 25 页，1226 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv3.pdf` — 17 页，870 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv4.pdf` — 17 页，785 KB，对象图自检通过
+- 成品 `examples/rendered_scores/yunjin/yunjin.pdf` — 4 页，595 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-fl1.pdf` — 42 页，2501 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-sop.pdf` — 34 页，1090 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-timp.pdf` — 49 页，2447 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-fl1.pdf` — 32 页，2174 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-sop.pdf` — 25 页，857 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-timp.pdf` — 29 页，1074 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-fl1.pdf` — 32 页，2182 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-sop.pdf` — 25 页，847 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-vn1.pdf` — 32 页，2238 KB，对象图自检通过
+
+## 2026-12-18 20:27 · feat(xueji): 《雪霁》232 小节 2/4 谐谑曲（D 大调）；Trio 走 G→C→D
+25 文件 · 970 项测试通过
+
+- 曲式 A(80)-Trio(64)-A′(72)-Coda(16)，2/4 断奏和弦 + leggiero
+- 高潮 161–176：主题头 D–F♯–A–F♯ 扩大时值（八分→四分）后向上模进，F♯6 只在第 166 小节出现一次
+- 谐谑段不踩踏板保留断奏，Trio 与 Coda 每小节换踏板
+- 谱面 232 小节 / 1445 事件，演奏 4:40，音频 4:44，−18.0 LUFS
+
+- 成品 `examples/rendered_scores/baroque-ornaments/baroque-ornaments.pdf` — 1 页，52 KB，对象图自检通过
+- 成品 `examples/rendered_scores/blues-12/blues-12.pdf` — 1 页，59 KB，对象图自检通过
+- 成品 `examples/rendered_scores/cross-staff/cross-staff.pdf` — 1 页，60 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4-engraved/december-rain-v4-engraved.pdf` — 3 页，219 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4/december-rain-v4.pdf` — 3 页，218 KB，对象图自检通过
+- 成品 `examples/rendered_scores/etude-ostinato/etude-ostinato.pdf` — 1 页，58 KB，对象图自检通过
+- 成品 `examples/rendered_scores/evening-star/evening-star.pdf` — 8 页，586 KB，对象图自检通过
+- 成品 `examples/rendered_scores/glazed-night/glazed-night.pdf` — 2 页，156 KB，对象图自检通过
+- 成品 `examples/rendered_scores/invention-c/invention-c.pdf` — 1 页，66 KB，对象图自检通过
+- 成品 `examples/rendered_scores/jinse/jinse.pdf` — 4 页，639 KB，对象图自检通过
+- 成品 `examples/rendered_scores/liuguang/liuguang.pdf` — 4 页，580 KB，对象图自检通过
+- 成品 `examples/rendered_scores/liuli/liuli.pdf` — 5 页，594 KB，对象图自检通过
+- 成品 `examples/rendered_scores/night-voyage/night-voyage.pdf` — 3 页，242 KB，对象图自检通过
+- 成品 `examples/rendered_scores/pedal-nocturne/pedal-nocturne.pdf` — 1 页，63 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv1.pdf` — 115 页，5946 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv2.pdf` — 60 页，3060 KB，对象图自检通过
+- 成品 `examples/rendered_scores/taihen/taihen.pdf` — 3 页，269 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xueji/xueji.pdf` — 8 页，857 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv1.pdf` — 78 页，4200 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv2.pdf` — 25 页，1226 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv3.pdf` — 17 页，870 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv4.pdf` — 17 页，785 KB，对象图自检通过
+- 成品 `examples/rendered_scores/yunjin/yunjin.pdf` — 4 页，595 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-fl1.pdf` — 42 页，2501 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-sop.pdf` — 34 页，1090 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-timp.pdf` — 49 页，2447 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-fl1.pdf` — 32 页，2174 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-sop.pdf` — 25 页，857 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-timp.pdf` — 29 页，1074 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-fl1.pdf` — 32 页，2182 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-sop.pdf` — 25 页，847 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-vn1.pdf` — 32 页，2238 KB，对象图自检通过
+
+## 2026-12-18 20:14 · feat(jinse): 《锦瑟》84 小节 9/8 拱形小品（B 大调）；perform.py 非 4/4 踏板对齐
+18 文件 · 970 项测试通过
+
+- 拱形 A(16)-B(16)-C(16)-B′(16)-A′(12)-Coda(8)；C 段走 D 大调（♭III）做高潮
+- 高潮由 A 主题头 B–D♯–F♯ 移调到 D 大调、时值扩大为附点四分后向上模进推出，B6 只在第 47 小节出现一次
+- perform.py：pedal_beats 按实际拍号换算，非 4/4 的换踏板不再逐小节漂移
+- 谱面 84 小节 / 891 事件，演奏 5:15，音频 5:19，−18.1 LUFS
+
+- 成品 `examples/rendered_scores/baroque-ornaments/baroque-ornaments.pdf` — 1 页，52 KB，对象图自检通过
+- 成品 `examples/rendered_scores/blues-12/blues-12.pdf` — 1 页，59 KB，对象图自检通过
+- 成品 `examples/rendered_scores/cross-staff/cross-staff.pdf` — 1 页，60 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4-engraved/december-rain-v4-engraved.pdf` — 3 页，219 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4/december-rain-v4.pdf` — 3 页，218 KB，对象图自检通过
+- 成品 `examples/rendered_scores/etude-ostinato/etude-ostinato.pdf` — 1 页，58 KB，对象图自检通过
+- 成品 `examples/rendered_scores/evening-star/evening-star.pdf` — 8 页，586 KB，对象图自检通过
+- 成品 `examples/rendered_scores/glazed-night/glazed-night.pdf` — 2 页，156 KB，对象图自检通过
+- 成品 `examples/rendered_scores/invention-c/invention-c.pdf` — 1 页，66 KB，对象图自检通过
+- 成品 `examples/rendered_scores/jinse/jinse.pdf` — 4 页，639 KB，对象图自检通过
+- 成品 `examples/rendered_scores/liuguang/liuguang.pdf` — 4 页，580 KB，对象图自检通过
+- 成品 `examples/rendered_scores/liuli/liuli.pdf` — 5 页，594 KB，对象图自检通过
+- 成品 `examples/rendered_scores/night-voyage/night-voyage.pdf` — 3 页，242 KB，对象图自检通过
+- 成品 `examples/rendered_scores/pedal-nocturne/pedal-nocturne.pdf` — 1 页，63 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv1.pdf` — 115 页，5946 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv2.pdf` — 60 页，3060 KB，对象图自检通过
+- 成品 `examples/rendered_scores/taihen/taihen.pdf` — 3 页，269 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv1.pdf` — 78 页，4200 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv2.pdf` — 25 页，1226 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv3.pdf` — 17 页，870 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv4.pdf` — 17 页，785 KB，对象图自检通过
+- 成品 `examples/rendered_scores/yunjin/yunjin.pdf` — 4 页，595 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-fl1.pdf` — 42 页，2501 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-sop.pdf` — 34 页，1090 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-timp.pdf` — 49 页，2447 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-fl1.pdf` — 32 页，2174 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-sop.pdf` — 25 页，857 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-timp.pdf` — 29 页，1074 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-fl1.pdf` — 32 页，2182 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-sop.pdf` — 25 页，847 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-vn1.pdf` — 32 页，2238 KB，对象图自检通过
+
+## 2026-12-18 20:13 · feat(jinse): 《锦瑟》84 小节 9/8 拱形小品（B 大调）；perform.py 非 4/4 踏板对齐
+18 文件 · 970 项测试通过
+
+- 拱形 A(16)-B(16)-C(16)-B′(16)-A′(12)-Coda(8)；C 段走 D 大调（♭III）做高潮
+- 高潮由 A 主题头 B–D♯–F♯ 移调到 D 大调、时值扩大为附点四分后向上模进推出，B6 只在第 47 小节出现一次
+- perform.py：pedal_beats 按实际拍号换算，非 4/4 的换踏板不再逐小节漂移
+- 谱面 84 小节 / 891 事件，演奏 5:15，音频 5:19，−18.1 LUFS
+
+- 成品 `examples/rendered_scores/baroque-ornaments/baroque-ornaments.pdf` — 1 页，52 KB，对象图自检通过
+- 成品 `examples/rendered_scores/blues-12/blues-12.pdf` — 1 页，59 KB，对象图自检通过
+- 成品 `examples/rendered_scores/cross-staff/cross-staff.pdf` — 1 页，60 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4-engraved/december-rain-v4-engraved.pdf` — 3 页，219 KB，对象图自检通过
+- 成品 `examples/rendered_scores/december-rain-v4/december-rain-v4.pdf` — 3 页，218 KB，对象图自检通过
+- 成品 `examples/rendered_scores/etude-ostinato/etude-ostinato.pdf` — 1 页，58 KB，对象图自检通过
+- 成品 `examples/rendered_scores/evening-star/evening-star.pdf` — 8 页，586 KB，对象图自检通过
+- 成品 `examples/rendered_scores/glazed-night/glazed-night.pdf` — 2 页，156 KB，对象图自检通过
+- 成品 `examples/rendered_scores/invention-c/invention-c.pdf` — 1 页，66 KB，对象图自检通过
+- 成品 `examples/rendered_scores/jinse/jinse.pdf` — 4 页，639 KB，对象图自检通过
+- 成品 `examples/rendered_scores/liuguang/liuguang.pdf` — 4 页，580 KB，对象图自检通过
+- 成品 `examples/rendered_scores/liuli/liuli.pdf` — 5 页，594 KB，对象图自检通过
+- 成品 `examples/rendered_scores/night-voyage/night-voyage.pdf` — 3 页，242 KB，对象图自检通过
+- 成品 `examples/rendered_scores/pedal-nocturne/pedal-nocturne.pdf` — 1 页，63 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv1.pdf` — 115 页，5946 KB，对象图自检通过
+- 成品 `examples/rendered_scores/shuangxu/score-mv2.pdf` — 60 页，3060 KB，对象图自检通过
+- 成品 `examples/rendered_scores/taihen/taihen.pdf` — 3 页，269 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv1.pdf` — 78 页，4200 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv2.pdf` — 25 页，1226 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv3.pdf` — 17 页，870 KB，对象图自检通过
+- 成品 `examples/rendered_scores/xuexian/score-mv4.pdf` — 17 页，785 KB，对象图自检通过
+- 成品 `examples/rendered_scores/yunjin/yunjin.pdf` — 4 页，595 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-fl1.pdf` — 42 页，2501 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-sop.pdf` — 34 页，1090 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v5/part-timp.pdf` — 49 页，2447 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-fl1.pdf` — 32 页，2174 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-sop.pdf` — 25 页，857 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v6/part-timp.pdf` — 29 页，1074 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-fl1.pdf` — 32 页，2182 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-sop.pdf` — 25 页，847 KB，对象图自检通过
+- 成品 `examples/rendered_scores/zhan-v7/part-vn1.pdf` — 32 页，2238 KB，对象图自检通过
+
 ## 2026-12-15 15:10 · fix(export): MusicXML 时值单位×4修正——音频不再被压成 1/4 时长
 3 文件 · 873 项测试通过
 

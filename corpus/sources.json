@@ -296,6 +296,31 @@
       "file": "piano/liuguang.txt",
       "source": "原创《鎏光》，compositions/liuguang.py 生成：113 小节钢琴小品（D♭ 大调 / ♩=72 / 约 6 分 40 秒，演奏层含 tempo map）",
       "license": "CC0"
+    },
+    {
+      "file": "piano/liuli.txt",
+      "source": "原创《琉璃》，compositions/liuli.py 生成：112 小节 3/4 圆舞曲（E 大调 / ♩=68 / 约 4 分 57 秒，演奏层含 tempo map）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/yunjin.txt",
+      "source": "原创《云锦》，compositions/yunjin.py 生成：104 小节 6/8 变奏曲（A♭ 大调 / ♩=66 / 约 4 分 44 秒，演奏层含 tempo map）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/jinse.txt",
+      "source": "原创《锦瑟》，compositions/jinse.py 生成：84 小节 9/8 拱形小品（B 大调 / ♩=76 / 约 5 分 15 秒，演奏层含 tempo map）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/xueji.txt",
+      "source": "原创《雪霁》，compositions/xueji.py 生成：232 小节 2/4 谐谑曲（D 大调 / ♩=100 / 约 4 分 40 秒，演奏层含 tempo map）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/changming.txt",
+      "source": "原创《长明》，compositions/changming.py 生成：136 小节 4/4 奏鸣曲（F 小调→F 大调 / ♩=104 / 约 5 分 17 秒，演奏层含 tempo map）",
+      "license": "CC0"
     }
   ],
   "external": {
