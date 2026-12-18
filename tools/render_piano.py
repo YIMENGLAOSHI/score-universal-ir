@@ -101,29 +101,26 @@ def read_events(mid_path: Path) -> tuple[list[tuple[float, float, int, int]], li
     """返回 (notes, pedal)：notes=(start_s, end_s, midi, vel)，pedal=(t_s, 0/127)。"""
     mid = mido.MidiFile(str(mid_path))
     tempo, t = 500_000, 0.0            # µs/四分音符
-    tick, last = 0, 0
-    tick_to_s: list[tuple[int, float]] = []
     active: dict[tuple[int, int], tuple[float, int]] = {}
     notes: list[tuple[float, float, int, int]] = []
     pedal: list[tuple[float, int]] = []
-    merged = mido.merge_tracks(mid.tracks)
-    for msg in merged:
-        tick += msg.time
-        t = tick / mid.ticks_per_beat * tempo / 1e6
+    for msg in mido.merge_tracks(mid.tracks):
+        # 时间必须**逐段累加**：tempo map 下用「绝对 tick × 当前 tempo」会算错总长。
+        t += msg.time / mid.ticks_per_beat * tempo / 1e6
         if msg.type == "set_tempo":
             tempo = msg.tempo
         elif msg.type == "note_on" and msg.velocity > 0:
-            active[(msg.channel, msg.note)] = (t, msg.velocity)
+            # 同音同通道可能因踏板/滚奏而叠住，用列表保留每一次起音
+            active.setdefault((msg.channel, msg.note), []).append((t, msg.velocity))
         elif msg.type in ("note_off",) or (msg.type == "note_on" and msg.velocity == 0):
-            key = (msg.channel, msg.note)
-            if key in active:
-                st, vel = active.pop(key)
+            stack = active.get((msg.channel, msg.note))
+            if stack:
+                st, vel = stack.pop(0)
                 notes.append((st, t, msg.note, vel))
         elif msg.type == "control_change" and msg.control == 64:
             pedal.append((t, msg.value))
     notes.sort()
     pedal.sort()
-    _ = tick_to_s, last
     return notes, pedal
 
 
@@ -227,22 +224,30 @@ def main() -> int:
     ap.add_argument("--score", default=str(ROOT / "corpus/scores/piano/taihen.txt"))
     ap.add_argument("--midi", default=str(ROOT / "examples/rendered_scores/taihen/taihen.mid"))
     ap.add_argument("--out", default=str(ROOT / "artifacts/taihen/piano"))
+    ap.add_argument("--stem", default="taihen-piano-48k24",
+                    help="输出 WAV 的文件名（不含扩展名）")
+    ap.add_argument("--pedal-from-midi", action="store_true",
+                    help="MIDI 已含 tempo/velocity/CC64（如 taihen-perform.mid），不再按谱面重写踏板")
     a = ap.parse_args()
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    marks = pedal_ticks(Path(a.score))
-    pedal_mid = out / "taihen-pedal.mid"
-    nch = write_pedal_midi(Path(a.midi), pedal_mid, marks)
-    print(f"CC64: {len(marks)} 个事件 → {nch} 个通道；{pedal_mid}")
+    if a.pedal_from_midi:
+        src = Path(a.midi)
+        print(f"沿用 MIDI 内的 tempo/velocity/CC64：{src}")
+    else:
+        marks = pedal_ticks(Path(a.score))
+        src = out / "taihen-pedal.mid"
+        nch = write_pedal_midi(Path(a.midi), src, marks)
+        print(f"CC64: {len(marks)} 个事件 → {nch} 个通道；{src}")
 
     if a.backend == "sampler":
-        notes, pedal = read_events(pedal_mid)
-        render_sampler(notes, pedal, Path(a.samples), out / "taihen-piano-48k24.wav")
+        notes, pedal = read_events(src)
+        render_sampler(notes, pedal, Path(a.samples), out / f"{a.stem}.wav")
     else:
         wav44 = out / "taihen-piano-44k.wav"
-        render_musescore(Path(a.musescore), pedal_mid, wav44)
-        to_48k24(wav44, out / "taihen-piano-48k24.wav")
+        render_musescore(Path(a.musescore), src, wav44)
+        to_48k24(wav44, out / f"{a.stem}.wav")
     print("done")
     return 0
 

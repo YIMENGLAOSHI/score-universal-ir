@@ -291,6 +291,11 @@
       "file": "piano/taihen.txt",
       "source": "原创《苔痕》，compositions/taihen.py 生成：56 小节浪漫小品（A 大调 / ♩=56 / 4 分钟）",
       "license": "CC0"
+    },
+    {
+      "file": "piano/liuguang.txt",
+      "source": "原创《鎏光》，compositions/liuguang.py 生成：113 小节钢琴小品（D♭ 大调 / ♩=72 / 约 6 分 40 秒，演奏层含 tempo map）",
+      "license": "CC0"
     }
   ],
   "external": {
