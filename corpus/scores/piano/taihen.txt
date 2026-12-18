@@ -1,16 +1,198 @@
-# title: 苔痕（A 大调 · 十六小节小品）
+# title: 苔痕（A 大调 · 五十六小节小品）
 # composer: ScoreIR AI
 # key: A Major
 # time: 4/4
-# tempo: Andante  ♩=66
+# tempo: Andante  ♩=56
 # voices: rh,lh
-# form-spec: romantic-miniature
-# form: A(4)-A'(4)-B(4)-Coda(4)
-# style: romantic
-# medium: grand-staff
-# note: A(4)-A'(4)-B(4)-Coda(4)；踏板按两小节换，最高音 B5 只在第 11 小节出现一次。
+# form: A(10)-T(4)-A'(10)-B(10)-T'(4)-A''(8)-Coda(10)
+# note: 56 小节；A–T–A′–B–T′–A″–Coda，最长 4 分钟。未声明 form-spec（超出 romantic-miniature 的 1–16 小节），按 generic 判据走。最高音 B5 只在第 31 小节出现一次。
 # voice: rh
 E5 d=1/8 slurStart=true ped=down dyn=p
+F#5 d=1/8
+E5 d=1/4
+C#5 d=1/4
+B4 d=1/4
+|
+A4 d=1/4
+B4 d=1/4
+C#5 d=1/2 slurEnd=true
+|
+F#5 d=1/8 slurStart=true ped=change
+E5 d=1/8
+C#5 d=1/4
+B4 d=1/4
+A4 d=1/4
+|
+A4 d=1/2
+G#4 d=1/4
+A4 d=1/4 slurEnd=true
+|
+C#5 d=1/8 ped=change
+D5 d=1/8
+E5 d=1/4
+F#5 d=1/4 orn=mordent
+E5 d=1/4
+|
+D5 d=1/4
+C#5 d=1/4
+B4 d=1/4
+A4 d=1/4
+|
+B4 d=1/8 ped=change
+C#5 d=1/8
+D5 d=1/4
+E5 d=1/4
+F#5 d=1/4
+|
+E5 d=1/2
+C#5 d=1/4
+A4 d=1/4
+|
+F#5 d=1/8 ped=change
+E5 d=1/8
+D5 d=1/4
+C#5 d=1/4
+B4 d=1/4
+|
+A4 d=1/4
+B4 d=1/4
+E4 d=1/2 phrase=true ped=up
+|
+E5 d=1/8 ped=down dyn=mp
+F#5 d=1/8
+E5 d=1/4
+C#5 d=1/4
+A4 d=1/4
+|
+D5 d=1/4
+E5 d=1/4
+F#5 d=1/4
+A5 d=1/4
+|
+G#5 d=1/2 ped=change
+F#5 d=1/4
+E5 d=1/4
+|
+D5 d=1/4
+C#5 d=1/4
+B4 d=1/2 phrase=true ped=up
+|
+E5 d=1/8 slurStart=true ped=down
+F#5 d=1/8
+E5 d=1/4
+C#5 d=1/4
+B4 d=1/4
+|
+A4 d=1/4
+B4 d=1/4
+C#5 d=1/2 orn=turn slurEnd=true
+|
+F#5 d=1/8 ped=change
+E5 d=1/8
+C#5 d=1/4
+B4 d=1/4
+A4 d=1/4
+|
+A4 d=1/2
+G#4 d=1/4
+A4 d=1/4
+|
+C#5 d=1/8 ped=change
+D5 d=1/8
+E5 d=1/4
+A5 d=1/4
+G#5 d=1/4
+|
+F#5 d=1/2
+E5 d=1/4
+C#5 d=1/4
+|
+D5 d=1/8 ped=change
+E5 d=1/8
+F#5 d=1/4 orn=mordent
+G#5 d=1/4
+A5 d=1/4
+|
+A5 d=1/2
+G#5 d=1/4
+E5 d=1/4
+|
+F#5 d=1/8 ped=change
+E5 d=1/8
+D5 d=1/4
+C#5 d=1/4
+B4 d=1/4
+|
+A4 d=1/4
+G#4 d=1/4
+E4 d=1/2 phrase=true ped=up
+|
+C#5 d=1/4 slurStart=true ped=down dyn=mf
+E5 d=1/4
+F#5 d=1/4
+G#5 d=1/4
+|
+A5 d=1/2
+G#5 d=1/4
+F#5 d=1/4 slurEnd=true
+|
+E5 d=1/8 ped=change
+F#5 d=1/8
+G#5 d=1/4
+A5 d=1/4
+G#5 d=1/4
+|
+F#5 d=1/2
+E5 d=1/4
+C#5 d=1/4
+|
+D5 d=1/4 cresc=true ped=change
+F#5 d=1/4
+A5 d=1/4
+F#5 d=1/4
+|
+G#5 d=1/2
+F#5 d=1/4
+E5 d=1/4
+|
+A5 d=1/4 ped=change
+B5 d=1/2 hairpinEnd=true dyn=f
+A5 d=1/4
+|
+G#5 d=1/2
+F#5 d=1/4
+E5 d=1/4
+|
+D5 d=1/8 ped=change
+E5 d=1/8
+F#5 d=1/4
+E5 d=1/4
+C#5 d=1/4
+|
+C#5 d=1/2
+B4 d=1/4
+G#4 d=1/4 phrase=true ped=up
+|
+C#5 d=1/8 ped=down
+D5 d=1/8
+E5 d=1/4
+F#5 d=1/4
+E5 d=1/4
+|
+D5 d=1/8
+E5 d=1/8
+F#5 d=1/4
+G#5 d=1/4
+F#5 d=1/4
+|
+E5 d=1/2 cresc=true ped=change
+D5 d=1/4
+B4 d=1/4
+|
+A4 d=1/2
+B4 d=1/2 phrase=true ped=up
+|
+E5 d=1/8 slurStart=true ped=down dyn=f
 F#5 d=1/8
 E5 d=1/4
 C#5 d=1/4
@@ -28,141 +210,342 @@ A4 d=1/4
 |
 A4 d=1/2
 G#4 d=1/4
-A4 d=1/4 phrase=true ped=up
+A4 d=1/4
 |
-A4 d=1/8 slurStart=true ped=down dyn=mp
-B4 d=1/8
-C#5 d=1/4
+C#5 d=1/8 ped=change dyn=mp
+D5 d=1/8
 E5 d=1/4
-C#5 d=1/4
+F#5 d=1/4
+E5 d=1/4
 |
-F#5 d=1/4 orn=mordent
-E5 d=1/8
-C#5 d=1/8
-B4 d=1/4
-A4 d=1/4 slurEnd=true
-|
-B4 d=1/8 ped=change
-C#5 d=1/8
 D5 d=1/4
-E5 d=1/4
-F#5 d=1/4
-|
-E5 d=1/2
 C#5 d=1/4
+B4 d=1/4
+A4 d=1/4
+|
+C#5 d=1/8 ped=change
+B4 d=1/8
+A4 d=1/4
+G#4 d=1/4
+F#4 d=1/4
+|
+E4 d=1/2
+G#4 d=1/4
 A4 d=1/4 phrase=true ped=up
 |
-C#5 d=1/4 cresc=true slurStart=true ped=down dyn=mf
-E5 d=1/4
-F#5 d=1/4
-G#5 d=1/4
-|
-A5 d=1/4
-G#5 d=1/4
-F#5 d=1/4
-E5 d=1/4 slurEnd=true
-|
-E5 d=1/8 ped=change
-F#5 d=1/8
-G#5 d=1/4
-A5 d=1/4
-B5 d=1/4 hairpinEnd=true dyn=f
-|
-A5 d=1/4
-F#5 d=1/4
-C#5 d=1/2 phrase=true ped=up
-|
-A4 d=1/8 slurStart=true ped=down dyn=mp
+A4 d=1/8 slurStart=true ped=down dyn=p
 B4 d=1/8
 C#5 d=1/4
-E5 d=1/4 orn=turn
+E5 d=1/4
 C#5 d=1/4
 |
 B4 d=1/2
 A4 d=1/2 slurEnd=true
 |
-A4 d=1/8 ped=change
+F#4 d=1/8 ped=change
+G#4 d=1/8
+A4 d=1/4
+C#5 d=1/4
+E5 d=1/4
+|
+D5 d=1/2
+C#5 d=1/4
+B4 d=1/4
+|
+A4 d=1/8 slurStart=true dim=true ped=change
 C#5 d=1/8
 E5 d=1/4
-A5 d=1/2 dim=true orn=grace:G#5
+A5 d=1/4 orn=grace:G#5
+G#5 d=1/4
 |
-A4 d=1 hairpinEnd=true dyn=p phrase=true ped=up
+F#5 d=1/2
+E5 d=1/4
+C#5 d=1/4 slurEnd=true
+|
+D5 d=1/2 ped=change
+C#5 d=1/4
+B4 d=1/4
+|
+B4 d=1/4
+C#5 d=1/4
+E5 d=1/2
+|
+E5 d=1/2 ped=change
+D5 d=1/4
+B4 d=1/4
+|
+A4 d=1 hairpinEnd=true dyn=pp phrase=true ped=up
 |
 # voice: lh
-A2+E3 d=1/2
+A2 d=1/2
+E3 d=1/4
 A3 d=1/4
+|
+F#2 d=1/2
+C#3 d=1/4
+F#3 d=1/4
+|
+D2 d=1/2
+A2 d=1/4
+D3 d=1/4
+|
+E2 d=1/2
+B2 d=1/4
 E3 d=1/4
 |
-F#2+C#3 d=1/2
+D2 d=1/2
+A2 d=1/4
+D3 d=1/4
+|
+A2 d=1/2
+E3 d=1/4
+A3 d=1/4
+|
+B2 d=1/2
 F#3 d=1/4
-C#3 d=1/4
+B3 d=1/4
+|
+E2 d=1/2
+B2 d=1/4
+E3 d=1/4
+|
+D2 d=1/2
+A2 d=1/4
+D3 d=1/4
+|
+E2 d=1/2
+B2 d=1/4
+E3 d=1/4
+|
+D2 d=1/2
+A2 d=1/4
+D3 d=1/4
+|
+B2 d=1/8
+F#3 d=1/8
+B3 d=1/8
+D4 d=1/8
+B3 d=1/8
+F#3 d=1/8
+B2 d=1/8
+F#3 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E3 d=1/8
+G#3 d=1/8
+E3 d=1/8
+B2 d=1/8
+E2 d=1/8
+B2 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E3 d=1/8
+G#3 d=1/8
+E3 d=1/8
+B2 d=1/8
+E2 d=1/8
+B2 d=1/8
+|
+A2 d=1/8
+E3 d=1/8
+A3 d=1/8
+C#4 d=1/8
+A3 d=1/8
+E3 d=1/8
+A2 d=1/8
+E3 d=1/8
+|
+F#2 d=1/8
+C#3 d=1/8
+F#3 d=1/8
+A3 d=1/8
+F#3 d=1/8
+C#3 d=1/8
+F#2 d=1/8
+C#3 d=1/8
+|
+D2 d=1/8
+A2 d=1/8
+D3 d=1/8
+F#3 d=1/8
+D3 d=1/8
+A2 d=1/8
+D2 d=1/8
+A2 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E3 d=1/8
+G#3 d=1/8
+E3 d=1/8
+B2 d=1/8
+E2 d=1/8
+B2 d=1/8
+|
+D2 d=1/8
+A2 d=1/8
+D3 d=1/8
+F#3 d=1/8
+D3 d=1/8
+A2 d=1/8
+D2 d=1/8
+A2 d=1/8
+|
+A2 d=1/8
+E3 d=1/8
+A3 d=1/8
+C#4 d=1/8
+A3 d=1/8
+E3 d=1/8
+A2 d=1/8
+E3 d=1/8
+|
+B2 d=1/8
+F#3 d=1/8
+B3 d=1/8
+D4 d=1/8
+B3 d=1/8
+F#3 d=1/8
+B2 d=1/8
+F#3 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E3 d=1/8
+G#3 d=1/8
+E3 d=1/8
+B2 d=1/8
+E2 d=1/8
+B2 d=1/8
+|
+D2 d=1/8
+A2 d=1/8
+D3 d=1/8
+F#3 d=1/8
+D3 d=1/8
+A2 d=1/8
+D2 d=1/8
+A2 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E3 d=1/8
+G#3 d=1/8
+E3 d=1/8
+B2 d=1/8
+E2 d=1/8
+B2 d=1/8
+|
+F#2+C#3 d=1/2
+F#3+A3 d=1/2
 |
 D2+A2 d=1/2
-D3 d=1/4
-A2 d=1/4
+D3+F#3 d=1/2
 |
 E2+B2 d=1/2
-E3 d=1/2
-|
-A2 d=1/8
-E3 d=1/8
-A3 d=1/8
-E3 d=1/8
-A3 d=1/8
-E3 d=1/8
-A2 d=1/8
-E3 d=1/8
-|
-F#2 d=1/8
-C#3 d=1/8
-F#3 d=1/8
-C#3 d=1/8
-F#3 d=1/8
-C#3 d=1/8
-F#2 d=1/8
-C#3 d=1/8
-|
-D2 d=1/8
-A2 d=1/8
-D3 d=1/8
-A2 d=1/8
-D3 d=1/8
-A2 d=1/8
-D2 d=1/8
-A2 d=1/8
-|
-E2 d=1/8
-B2 d=1/8
-E3 d=1/8
-B2 d=1/8
-E3 d=1/8
-B2 d=1/8
-E2 d=1/8
-B2 d=1/8
+E3+G#3 d=1/2
 |
 F#2+C#3 d=1/2
-C#3+F#3 d=1/2
+F#3+A3 d=1/2
+|
+D2+A2 d=1/2
+D3+F#3 d=1/2
 |
 E2+B2 d=1/2
+E3+G#3 d=1/2
+|
+F#2+C#3 d=1/2
+F#3+A3 d=1/2
+|
+D2+A2 d=1/2
+D3+F#3 d=1/2
+|
+E2+B2 d=1/2
+E3+G#3 d=1/2
+|
 C#3+G#3 d=1/2
+C#4+E4 d=1/2
 |
 E2+B2 d=1/2
-B2+E3 d=1/2
+E3+G#3 d=1/2
 |
-F#2+C#3 d=1/2
-F#2+C#3 d=1/2
+E2+B2 d=1/2
+E3+G#3 d=1/2
+|
+E2+B2 d=1/2
+E3+G#3 d=1/2
+|
+E2+B2 d=1/2
+E3+G#3 d=1/2
 |
 A2+E3 d=1/2
-A3 d=1/4
-E3 d=1/4
+A3+C#4 d=1/4
+A3+E3 d=1/4
 |
 F#2+C#3 d=1/2
-F#3 d=1/4
-C#3 d=1/4
+F#3+A3 d=1/4
+F#3+C#3 d=1/4
 |
 D2+A2 d=1/2
-D3 d=1/4
+D3+F#3 d=1/4
+D3+A2 d=1/4
+|
+E2+B2 d=1/2
+E3+G#3 d=1/4
+E3+B2 d=1/4
+|
+D2+A2 d=1/2
+D3+F#3 d=1/4
+D3+A2 d=1/4
+|
+A2+E3 d=1/2
+A3+C#4 d=1/4
+A3+E3 d=1/4
+|
+D2+A2 d=1/2
+D3+F#3 d=1/4
+D3+A2 d=1/4
+|
+A2+E3 d=1/2
+A3+C#4 d=1/4
+A3+E3 d=1/4
+|
+A2 d=1/2
+E3 d=1/4
+A3 d=1/4
+|
+F#2 d=1/2
+C#3 d=1/4
+F#3 d=1/4
+|
+D2 d=1/2
 A2 d=1/4
+D3 d=1/4
+|
+E2 d=1/2
+B2 d=1/4
+E3 d=1/4
+|
+D2 d=1/2
+A2 d=1/4
+D3 d=1/4
+|
+A2 d=1/2
+E3 d=1/4
+A3 d=1/4
+|
+F#2 d=1/2
+C#3 d=1/4
+F#3 d=1/4
+|
+E2 d=1/2
+B2 d=1/4
+E3 d=1/4
+|
+E2+B2 d=1/2
+E2 d=1/2
 |
 A2+E3+A3 d=1
 |
