@@ -8,12 +8,25 @@ import sys, os, json, time, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scoreir import work_plan as W, gen_orch as G, verifier as V, subject as S, adapters as AD
 
-RELAY = "https://api.relayrouter.app/v1/chat/completions"
-KEYS = [
-    "sk-DWGmDjfVo82ZkQCUqDNFT8sGptwmn4EUDGZhZ0VSU4JRSX30",
-    "sk-9ODup2TGmMq3jFkPZPvA0e4BcNlIyTq6WdXsRjF0KbVnHmEa",
-]
+RELAY = os.environ.get("LLM_RELAY_URL", "https://api.relayrouter.app/v1/chat/completions")
 MODELS = ["claude-sonnet-4-6", "gemini-3.1-pro-preview"]
+
+MISSING_KEYS_HINT = """\
+[skip] 未配置 relay API key，已跳过 LLM 独立视图实验。
+配置方式（密钥只放环境变量，不要写进源码或提交到仓库）：
+  export LLM_RELAY_API_KEYS='sk-xxx'            # 单把
+  export LLM_RELAY_API_KEYS='sk-xxx,sk-yyy'     # 多把，逗号分隔
+  export LLM_RELAY_URL='https://api.relayrouter.app/v1/chat/completions'  # 可选，覆盖默认端点
+详见 README「LLM 独立视图实验：tools/test_llm_views.py」。"""
+
+
+def load_keys():
+    """从环境变量读取 relay API key（逗号分隔）；读取顺序与 MODELS 对齐。"""
+    return [k.strip() for k in os.environ.get("LLM_RELAY_API_KEYS", "").split(",") if k.strip()]
+
+
+KEYS = load_keys()
+
 
 def llm_draft(prompt, model, key_idx=0):
     """Call relay for one melodic draft attempt."""
@@ -54,6 +67,8 @@ Output ONLY a sequence of notes separated by spaces, max 4 bars.
 For a military/triumphant Chinese style, prefer ascending contours and strong downbeats."""
 
 def run_experiment(n_blocks=10):
+    if not KEYS:
+        return {"skipped": True, "reason": MISSING_KEYS_HINT.strip()}
     plan = W.build_plan(form_spec="symphony-guofeng", total_bars=400)
     blocks = [b for b in plan.blocks if b.movement in (0, 3)][:n_blocks]
     part = plan.parts[0]
@@ -113,6 +128,9 @@ def run_experiment(n_blocks=10):
     }
 
 if __name__ == "__main__":
+    if not KEYS:
+        print(MISSING_KEYS_HINT, file=sys.stderr)
+        raise SystemExit(0)
     print("Running LLM independent view experiment (10 blocks, 2 models)...")
     r = run_experiment(10)
     print(json.dumps(r, indent=2))
