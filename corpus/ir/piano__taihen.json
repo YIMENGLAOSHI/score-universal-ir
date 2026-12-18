@@ -1,0 +1,6629 @@
+{
+  "irVersion": "2.0.0",
+  "profile": "piano",
+  "createdAt": "2026-12-18T05:02:26+00:00",
+  "rule": {
+    "id": "piano",
+    "version": "1.0.0",
+    "displayName": "钢琴大谱表（双声部 + 和弦）",
+    "family": "pitch",
+    "nodeType": "note",
+    "strategy": "regex",
+    "description": "五线谱的音名+八度体系，扩展两件事：用 + 表示纵向和弦，用 # voice: 段标记分右手/左手声部。渲染走大谱表后端。",
+    "render": {
+      "rendererKind": "grand",
+      "badgeLabel": "PIANO · 大谱表",
+      "requiredHeaderFields": [
+        "title",
+        "composer",
+        "key",
+        "time",
+        "tempo"
+      ],
+      "requiredEventFields": [
+        "noteName",
+        "octave",
+        "duration",
+        "voice"
+      ],
+      "omittedDebugFields": [
+        "_line",
+        "_fallback",
+        "sha256",
+        "sourceRefs",
+        "provenance"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "uri": "corpus/scores/piano/taihen.txt",
+      "mediaType": "text/plain",
+      "sha256": "714b2731c031cc44f5a76ea9c842d61f8a0e4528e188fd4ab6d941fe207f5ba5",
+      "inlineText": "# title: 苔痕（A 大调 · 十六小节小品）\n# composer: ScoreIR AI\n# key: A Major\n# time: 4/4\n# tempo: Andante  ♩=66\n# voices: rh,lh\n# form-spec: romantic-miniature\n# form: A(4)-A'(4)-B(4)-Coda(4)\n# style: romantic\n# medium: grand-staff\n# note: A(4)-A'(4)-B(4)-Coda(4)；踏板按两小节换，最高音 B5 只在第 11 小节出现一次。\n# voice: rh\nE5 d=1/8 slurStart=true ped=down dyn=p\nF#5 d=1/8\nE5 d=1/4\nC#5 d=1/4\nB4 d=1/4\n|\nA4 d=1/4\nB4 d=1/4\nC#5 d=1/2 slurEnd=true\n|\nF#5 d=1/8 ped=change\nE5 d=1/8\nC#5 d=1/4\nB4 d=1/4\nA4 d=1/4\n|\nA4 d=1/2\nG#4 d=1/4\nA4 d=1/4 phrase=true ped=up\n|\nA4 d=1/8 slurStart=true ped=down dyn=mp\nB4 d=1/8\nC#5 d=1/4\nE5 d=1/4\nC#5 d=1/4\n|\nF#5 d=1/4 orn=mordent\nE5 d=1/8\nC#5 d=1/8\nB4 d=1/4\nA4 d=1/4 slurEnd=true\n|\nB4 d=1/8 ped=change\nC#5 d=1/8\nD5 d=1/4\nE5 d=1/4\nF#5 d=1/4\n|\nE5 d=1/2\nC#5 d=1/4\nA4 d=1/4 phrase=true ped=up\n|\nC#5 d=1/4 cresc=true slurStart=true ped=down dyn=mf\nE5 d=1/4\nF#5 d=1/4\nG#5 d=1/4\n|\nA5 d=1/4\nG#5 d=1/4\nF#5 d=1/4\nE5 d=1/4 slurEnd=true\n|\nE5 d=1/8 ped=change\nF#5 d=1/8\nG#5 d=1/4\nA5 d=1/4\nB5 d=1/4 hairpinEnd=true dyn=f\n|\nA5 d=1/4\nF#5 d=1/4\nC#5 d=1/2 phrase=true ped=up\n|\nA4 d=1/8 slurStart=true ped=down dyn=mp\nB4 d=1/8\nC#5 d=1/4\nE5 d=1/4 orn=turn\nC#5 d=1/4\n|\nB4 d=1/2\nA4 d=1/2 slurEnd=true\n|\nA4 d=1/8 ped=change\nC#5 d=1/8\nE5 d=1/4\nA5 d=1/2 dim=true orn=grace:G#5\n|\nA4 d=1 hairpinEnd=true dyn=p phrase=true ped=up\n|\n# voice: lh\nA2+E3 d=1/2\nA3 d=1/4\nE3 d=1/4\n|\nF#2+C#3 d=1/2\nF#3 d=1/4\nC#3 d=1/4\n|\nD2+A2 d=1/2\nD3 d=1/4\nA2 d=1/4\n|\nE2+B2 d=1/2\nE3 d=1/2\n|\nA2 d=1/8\nE3 d=1/8\nA3 d=1/8\nE3 d=1/8\nA3 d=1/8\nE3 d=1/8\nA2 d=1/8\nE3 d=1/8\n|\nF#2 d=1/8\nC#3 d=1/8\nF#3 d=1/8\nC#3 d=1/8\nF#3 d=1/8\nC#3 d=1/8\nF#2 d=1/8\nC#3 d=1/8\n|\nD2 d=1/8\nA2 d=1/8\nD3 d=1/8\nA2 d=1/8\nD3 d=1/8\nA2 d=1/8\nD2 d=1/8\nA2 d=1/8\n|\nE2 d=1/8\nB2 d=1/8\nE3 d=1/8\nB2 d=1/8\nE3 d=1/8\nB2 d=1/8\nE2 d=1/8\nB2 d=1/8\n|\nF#2+C#3 d=1/2\nC#3+F#3 d=1/2\n|\nE2+B2 d=1/2\nC#3+G#3 d=1/2\n|\nE2+B2 d=1/2\nB2+E3 d=1/2\n|\nF#2+C#3 d=1/2\nF#2+C#3 d=1/2\n|\nA2+E3 d=1/2\nA3 d=1/4\nE3 d=1/4\n|\nF#2+C#3 d=1/2\nF#3 d=1/4\nC#3 d=1/4\n|\nD2+A2 d=1/2\nD3 d=1/4\nA2 d=1/4\n|\nA2+E3+A3 d=1\n|\n"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "meta.0001",
+      "type": "header",
+      "system": "meta",
+      "analysis": {
+        "key": "title",
+        "value": "苔痕（A 大调 · 十六小节小品）"
+      },
+      "surface": "# title: 苔痕（A 大调 · 十六小节小品）",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:1"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "meta.0002",
+      "type": "header",
+      "system": "meta",
+      "analysis": {
+        "key": "composer",
+        "value": "ScoreIR AI"
+      },
+      "surface": "# composer: ScoreIR AI",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:2"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "meta.0003",
+      "type": "header",
+      "system": "meta",
+      "analysis": {
+        "key": "key",
+        "value": "A Major"
+      },
+      "surface": "# key: A Major",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:3"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "meta.0004",
+      "type": "header",
+      "system": "meta",
+      "analysis": {
+        "key": "time",
+        "value": "4/4"
+      },
+      "surface": "# time: 4/4",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:4"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "meta.0005",
+      "type": "header",
+      "system": "meta",
+      "analysis": {
+        "key": "tempo",
+        "value": "Andante  ♩=66"
+      },
+      "surface": "# tempo: Andante  ♩=66",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:5"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "meta.0006",
+      "type": "header",
+      "system": "meta",
+      "analysis": {
+        "key": "voices",
+        "value": "rh,lh"
+      },
+      "surface": "# voices: rh,lh",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:6"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "meta.0007",
+      "type": "header",
+      "system": "meta",
+      "analysis": {
+        "key": "form-spec",
+        "value": "romantic-miniature"
+      },
+      "surface": "# form-spec: romantic-miniature",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:7"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "meta.0008",
+      "type": "header",
+      "system": "meta",
+      "analysis": {
+        "key": "form",
+        "value": "A(4)-A'(4)-B(4)-Coda(4)"
+      },
+      "surface": "# form: A(4)-A'(4)-B(4)-Coda(4)",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:8"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "meta.0009",
+      "type": "header",
+      "system": "meta",
+      "analysis": {
+        "key": "style",
+        "value": "romantic"
+      },
+      "surface": "# style: romantic",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:9"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "meta.0010",
+      "type": "header",
+      "system": "meta",
+      "analysis": {
+        "key": "medium",
+        "value": "grand-staff"
+      },
+      "surface": "# medium: grand-staff",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:10"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "meta.0011",
+      "type": "header",
+      "system": "meta",
+      "analysis": {
+        "key": "note",
+        "value": "A(4)-A'(4)-B(4)-Coda(4)；踏板按两小节换，最高音 B5 只在第 11 小节出现一次。"
+      },
+      "surface": "# note: A(4)-A'(4)-B(4)-Coda(4)；踏板按两小节换，最高音 B5 只在第 11 小节出现一次。",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:11"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "meta.0012",
+      "type": "header",
+      "system": "meta",
+      "analysis": {
+        "key": "voice",
+        "value": "rh",
+        "voice": "rh",
+        "_voiceMarker": true
+      },
+      "surface": "# voice: rh",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:12"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0013",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E5",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 5,
+        "midi": 76,
+        "d": "1/8",
+        "slurStart": "true",
+        "ped": "down",
+        "dyn": "p",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ],
+          [
+            "slurStart",
+            "true"
+          ],
+          [
+            "ped",
+            "down"
+          ],
+          [
+            "dyn",
+            "p"
+          ]
+        ],
+        "_line": "E5 d=1/8 slurStart=true ped=down dyn=p",
+        "voice": "rh"
+      },
+      "surface": "E5",
+      "anchor": {
+        "pitch": "p.76",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:13"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0014",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#5",
+        "_literals": {},
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 78,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "F#5 d=1/8",
+        "voice": "rh"
+      },
+      "surface": "F#5",
+      "anchor": {
+        "pitch": "p.78",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:14"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0015",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E5",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 5,
+        "midi": 76,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "E5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "E5",
+      "anchor": {
+        "pitch": "p.76",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:15"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0016",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#5",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 73,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "C#5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "C#5",
+      "anchor": {
+        "pitch": "p.73",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:16"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0017",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "B4",
+        "_literals": {},
+        "noteName": "B",
+        "accidental": "",
+        "octave": 4,
+        "midi": 71,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "B4 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "B4",
+      "anchor": {
+        "pitch": "p.71",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:17"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0018",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:18"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0019",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A4",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 4,
+        "midi": 69,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "A4 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "A4",
+      "anchor": {
+        "pitch": "p.69",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:19"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0020",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "B4",
+        "_literals": {},
+        "noteName": "B",
+        "accidental": "",
+        "octave": 4,
+        "midi": 71,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "B4 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "B4",
+      "anchor": {
+        "pitch": "p.71",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:20"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0021",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#5",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 73,
+        "d": "1/2",
+        "slurEnd": "true",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ],
+          [
+            "slurEnd",
+            "true"
+          ]
+        ],
+        "_line": "C#5 d=1/2 slurEnd=true",
+        "voice": "rh"
+      },
+      "surface": "C#5",
+      "anchor": {
+        "pitch": "p.73",
+        "time": "t.1/2"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:21"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0022",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:22"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0023",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#5",
+        "_literals": {},
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 78,
+        "d": "1/8",
+        "ped": "change",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ],
+          [
+            "ped",
+            "change"
+          ]
+        ],
+        "_line": "F#5 d=1/8 ped=change",
+        "voice": "rh"
+      },
+      "surface": "F#5",
+      "anchor": {
+        "pitch": "p.78",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:23"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0024",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E5",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 5,
+        "midi": 76,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "E5 d=1/8",
+        "voice": "rh"
+      },
+      "surface": "E5",
+      "anchor": {
+        "pitch": "p.76",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:24"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0025",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#5",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 73,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "C#5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "C#5",
+      "anchor": {
+        "pitch": "p.73",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:25"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0026",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "B4",
+        "_literals": {},
+        "noteName": "B",
+        "accidental": "",
+        "octave": 4,
+        "midi": 71,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "B4 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "B4",
+      "anchor": {
+        "pitch": "p.71",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:26"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0027",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A4",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 4,
+        "midi": 69,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "A4 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "A4",
+      "anchor": {
+        "pitch": "p.69",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:27"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0028",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:28"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0029",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A4",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 4,
+        "midi": 69,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "A4 d=1/2",
+        "voice": "rh"
+      },
+      "surface": "A4",
+      "anchor": {
+        "pitch": "p.69",
+        "time": "t.1/2"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:29"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0030",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "G#4",
+        "_literals": {},
+        "noteName": "G",
+        "accidental": "#",
+        "octave": 4,
+        "midi": 68,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "G#4 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "G#4",
+      "anchor": {
+        "pitch": "p.68",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:30"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0031",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A4",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 4,
+        "midi": 69,
+        "d": "1/4",
+        "phrase": "true",
+        "ped": "up",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ],
+          [
+            "phrase",
+            "true"
+          ],
+          [
+            "ped",
+            "up"
+          ]
+        ],
+        "_line": "A4 d=1/4 phrase=true ped=up",
+        "voice": "rh"
+      },
+      "surface": "A4",
+      "anchor": {
+        "pitch": "p.69",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:31"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0032",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:32"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0033",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A4",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 4,
+        "midi": 69,
+        "d": "1/8",
+        "slurStart": "true",
+        "ped": "down",
+        "dyn": "mp",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ],
+          [
+            "slurStart",
+            "true"
+          ],
+          [
+            "ped",
+            "down"
+          ],
+          [
+            "dyn",
+            "mp"
+          ]
+        ],
+        "_line": "A4 d=1/8 slurStart=true ped=down dyn=mp",
+        "voice": "rh"
+      },
+      "surface": "A4",
+      "anchor": {
+        "pitch": "p.69",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:33"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0034",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "B4",
+        "_literals": {},
+        "noteName": "B",
+        "accidental": "",
+        "octave": 4,
+        "midi": 71,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "B4 d=1/8",
+        "voice": "rh"
+      },
+      "surface": "B4",
+      "anchor": {
+        "pitch": "p.71",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:34"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0035",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#5",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 73,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "C#5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "C#5",
+      "anchor": {
+        "pitch": "p.73",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:35"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0036",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E5",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 5,
+        "midi": 76,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "E5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "E5",
+      "anchor": {
+        "pitch": "p.76",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:36"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0037",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#5",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 73,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "C#5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "C#5",
+      "anchor": {
+        "pitch": "p.73",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:37"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0038",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:38"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0039",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#5",
+        "_literals": {},
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 78,
+        "d": "1/4",
+        "orn": "mordent",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ],
+          [
+            "orn",
+            "mordent"
+          ]
+        ],
+        "_line": "F#5 d=1/4 orn=mordent",
+        "voice": "rh"
+      },
+      "surface": "F#5",
+      "anchor": {
+        "pitch": "p.78",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:39"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0040",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E5",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 5,
+        "midi": 76,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "E5 d=1/8",
+        "voice": "rh"
+      },
+      "surface": "E5",
+      "anchor": {
+        "pitch": "p.76",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:40"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0041",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#5",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 73,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "C#5 d=1/8",
+        "voice": "rh"
+      },
+      "surface": "C#5",
+      "anchor": {
+        "pitch": "p.73",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:41"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0042",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "B4",
+        "_literals": {},
+        "noteName": "B",
+        "accidental": "",
+        "octave": 4,
+        "midi": 71,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "B4 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "B4",
+      "anchor": {
+        "pitch": "p.71",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:42"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0043",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A4",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 4,
+        "midi": 69,
+        "d": "1/4",
+        "slurEnd": "true",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ],
+          [
+            "slurEnd",
+            "true"
+          ]
+        ],
+        "_line": "A4 d=1/4 slurEnd=true",
+        "voice": "rh"
+      },
+      "surface": "A4",
+      "anchor": {
+        "pitch": "p.69",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:43"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0044",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:44"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0045",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "B4",
+        "_literals": {},
+        "noteName": "B",
+        "accidental": "",
+        "octave": 4,
+        "midi": 71,
+        "d": "1/8",
+        "ped": "change",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ],
+          [
+            "ped",
+            "change"
+          ]
+        ],
+        "_line": "B4 d=1/8 ped=change",
+        "voice": "rh"
+      },
+      "surface": "B4",
+      "anchor": {
+        "pitch": "p.71",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:45"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0046",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#5",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 73,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "C#5 d=1/8",
+        "voice": "rh"
+      },
+      "surface": "C#5",
+      "anchor": {
+        "pitch": "p.73",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:46"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0047",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "D5",
+        "_literals": {},
+        "noteName": "D",
+        "accidental": "",
+        "octave": 5,
+        "midi": 74,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "D5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "D5",
+      "anchor": {
+        "pitch": "p.74",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:47"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0048",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E5",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 5,
+        "midi": 76,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "E5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "E5",
+      "anchor": {
+        "pitch": "p.76",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:48"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0049",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#5",
+        "_literals": {},
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 78,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "F#5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "F#5",
+      "anchor": {
+        "pitch": "p.78",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:49"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0050",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:50"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0051",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E5",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 5,
+        "midi": 76,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "E5 d=1/2",
+        "voice": "rh"
+      },
+      "surface": "E5",
+      "anchor": {
+        "pitch": "p.76",
+        "time": "t.1/2"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:51"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0052",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#5",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 73,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "C#5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "C#5",
+      "anchor": {
+        "pitch": "p.73",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:52"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0053",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A4",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 4,
+        "midi": 69,
+        "d": "1/4",
+        "phrase": "true",
+        "ped": "up",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ],
+          [
+            "phrase",
+            "true"
+          ],
+          [
+            "ped",
+            "up"
+          ]
+        ],
+        "_line": "A4 d=1/4 phrase=true ped=up",
+        "voice": "rh"
+      },
+      "surface": "A4",
+      "anchor": {
+        "pitch": "p.69",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:53"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0054",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:54"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0055",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#5",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 73,
+        "d": "1/4",
+        "cresc": "true",
+        "slurStart": "true",
+        "ped": "down",
+        "dyn": "mf",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ],
+          [
+            "cresc",
+            "true"
+          ],
+          [
+            "slurStart",
+            "true"
+          ],
+          [
+            "ped",
+            "down"
+          ],
+          [
+            "dyn",
+            "mf"
+          ]
+        ],
+        "_line": "C#5 d=1/4 cresc=true slurStart=true ped=down dyn=mf",
+        "voice": "rh"
+      },
+      "surface": "C#5",
+      "anchor": {
+        "pitch": "p.73",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:55"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0056",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E5",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 5,
+        "midi": 76,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "E5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "E5",
+      "anchor": {
+        "pitch": "p.76",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:56"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0057",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#5",
+        "_literals": {},
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 78,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "F#5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "F#5",
+      "anchor": {
+        "pitch": "p.78",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:57"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0058",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "G#5",
+        "_literals": {},
+        "noteName": "G",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 80,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "G#5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "G#5",
+      "anchor": {
+        "pitch": "p.80",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:58"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0059",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:59"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0060",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A5",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 5,
+        "midi": 81,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "A5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "A5",
+      "anchor": {
+        "pitch": "p.81",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:60"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0061",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "G#5",
+        "_literals": {},
+        "noteName": "G",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 80,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "G#5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "G#5",
+      "anchor": {
+        "pitch": "p.80",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:61"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0062",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#5",
+        "_literals": {},
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 78,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "F#5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "F#5",
+      "anchor": {
+        "pitch": "p.78",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:62"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0063",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E5",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 5,
+        "midi": 76,
+        "d": "1/4",
+        "slurEnd": "true",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ],
+          [
+            "slurEnd",
+            "true"
+          ]
+        ],
+        "_line": "E5 d=1/4 slurEnd=true",
+        "voice": "rh"
+      },
+      "surface": "E5",
+      "anchor": {
+        "pitch": "p.76",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:63"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0064",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:64"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0065",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E5",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 5,
+        "midi": 76,
+        "d": "1/8",
+        "ped": "change",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ],
+          [
+            "ped",
+            "change"
+          ]
+        ],
+        "_line": "E5 d=1/8 ped=change",
+        "voice": "rh"
+      },
+      "surface": "E5",
+      "anchor": {
+        "pitch": "p.76",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:65"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0066",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#5",
+        "_literals": {},
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 78,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "F#5 d=1/8",
+        "voice": "rh"
+      },
+      "surface": "F#5",
+      "anchor": {
+        "pitch": "p.78",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:66"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0067",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "G#5",
+        "_literals": {},
+        "noteName": "G",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 80,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "G#5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "G#5",
+      "anchor": {
+        "pitch": "p.80",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:67"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0068",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A5",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 5,
+        "midi": 81,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "A5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "A5",
+      "anchor": {
+        "pitch": "p.81",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:68"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0069",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "B5",
+        "_literals": {},
+        "noteName": "B",
+        "accidental": "",
+        "octave": 5,
+        "midi": 83,
+        "d": "1/4",
+        "hairpinEnd": "true",
+        "dyn": "f",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ],
+          [
+            "hairpinEnd",
+            "true"
+          ],
+          [
+            "dyn",
+            "f"
+          ]
+        ],
+        "_line": "B5 d=1/4 hairpinEnd=true dyn=f",
+        "voice": "rh"
+      },
+      "surface": "B5",
+      "anchor": {
+        "pitch": "p.83",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:69"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0070",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:70"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0071",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A5",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 5,
+        "midi": 81,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "A5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "A5",
+      "anchor": {
+        "pitch": "p.81",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:71"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0072",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#5",
+        "_literals": {},
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 78,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "F#5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "F#5",
+      "anchor": {
+        "pitch": "p.78",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:72"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0073",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#5",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 73,
+        "d": "1/2",
+        "phrase": "true",
+        "ped": "up",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ],
+          [
+            "phrase",
+            "true"
+          ],
+          [
+            "ped",
+            "up"
+          ]
+        ],
+        "_line": "C#5 d=1/2 phrase=true ped=up",
+        "voice": "rh"
+      },
+      "surface": "C#5",
+      "anchor": {
+        "pitch": "p.73",
+        "time": "t.1/2"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:73"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0074",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:74"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0075",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A4",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 4,
+        "midi": 69,
+        "d": "1/8",
+        "slurStart": "true",
+        "ped": "down",
+        "dyn": "mp",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ],
+          [
+            "slurStart",
+            "true"
+          ],
+          [
+            "ped",
+            "down"
+          ],
+          [
+            "dyn",
+            "mp"
+          ]
+        ],
+        "_line": "A4 d=1/8 slurStart=true ped=down dyn=mp",
+        "voice": "rh"
+      },
+      "surface": "A4",
+      "anchor": {
+        "pitch": "p.69",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:75"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0076",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "B4",
+        "_literals": {},
+        "noteName": "B",
+        "accidental": "",
+        "octave": 4,
+        "midi": 71,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "B4 d=1/8",
+        "voice": "rh"
+      },
+      "surface": "B4",
+      "anchor": {
+        "pitch": "p.71",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:76"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0077",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#5",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 73,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "C#5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "C#5",
+      "anchor": {
+        "pitch": "p.73",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:77"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0078",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E5",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 5,
+        "midi": 76,
+        "d": "1/4",
+        "orn": "turn",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ],
+          [
+            "orn",
+            "turn"
+          ]
+        ],
+        "_line": "E5 d=1/4 orn=turn",
+        "voice": "rh"
+      },
+      "surface": "E5",
+      "anchor": {
+        "pitch": "p.76",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:78"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0079",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#5",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 73,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "C#5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "C#5",
+      "anchor": {
+        "pitch": "p.73",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:79"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0080",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:80"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0081",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "B4",
+        "_literals": {},
+        "noteName": "B",
+        "accidental": "",
+        "octave": 4,
+        "midi": 71,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "B4 d=1/2",
+        "voice": "rh"
+      },
+      "surface": "B4",
+      "anchor": {
+        "pitch": "p.71",
+        "time": "t.1/2"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:81"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0082",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A4",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 4,
+        "midi": 69,
+        "d": "1/2",
+        "slurEnd": "true",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ],
+          [
+            "slurEnd",
+            "true"
+          ]
+        ],
+        "_line": "A4 d=1/2 slurEnd=true",
+        "voice": "rh"
+      },
+      "surface": "A4",
+      "anchor": {
+        "pitch": "p.69",
+        "time": "t.1/2"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:82"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0083",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:83"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0084",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A4",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 4,
+        "midi": 69,
+        "d": "1/8",
+        "ped": "change",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ],
+          [
+            "ped",
+            "change"
+          ]
+        ],
+        "_line": "A4 d=1/8 ped=change",
+        "voice": "rh"
+      },
+      "surface": "A4",
+      "anchor": {
+        "pitch": "p.69",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:84"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0085",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#5",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 5,
+        "midi": 73,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "C#5 d=1/8",
+        "voice": "rh"
+      },
+      "surface": "C#5",
+      "anchor": {
+        "pitch": "p.73",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:85"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0086",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E5",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 5,
+        "midi": 76,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "E5 d=1/4",
+        "voice": "rh"
+      },
+      "surface": "E5",
+      "anchor": {
+        "pitch": "p.76",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:86"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0087",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A5",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 5,
+        "midi": 81,
+        "d": "1/2",
+        "dim": "true",
+        "orn": "grace:G#5",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ],
+          [
+            "dim",
+            "true"
+          ],
+          [
+            "orn",
+            "grace:G#5"
+          ]
+        ],
+        "_line": "A5 d=1/2 dim=true orn=grace:G#5",
+        "voice": "rh"
+      },
+      "surface": "A5",
+      "anchor": {
+        "pitch": "p.81",
+        "time": "t.1/2"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:87"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0088",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:88"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0089",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A4",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 4,
+        "midi": 69,
+        "d": "1",
+        "hairpinEnd": "true",
+        "dyn": "p",
+        "phrase": "true",
+        "ped": "up",
+        "_kv": [
+          [
+            "d",
+            "1"
+          ],
+          [
+            "hairpinEnd",
+            "true"
+          ],
+          [
+            "dyn",
+            "p"
+          ],
+          [
+            "phrase",
+            "true"
+          ],
+          [
+            "ped",
+            "up"
+          ]
+        ],
+        "_line": "A4 d=1 hairpinEnd=true dyn=p phrase=true ped=up",
+        "voice": "rh"
+      },
+      "surface": "A4",
+      "anchor": {
+        "pitch": "p.69",
+        "time": "t.1"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:89"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0090",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:90"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "meta.0091",
+      "type": "header",
+      "system": "meta",
+      "analysis": {
+        "key": "voice",
+        "value": "lh",
+        "voice": "lh",
+        "_voiceMarker": true
+      },
+      "surface": "# voice: lh",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:91"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0092",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A2+E3",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "A",
+            "accidental": "",
+            "octave": 2,
+            "midi": 45
+          },
+          {
+            "noteName": "E",
+            "accidental": "",
+            "octave": 3,
+            "midi": 52
+          }
+        ],
+        "noteCount": 2,
+        "midiList": [
+          45,
+          52
+        ],
+        "noteName": "A",
+        "accidental": "",
+        "octave": 2,
+        "midi": 45,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "A2+E3 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "A2+E3",
+      "anchor": {
+        "pitch": "p.45",
+        "time": "t.1/2",
+        "chord": "c.45-52"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:92"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0093",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A3",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 3,
+        "midi": 57,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "A3 d=1/4",
+        "voice": "lh"
+      },
+      "surface": "A3",
+      "anchor": {
+        "pitch": "p.57",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:93"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0094",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E3",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 3,
+        "midi": 52,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "E3 d=1/4",
+        "voice": "lh"
+      },
+      "surface": "E3",
+      "anchor": {
+        "pitch": "p.52",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:94"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0095",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:95"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0096",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#2+C#3",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "F",
+            "accidental": "#",
+            "octave": 2,
+            "midi": 42
+          },
+          {
+            "noteName": "C",
+            "accidental": "#",
+            "octave": 3,
+            "midi": 49
+          }
+        ],
+        "noteCount": 2,
+        "midiList": [
+          42,
+          49
+        ],
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 2,
+        "midi": 42,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "F#2+C#3 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "F#2+C#3",
+      "anchor": {
+        "pitch": "p.42",
+        "time": "t.1/2",
+        "chord": "c.42-49"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:96"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0097",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#3",
+        "_literals": {},
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 3,
+        "midi": 54,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "F#3 d=1/4",
+        "voice": "lh"
+      },
+      "surface": "F#3",
+      "anchor": {
+        "pitch": "p.54",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:97"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0098",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#3",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 3,
+        "midi": 49,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "C#3 d=1/4",
+        "voice": "lh"
+      },
+      "surface": "C#3",
+      "anchor": {
+        "pitch": "p.49",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:98"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0099",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:99"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0100",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "D2+A2",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "D",
+            "accidental": "",
+            "octave": 2,
+            "midi": 38
+          },
+          {
+            "noteName": "A",
+            "accidental": "",
+            "octave": 2,
+            "midi": 45
+          }
+        ],
+        "noteCount": 2,
+        "midiList": [
+          38,
+          45
+        ],
+        "noteName": "D",
+        "accidental": "",
+        "octave": 2,
+        "midi": 38,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "D2+A2 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "D2+A2",
+      "anchor": {
+        "pitch": "p.38",
+        "time": "t.1/2",
+        "chord": "c.38-45"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:100"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0101",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "D3",
+        "_literals": {},
+        "noteName": "D",
+        "accidental": "",
+        "octave": 3,
+        "midi": 50,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "D3 d=1/4",
+        "voice": "lh"
+      },
+      "surface": "D3",
+      "anchor": {
+        "pitch": "p.50",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:101"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0102",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A2",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 2,
+        "midi": 45,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "A2 d=1/4",
+        "voice": "lh"
+      },
+      "surface": "A2",
+      "anchor": {
+        "pitch": "p.45",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:102"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0103",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:103"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0104",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E2+B2",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "E",
+            "accidental": "",
+            "octave": 2,
+            "midi": 40
+          },
+          {
+            "noteName": "B",
+            "accidental": "",
+            "octave": 2,
+            "midi": 47
+          }
+        ],
+        "noteCount": 2,
+        "midiList": [
+          40,
+          47
+        ],
+        "noteName": "E",
+        "accidental": "",
+        "octave": 2,
+        "midi": 40,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "E2+B2 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "E2+B2",
+      "anchor": {
+        "pitch": "p.40",
+        "time": "t.1/2",
+        "chord": "c.40-47"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:104"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0105",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E3",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 3,
+        "midi": 52,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "E3 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "E3",
+      "anchor": {
+        "pitch": "p.52",
+        "time": "t.1/2"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:105"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0106",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:106"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0107",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A2",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 2,
+        "midi": 45,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "A2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "A2",
+      "anchor": {
+        "pitch": "p.45",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:107"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0108",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E3",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 3,
+        "midi": 52,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "E3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "E3",
+      "anchor": {
+        "pitch": "p.52",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:108"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0109",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A3",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 3,
+        "midi": 57,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "A3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "A3",
+      "anchor": {
+        "pitch": "p.57",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:109"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0110",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E3",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 3,
+        "midi": 52,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "E3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "E3",
+      "anchor": {
+        "pitch": "p.52",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:110"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0111",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A3",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 3,
+        "midi": 57,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "A3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "A3",
+      "anchor": {
+        "pitch": "p.57",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:111"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0112",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E3",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 3,
+        "midi": 52,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "E3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "E3",
+      "anchor": {
+        "pitch": "p.52",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:112"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0113",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A2",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 2,
+        "midi": 45,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "A2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "A2",
+      "anchor": {
+        "pitch": "p.45",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:113"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0114",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E3",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 3,
+        "midi": 52,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "E3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "E3",
+      "anchor": {
+        "pitch": "p.52",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:114"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0115",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:115"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0116",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#2",
+        "_literals": {},
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 2,
+        "midi": 42,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "F#2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "F#2",
+      "anchor": {
+        "pitch": "p.42",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:116"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0117",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#3",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 3,
+        "midi": 49,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "C#3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "C#3",
+      "anchor": {
+        "pitch": "p.49",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:117"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0118",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#3",
+        "_literals": {},
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 3,
+        "midi": 54,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "F#3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "F#3",
+      "anchor": {
+        "pitch": "p.54",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:118"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0119",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#3",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 3,
+        "midi": 49,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "C#3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "C#3",
+      "anchor": {
+        "pitch": "p.49",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:119"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0120",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#3",
+        "_literals": {},
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 3,
+        "midi": 54,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "F#3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "F#3",
+      "anchor": {
+        "pitch": "p.54",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:120"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0121",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#3",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 3,
+        "midi": 49,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "C#3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "C#3",
+      "anchor": {
+        "pitch": "p.49",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:121"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0122",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#2",
+        "_literals": {},
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 2,
+        "midi": 42,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "F#2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "F#2",
+      "anchor": {
+        "pitch": "p.42",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:122"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0123",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#3",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 3,
+        "midi": 49,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "C#3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "C#3",
+      "anchor": {
+        "pitch": "p.49",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:123"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0124",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:124"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0125",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "D2",
+        "_literals": {},
+        "noteName": "D",
+        "accidental": "",
+        "octave": 2,
+        "midi": 38,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "D2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "D2",
+      "anchor": {
+        "pitch": "p.38",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:125"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0126",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A2",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 2,
+        "midi": 45,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "A2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "A2",
+      "anchor": {
+        "pitch": "p.45",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:126"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0127",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "D3",
+        "_literals": {},
+        "noteName": "D",
+        "accidental": "",
+        "octave": 3,
+        "midi": 50,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "D3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "D3",
+      "anchor": {
+        "pitch": "p.50",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:127"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0128",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A2",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 2,
+        "midi": 45,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "A2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "A2",
+      "anchor": {
+        "pitch": "p.45",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:128"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0129",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "D3",
+        "_literals": {},
+        "noteName": "D",
+        "accidental": "",
+        "octave": 3,
+        "midi": 50,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "D3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "D3",
+      "anchor": {
+        "pitch": "p.50",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:129"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0130",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A2",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 2,
+        "midi": 45,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "A2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "A2",
+      "anchor": {
+        "pitch": "p.45",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:130"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0131",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "D2",
+        "_literals": {},
+        "noteName": "D",
+        "accidental": "",
+        "octave": 2,
+        "midi": 38,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "D2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "D2",
+      "anchor": {
+        "pitch": "p.38",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:131"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0132",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A2",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 2,
+        "midi": 45,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "A2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "A2",
+      "anchor": {
+        "pitch": "p.45",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:132"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0133",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:133"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0134",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E2",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 2,
+        "midi": 40,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "E2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "E2",
+      "anchor": {
+        "pitch": "p.40",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:134"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0135",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "B2",
+        "_literals": {},
+        "noteName": "B",
+        "accidental": "",
+        "octave": 2,
+        "midi": 47,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "B2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "B2",
+      "anchor": {
+        "pitch": "p.47",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:135"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0136",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E3",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 3,
+        "midi": 52,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "E3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "E3",
+      "anchor": {
+        "pitch": "p.52",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:136"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0137",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "B2",
+        "_literals": {},
+        "noteName": "B",
+        "accidental": "",
+        "octave": 2,
+        "midi": 47,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "B2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "B2",
+      "anchor": {
+        "pitch": "p.47",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:137"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0138",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E3",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 3,
+        "midi": 52,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "E3 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "E3",
+      "anchor": {
+        "pitch": "p.52",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:138"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0139",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "B2",
+        "_literals": {},
+        "noteName": "B",
+        "accidental": "",
+        "octave": 2,
+        "midi": 47,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "B2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "B2",
+      "anchor": {
+        "pitch": "p.47",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:139"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0140",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E2",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 2,
+        "midi": 40,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "E2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "E2",
+      "anchor": {
+        "pitch": "p.40",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:140"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0141",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "B2",
+        "_literals": {},
+        "noteName": "B",
+        "accidental": "",
+        "octave": 2,
+        "midi": 47,
+        "d": "1/8",
+        "_kv": [
+          [
+            "d",
+            "1/8"
+          ]
+        ],
+        "_line": "B2 d=1/8",
+        "voice": "lh"
+      },
+      "surface": "B2",
+      "anchor": {
+        "pitch": "p.47",
+        "time": "t.1/8"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:141"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0142",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:142"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0143",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#2+C#3",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "F",
+            "accidental": "#",
+            "octave": 2,
+            "midi": 42
+          },
+          {
+            "noteName": "C",
+            "accidental": "#",
+            "octave": 3,
+            "midi": 49
+          }
+        ],
+        "noteCount": 2,
+        "midiList": [
+          42,
+          49
+        ],
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 2,
+        "midi": 42,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "F#2+C#3 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "F#2+C#3",
+      "anchor": {
+        "pitch": "p.42",
+        "time": "t.1/2",
+        "chord": "c.42-49"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:143"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0144",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#3+F#3",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "C",
+            "accidental": "#",
+            "octave": 3,
+            "midi": 49
+          },
+          {
+            "noteName": "F",
+            "accidental": "#",
+            "octave": 3,
+            "midi": 54
+          }
+        ],
+        "noteCount": 2,
+        "midiList": [
+          49,
+          54
+        ],
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 3,
+        "midi": 49,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "C#3+F#3 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "C#3+F#3",
+      "anchor": {
+        "pitch": "p.49",
+        "time": "t.1/2",
+        "chord": "c.49-54"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:144"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0145",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:145"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0146",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E2+B2",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "E",
+            "accidental": "",
+            "octave": 2,
+            "midi": 40
+          },
+          {
+            "noteName": "B",
+            "accidental": "",
+            "octave": 2,
+            "midi": 47
+          }
+        ],
+        "noteCount": 2,
+        "midiList": [
+          40,
+          47
+        ],
+        "noteName": "E",
+        "accidental": "",
+        "octave": 2,
+        "midi": 40,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "E2+B2 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "E2+B2",
+      "anchor": {
+        "pitch": "p.40",
+        "time": "t.1/2",
+        "chord": "c.40-47"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:146"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0147",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#3+G#3",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "C",
+            "accidental": "#",
+            "octave": 3,
+            "midi": 49
+          },
+          {
+            "noteName": "G",
+            "accidental": "#",
+            "octave": 3,
+            "midi": 56
+          }
+        ],
+        "noteCount": 2,
+        "midiList": [
+          49,
+          56
+        ],
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 3,
+        "midi": 49,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "C#3+G#3 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "C#3+G#3",
+      "anchor": {
+        "pitch": "p.49",
+        "time": "t.1/2",
+        "chord": "c.49-56"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:147"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0148",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:148"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0149",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E2+B2",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "E",
+            "accidental": "",
+            "octave": 2,
+            "midi": 40
+          },
+          {
+            "noteName": "B",
+            "accidental": "",
+            "octave": 2,
+            "midi": 47
+          }
+        ],
+        "noteCount": 2,
+        "midiList": [
+          40,
+          47
+        ],
+        "noteName": "E",
+        "accidental": "",
+        "octave": 2,
+        "midi": 40,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "E2+B2 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "E2+B2",
+      "anchor": {
+        "pitch": "p.40",
+        "time": "t.1/2",
+        "chord": "c.40-47"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:149"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0150",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "B2+E3",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "B",
+            "accidental": "",
+            "octave": 2,
+            "midi": 47
+          },
+          {
+            "noteName": "E",
+            "accidental": "",
+            "octave": 3,
+            "midi": 52
+          }
+        ],
+        "noteCount": 2,
+        "midiList": [
+          47,
+          52
+        ],
+        "noteName": "B",
+        "accidental": "",
+        "octave": 2,
+        "midi": 47,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "B2+E3 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "B2+E3",
+      "anchor": {
+        "pitch": "p.47",
+        "time": "t.1/2",
+        "chord": "c.47-52"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:150"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0151",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:151"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0152",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#2+C#3",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "F",
+            "accidental": "#",
+            "octave": 2,
+            "midi": 42
+          },
+          {
+            "noteName": "C",
+            "accidental": "#",
+            "octave": 3,
+            "midi": 49
+          }
+        ],
+        "noteCount": 2,
+        "midiList": [
+          42,
+          49
+        ],
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 2,
+        "midi": 42,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "F#2+C#3 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "F#2+C#3",
+      "anchor": {
+        "pitch": "p.42",
+        "time": "t.1/2",
+        "chord": "c.42-49"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:152"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0153",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#2+C#3",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "F",
+            "accidental": "#",
+            "octave": 2,
+            "midi": 42
+          },
+          {
+            "noteName": "C",
+            "accidental": "#",
+            "octave": 3,
+            "midi": 49
+          }
+        ],
+        "noteCount": 2,
+        "midiList": [
+          42,
+          49
+        ],
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 2,
+        "midi": 42,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "F#2+C#3 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "F#2+C#3",
+      "anchor": {
+        "pitch": "p.42",
+        "time": "t.1/2",
+        "chord": "c.42-49"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:153"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0154",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:154"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0155",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A2+E3",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "A",
+            "accidental": "",
+            "octave": 2,
+            "midi": 45
+          },
+          {
+            "noteName": "E",
+            "accidental": "",
+            "octave": 3,
+            "midi": 52
+          }
+        ],
+        "noteCount": 2,
+        "midiList": [
+          45,
+          52
+        ],
+        "noteName": "A",
+        "accidental": "",
+        "octave": 2,
+        "midi": 45,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "A2+E3 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "A2+E3",
+      "anchor": {
+        "pitch": "p.45",
+        "time": "t.1/2",
+        "chord": "c.45-52"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:155"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0156",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A3",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 3,
+        "midi": 57,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "A3 d=1/4",
+        "voice": "lh"
+      },
+      "surface": "A3",
+      "anchor": {
+        "pitch": "p.57",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:156"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0157",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "E3",
+        "_literals": {},
+        "noteName": "E",
+        "accidental": "",
+        "octave": 3,
+        "midi": 52,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "E3 d=1/4",
+        "voice": "lh"
+      },
+      "surface": "E3",
+      "anchor": {
+        "pitch": "p.52",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:157"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0158",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:158"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0159",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#2+C#3",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "F",
+            "accidental": "#",
+            "octave": 2,
+            "midi": 42
+          },
+          {
+            "noteName": "C",
+            "accidental": "#",
+            "octave": 3,
+            "midi": 49
+          }
+        ],
+        "noteCount": 2,
+        "midiList": [
+          42,
+          49
+        ],
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 2,
+        "midi": 42,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "F#2+C#3 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "F#2+C#3",
+      "anchor": {
+        "pitch": "p.42",
+        "time": "t.1/2",
+        "chord": "c.42-49"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:159"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0160",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "F#3",
+        "_literals": {},
+        "noteName": "F",
+        "accidental": "#",
+        "octave": 3,
+        "midi": 54,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "F#3 d=1/4",
+        "voice": "lh"
+      },
+      "surface": "F#3",
+      "anchor": {
+        "pitch": "p.54",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:160"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0161",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "C#3",
+        "_literals": {},
+        "noteName": "C",
+        "accidental": "#",
+        "octave": 3,
+        "midi": 49,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "C#3 d=1/4",
+        "voice": "lh"
+      },
+      "surface": "C#3",
+      "anchor": {
+        "pitch": "p.49",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:161"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0162",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:162"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0163",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "D2+A2",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "D",
+            "accidental": "",
+            "octave": 2,
+            "midi": 38
+          },
+          {
+            "noteName": "A",
+            "accidental": "",
+            "octave": 2,
+            "midi": 45
+          }
+        ],
+        "noteCount": 2,
+        "midiList": [
+          38,
+          45
+        ],
+        "noteName": "D",
+        "accidental": "",
+        "octave": 2,
+        "midi": 38,
+        "d": "1/2",
+        "_kv": [
+          [
+            "d",
+            "1/2"
+          ]
+        ],
+        "_line": "D2+A2 d=1/2",
+        "voice": "lh"
+      },
+      "surface": "D2+A2",
+      "anchor": {
+        "pitch": "p.38",
+        "time": "t.1/2",
+        "chord": "c.38-45"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:163"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0164",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "D3",
+        "_literals": {},
+        "noteName": "D",
+        "accidental": "",
+        "octave": 3,
+        "midi": 50,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "D3 d=1/4",
+        "voice": "lh"
+      },
+      "surface": "D3",
+      "anchor": {
+        "pitch": "p.50",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:164"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0165",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A2",
+        "_literals": {},
+        "noteName": "A",
+        "accidental": "",
+        "octave": 2,
+        "midi": 45,
+        "d": "1/4",
+        "_kv": [
+          [
+            "d",
+            "1/4"
+          ]
+        ],
+        "_line": "A2 d=1/4",
+        "voice": "lh"
+      },
+      "surface": "A2",
+      "anchor": {
+        "pitch": "p.45",
+        "time": "t.1/4"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:165"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0166",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:166"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "piano.0167",
+      "type": "note",
+      "system": "piano",
+      "analysis": {
+        "_surface": "A2+E3+A3",
+        "_literals": {},
+        "_stack": true,
+        "stack": [
+          {
+            "noteName": "A",
+            "accidental": "",
+            "octave": 2,
+            "midi": 45
+          },
+          {
+            "noteName": "E",
+            "accidental": "",
+            "octave": 3,
+            "midi": 52
+          },
+          {
+            "noteName": "A",
+            "accidental": "",
+            "octave": 3,
+            "midi": 57
+          }
+        ],
+        "noteCount": 3,
+        "midiList": [
+          45,
+          52,
+          57
+        ],
+        "noteName": "A",
+        "accidental": "",
+        "octave": 2,
+        "midi": 45,
+        "d": "1",
+        "_kv": [
+          [
+            "d",
+            "1"
+          ]
+        ],
+        "_line": "A2+E3+A3 d=1",
+        "voice": "lh"
+      },
+      "surface": "A2+E3+A3",
+      "anchor": {
+        "pitch": "p.45",
+        "time": "t.1",
+        "chord": "c.45-52-57"
+      },
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:167"
+        }
+      ],
+      "provenance": {
+        "rule": {
+          "id": "piano",
+          "version": "1.0.0"
+        },
+        "createdBy": "engine.compile"
+      },
+      "confidence": 1.0,
+      "tags": []
+    },
+    {
+      "id": "bar.0168",
+      "type": "barline",
+      "system": "meta",
+      "analysis": {
+        "kind": "barline"
+      },
+      "surface": "|",
+      "anchor": {},
+      "sourceRefs": [
+        {
+          "uri": "corpus/scores/piano/taihen.txt",
+          "locator": "line:168"
+        }
+      ],
+      "provenance": {},
+      "confidence": 1.0,
+      "tags": []
+    }
+  ],
+  "realizations": [],
+  "metadata": {
+    "title": "苔痕（A 大调 · 十六小节小品）",
+    "lineCount": 168,
+    "composer": "ScoreIR AI",
+    "key": "A Major",
+    "time": "4/4",
+    "tempo": "Andante  ♩=66",
+    "voices": "rh,lh",
+    "form-spec": "romantic-miniature",
+    "form": "A(4)-A'(4)-B(4)-Coda(4)",
+    "style": "romantic",
+    "medium": "grand-staff",
+    "note": "A(4)-A'(4)-B(4)-Coda(4)；踏板按两小节换，最高音 B5 只在第 11 小节出现一次。"
+  }
+}
