@@ -346,6 +346,16 @@
       "file": "piano/morning-dew.txt",
       "source": "《晨露》B 大调 4/4 二声部模仿小品（80 小节）",
       "license": "CC0"
+    },
+    {
+      "file": "piano/yanhui.txt",
+      "source": "《雁回》D 大调 4/4 抒情小品（84 小节；和声两小节一换，左手逐小节换音型，第 41–54 小节转 B 小调）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/yuwen.txt",
+      "source": "《余温》F 小调→A♭ 大调→F 大调 4/4 夜曲（88 小节；左手逐小节换音型，第 37 小节转暖，第 77 小节转同主音大调）",
+      "license": "CC0"
     }
   ],
   "external": {
