@@ -146,27 +146,53 @@ def render_sampler(notes, pedal, samples: Path, out: Path, tail: float = 4.0) ->
             cache[root] = x
         return root, cache[root]
 
-    # 踏板区间：用于决定 note-off 后是否继续延音
-    def pedal_span(t: float) -> tuple[float, float] | None:
-        down = None
-        for pt, v in pedal:
-            if pt > t:
-                break
-            if v >= 64 and down is None:
-                down = pt
-            elif v < 64:
+    # 踏板区间：同一 tick 上的 0→127 是「换踏板」（不断音），只有真正抬起才收尾。
+    # 旧实现把换踏板当成一次抬起，凡起音落在换踏板前 0–30 ms 的音都会被 0.30 s
+    # 淡出，于是在每个小节线出现一道「缝」——这是播放卡顿的根因。
+    intervals: list[tuple[float, float]] = []
+    down: float | None = None
+    i = 0
+    while i < len(pedal):
+        t, v = pedal[i]
+        if v >= 64:
+            if down is None:
+                down = t
+        else:
+            repress = any(abs(pedal[j][0] - t) < 1e-6 and pedal[j][1] >= 64
+                          for j in range(i + 1, min(i + 3, len(pedal))))
+            if down is not None:
+                intervals.append((down, t))
                 down = None
-        if down is None:
-            return None
-        up = next((pt for pt, v in pedal if pt > max(t, down) and v < 64), end)
-        return (down, up)
+            if repress:
+                down = t
+        i += 1
+    if down is not None:
+        intervals.append((down, end))
+
+    SNAP = 0.060   # 演奏层的负微时差最多 −19 ms、滚奏 +11 ms，留足余量
+
+    def pedal_span(t0: float) -> tuple[float, float] | None:
+        """起音若落在换踏板前 SNAP 内，归入新区间（微时差不是换和声）。"""
+        t = t0
+        for d, _u in intervals:
+            if 0.0 < d - t0 <= SNAP:
+                t = d
+                break
+        for d, u in intervals:
+            if d <= t < u:
+                return (d, u)
+        return None
 
     for st, en, midi, vel in notes:
         root, x = sample_for(midi)
         ratio = 2 ** ((midi - root) / 12.0)
         span = pedal_span(st)
-        ring_end = max(en, span[1]) if span else en
-        dur = min(ring_end - st + 0.35, (len(x) / SR) / ratio)
+        # 止音时刻取「手指离键」与「踏板抬起」的较晚者：键还按着，抬踏板不该闷掉。
+        if span is not None and span[1] >= en:
+            ring_end, fade = span[1], 0.30
+        else:
+            ring_end, fade = en, 0.12
+        dur = min(ring_end - st + fade, (len(x) / SR) / ratio)
         n = int(dur * SR)
         if n <= 0:
             continue
@@ -180,10 +206,9 @@ def render_sampler(notes, pedal, samples: Path, out: Path, tail: float = 4.0) ->
         # 力度：0.28–1.0 的幂曲线；再乘 0.55 留混音余量
         gain = (vel / 127.0) ** 1.4 * 0.55
         seg = mono * gain
-        # 释放：踏板抬起后 0.30 s 衰减；无踏板时按 0.12 s 止音
-        rel_start = span[1] - st if span and span[1] < st + dur else en - st
+        # 释放：踏板抬起 0.30 s 衰减；手指离键 0.12 s 止音
+        rel_start = ring_end - st
         r0 = max(0, int(rel_start * SR))
-        fade = 0.30 if span and span[1] < st + dur else 0.12
         rl = min(int(fade * SR), len(seg) - r0)
         if rl > 0:
             seg[r0:r0 + rl] *= np.linspace(1.0, 0.0, rl)[:, None]
@@ -224,6 +249,8 @@ def main() -> int:
     ap.add_argument("--score", default=str(ROOT / "corpus/scores/piano/taihen.txt"))
     ap.add_argument("--midi", default=str(ROOT / "examples/rendered_scores/taihen/taihen.mid"))
     ap.add_argument("--out", default=str(ROOT / "artifacts/taihen/piano"))
+    ap.add_argument("--stem", default="taihen-piano-48k24",
+                    help="输出 WAV 的文件名（不含扩展名）")
     ap.add_argument("--pedal-from-midi", action="store_true",
                     help="MIDI 已含 tempo/velocity/CC64（如 taihen-perform.mid），不再按谱面重写踏板")
     a = ap.parse_args()
@@ -241,11 +268,11 @@ def main() -> int:
 
     if a.backend == "sampler":
         notes, pedal = read_events(src)
-        render_sampler(notes, pedal, Path(a.samples), out / "taihen-piano-48k24.wav")
+        render_sampler(notes, pedal, Path(a.samples), out / f"{a.stem}.wav")
     else:
         wav44 = out / "taihen-piano-44k.wav"
         render_musescore(Path(a.musescore), src, wav44)
-        to_48k24(wav44, out / "taihen-piano-48k24.wav")
+        to_48k24(wav44, out / f"{a.stem}.wav")
     print("done")
     return 0
 
