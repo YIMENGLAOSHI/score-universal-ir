@@ -37,7 +37,7 @@ from pathlib import Path
 import mido
 
 PPQ = 480
-BAR_TICKS = PPQ * 4
+BAR_TICKS = PPQ * 4         # 默认 4/4；3/4 等由 --beats-per-bar 覆盖
 RUBATO_PERIOD = 16.0        # 16 拍 ≈ 4 小节一个呼吸
 
 
@@ -63,12 +63,13 @@ def bpm_at(bar_pos: float, pts: list[tuple[int, float]]) -> float:
     return pts[-1][1]
 
 
-def beat_times(total_beats: int, pts: list[tuple[int, float]], rubato: float) -> list[float]:
+def beat_times(total_beats: int, pts: list[tuple[int, float]], rubato: float,
+               beats_per_bar: int = 4) -> list[float]:
     """逐拍积分出"第 n 拍在几秒"。第 0 拍 = 0.0。"""
     secs = [0.0]
     t = 0.0
     for beat in range(total_beats):
-        bpm = bpm_at(1.0 + beat / 4.0, pts)
+        bpm = bpm_at(1.0 + beat / beats_per_bar, pts)
         bpm *= 1.0 + rubato * math.sin(2 * math.pi * beat / RUBATO_PERIOD + 0.7)
         t += 60.0 / bpm
         secs.append(t)
@@ -83,8 +84,12 @@ def tick_to_sec(tick: int, secs: list[float]) -> float:
 
 # ---------------------------------------------------------------- 读谱面踏板
 
-def pedal_beats(score_path: Path) -> list[tuple[float, int]]:
-    """把 `ped=` 换算成 (拍, 0/127)。up 落在该事件结束处。"""
+def pedal_beats(score_path: Path, beats_per_bar: float = 4.0) -> list[tuple[float, int]]:
+    """把 `ped=` 换算成 (拍, 0/127)。up 落在该事件结束处。
+
+    `beats_per_bar` 是每小节的四分音符数（6/8 → 3，9/8 → 4.5）。旧实现写死 4，
+    在非 4/4 拍号上踏板会逐小节漂移，换踏板落在小节中间；这里按实际拍号换算。
+    """
     out: list[tuple[float, int]] = []
     bar, pos = 0, 0.0
     for ln in score_path.read_text(encoding="utf-8").splitlines():
@@ -98,13 +103,13 @@ def pedal_beats(score_path: Path) -> list[tuple[float, int]]:
         dur = float(Fraction(dm.group(1))) * 4 if dm else 1.0
         pm = re.search(r"ped=(\w+)", s)
         if pm:
-            beat = bar * 4 + pos
+            beat = bar * beats_per_bar + pos
             if pm.group(1) == "down":
                 out.append((beat, 127))
             elif pm.group(1) == "change":
                 out += [(beat, 0), (beat, 127)]
             elif pm.group(1) == "up":
-                out.append((bar * 4 + pos + dur, 0))
+                out.append((bar * beats_per_bar + pos + dur, 0))
         pos += dur
     return sorted(out, key=lambda x: x[0])
 
@@ -134,8 +139,9 @@ def read_notes(path: Path) -> list[tuple[int, int, int, int, int, int]]:
 
 # ---------------------------------------------------------------- 演奏处理
 
-def humanize(notes, secs: list[float], total_bars: int):
+def humanize(notes, secs: list[float], total_bars: int, beats_per_bar: float = 4):
     """把 tick 事件变成带微差的时间（秒）与分声部力度。"""
+    bar_ticks = int(round(PPQ * beats_per_bar))
     groups: dict[tuple[int, int], list[int]] = {}
     for i, (ti, _ch, _p, st, _en, _v) in enumerate(notes):
         groups.setdefault((ti, st), []).append(i)
@@ -145,7 +151,7 @@ def humanize(notes, secs: list[float], total_bars: int):
     bar_ref: dict[int, int] = {}
     for ti, _ch, _p, st, _en, vel in notes:
         if ti == 0:
-            bar = st // BAR_TICKS + 1
+            bar = st // bar_ticks + 1
             bar_ref[bar] = max(bar_ref.get(bar, 0), vel)
 
     out = []
@@ -153,11 +159,12 @@ def humanize(notes, secs: list[float], total_bars: int):
         ti, st = key
         pitches = sorted(notes[i][2] for i in idxs)
         top = pitches[-1]
-        bar = st // BAR_TICKS + 1
-        beat_in_bar = (st % BAR_TICKS) // PPQ
-        pos_in_phrase = ((bar - 1) % 8 + beat_in_bar / 4.0) / 8.0
+        bar = st // bar_ticks + 1
+        beat_in_bar = (st % bar_ticks) // PPQ
+        pos_in_phrase = ((bar - 1) % 8 + beat_in_bar / beats_per_bar) / 8.0
         arc = 0.88 + 0.20 * math.sin(math.pi * min(1.0, pos_in_phrase + (0.12 if ti else 0.0)))
-        accent = {0: 1.07, 2: 1.02}.get(int(beat_in_bar), 0.95)
+        accent = ({0: 1.07, 2: 1.02} if beats_per_bar == 4 else {0: 1.07, 1: 1.0}
+                  ).get(int(beat_in_bar), 0.95)
         if ti == 0:
             base_ms = 6.0
         else:
@@ -180,16 +187,18 @@ def humanize(notes, secs: list[float], total_bars: int):
     return out
 
 
-def write_midi(events, pedal, secs, total_beats, pts, rubato, out: Path) -> None:
+def write_midi(events, pedal, secs, total_beats, pts, rubato, out: Path,
+               beats_per_bar: float = 4, time_signature: tuple[int, int] = (4, 4)) -> None:
     mid = mido.MidiFile(type=1, ticks_per_beat=PPQ)
     conductor = mido.MidiTrack()
     mid.tracks.append(conductor)
-    conductor.append(mido.MetaMessage("time_signature", numerator=4, denominator=4, time=0))
+    conductor.append(mido.MetaMessage("time_signature", numerator=time_signature[0],
+                                      denominator=time_signature[1], time=0))
     conductor.append(mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(pts[0][1]), time=0))
     conductor.append(mido.MetaMessage("track_name", name="tempo map", time=0))
     prev_tick = 0
     for beat in range(1, total_beats):
-        bpm = bpm_at(1.0 + beat / 4.0, pts)
+        bpm = bpm_at(1.0 + beat / beats_per_bar, pts)
         bpm *= 1.0 + rubato * math.sin(2 * math.pi * beat / RUBATO_PERIOD + 0.7)
         tick = beat * PPQ
         conductor.append(mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(bpm),
@@ -246,6 +255,10 @@ def main() -> int:
     ap.add_argument("--tempo-json", required=True, help="tempo map JSON")
     ap.add_argument("--out", required=True, help="输出的演奏 MIDI")
     ap.add_argument("--map-json", default="", help="可选：把 tempo map 摘要写到这里")
+    ap.add_argument("--beats-per-bar", type=int, default=4,
+                    help="每小节四分音符拍数（3/4 传 3；默认 4/4）")
+    ap.add_argument("--time-signature", default="",
+                    help='拍号，如 "6/8"；给出时覆盖 --beats-per-bar 的拍数与 MIDI 拍号头')
     a = ap.parse_args()
 
     score = Path(a.score)
@@ -254,17 +267,26 @@ def main() -> int:
     if not notes:
         raise SystemExit("基础 MIDI 里没有音符")
     total_bars = score.read_text(encoding="utf-8").split("# voice: lh")[-1].count("\n|")
-    total_beats = total_bars * 4
-    secs = beat_times(total_beats, pts, rubato)
-    events = humanize(notes, secs, total_bars)
-    pedal = pedal_beats(score)
-    write_midi(events, pedal, secs, total_beats, pts, rubato, Path(a.out))
+    if a.time_signature:
+        num, den = (int(x) for x in a.time_signature.split("/"))
+        bpb = num * 4.0 / den          # 每小节的四分音符数：6/8 → 3
+        sig = (num, den)
+    else:
+        bpb = float(a.beats_per_bar)
+        sig = (a.beats_per_bar, 4)
+    total_beats = int(round(total_bars * bpb))
+    secs = beat_times(total_beats, pts, rubato, bpb)
+    events = humanize(notes, secs, total_bars, bpb)
+    pedal = pedal_beats(score, bpb)
+    write_midi(events, pedal, secs, total_beats, pts, rubato, Path(a.out), bpb, sig)
 
     if a.map_json:
         mp = Path(a.map_json)
         mp.parent.mkdir(parents=True, exist_ok=True)
         mp.write_text(json.dumps({
             "bars": total_bars,
+            "beatsPerBar": bpb,
+            "timeSignature": f"{sig[0]}/{sig[1]}",
             "durationSec": round(secs[-1], 2),
             "controlPoints": [{"bar": b, "bpm": v} for b, v in pts],
             "rubatoPercent": round(rubato * 100, 2),
