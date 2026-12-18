@@ -1,6 +1,6 @@
-"""《鎏光》的交付测试：113 小节 / 6:40 的结构、时值、判据与生成确定性。
+"""《鎏光》的交付测试：101 小节 / 5:52 的结构、时值、判据与生成确定性。
 
-本曲 113 小节，超出 `romantic-miniature`（1–16）的篇幅，故**不声明 form-spec**：
+本曲 101 小节，超出 `romantic-miniature`（1–16）的篇幅，故**不声明 form-spec**：
 结构审计按谱面事实推断（实测落到 nocturne-medium），只跑通用判据，蓝图不核对。
 测试盯四件事：段落与小节数、每小节 4 拍、材料（最高音 / 踏板）没走样、判据全绿。
 """
@@ -20,8 +20,8 @@ PIANO = ROOT / "corpus" / "scores" / "piano"
 NAME = "liuguang.txt"
 REG = engine.RuleRegistry(ROOT / "rules")
 
-SECTIONS = [("Intro", 8), ("A", 16), ("A'", 16), ("B", 16),
-            ("Dev", 24), ("Climax", 12), ("A''", 12), ("Coda", 9)]
+SECTIONS = [("Intro", 6), ("A", 16), ("A'", 14), ("B", 16),
+            ("Dev", 20), ("Climax", 12), ("A''", 10), ("Coda", 7)]
 
 
 class FormTest(unittest.TestCase):
@@ -29,7 +29,7 @@ class FormTest(unittest.TestCase):
         text = (PIANO / NAME).read_text(encoding="utf-8")
         sc = audit_sem.parse(text)
         self.assertNotIn("form-spec", sc.headers)
-        self.assertEqual(sc.bars, 113)
+        self.assertEqual(sc.bars, 101)
         self.assertEqual([(n, b - a + 1) for n, a, b in sc.form], SECTIONS)
 
     def test_generator_is_deterministic(self) -> None:
@@ -43,7 +43,7 @@ class ScoreTest(unittest.TestCase):
     def test_every_measure_fills_four_beats(self) -> None:
         text = (PIANO / NAME).read_text(encoding="utf-8")
         ps = build_pscore(engine.compile_score(text, "piano", REG))
-        self.assertEqual(len(ps.measures), 113)
+        self.assertEqual(len(ps.measures), 101)
         self.assertAlmostEqual(ps.beats, 4.0)
         for m in ps.measures:
             for voice, evs in m.voices.items():
@@ -62,11 +62,11 @@ class ScoreTest(unittest.TestCase):
             self.assertIn(k, bundle.metadata or {})
 
     def test_peak_is_single(self) -> None:
-        """全曲最高音 F6 只在第 81 小节（climax）。"""
+        """全曲最高音 F6 只在第 73 小节（climax 的第一句）。"""
         sc = audit_sem.parse((PIANO / NAME).read_text(encoding="utf-8"))
         peaks = [(e.measure + 1, p) for e in sc.voices["rh"]
                  for p in e.pitches if p == "F6"]
-        self.assertEqual(peaks, [(81, "F6")])
+        self.assertEqual(peaks, [(73, "F6")])
 
 
 class JudgeTest(unittest.TestCase):
@@ -87,7 +87,7 @@ class JudgeTest(unittest.TestCase):
         marks = [(e.measure + 1, e.keys["ped"]) for e in sc.voices["rh"]
                  if "ped" in e.keys]
         self.assertEqual({a for _b, a in marks}, {"down", "change", "up"})
-        self.assertEqual(len(marks), 113)
+        self.assertEqual(len(marks), 101)
         for bar, _action in marks:
             self.assertIsNotNone(
                 next((i for i, (_n, a, b) in enumerate(sc.form) if a <= bar - 1 <= b),

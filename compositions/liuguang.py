@@ -1,9 +1,11 @@
-"""《鎏光》—— 112 小节钢琴小品（D♭ 大调 / 4/4，演奏约 6 分 20 秒）。
+"""《鎏光》—— 101 小节钢琴小品（D♭ 大调 / 4/4，演奏约 5 分 50 秒）。
 
-曲式 **Intro(8) – A(16) – A′(16) – B(16) – Development(24) – Climax(12) – A″(12) – Coda(8)**。
+曲式 **Intro(6) – A(16) – A′(14) – B(16) – Development(20) – Climax(12) – A″(10) – Coda(7)**。
 
 审美目标：**优雅华丽**，不是炫技。手段是声乐化的长线条、延伸和弦与半音中音、
 装饰音与宽琶音、内声部对位、宽阔的左手；不做 New Age 循环，也不靠连续轰炸。
+修订版：总长压到 5:30–6:00；高潮不再另起材料，而是把 A 的主题头**扩大一倍时值、
+移高八度**，接 B 段的六度下行，和声在属功能上再加一层 ♭9 与挂留。
 
 材料（与《苔痕》无关，全部新写）：
 * M1「鎏」：上行三度后回落（F–A♭–G♭），像光在金属上滑一下；
@@ -12,16 +14,18 @@
   三音以不同织体重现，但每段只主打一个，避免互相打架。
 
 调性弧：D♭ 大调（A / A′）→ B♭ 小调（B）→ G♭ 大调（发展段前半）
-→ **B 大调**（第 61–64 小节，半音中音，全曲最亮的四小节）→ 回到 D♭（climax）
+→ **B 大调**（第 57–60 小节，半音中音，全曲最亮的四小节）→ 回到 D♭（climax）
 → D♭（A″，加九音）→ D♭（Coda，pp）。
 转调都走共同音或半音中音（B 是 D♭ 的下方小三度），不硬切。
 
-高潮设计（不是加音量）：
-* 和声升级：第 81 小节起改用 **D♭maj9 / G♭maj7 / A♭7** 的延伸和弦，
-  左手全宽八度 + 五度，右手八度旋律；
+高潮设计（不是加音量，更不是另起材料）：
+* 主题变形：**A 的主题头（F–E♭–D♭）扩大时值、移高八度**，成为 73 小节的 F6；
+  74–77 接 A 的续句轮廓，78–82 换成 B 段的六度下行——两段旧材料在这里合流；
+* 和声升级：D♭maj9 / G♭maj7 / B♭m9，并在属功能上用 **E♭7♭9** 与 A♭7sus→A♭7
+  的挂留解决，比 A 段的三和弦/七和弦多一层张力；
 * 织体升级：从发展段的四分八度推进，换成二分八度和弦（`_surge`）；
-* 音区升级：全曲最高音 **F6 只在第 81 小节**出现一次，落在 72% 处；
-* 之后 86–92 小节逐层退潮，A″ 用加九音的 D♭ 安静地回来说同一句话。
+* 音区升级：全曲最高音 **F6 只在第 73 小节**出现一次，落在 72% 处；
+* 之后 81–84 小节逐层退潮，A″ 用加九音的 D♭ 安静地回来说同一句话。
 
 约束：
 * 每小节两手各自恰好 1 个全音符（= 4 拍），`_bar` 生成时自检；
@@ -29,7 +33,7 @@
 * 力度只在段首与发卡线端点写，避免 `dynamic_repeat`；
 * 演奏层（tempo map / velocity / CC64 / 微差）不写在谱面里，见
   `tools/perform.py` + `corpus/performance/liuguang-tempo.json`。
-* 112 小节超出 `romantic-miniature`（1–16）的篇幅，故不声明 form-spec。
+* 101 小节超出 `romantic-miniature`（1–16）的篇幅，故不声明 form-spec。
 
 用法：
     python compositions/liuguang.py
@@ -99,6 +103,7 @@ CHORD: dict[str, tuple[str, str, str, str, str]] = {
     "Db/F":   ("F2", "Db3", "F3", "Ab3", "Db4"),
     "Bbm":    ("Bb2", "F3", "Bb3", "Db4", "F4"),
     "Bbm7":   ("Bb2", "F3", "Bb3", "Db4", "Ab4"),
+    "Bbm9":   ("Bb2", "F3", "Bb3", "Db4", "C5"),
     "Gb":     ("Gb2", "Db3", "Gb3", "Bb3", "Db4"),
     "Gbmaj7": ("Gb2", "Db3", "Gb3", "Bb3", "F4"),
     "Ab":     ("Ab2", "Eb3", "Ab3", "C4", "Eb4"),
@@ -106,6 +111,7 @@ CHORD: dict[str, tuple[str, str, str, str, str]] = {
     "Ab7sus": ("Ab2", "Eb3", "Ab3", "Db4", "Gb4"),
     "Eb":     ("Eb2", "Bb2", "Eb3", "G3", "Bb3"),
     "Ebm7":   ("Eb2", "Bb2", "Eb3", "Gb3", "Db4"),
+    "Eb7b9":  ("Eb2", "Bb2", "Eb3", "G3", "E4"),
     "F7":     ("F2", "C3", "F3", "A3", "Eb4"),
     "Fm7":    ("F2", "C3", "F3", "Ab3", "Eb4"),
     "Bmaj7":  ("B2", "F#3", "B3", "D#4", "A#4"),
@@ -162,20 +168,18 @@ def _close(name: str) -> list[str]:
     return [_h(f"{r}+{f}"), _h(f"{o}")]
 
 
-# ---------------------------------------------------------------- Intro（1–8）
+# ---------------------------------------------------------------- Intro（1–6）
 
 _INTRO: list[Measure] = [
     _bar([_q("Ab5"), _q("F5"), _q("Gb5"), _q("F5")], _arp_high("Db")),
     _bar([_h("Bb5"), _q("Ab5"), _q("F5")], _arp_high("Bbm7")),
     _bar([_q("Gb5"), _q("Ab5"), _h("Bb5")], _arp_high("Gb")),
     _bar([_h("Ab5"), _h("Gb5")], _arp_high("Ab7sus")),
-    _bar([_q("Ab5"), _q("F5"), _q("Gb5"), _q("F5")], _arp_high("Db")),
-    _bar([_h("Bb5"), _q("Ab5"), _q("Gb5")], _arp_high("Bbm7")),
     _bar([_q("F5"), _q("Eb5"), _h("Db5")], _arp_high("Eb")),
     _bar([_h("Eb5"), _q("C5"), _q("Eb5", "phrase=true")], _arp_high("Ab7")),
 ]
 
-# ---------------------------------------------------------------- A（9–24，双乐句）
+# ---------------------------------------------------------------- A（7–22，双乐句）
 
 _A: list[Measure] = [
     _bar([_h("F5", "slurStart=true"), _q("Eb5"), _q("Db5")], _roll("Db")),
@@ -196,10 +200,10 @@ _A: list[Measure] = [
     _bar([_w("Db5", "orn=turn", "phrase=true")], _roll("Db")),
 ]
 
-# ---------------------------------------------------------------- A′（25–40）
+# ---------------------------------------------------------------- A′（23–36）
 #
-# 前 8 小节主题原样，长音上加内声部（三度/六度）；33–40 是新续句，
-# 在第 36 小节用 F7 的 A♮ 把色彩拧一下，再回到 B♭m。
+# 前 8 小节主题原样，长音上加内声部（三度/六度）；31–36 是新续句，
+# 在第 34 小节用 F7 的 A♮ 把色彩拧一下，再回到 B♭m。
 
 _A2: list[Measure] = [
     _bar([_h("F5+Db5", "slurStart=true"), _q("Eb5"), _q("Db5")], _roll_oct("Db")),
@@ -215,14 +219,12 @@ _A2: list[Measure] = [
     _bar([_h("Db5", "slurStart=true"), _q("F5"), _q("Bb5")], _roll_oct("Bbm")),
     _bar([_h("C5"), _q("A5"), _q("F5", "slurEnd=true")], _roll_oct("F7")),
     _bar([_q("Gb5"), _q("Ab5"), _h("Bb5", "slurStart=true")], _roll_oct("Gbmaj7")),
-    _bar([_h("Bb5"), _q("Ab5"), _q("F5", "slurEnd=true")], _roll_oct("Ab7")),
-    _bar([_h("F5", "slurStart=true"), _q("Db5"), _q("Bb4")], _roll_oct("Bbm")),
-    _bar([_h("C5"), _q("Eb5"), _q("F5", "slurEnd=true", "phrase=true")], _roll_oct("Ab7")),
+    _bar([_h("Bb5"), _q("Ab5"), _q("F5", "slurEnd=true", "phrase=true")], _roll_oct("Ab7")),
 ]
 
-# ---------------------------------------------------------------- B（41–56，B♭ 小调）
+# ---------------------------------------------------------------- B（37–52，B♭ 小调）
 #
-# 合唱式和弦，旋律压低到 F4–D♭5，长线条；49–56 逐步抬头，56 小节停在 F7。
+# 合唱式和弦，旋律压低到 F4–D♭5，长线条；45–52 逐步抬头，52 小节停在 F7。
 
 _B: list[Measure] = [
     _bar([_h("F4", "slurStart=true"), _q("Ab4"), _q("Bb4")], _chorale("Bbm")),
@@ -245,9 +247,9 @@ _B: list[Measure] = [
 
 # ---------------------------------------------------------------- Development（57–80）
 #
-# 57–64：G♭ 大调 → B 大调（半音中音，全曲最亮）→ B 大调主和弦；
-# 65–72：E♭m7–Fm7–G♭–A♭ 的上升模进，左手八度四分推进；
-# 73–80：织体加宽到八度和弦，79–80 停在 A♭ 属持续上。
+# 53–56：G♭ 大调；57–60：B 大调（半音中音，全曲最亮）；
+# 61–68：E♭m7–Fm7–G♭–A♭ 与 B♭m–E♭m7–F7–A♭ 的两轮上升模进，左手八度四分推进；
+# 69–72：织体加宽到八度和弦，停在 A♭ 属持续与 A 主题头碎片上，直接推入高潮。
 
 _DEV: list[Measure] = [
     _bar([_h("Bb5", "slurStart=true"), _q("Ab5"), _q("Gb5")], _roll_oct("Gbmaj7")),
@@ -266,36 +268,33 @@ _DEV: list[Measure] = [
     _bar([_h("Bb5"), _q("Ab5"), _q("Gb5", "slurEnd=true")], _oct_bass("Ebm7")),
     _bar([_h("A5", "slurStart=true"), _q("F5"), _q("C5")], _oct_bass("F7")),
     _bar([_h("F5"), _q("Eb5"), _q("Db5", "slurEnd=true", "phrase=true")], _oct_bass("Ab7")),
-    _bar([_q("Db5"), _q("F5"), _h("Ab5", "slurStart=true")], _surge("Db/F")),
-    _bar([_h("Bb5"), _q("Ab5"), _q("Gb5", "slurEnd=true")], _surge("Gbmaj7")),
-    _bar([_h("Ab5", "slurStart=true"), _q("Bb5"), _q("C6")], _surge("Ab7")),
-    _bar([_h("Db6"), _q("C6"), _q("Bb5", "slurEnd=true")], _surge("Bbm")),
-    _bar([_h("Bb5", "slurStart=true"), _q("Gb5"), _q("Eb5")], _surge("Ebm7")),
-    _bar([_q("F5"), _q("A5"), _h("C6", "slurEnd=true")], _surge("F7")),
-    _bar([_h("Db6", "slurStart=true"), _q("Bb5"), _q("Gb5")], _surge("Gbmaj7")),
-    _bar([_w("Ab5", "slurEnd=true", "phrase=true")], _surge("Ab7")),
+    _bar([_h("F5", "slurStart=true"), _q("Ab5"), _q("Gb5")], _surge("Ab7")),
+    _bar([_h("Ab5"), _q("Bb5"), _q("C6", "slurEnd=true")], _surge("Ab7sus")),
+    _bar([_h("F5", "slurStart=true"), _q("Ab5"), _q("C6")], _surge("Ab7")),
+    _bar([_w("Ab5+Ab4", "slurEnd=true", "phrase=true")], _surge("Ab7")),
 ]
 
-# ---------------------------------------------------------------- Climax（81–92）
+# ---------------------------------------------------------------- Climax（73–84）
 #
-# 延伸和弦 + 八度旋律 + 全宽左手；F6 只在第 81 小节出现一次。
+# A 主题头扩大时值、移高八度（73 的 F6 是全曲最高音），74–77 接 A 的续句轮廓，
+# 78–82 换成 B 段的六度下行；属功能加 ♭9（E♭7♭9）与 A♭7sus→A♭7 的挂留解决。
 
 _CLIMAX: list[Measure] = [
     _bar([_h("F6+F5", "slurStart=true"), _q("Eb6+Eb5"), _q("Db6+Db5")], _surge("Dbmaj9")),
     _bar([_h("Db6+Db5"), _q("Bb5+Bb4"), _q("Gb5+Gb4", "slurEnd=true")], _surge("Gbmaj7")),
-    _bar([_h("Ab5+Ab4", "slurStart=true"), _q("Bb5+Bb4"), _q("C6+C5")], _surge("Ab7")),
-    _bar([_w("Db6+Db5", "slurEnd=true")], _surge("Db")),
-    _bar([_h("Db6+Db5", "slurStart=true"), _q("Bb5+Bb4"), _q("F5+F4")], _surge("Bbm7")),
-    _bar([_h("Gb5+Gb4"), _q("Bb5+Bb4"), _q("Db6+Db5", "slurEnd=true")], _surge("Gbmaj7")),
-    _bar([_h("C6+C5", "slurStart=true"), _q("Bb5+Bb4"), _q("Ab5+Ab4")], _surge("Ab7")),
+    _bar([_h("Ab5+Ab4", "slurStart=true"), _q("Bb5+Bb4"), _q("C6+C5")], _surge("Bbm9")),
+    _bar([_h("Db6+Db5"), _q("C6+C5"), _q("Bb5+Bb4", "slurEnd=true")], _surge("Eb7b9")),
+    _bar([_h("C6+C5", "slurStart=true"), _q("Bb5+Bb4"), _q("Ab5+Ab4", "slurEnd=true")], _surge("Ab7")),
+    _bar([_h("F5+F4", "slurStart=true"), _q("Ab5+Ab4"), _q("Db6+Db5")], _surge("Dbmaj9")),
+    _bar([_h("Db6+Db5"), _q("F5+F4"), _q("Db5+Db4", "slurEnd=true")], _surge("Bbm9")),
+    _bar([_h("Bb5+Bb4", "slurStart=true"), _q("Gb5+Gb4"), _q("Eb5+Eb4", "slurEnd=true")], _surge("Gbmaj7")),
+    _bar([_h("C6+C5"), _q("Bb5+Bb4"), _q("Ab5+Ab4")], _surge("Ab7sus")),
+    _bar([_h("Db6+Db5", "slurStart=true"), _q("C6+C5"), _q("Ab5+Ab4", "slurEnd=true")], _surge("Ab7")),
+    _bar([_h("Bb5+Bb4", "slurStart=true"), _q("Ab5+Ab4"), _q("F5+F4")], _surge("Dbmaj9")),
     _bar([_w("F5+F4", "slurEnd=true", "phrase=true")], _surge("Db")),
-    _bar([_h("Bb5+Bb4", "slurStart=true"), _q("Ab5+Ab4"), _q("Gb5+Gb4")], _surge("Gbmaj7")),
-    _bar([_h("F5+F4"), _q("Eb5+Eb4"), _q("Db5+Db4", "slurEnd=true")], _surge("Ab7")),
-    _bar([_h("Db5+Db4", "slurStart=true"), _q("F5+F4"), _q("Bb4+Bb3")], _surge("Bbm7")),
-    _bar([_w("Db5+Db4", "slurEnd=true", "phrase=true")], _surge("Db")),
 ]
 
-# ---------------------------------------------------------------- A″（93–104）
+# ---------------------------------------------------------------- A″（85–94）
 
 _A3: list[Measure] = [
     _bar([_h("F5", "slurStart=true"), _q("Eb5"), _q("Db5")], _thick("Dbmaj9")),
@@ -307,12 +306,10 @@ _A3: list[Measure] = [
     _bar([_q("Eb5"), _q("F5"), _h("Gb5", "slurStart=true")], _thick("Ebm7")),
     _bar([_w("F5", "slurEnd=true", "phrase=true")], _thick("Ab7")),
     _bar([_h("Ab5", "slurStart=true"), _q("Gb5"), _q("F5")], _thick("Db")),
-    _bar([_h("Gb5"), _q("F5"), _q("Eb5", "slurEnd=true")], _thick("Gbmaj7")),
-    _bar([_h("Eb5"), _q("Db5"), _q("C5")], _thick("Ab7")),
-    _bar([_w("Db5", "orn=turn", "phrase=true")], _thick("Db")),
+    _bar([_w("Db5", "orn=turn", "slurEnd=true", "phrase=true")], _thick("Db")),
 ]
 
-# ---------------------------------------------------------------- Coda（105–112）
+# ---------------------------------------------------------------- Coda（95–101）
 
 _CODA: list[Measure] = [
     _bar([_q("F5"), _q("Ab5"), _h("Db6")], _close("Dbmaj9")),
@@ -320,9 +317,7 @@ _CODA: list[Measure] = [
     _bar([_h("Gb5"), _q("Bb5"), _q("Db6")], _close("Gbmaj7")),
     _bar([_h("C6"), _q("Ab5"), _q("F5", "phrase=true")], _close("Ab7")),
     _bar([_h("F5"), _q("Db5"), _q("Ab4")], _close("Db")),
-    _bar([_h("Db5"), _q("F5"), _q("Ab5")], _close("Bbm7")),
     _bar([_h("Eb5"), _q("C5"), _q("Eb5")], _close("Ab7")),
-    _bar([_h("F5"), _q("Db5"), _q("Ab4")], _close("Db")),
     _bar([_w("F5+Db5", "phrase=true")], [_w("Db2+Ab2+Db3+F3")]),
 ]
 
@@ -367,27 +362,27 @@ def build() -> str:
         sections[si][1][bi] = ([f"{rh[0]} {' '.join(flags)}", *rh[1:]], lh)
 
     at(1, "dyn=pp")
-    at(9, "dyn=p")
-    at(17, "dyn=mp")
-    at(25, "dyn=mp")
-    at(33, "dyn=mf")
-    at(41, "dyn=mp")
-    at(45, "dyn=mf")
-    at(51, "cresc=true")
-    at(56, "hairpinEnd=true", "dyn=f")
-    at(57, "dim=true")
-    at(61, "hairpinEnd=true", "dyn=mp")
-    at(65, "cresc=true")
-    at(73, "hairpinEnd=true", "dyn=mf")
-    at(77, "cresc=true")
-    at(81, "hairpinEnd=true", "dyn=ff")
-    at(86, "dim=true")
-    at(92, "hairpinEnd=true", "dyn=mf")
-    at(93, "dyn=mp")
-    at(97, "dim=true")
-    at(101, "hairpinEnd=true", "dyn=p")
-    at(105, "dim=true")
-    at(113, "hairpinEnd=true", "dyn=pp")
+    at(7, "dyn=p")
+    at(15, "dyn=mp")
+    at(23, "dyn=mp")
+    at(31, "dyn=mf")
+    at(37, "dyn=mp")
+    at(41, "dyn=mf")
+    at(47, "cresc=true")
+    at(52, "hairpinEnd=true", "dyn=f")
+    at(53, "dim=true")
+    at(57, "hairpinEnd=true", "dyn=mp")
+    at(61, "cresc=true")
+    at(69, "hairpinEnd=true", "dyn=mf")
+    at(71, "cresc=true")
+    at(73, "hairpinEnd=true", "dyn=ff")
+    at(81, "dim=true")
+    at(84, "hairpinEnd=true", "dyn=mf")
+    at(85, "dyn=mp")
+    at(89, "dim=true")
+    at(92, "hairpinEnd=true", "dyn=p")
+    at(95, "dim=true")
+    at(101, "hairpinEnd=true", "dyn=pp")
 
     form = "-".join(f"{name}({len(bars)})" for name, bars in sections)
     total = sum(len(bars) for _name, bars in sections)
@@ -399,8 +394,9 @@ def build() -> str:
         "# tempo: Andante con moto  ♩=72（演奏用 tempo map 见 corpus/performance/liuguang-tempo.json）",
         "# voices: rh,lh",
         "# form: " + form,
-        f"# note: {total} 小节；Intro–A–A′–B–Development–Climax–A″–Coda，演奏约 6:20。"
-        "调性弧 D♭ → B♭m → G♭ → B（半音中音）→ D♭；最高音 F6 只在第 81 小节（climax）。"
+        f"# note: {total} 小节；Intro–A–A′–B–Development–Climax–A″–Coda，演奏约 5:50。"
+        "调性弧 D♭ → B♭m → G♭ → B（半音中音）→ D♭；最高音 F6 只在第 73 小节（climax），"
+        "由 A 主题头扩大时值、移高八度得到。"
         "速度/力度/踏板之外的演奏层（rubato、微时差、分声部力度）不写进谱面。",
     ]
     lines = list(head)

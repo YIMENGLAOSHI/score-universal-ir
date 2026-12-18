@@ -165,7 +165,7 @@ def humanize(notes, secs: list[float], total_bars: int):
         for rank, i in enumerate(sorted(idxs, key=lambda i: notes[i][2])):
             _ti, _ch, pitch, _st, en, vel = notes[i]
             role = "melody" if (ti == 0 and pitch == top) else ("inner" if ti == 0 else "lh")
-            gain = {"melody": 1.22, "inner": 0.95, "lh": 0.79}[role]
+            gain = {"melody": 1.30, "inner": 0.88, "lh": 0.79}[role]
             jitter = 1.0 + 0.04 * math.sin(_st * 0.013 + pitch * 0.7)
             head = 0.85
             base = bar_ref.get(bar, 80) if role == "lh" else vel
