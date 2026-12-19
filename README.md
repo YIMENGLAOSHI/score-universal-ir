@@ -1051,6 +1051,51 @@ python -m scoreir.cli motifs corpus/scores/piano/evening-star.txt   # 覆盖 196
 python -m scoreir.cli audit  examples/rendered_scores/evening-star  # 八页 0 硬缺陷 0 警告
 ```
 
+### 演奏层：参数是配置，不是代码
+
+谱面直出的 MIDI 是"印刷品"，`tools/perform_express.py` 才把它变成一次演奏：
+乐句级 rubato、旋律/低音的微时差、力度弧与重音层次、带深度的半踏板。
+这些数值**不在代码里**，而在 `corpus/performance/express-default.json`：
+
+| 组 | 键 | 默认值 | 作用 |
+|---|---|---|---|
+| timing | `melodyLeadMs` / `lhLagMs` | 20 / 4 ms | 旋律先行、低音跟随 |
+| timing | `chordRollMs` / `chordRollMaxMs` | 9 / 18 ms | 和弦自下而上滚奏，上限 18 ms |
+| timing | `minOffsetMs` / `clampMinMs…clampMaxMs` | 3 / −30…+18 ms | 不许贴回网格；偏移总幅度 |
+| timing | `runDriftMs` / `durationAlternateMs` | 5 / 12 ms | 十六分跑动的线性渐快渐慢；同音时值交替 |
+| velocity | `roles` | 1.20 / 0.86 / 0.80 | 旋律 / 内声部 / 左手 |
+| velocity | `phraseArcMin…phraseArcSpan` | 0.94…1.04 | 四小节乐句弧 |
+| velocity | `accentOnbeat` / `accentMidbeat` / `accentWeak` | 1.06 / 1.02 / 0.97 | 重音层次 |
+| velocity | `finePercent` / `repeatAlternate` / `cap` | 6.5 % / 6 / 112 | 同层细差、同音交替、上限 |
+| rubato | `phraseBars` / `sighPercent` / `pushPercent` | 4 / 1.2 % / 0.6 % | 句尾收、句首回、第三小节轻推 |
+| pedal | `defaultDepth` / `halfDepth` / `lightDepth` / `accentDepth` | 88 / 72 / 62 / 104 | 踏板深度分层（CC64 当连续量） |
+| pedal | `introHalfBars` / `tailHalfBars` / `denseOnsets` | 8 / 6 / 8 | 引子与尾声半踏板；一小节起音 ≥ 8 的密集段浅踩 |
+| pedal | `changeLeadMs` / `changeRelease` | 30 ms / 12 | 换踏板先浅抬再落到新深度 |
+
+**新曲默认加载这份配置**，不必传任何参数：
+
+```bash
+python tools/perform_express.py --midi examples/rendered_scores/jingwei/jingwei.mid \
+    --score corpus/scores/piano/jingwei.txt \
+    --tempo-json corpus/performance/jingwei-tempo.json \
+    --time-signature 7/8 \
+    --out examples/rendered_scores/jingwei/jingwei-perform.mid \
+    --stats examples/rendered_scores/jingwei/performance-stats.json
+```
+
+单曲要覆写时写自己的 JSON，用 `--config` 指过去；`extends` 先继承默认值，再用 `sections`
+按小节区间改（`pedalDepth` / `pedalMaxSeconds` / `velocityCap` / `velocityDip`）。
+`corpus/performance/express-changming.json` 就是这么写的：《长明》的强音段（81–88）给 104 深度、
+最长 1.1 s、力度上限 118，展开部（33–52）浅到 62，引子与尾声 72。
+用它重跑《长明》，`performance-stats.json` 与当时交付的逐项一致：
+
+```bash
+python tools/perform_express.py --config corpus/performance/express-changming.json ...
+```
+
+`--stats` 输出的是可核对的量：IOI 偏离分布（均值/σ/最大/p95）、力度直方图与层数、
+踏板事件表（每次的时间/深度/时长）。报告里的数字都从这份 JSON 抄，不另算。
+
 ## 目录结构
 
 ```text
