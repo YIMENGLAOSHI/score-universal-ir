@@ -16,7 +16,7 @@ import unittest
 from fractions import Fraction
 from pathlib import Path
 
-import mido
+import soundfile as sf
 
 from compositions._duo import dissonance_report
 from scoreir import audit_sem, engine
@@ -116,13 +116,18 @@ class ThreeLightTest(unittest.TestCase):
                 bad = dissonance_report(rh, lh, mod.UNIT)
                 self.assertEqual(bad, [], f"{name} 有 {len(bad)} 处问题音程")
 
-    def test_performance_duration_is_three_to_four_minutes(self) -> None:
+    def test_delivered_audio_is_three_to_four_minutes(self) -> None:
+        """用交付的 FLAC 量时长（soundfile 在 requirements 里，CI 也有）。"""
         for name in PIECES:
             with self.subTest(piece=name):
-                mid = ROOT / "examples/rendered_scores" / name / f"{name}-perform.mid"
-                secs = mido.MidiFile(str(mid)).length
-                self.assertGreaterEqual(secs, 180.0, f"{name} 只有 {secs:.0f}s")
-                self.assertLessEqual(secs, 240.0, f"{name} 长达 {secs:.0f}s")
+                d = ROOT / "examples/rendered_scores" / name
+                flac = d / f"{name}.flac"
+                info = sf.info(str(flac))
+                self.assertEqual(info.samplerate, 48000)
+                self.assertGreaterEqual(info.duration, 180.0, f"{name} 只有 {info.duration:.0f}s")
+                self.assertLessEqual(info.duration, 240.0, f"{name} 长达 {info.duration:.0f}s")
+                perform = d / f"{name}-perform.mid"
+                self.assertGreater(perform.stat().st_size, 1000, f"{name} perform MIDI 太小")
 
 
 if __name__ == "__main__":
