@@ -546,6 +546,24 @@ token"是累加惩罚的 —— 并发探活等于自杀。判定分档：`密�
 `.env` / `keys.json` / `*.key.json` 挡住 —— 这个仓库有过一次「PAT 明文进 git 历史」，
 不能有第二次。
 
+### LLM 独立视图实验：`tools/test_llm_views.py`
+
+这个脚本把 claude / gemini 当独立 drafter，与确定性 `subject_drafter` 做同块对照。它**不内置任何密钥**，
+key 只从环境变量读取：
+
+```bash
+export LLM_RELAY_API_KEYS='sk-xxx'              # 多把用逗号分隔，按 MODELS 顺序取用
+export LLM_RELAY_URL='https://api.relayrouter.app/v1/chat/completions'   # 可选，覆盖默认端点
+python tools/test_llm_views.py
+```
+
+未设置 `LLM_RELAY_API_KEYS` 时，脚本打印配置提示并以 0 退出（跳过，不算失败），因此可以安全地放进
+CI 或批量脚本；`run_experiment()` 也会直接返回 `{"skipped": true, ...}`。
+
+> **安全说明**：本文件曾把两把 relay key 硬编码在 `KEYS` 里。本次已改为只读环境变量，但**那两把 key
+> 仍留在该文件的 git 历史中，无法通过后续提交删除**。请在服务商侧吊销并轮换这两把 key，把仓库历史
+> 视为已泄露处理。
+
 ## C⁵ · 语义审计：判意思，不判像素
 
 几何判据（C‴）能说"两个符头咬在一起"，判不了这些：
