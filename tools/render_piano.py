@@ -126,7 +126,9 @@ def read_events(mid_path: Path) -> tuple[list[tuple[float, float, int, int]], li
 
 # ---------------------------------------------------------------- 采样后端
 
-def render_sampler(notes, pedal, samples: Path, out: Path, tail: float = 4.0) -> None:
+def render_sampler(notes, pedal, samples: Path, out: Path, tail: float = 4.0,
+                   pedal_depth: bool = False, detune_cents: float = 0.0,
+                   peak: float = 0.72) -> None:
     cache: dict[int, np.ndarray] = {}
     anchors = sorted(int(p.stem) for p in samples.glob("*.wav"))
     if not anchors:
@@ -183,12 +185,44 @@ def render_sampler(notes, pedal, samples: Path, out: Path, tail: float = 4.0) ->
                 return (d, u)
         return None
 
+    depth_events = sorted(pedal) if pedal_depth else []
+
+    def depth_at(t: float) -> int:
+        d = 0
+        for et, v in depth_events:
+            if et <= t + 1e-6:
+                d = v
+            else:
+                break
+        return d
+
+    def lift_after(t: float) -> float | None:
+        for et, v in depth_events:
+            if et > t + 1e-6 and v < 25:
+                return et
+        return None
+
     for st, en, midi, vel in notes:
         root, x = sample_for(midi)
         ratio = 2 ** ((midi - root) / 12.0)
-        span = pedal_span(st)
+        if detune_cents:
+            # 同音重复去谐：由音高与起音确定，落在 ±detune_cents 内，不用随机数
+            cents = (((midi * 7 + int(st * 1000)) % 7) - 3) * (detune_cents / 3.0)
+            ratio *= 2 ** (cents / 1200.0)
+        span = pedal_span(st) if not pedal_depth else None
         # 止音时刻取「手指离键」与「踏板抬起」的较晚者：键还按着，抬踏板不该闷掉。
-        if span is not None and span[1] >= en:
+        if pedal_depth:
+            d = depth_at(st)
+            lift = lift_after(st)
+            if d >= 95 and lift is not None and lift >= en:
+                ring_end, fade = lift, 0.30
+            elif 60 <= d < 95 and lift is not None and lift >= en:
+                ring_end, fade = lift, 0.14          # 半踏板：留着，但不糊
+            elif 25 <= d < 60:
+                ring_end, fade = max(en, min(lift, en + 0.35) if lift else en + 0.35), 0.12
+            else:
+                ring_end, fade = en, 0.12
+        elif span is not None and span[1] >= en:
             ring_end, fade = span[1], 0.30
         else:
             ring_end, fade = en, 0.12
@@ -218,8 +252,8 @@ def render_sampler(notes, pedal, samples: Path, out: Path, tail: float = 4.0) ->
             continue
         buf[s0:s1] += seg[: s1 - s0]
 
-    peak = np.max(np.abs(buf)) or 1.0
-    buf *= 0.72 / peak
+    cur = np.max(np.abs(buf)) or 1.0
+    buf *= peak / cur
     out.parent.mkdir(parents=True, exist_ok=True)
     sf.write(out, buf.astype(np.float32), SR, subtype="FLOAT")
     print(f"sampler: {len(notes)} notes · {end:.1f}s · anchors {len(anchors)} → {out}")
@@ -253,6 +287,11 @@ def main() -> int:
                     help="输出 WAV 的文件名（不含扩展名）")
     ap.add_argument("--pedal-from-midi", action="store_true",
                     help="MIDI 已含 tempo/velocity/CC64（如 taihen-perform.mid），不再按谱面重写踏板")
+    ap.add_argument("--pedal-depth", action="store_true",
+                    help="把 CC64 当连续深度（半踏板/浅踩），而不是 on/off")
+    ap.add_argument("--detune-cents", type=float, default=0.0,
+                    help="同音重复的去谐幅度（±cents，确定性，不用随机数）")
+    ap.add_argument("--peak", type=float, default=0.72, help="归一化后的峰值（0–1）")
     a = ap.parse_args()
 
     out = Path(a.out)
@@ -268,7 +307,8 @@ def main() -> int:
 
     if a.backend == "sampler":
         notes, pedal = read_events(src)
-        render_sampler(notes, pedal, Path(a.samples), out / f"{a.stem}.wav")
+        render_sampler(notes, pedal, Path(a.samples), out / f"{a.stem}.wav",
+                       pedal_depth=a.pedal_depth, detune_cents=a.detune_cents, peak=a.peak)
     else:
         wav44 = out / "taihen-piano-44k.wav"
         render_musescore(Path(a.musescore), src, wav44)
