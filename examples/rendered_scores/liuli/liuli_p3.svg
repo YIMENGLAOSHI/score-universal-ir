@@ -8,6 +8,7 @@
     .badge { font-size: 15px; font-weight: 700; fill: #1D4ED8; }
     .mnum { font-size: 13px; font-weight: 700; fill: #4B5563; }
     .mus { font-family: "Segoe UI Symbol", "Noto Music", "Bravura", serif; fill: #111827; }
+    .smufl { font-family: "Bravura", "Noto Music", "Segoe UI Symbol", serif; fill: #111827; }
     .tsig { font-size: 26px; font-weight: 700; fill: #111827; }
     .dyn { font-size: 19px; font-weight: 700; font-style: italic; fill: #111827; font-family: "Times New Roman", serif; }
     .ped { font-size: 13px; font-style: italic; fill: #111827; font-family: "Times New Roman", serif; }
@@ -34,16 +35,16 @@
 <path d="M 64.0 218.0 C 55.0 228.0, 55.0 293.0, 67.0 305.0 C 55.0 317.0, 55.0 382.0, 64.0 392.0" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="70.0" y1="218.0" x2="70.0" y2="392.0" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="72.0" y1="218.0" x2="72.0" y2="392.0" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt"/>
-<text x="90.0" y="265.5" class="mus" font-size="69.6" text-anchor="middle">𝄞</text>
-<text x="90.0" y="412.9" class="mus" font-size="84.0" text-anchor="middle">𝄢</text>
-<text x="134.0" y="227.2" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="152.2" y="245.2" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="170.4" y="221.2" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="188.6" y="239.2" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="134.0" y="365.2" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="152.2" y="383.2" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="170.4" y="359.2" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="188.6" y="377.2" class="mus" font-size="26.0" text-anchor="middle">♯</text>
+<text x="90.0" y="265.5" class="smufl" font-size="69.6" text-anchor="middle">𝄞</text>
+<text x="90.0" y="412.9" class="smufl" font-size="84.0" text-anchor="middle">𝄢</text>
+<text x="134.0" y="227.2" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="152.2" y="245.2" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="170.4" y="221.2" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="188.6" y="239.2" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="134.0" y="365.2" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="152.2" y="383.2" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="170.4" y="359.2" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="188.6" y="377.2" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
 <text x="226.8" y="244.0" class="mus" font-size="21.0" text-anchor="middle">3</text>
 <text x="226.8" y="258.0" class="mus" font-size="21.0" text-anchor="middle">4</text>
 <text x="226.8" y="370.0" class="mus" font-size="21.0" text-anchor="middle">3</text>
@@ -124,16 +125,16 @@
 <path d="M 64.0 683.4 C 55.0 693.4, 55.0 758.4, 67.0 770.4 C 55.0 782.4, 55.0 847.4, 64.0 857.4" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="70.0" y1="683.4" x2="70.0" y2="857.4" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="72.0" y1="683.4" x2="72.0" y2="857.4" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt"/>
-<text x="90.0" y="730.9" class="mus" font-size="69.6" text-anchor="middle">𝄞</text>
-<text x="90.0" y="878.4" class="mus" font-size="84.0" text-anchor="middle">𝄢</text>
-<text x="134.0" y="692.7" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="152.2" y="710.7" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="170.4" y="686.7" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="188.6" y="704.7" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="134.0" y="830.7" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="152.2" y="848.7" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="170.4" y="824.7" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="188.6" y="842.7" class="mus" font-size="26.0" text-anchor="middle">♯</text>
+<text x="90.0" y="730.9" class="smufl" font-size="69.6" text-anchor="middle">𝄞</text>
+<text x="90.0" y="878.4" class="smufl" font-size="84.0" text-anchor="middle">𝄢</text>
+<text x="134.0" y="692.7" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="152.2" y="710.7" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="170.4" y="686.7" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="188.6" y="704.7" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="134.0" y="830.7" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="152.2" y="848.7" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="170.4" y="824.7" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="188.6" y="842.7" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
 <text x="229.8" y="627.4" class="mnum" text-anchor="start">40</text>
 <line x1="1110.2" y1="683.4" x2="1110.2" y2="731.4" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="1110.2" y1="809.4" x2="1110.2" y2="857.4" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
@@ -159,13 +160,13 @@
 <text x="1113.2" y="627.4" class="mnum" text-anchor="start">41</text>
 <line x1="1938.9" y1="683.4" x2="1938.9" y2="731.4" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="1938.9" y1="809.4" x2="1938.9" y2="857.4" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
-<text x="1105.6" y="686.7" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1105.6" y="686.7" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="1123.2" cy="677.4" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1123.2 677.4)"/>
 <text x="1123.2" y="915.4" class="dyn" text-anchor="middle">mf</text>
 <ellipse cx="1273.5" cy="677.4" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1273.5 677.4)"/>
 <line x1="1412.9" y1="671.4" x2="1434.9" y2="671.4" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1423.9" cy="665.4" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1423.9 665.4)"/>
-<text x="1654.2" y="662.7" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1654.2" y="662.7" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="1660.9" y1="671.4" x2="1682.9" y2="671.4" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="1660.9" y1="659.4" x2="1682.9" y2="659.4" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1671.9" cy="653.4" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1671.9 653.4)"/>
@@ -174,11 +175,11 @@
 <line x1="1417.1" y1="665.4" x2="1417.1" y2="705.4" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <line x1="1665.1" y1="653.4" x2="1665.1" y2="693.4" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <line x1="1123.2" y1="717.4" x2="1273.5" y2="719.4" stroke="#111827" stroke-width="5.6" stroke-linecap="butt"/>
-<text x="1105.6" y="866.7" class="mus" font-size="26.0" text-anchor="middle">♮</text>
-<text x="1105.6" y="824.7" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1105.6" y="866.7" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1105.6" y="824.7" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="1123.2" cy="857.4" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1123.2 857.4)"/>
 <ellipse cx="1123.2" cy="815.4" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1123.2 815.4)"/>
-<text x="1406.2" y="800.7" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1406.2" y="800.7" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="1412.9" y1="797.4" x2="1434.9" y2="797.4" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1423.9" cy="791.4" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1423.9 791.4)"/>
 <ellipse cx="1423.9" cy="803.4" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1423.9 803.4)"/>
@@ -190,7 +191,7 @@
 <text x="1941.9" y="627.4" class="mnum" text-anchor="start">42</text>
 <line x1="2408.0" y1="683.4" x2="2408.0" y2="731.4" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="2408.0" y1="809.4" x2="2408.0" y2="857.4" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
-<text x="1934.3" y="668.7" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1934.3" y="668.7" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="1940.9" y1="671.4" x2="1962.9" y2="671.4" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="1940.9" y1="659.4" x2="1962.9" y2="659.4" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1951.9" cy="659.4" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1951.9 659.4)"/>
@@ -201,8 +202,8 @@
 <line x1="1945.1" y1="659.4" x2="1945.1" y2="699.4" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <line x1="2090.8" y1="665.4" x2="2090.8" y2="705.4" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <line x1="2236.5" y1="671.4" x2="2236.5" y2="711.4" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
-<text x="1934.3" y="848.7" class="mus" font-size="26.0" text-anchor="middle">♮</text>
-<text x="1934.3" y="806.7" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1934.3" y="848.7" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1934.3" y="806.7" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="1951.9" cy="839.4" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1951.9 839.4)"/>
 <line x1="1940.9" y1="797.4" x2="1962.9" y2="797.4" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1951.9" cy="797.4" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1951.9 797.4)"/>
@@ -242,20 +243,20 @@
 <path d="M 64.0 1148.9 C 55.0 1158.9, 55.0 1223.9, 67.0 1235.9 C 55.0 1247.9, 55.0 1312.9, 64.0 1322.9" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="70.0" y1="1148.9" x2="70.0" y2="1322.9" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="72.0" y1="1148.9" x2="72.0" y2="1322.9" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt"/>
-<text x="90.0" y="1196.4" class="mus" font-size="69.6" text-anchor="middle">𝄞</text>
-<text x="90.0" y="1343.8" class="mus" font-size="84.0" text-anchor="middle">𝄢</text>
-<text x="134.0" y="1158.1" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="152.2" y="1176.1" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="170.4" y="1152.1" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="188.6" y="1170.1" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="134.0" y="1296.1" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="152.2" y="1314.1" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="170.4" y="1290.1" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="188.6" y="1308.1" class="mus" font-size="26.0" text-anchor="middle">♯</text>
+<text x="90.0" y="1196.4" class="smufl" font-size="69.6" text-anchor="middle">𝄞</text>
+<text x="90.0" y="1343.8" class="smufl" font-size="84.0" text-anchor="middle">𝄢</text>
+<text x="134.0" y="1158.1" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="152.2" y="1176.1" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="170.4" y="1152.1" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="188.6" y="1170.1" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="134.0" y="1296.1" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="152.2" y="1314.1" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="170.4" y="1290.1" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="188.6" y="1308.1" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
 <text x="229.8" y="1092.9" class="mnum" text-anchor="start">43</text>
 <line x1="1076.8" y1="1148.9" x2="1076.8" y2="1196.9" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="1076.8" y1="1274.9" x2="1076.8" y2="1322.9" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
-<text x="222.1" y="1152.1" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="222.1" y="1152.1" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="239.8" cy="1142.9" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 1142.9)"/>
 <ellipse cx="394.1" cy="1142.9" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 394.1 1142.9)"/>
 <line x1="537.5" y1="1136.9" x2="559.5" y2="1136.9" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
@@ -267,11 +268,11 @@
 <line x1="541.7" y1="1136.9" x2="541.7" y2="1176.9" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <line x1="796.4" y1="1130.9" x2="796.4" y2="1170.9" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <line x1="239.8" y1="1182.9" x2="394.1" y2="1184.9" stroke="#111827" stroke-width="5.6" stroke-linecap="butt"/>
-<text x="222.1" y="1332.1" class="mus" font-size="26.0" text-anchor="middle">♮</text>
-<text x="222.1" y="1290.1" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="222.1" y="1332.1" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
+<text x="222.1" y="1290.1" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="239.8" cy="1322.9" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 1322.9)"/>
 <ellipse cx="239.8" cy="1280.9" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 1280.9)"/>
-<text x="530.8" y="1266.1" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="530.8" y="1266.1" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="537.5" y1="1262.9" x2="559.5" y2="1262.9" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="548.5" cy="1256.9" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 548.5 1256.9)"/>
 <ellipse cx="548.5" cy="1268.9" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 548.5 1268.9)"/>
@@ -283,18 +284,18 @@
 <text x="1079.8" y="1092.9" class="mnum" text-anchor="start">44</text>
 <line x1="1558.0" y1="1148.9" x2="1558.0" y2="1196.9" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="1558.0" y1="1274.9" x2="1558.0" y2="1322.9" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
-<text x="1072.2" y="1128.1" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1072.2" y="1128.1" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="1078.8" y1="1136.9" x2="1100.8" y2="1136.9" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="1078.8" y1="1124.9" x2="1100.8" y2="1124.9" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1089.8" cy="1118.9" rx="6.6" ry="4.55" fill="none" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1089.8 1118.9)"/>
 <ellipse cx="1101.8" cy="1118.9" rx="2.2" ry="2.2" fill="#111827" stroke="#111827" stroke-width="1.6" transform="rotate(0 1101.8 1118.9)"/>
 <line x1="1083.0" y1="1118.9" x2="1083.0" y2="1158.9" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
-<text x="1072.2" y="1308.1" class="mus" font-size="26.0" text-anchor="middle">♮</text>
-<text x="1072.2" y="1266.1" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1072.2" y="1308.1" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1072.2" y="1266.1" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="1089.8" cy="1298.9" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1089.8 1298.9)"/>
 <line x1="1078.8" y1="1262.9" x2="1100.8" y2="1262.9" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1089.8" cy="1256.9" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1089.8 1256.9)"/>
-<text x="1221.9" y="1230.1" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1221.9" y="1230.1" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="1228.5" y1="1262.9" x2="1250.5" y2="1262.9" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="1228.5" y1="1250.9" x2="1250.5" y2="1250.9" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="1228.5" y1="1238.9" x2="1250.5" y2="1238.9" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
@@ -318,7 +319,7 @@
 <ellipse cx="1571.0" cy="1130.9" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1571.0 1130.9)"/>
 <line x1="1714.3" y1="1136.9" x2="1736.3" y2="1136.9" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1725.3" cy="1130.9" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1725.3 1130.9)"/>
-<text x="1862.0" y="1134.1" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1862.0" y="1134.1" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="1868.7" y1="1136.9" x2="1890.7" y2="1136.9" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="1868.7" y1="1124.9" x2="1890.7" y2="1124.9" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1879.7" cy="1124.9" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1879.7 1124.9)"/>
@@ -332,8 +333,8 @@
 <line x1="1560.0" y1="1334.9" x2="1582.0" y2="1334.9" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1571.0" cy="1334.9" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1571.0 1334.9)"/>
 <ellipse cx="1571.0" cy="1292.9" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1571.0 1292.9)"/>
-<text x="1862.0" y="1266.1" class="mus" font-size="26.0" text-anchor="middle">♮</text>
-<text x="1862.0" y="1290.1" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1862.0" y="1266.1" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1862.0" y="1290.1" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="1868.7" y1="1262.9" x2="1890.7" y2="1262.9" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1879.7" cy="1256.9" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1879.7 1256.9)"/>
 <ellipse cx="1879.7" cy="1280.9" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1879.7 1280.9)"/>
@@ -365,22 +366,22 @@
 <path d="M 64.0 1614.3 C 55.0 1624.3, 55.0 1689.3, 67.0 1701.3 C 55.0 1713.3, 55.0 1778.3, 64.0 1788.3" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="70.0" y1="1614.3" x2="70.0" y2="1788.3" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="72.0" y1="1614.3" x2="72.0" y2="1788.3" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt"/>
-<text x="90.0" y="1661.8" class="mus" font-size="69.6" text-anchor="middle">𝄞</text>
-<text x="90.0" y="1809.2" class="mus" font-size="84.0" text-anchor="middle">𝄢</text>
-<text x="134.0" y="1623.5" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="152.2" y="1641.5" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="170.4" y="1617.5" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="188.6" y="1635.5" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="134.0" y="1761.5" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="152.2" y="1779.5" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="170.4" y="1755.5" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="188.6" y="1773.5" class="mus" font-size="26.0" text-anchor="middle">♯</text>
+<text x="90.0" y="1661.8" class="smufl" font-size="69.6" text-anchor="middle">𝄞</text>
+<text x="90.0" y="1809.2" class="smufl" font-size="84.0" text-anchor="middle">𝄢</text>
+<text x="134.0" y="1623.5" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="152.2" y="1641.5" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="170.4" y="1617.5" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="188.6" y="1635.5" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="134.0" y="1761.5" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="152.2" y="1779.5" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="170.4" y="1755.5" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="188.6" y="1773.5" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
 <text x="229.8" y="1558.3" class="mnum" text-anchor="start">46</text>
 <line x1="684.4" y1="1614.3" x2="684.4" y2="1662.3" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="684.4" y1="1740.3" x2="684.4" y2="1788.3" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="228.8" y1="1602.3" x2="250.8" y2="1602.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="239.8" cy="1602.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 1602.3)"/>
-<text x="364.0" y="1617.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="364.0" y="1617.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="381.7" cy="1608.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 381.7 1608.3)"/>
 <ellipse cx="523.5" cy="1614.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 523.5 1614.3)"/>
 <line x1="233.0" y1="1602.3" x2="233.0" y2="1642.3" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
@@ -388,8 +389,8 @@
 <line x1="516.7" y1="1614.3" x2="516.7" y2="1654.3" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <ellipse cx="239.8" cy="1782.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 1782.3)"/>
 <ellipse cx="239.8" cy="1740.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 1740.3)"/>
-<text x="364.0" y="1713.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
-<text x="364.0" y="1737.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="364.0" y="1713.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
+<text x="364.0" y="1737.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="370.7" y1="1728.3" x2="392.7" y2="1728.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="370.7" y1="1716.3" x2="392.7" y2="1716.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="370.7" y1="1704.3" x2="392.7" y2="1704.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
@@ -405,7 +406,7 @@
 <text x="687.4" y="1558.3" class="mnum" text-anchor="start">47</text>
 <line x1="1492.8" y1="1614.3" x2="1492.8" y2="1662.3" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="1492.8" y1="1740.3" x2="1492.8" y2="1788.3" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
-<text x="679.7" y="1617.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="679.7" y="1617.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="697.4" cy="1608.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 697.4 1608.3)"/>
 <ellipse cx="843.9" cy="1608.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 843.9 1608.3)"/>
 <line x1="979.4" y1="1602.3" x2="1001.4" y2="1602.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
@@ -417,12 +418,12 @@
 <line x1="983.6" y1="1602.3" x2="983.6" y2="1642.3" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <line x1="1225.3" y1="1596.3" x2="1225.3" y2="1636.3" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <line x1="697.4" y1="1648.3" x2="843.9" y2="1650.3" stroke="#111827" stroke-width="5.6" stroke-linecap="butt"/>
-<text x="679.7" y="1779.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
-<text x="679.7" y="1737.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="679.7" y="1779.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
+<text x="679.7" y="1737.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="697.4" cy="1770.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 697.4 1770.3)"/>
 <line x1="686.4" y1="1728.3" x2="708.4" y2="1728.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="697.4" cy="1728.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 697.4 1728.3)"/>
-<text x="972.7" y="1713.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="972.7" y="1713.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="979.4" y1="1728.3" x2="1001.4" y2="1728.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="979.4" y1="1716.3" x2="1001.4" y2="1716.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="979.4" y1="1704.3" x2="1001.4" y2="1704.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
@@ -441,18 +442,18 @@
 <text x="1495.8" y="1558.3" class="mnum" text-anchor="start">48</text>
 <line x1="1950.4" y1="1614.3" x2="1950.4" y2="1662.3" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="1950.4" y1="1740.3" x2="1950.4" y2="1788.3" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
-<text x="1488.1" y="1593.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1488.1" y="1593.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="1494.8" y1="1602.3" x2="1516.8" y2="1602.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="1494.8" y1="1590.3" x2="1516.8" y2="1590.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1505.8" cy="1584.3" rx="6.6" ry="4.55" fill="none" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1505.8 1584.3)"/>
 <ellipse cx="1517.8" cy="1584.3" rx="2.2" ry="2.2" fill="#111827" stroke="#111827" stroke-width="1.6" transform="rotate(0 1517.8 1584.3)"/>
 <line x1="1499.0" y1="1584.3" x2="1499.0" y2="1624.3" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
-<text x="1488.1" y="1773.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
-<text x="1488.1" y="1731.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1488.1" y="1773.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1488.1" y="1731.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="1505.8" cy="1764.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1505.8 1764.3)"/>
 <line x1="1494.8" y1="1728.3" x2="1516.8" y2="1728.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1505.8" cy="1722.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1505.8 1722.3)"/>
-<text x="1630.0" y="1695.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1630.0" y="1695.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="1636.7" y1="1728.3" x2="1658.7" y2="1728.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="1636.7" y1="1716.3" x2="1658.7" y2="1716.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="1636.7" y1="1704.3" x2="1658.7" y2="1704.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
@@ -472,22 +473,22 @@
 <text x="1953.4" y="1558.3" class="mnum" text-anchor="start">49</text>
 <line x1="2408.0" y1="1614.3" x2="2408.0" y2="1662.3" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="2408.0" y1="1740.3" x2="2408.0" y2="1788.3" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
-<text x="1945.7" y="1617.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1945.7" y="1617.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="1963.4" cy="1608.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1963.4 1608.3)"/>
 <line x1="2094.3" y1="1602.3" x2="2116.3" y2="1602.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="2105.3" cy="1596.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 2105.3 1596.3)"/>
-<text x="2229.5" y="1593.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="2229.5" y="1593.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="2236.1" y1="1602.3" x2="2258.1" y2="1602.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="2236.1" y1="1590.3" x2="2258.1" y2="1590.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="2247.1" cy="1584.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 2247.1 1584.3)"/>
 <line x1="1956.6" y1="1608.3" x2="1956.6" y2="1648.3" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <line x1="2098.5" y1="1596.3" x2="2098.5" y2="1636.3" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <line x1="2240.3" y1="1584.3" x2="2240.3" y2="1624.3" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
-<text x="1945.7" y="1797.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
-<text x="1945.7" y="1755.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1945.7" y="1797.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1945.7" y="1755.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="1963.4" cy="1788.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1963.4 1788.3)"/>
 <ellipse cx="1963.4" cy="1746.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1963.4 1746.3)"/>
-<text x="2087.6" y="1731.5" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="2087.6" y="1731.5" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="2094.3" y1="1728.3" x2="2116.3" y2="1728.3" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="2105.3" cy="1722.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 2105.3 1722.3)"/>
 <ellipse cx="2105.3" cy="1734.3" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 2105.3 1734.3)"/>
@@ -522,24 +523,24 @@
 <path d="M 64.0 2079.7 C 55.0 2089.7, 55.0 2154.7, 67.0 2166.7 C 55.0 2178.7, 55.0 2243.7, 64.0 2253.7" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="70.0" y1="2079.7" x2="70.0" y2="2253.7" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="72.0" y1="2079.7" x2="72.0" y2="2253.7" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt"/>
-<text x="90.0" y="2127.2" class="mus" font-size="69.6" text-anchor="middle">𝄞</text>
-<text x="90.0" y="2274.7" class="mus" font-size="84.0" text-anchor="middle">𝄢</text>
-<text x="134.0" y="2089.0" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="152.2" y="2107.0" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="170.4" y="2083.0" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="188.6" y="2101.0" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="134.0" y="2227.0" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="152.2" y="2245.0" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="170.4" y="2221.0" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="188.6" y="2239.0" class="mus" font-size="26.0" text-anchor="middle">♯</text>
+<text x="90.0" y="2127.2" class="smufl" font-size="69.6" text-anchor="middle">𝄞</text>
+<text x="90.0" y="2274.7" class="smufl" font-size="84.0" text-anchor="middle">𝄢</text>
+<text x="134.0" y="2089.0" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="152.2" y="2107.0" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="170.4" y="2083.0" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="188.6" y="2101.0" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="134.0" y="2227.0" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="152.2" y="2245.0" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="170.4" y="2221.0" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="188.6" y="2239.0" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
 <text x="229.8" y="2023.7" class="mnum" text-anchor="start">50</text>
 <line x1="684.4" y1="2079.7" x2="684.4" y2="2127.7" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="684.4" y1="2205.7" x2="684.4" y2="2253.7" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
-<text x="222.1" y="2059.0" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="222.1" y="2059.0" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="228.8" y1="2067.7" x2="250.8" y2="2067.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="228.8" y1="2055.7" x2="250.8" y2="2055.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="239.8" cy="2049.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 2049.7)"/>
-<text x="364.0" y="2065.0" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="364.0" y="2065.0" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="370.7" y1="2067.7" x2="392.7" y2="2067.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="370.7" y1="2055.7" x2="392.7" y2="2055.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="381.7" cy="2055.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 381.7 2055.7)"/>
@@ -548,8 +549,8 @@
 <line x1="233.0" y1="2049.7" x2="233.0" y2="2089.7" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <line x1="374.9" y1="2055.7" x2="374.9" y2="2095.7" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <line x1="516.7" y1="2061.7" x2="516.7" y2="2101.7" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
-<text x="222.1" y="2245.0" class="mus" font-size="26.0" text-anchor="middle">♮</text>
-<text x="222.1" y="2203.0" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="222.1" y="2245.0" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
+<text x="222.1" y="2203.0" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="239.8" cy="2235.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 2235.7)"/>
 <line x1="228.8" y1="2193.7" x2="250.8" y2="2193.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="239.8" cy="2193.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 2193.7)"/>
@@ -578,7 +579,7 @@
 <ellipse cx="843.9" cy="2067.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 843.9 2067.7)"/>
 <line x1="979.4" y1="2067.7" x2="1001.4" y2="2067.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="990.4" cy="2061.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 990.4 2061.7)"/>
-<text x="1214.4" y="2065.0" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1214.4" y="2065.0" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="1221.1" y1="2067.7" x2="1243.1" y2="2067.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="1221.1" y1="2055.7" x2="1243.1" y2="2055.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1232.1" cy="2055.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1232.1 2055.7)"/>
@@ -589,8 +590,8 @@
 <line x1="697.4" y1="2107.7" x2="843.9" y2="2109.7" stroke="#111827" stroke-width="5.6" stroke-linecap="butt"/>
 <ellipse cx="697.4" cy="2247.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 697.4 2247.7)"/>
 <ellipse cx="697.4" cy="2205.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 697.4 2205.7)"/>
-<text x="972.7" y="2179.0" class="mus" font-size="26.0" text-anchor="middle">♮</text>
-<text x="972.7" y="2203.0" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="972.7" y="2179.0" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
+<text x="972.7" y="2203.0" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="979.4" y1="2193.7" x2="1001.4" y2="2193.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="979.4" y1="2181.7" x2="1001.4" y2="2181.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="979.4" y1="2169.7" x2="1001.4" y2="2169.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
@@ -606,18 +607,18 @@
 <text x="1495.8" y="2023.7" class="mnum" text-anchor="start">52</text>
 <line x1="1950.4" y1="2079.7" x2="1950.4" y2="2127.7" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="1950.4" y1="2205.7" x2="1950.4" y2="2253.7" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
-<text x="1488.1" y="2059.0" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1488.1" y="2059.0" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="1494.8" y1="2067.7" x2="1516.8" y2="2067.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="1494.8" y1="2055.7" x2="1516.8" y2="2055.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1505.8" cy="2049.7" rx="6.6" ry="4.55" fill="none" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1505.8 2049.7)"/>
 <ellipse cx="1517.8" cy="2049.7" rx="2.2" ry="2.2" fill="#111827" stroke="#111827" stroke-width="1.6" transform="rotate(0 1517.8 2049.7)"/>
 <line x1="1499.0" y1="2049.7" x2="1499.0" y2="2089.7" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
-<text x="1488.1" y="2239.0" class="mus" font-size="26.0" text-anchor="middle">♮</text>
-<text x="1488.1" y="2197.0" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1488.1" y="2239.0" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1488.1" y="2197.0" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="1505.8" cy="2229.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1505.8 2229.7)"/>
 <line x1="1494.8" y1="2193.7" x2="1516.8" y2="2193.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1505.8" cy="2187.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1505.8 2187.7)"/>
-<text x="1630.0" y="2161.0" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1630.0" y="2161.0" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="1636.7" y1="2193.7" x2="1658.7" y2="2193.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="1636.7" y1="2181.7" x2="1658.7" y2="2181.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="1636.7" y1="2169.7" x2="1658.7" y2="2169.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
@@ -641,7 +642,7 @@
 <ellipse cx="1963.4" cy="2061.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1963.4 2061.7)"/>
 <line x1="2094.3" y1="2067.7" x2="2116.3" y2="2067.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="2105.3" cy="2067.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 2105.3 2067.7)"/>
-<text x="2229.5" y="2083.0" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="2229.5" y="2083.0" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="2247.1" cy="2073.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 2247.1 2073.7)"/>
 <line x1="1956.6" y1="2061.7" x2="1956.6" y2="2101.7" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <line x1="2098.5" y1="2067.7" x2="2098.5" y2="2107.7" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
@@ -649,8 +650,8 @@
 <line x1="1952.4" y1="2265.7" x2="1974.4" y2="2265.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1963.4" cy="2265.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1963.4 2265.7)"/>
 <ellipse cx="1963.4" cy="2223.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1963.4 2223.7)"/>
-<text x="2087.6" y="2197.0" class="mus" font-size="26.0" text-anchor="middle">♮</text>
-<text x="2087.6" y="2221.0" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="2087.6" y="2197.0" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
+<text x="2087.6" y="2221.0" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="2094.3" y1="2193.7" x2="2116.3" y2="2193.7" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="2105.3" cy="2187.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 2105.3 2187.7)"/>
 <ellipse cx="2105.3" cy="2211.7" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 2105.3 2211.7)"/>
@@ -685,21 +686,21 @@
 <path d="M 64.0 2545.1 C 55.0 2555.1, 55.0 2620.1, 67.0 2632.1 C 55.0 2644.1, 55.0 2709.1, 64.0 2719.1" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="70.0" y1="2545.1" x2="70.0" y2="2719.1" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="72.0" y1="2545.1" x2="72.0" y2="2719.1" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt"/>
-<text x="90.0" y="2592.6" class="mus" font-size="69.6" text-anchor="middle">𝄞</text>
-<text x="90.0" y="2740.1" class="mus" font-size="84.0" text-anchor="middle">𝄢</text>
-<text x="134.0" y="2554.4" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="152.2" y="2572.4" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="170.4" y="2548.4" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="188.6" y="2566.4" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="134.0" y="2692.4" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="152.2" y="2710.4" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="170.4" y="2686.4" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="188.6" y="2704.4" class="mus" font-size="26.0" text-anchor="middle">♯</text>
+<text x="90.0" y="2592.6" class="smufl" font-size="69.6" text-anchor="middle">𝄞</text>
+<text x="90.0" y="2740.1" class="smufl" font-size="84.0" text-anchor="middle">𝄢</text>
+<text x="134.0" y="2554.4" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="152.2" y="2572.4" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="170.4" y="2548.4" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="188.6" y="2566.4" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="134.0" y="2692.4" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="152.2" y="2710.4" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="170.4" y="2686.4" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="188.6" y="2704.4" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
 <text x="229.8" y="2489.1" class="mnum" text-anchor="start">54</text>
 <line x1="788.5" y1="2545.1" x2="788.5" y2="2593.1" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="788.5" y1="2671.1" x2="788.5" y2="2719.1" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <ellipse cx="239.8" cy="2545.1" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 2545.1)"/>
-<text x="398.7" y="2548.4" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="398.7" y="2548.4" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="416.4" cy="2539.1" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 416.4 2539.1)"/>
 <line x1="581.9" y1="2533.1" x2="603.9" y2="2533.1" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="592.9" cy="2533.1" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 592.9 2533.1)"/>
@@ -708,8 +709,8 @@
 <line x1="586.1" y1="2533.1" x2="586.1" y2="2573.1" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <ellipse cx="239.8" cy="2713.1" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 2713.1)"/>
 <ellipse cx="239.8" cy="2671.1" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 2671.1)"/>
-<text x="398.7" y="2644.4" class="mus" font-size="26.0" text-anchor="middle">♮</text>
-<text x="398.7" y="2668.4" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="398.7" y="2644.4" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
+<text x="398.7" y="2668.4" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="405.4" y1="2659.1" x2="427.4" y2="2659.1" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="405.4" y1="2647.1" x2="427.4" y2="2647.1" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="405.4" y1="2635.1" x2="427.4" y2="2635.1" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
@@ -727,23 +728,23 @@
 <line x1="1350.2" y1="2671.1" x2="1350.2" y2="2719.1" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="790.5" y1="2533.1" x2="812.5" y2="2533.1" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="801.5" cy="2527.1" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 801.5 2527.1)"/>
-<text x="960.4" y="2524.4" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="960.4" y="2524.4" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="967.0" y1="2533.1" x2="989.0" y2="2533.1" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="967.0" y1="2521.1" x2="989.0" y2="2521.1" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="978.0" cy="2515.1" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 978.0 2515.1)"/>
-<text x="1136.9" y="2530.4" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1136.9" y="2530.4" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="1143.6" y1="2533.1" x2="1165.6" y2="2533.1" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="1143.6" y1="2521.1" x2="1165.6" y2="2521.1" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1154.6" cy="2521.1" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1154.6 2521.1)"/>
 <line x1="794.7" y1="2527.1" x2="794.7" y2="2567.1" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <line x1="971.2" y1="2515.1" x2="971.2" y2="2555.1" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <line x1="1147.8" y1="2521.1" x2="1147.8" y2="2561.1" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
-<text x="783.8" y="2704.4" class="mus" font-size="26.0" text-anchor="middle">♮</text>
-<text x="783.8" y="2662.4" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="783.8" y="2704.4" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
+<text x="783.8" y="2662.4" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="801.5" cy="2695.1" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 801.5 2695.1)"/>
 <line x1="790.5" y1="2659.1" x2="812.5" y2="2659.1" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="801.5" cy="2653.1" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 801.5 2653.1)"/>
-<text x="960.4" y="2626.4" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="960.4" y="2626.4" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="967.0" y1="2659.1" x2="989.0" y2="2659.1" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="967.0" y1="2647.1" x2="989.0" y2="2647.1" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <line x1="967.0" y1="2635.1" x2="989.0" y2="2635.1" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
@@ -825,16 +826,16 @@
 <path d="M 64.0 3010.6 C 55.0 3020.6, 55.0 3085.6, 67.0 3097.6 C 55.0 3109.6, 55.0 3174.6, 64.0 3184.6" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="70.0" y1="3010.6" x2="70.0" y2="3184.6" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="72.0" y1="3010.6" x2="72.0" y2="3184.6" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt"/>
-<text x="90.0" y="3058.1" class="mus" font-size="69.6" text-anchor="middle">𝄞</text>
-<text x="90.0" y="3205.5" class="mus" font-size="84.0" text-anchor="middle">𝄢</text>
-<text x="134.0" y="3019.8" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="152.2" y="3037.8" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="170.4" y="3013.8" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="188.6" y="3031.8" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="134.0" y="3157.8" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="152.2" y="3175.8" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="170.4" y="3151.8" class="mus" font-size="26.0" text-anchor="middle">♯</text>
-<text x="188.6" y="3169.8" class="mus" font-size="26.0" text-anchor="middle">♯</text>
+<text x="90.0" y="3058.1" class="smufl" font-size="69.6" text-anchor="middle">𝄞</text>
+<text x="90.0" y="3205.5" class="smufl" font-size="84.0" text-anchor="middle">𝄢</text>
+<text x="134.0" y="3019.8" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="152.2" y="3037.8" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="170.4" y="3013.8" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="188.6" y="3031.8" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="134.0" y="3157.8" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="152.2" y="3175.8" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="170.4" y="3151.8" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
+<text x="188.6" y="3169.8" class="smufl" font-size="26.0" text-anchor="middle">♯</text>
 <text x="229.8" y="2954.6" class="mnum" text-anchor="start">58</text>
 <line x1="824.4" y1="3010.6" x2="824.4" y2="3058.6" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="824.4" y1="3136.6" x2="824.4" y2="3184.6" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
@@ -846,7 +847,7 @@
 <line x1="623.7" y1="3064.6" x2="623.7" y2="3024.6" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <ellipse cx="239.8" cy="3184.6" rx="6.6" ry="4.55" fill="none" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 3184.6)"/>
 <ellipse cx="239.8" cy="3160.6" rx="6.6" ry="4.55" fill="none" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 3160.6)"/>
-<text x="599.2" y="3133.8" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="599.2" y="3133.8" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <ellipse cx="616.9" cy="3142.6" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 616.9 3142.6)"/>
 <line x1="605.9" y1="3124.6" x2="627.9" y2="3124.6" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="616.9" cy="3124.6" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 616.9 3124.6)"/>

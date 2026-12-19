@@ -8,6 +8,7 @@
     .badge { font-size: 15px; font-weight: 700; fill: #1D4ED8; }
     .mnum { font-size: 13px; font-weight: 700; fill: #4B5563; }
     .mus { font-family: "Segoe UI Symbol", "Noto Music", "Bravura", serif; fill: #111827; }
+    .smufl { font-family: "Bravura", "Noto Music", "Segoe UI Symbol", serif; fill: #111827; }
     .tsig { font-size: 26px; font-weight: 700; fill: #111827; }
     .dyn { font-size: 19px; font-weight: 700; font-style: italic; fill: #111827; font-family: "Times New Roman", serif; }
     .ped { font-size: 13px; font-style: italic; fill: #111827; font-family: "Times New Roman", serif; }
@@ -34,16 +35,16 @@
 <path d="M 64.0 218.0 C 55.0 228.0, 55.0 293.0, 67.0 305.0 C 55.0 317.0, 55.0 382.0, 64.0 392.0" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="70.0" y1="218.0" x2="70.0" y2="392.0" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="72.0" y1="218.0" x2="72.0" y2="392.0" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt"/>
-<text x="90.0" y="265.5" class="mus" font-size="69.6" text-anchor="middle">𝄞</text>
-<text x="90.0" y="412.9" class="mus" font-size="84.0" text-anchor="middle">𝄢</text>
-<text x="134.0" y="246.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="228.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="252.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="234.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="134.0" y="384.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="366.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="390.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="372.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
+<text x="90.0" y="265.5" class="smufl" font-size="69.6" text-anchor="middle">𝄞</text>
+<text x="90.0" y="412.9" class="smufl" font-size="84.0" text-anchor="middle">𝄢</text>
+<text x="134.0" y="246.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="228.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="252.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="234.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="134.0" y="384.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="366.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="390.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="372.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
 <text x="226.8" y="244.0" class="mus" font-size="21.0" text-anchor="middle">6</text>
 <text x="226.8" y="258.0" class="mus" font-size="21.0" text-anchor="middle">8</text>
 <text x="226.8" y="370.0" class="mus" font-size="21.0" text-anchor="middle">6</text>
@@ -154,16 +155,16 @@
 <path d="M 64.0 625.2 C 55.0 635.2, 55.0 700.2, 67.0 712.2 C 55.0 724.2, 55.0 789.2, 64.0 799.2" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="70.0" y1="625.2" x2="70.0" y2="799.2" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="72.0" y1="625.2" x2="72.0" y2="799.2" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt"/>
-<text x="90.0" y="672.7" class="mus" font-size="69.6" text-anchor="middle">𝄞</text>
-<text x="90.0" y="820.2" class="mus" font-size="84.0" text-anchor="middle">𝄢</text>
-<text x="134.0" y="653.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="635.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="659.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="641.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="134.0" y="791.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="773.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="797.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="779.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
+<text x="90.0" y="672.7" class="smufl" font-size="69.6" text-anchor="middle">𝄞</text>
+<text x="90.0" y="820.2" class="smufl" font-size="84.0" text-anchor="middle">𝄢</text>
+<text x="134.0" y="653.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="635.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="659.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="641.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="134.0" y="791.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="773.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="797.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="779.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
 <text x="229.8" y="569.2" class="mnum" text-anchor="start">33</text>
 <line x1="953.9" y1="625.2" x2="953.9" y2="673.2" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="953.9" y1="751.2" x2="953.9" y2="799.2" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
@@ -282,16 +283,16 @@
 <path d="M 64.0 1032.5 C 55.0 1042.5, 55.0 1107.5, 67.0 1119.5 C 55.0 1131.5, 55.0 1196.5, 64.0 1206.5" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="70.0" y1="1032.5" x2="70.0" y2="1206.5" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="72.0" y1="1032.5" x2="72.0" y2="1206.5" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt"/>
-<text x="90.0" y="1080.0" class="mus" font-size="69.6" text-anchor="middle">𝄞</text>
-<text x="90.0" y="1227.4" class="mus" font-size="84.0" text-anchor="middle">𝄢</text>
-<text x="134.0" y="1061.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="1043.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="1067.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="1049.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="134.0" y="1199.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="1181.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="1205.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="1187.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
+<text x="90.0" y="1080.0" class="smufl" font-size="69.6" text-anchor="middle">𝄞</text>
+<text x="90.0" y="1227.4" class="smufl" font-size="84.0" text-anchor="middle">𝄢</text>
+<text x="134.0" y="1061.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="1043.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="1067.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="1049.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="134.0" y="1199.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="1181.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="1205.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="1187.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
 <text x="229.8" y="976.5" class="mnum" text-anchor="start">36</text>
 <line x1="953.9" y1="1032.5" x2="953.9" y2="1080.5" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="953.9" y1="1158.5" x2="953.9" y2="1206.5" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
@@ -412,16 +413,16 @@
 <path d="M 64.0 1439.8 C 55.0 1449.8, 55.0 1514.8, 67.0 1526.8 C 55.0 1538.8, 55.0 1603.8, 64.0 1613.8" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="70.0" y1="1439.8" x2="70.0" y2="1613.8" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="72.0" y1="1439.8" x2="72.0" y2="1613.8" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt"/>
-<text x="90.0" y="1487.2" class="mus" font-size="69.6" text-anchor="middle">𝄞</text>
-<text x="90.0" y="1634.7" class="mus" font-size="84.0" text-anchor="middle">𝄢</text>
-<text x="134.0" y="1468.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="1450.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="1474.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="1456.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="134.0" y="1606.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="1588.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="1612.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="1594.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
+<text x="90.0" y="1487.2" class="smufl" font-size="69.6" text-anchor="middle">𝄞</text>
+<text x="90.0" y="1634.7" class="smufl" font-size="84.0" text-anchor="middle">𝄢</text>
+<text x="134.0" y="1468.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="1450.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="1474.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="1456.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="134.0" y="1606.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="1588.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="1612.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="1594.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
 <text x="229.8" y="1383.8" class="mnum" text-anchor="start">39</text>
 <line x1="953.9" y1="1439.8" x2="953.9" y2="1487.8" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="953.9" y1="1565.8" x2="953.9" y2="1613.8" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
@@ -533,16 +534,16 @@
 <path d="M 64.0 1847.0 C 55.0 1857.0, 55.0 1922.0, 67.0 1934.0 C 55.0 1946.0, 55.0 2011.0, 64.0 2021.0" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="70.0" y1="1847.0" x2="70.0" y2="2021.0" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="72.0" y1="1847.0" x2="72.0" y2="2021.0" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt"/>
-<text x="90.0" y="1894.5" class="mus" font-size="69.6" text-anchor="middle">𝄞</text>
-<text x="90.0" y="2041.9" class="mus" font-size="84.0" text-anchor="middle">𝄢</text>
-<text x="134.0" y="1875.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="1857.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="1881.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="1863.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="134.0" y="2013.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="1995.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="2019.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="2001.6" class="mus" font-size="26.0" text-anchor="middle">♭</text>
+<text x="90.0" y="1894.5" class="smufl" font-size="69.6" text-anchor="middle">𝄞</text>
+<text x="90.0" y="2041.9" class="smufl" font-size="84.0" text-anchor="middle">𝄢</text>
+<text x="134.0" y="1875.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="1857.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="1881.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="1863.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="134.0" y="2013.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="1995.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="2019.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="2001.6" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
 <text x="229.8" y="1791.0" class="mnum" text-anchor="start">42</text>
 <line x1="953.9" y1="1847.0" x2="953.9" y2="1895.0" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="953.9" y1="1973.0" x2="953.9" y2="2021.0" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
@@ -657,16 +658,16 @@
 <path d="M 64.0 2254.2 C 55.0 2264.2, 55.0 2329.2, 67.0 2341.2 C 55.0 2353.2, 55.0 2418.2, 64.0 2428.2" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="70.0" y1="2254.2" x2="70.0" y2="2428.2" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="72.0" y1="2254.2" x2="72.0" y2="2428.2" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt"/>
-<text x="90.0" y="2301.7" class="mus" font-size="69.6" text-anchor="middle">𝄞</text>
-<text x="90.0" y="2449.2" class="mus" font-size="84.0" text-anchor="middle">𝄢</text>
-<text x="134.0" y="2282.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="2264.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="2288.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="2270.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="134.0" y="2420.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="2402.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="2426.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="2408.9" class="mus" font-size="26.0" text-anchor="middle">♭</text>
+<text x="90.0" y="2301.7" class="smufl" font-size="69.6" text-anchor="middle">𝄞</text>
+<text x="90.0" y="2449.2" class="smufl" font-size="84.0" text-anchor="middle">𝄢</text>
+<text x="134.0" y="2282.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="2264.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="2288.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="2270.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="134.0" y="2420.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="2402.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="2426.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="2408.9" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
 <text x="229.8" y="2198.2" class="mnum" text-anchor="start">45</text>
 <line x1="953.9" y1="2254.2" x2="953.9" y2="2302.2" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="953.9" y1="2380.2" x2="953.9" y2="2428.2" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
@@ -771,16 +772,16 @@
 <path d="M 64.0 2661.5 C 55.0 2671.5, 55.0 2736.5, 67.0 2748.5 C 55.0 2760.5, 55.0 2825.5, 64.0 2835.5" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="70.0" y1="2661.5" x2="70.0" y2="2835.5" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="72.0" y1="2661.5" x2="72.0" y2="2835.5" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt"/>
-<text x="90.0" y="2709.0" class="mus" font-size="69.6" text-anchor="middle">𝄞</text>
-<text x="90.0" y="2856.4" class="mus" font-size="84.0" text-anchor="middle">𝄢</text>
-<text x="134.0" y="2690.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="2672.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="2696.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="2678.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="134.0" y="2828.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="2810.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="2834.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="2816.1" class="mus" font-size="26.0" text-anchor="middle">♭</text>
+<text x="90.0" y="2709.0" class="smufl" font-size="69.6" text-anchor="middle">𝄞</text>
+<text x="90.0" y="2856.4" class="smufl" font-size="84.0" text-anchor="middle">𝄢</text>
+<text x="134.0" y="2690.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="2672.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="2696.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="2678.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="134.0" y="2828.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="2810.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="2834.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="2816.1" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
 <text x="229.8" y="2605.5" class="mnum" text-anchor="start">48</text>
 <line x1="857.8" y1="2661.5" x2="857.8" y2="2709.5" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="857.8" y1="2787.5" x2="857.8" y2="2835.5" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
@@ -853,7 +854,7 @@
 <line x1="1699.2" y1="2651.5" x2="1798.0" y2="2657.5" stroke="#111827" stroke-width="5.6" stroke-linecap="butt"/>
 <ellipse cx="1399.8" cy="2817.5" rx="6.6" ry="4.55" fill="none" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1399.8 2817.5)"/>
 <ellipse cx="1399.8" cy="2793.5" rx="6.6" ry="4.55" fill="none" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1399.8 2793.5)"/>
-<text x="1681.5" y="2772.7" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="1681.5" y="2772.7" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="1688.2" y1="2775.5" x2="1710.2" y2="2775.5" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="1699.2" cy="2775.5" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 1699.2 2775.5)"/>
 <line x1="1688.2" y1="2775.5" x2="1710.2" y2="2775.5" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
@@ -907,16 +908,16 @@
 <path d="M 64.0 3068.8 C 55.0 3078.8, 55.0 3143.8, 67.0 3155.8 C 55.0 3167.8, 55.0 3232.8, 64.0 3242.8" fill="none" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="70.0" y1="3068.8" x2="70.0" y2="3242.8" stroke="#1F2937" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="72.0" y1="3068.8" x2="72.0" y2="3242.8" stroke="#1F2937" stroke-width="1.2" stroke-linecap="butt"/>
-<text x="90.0" y="3116.2" class="mus" font-size="69.6" text-anchor="middle">𝄞</text>
-<text x="90.0" y="3263.7" class="mus" font-size="84.0" text-anchor="middle">𝄢</text>
-<text x="134.0" y="3097.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="3079.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="3103.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="3085.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="134.0" y="3235.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="152.2" y="3217.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="170.4" y="3241.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
-<text x="188.6" y="3223.4" class="mus" font-size="26.0" text-anchor="middle">♭</text>
+<text x="90.0" y="3116.2" class="smufl" font-size="69.6" text-anchor="middle">𝄞</text>
+<text x="90.0" y="3263.7" class="smufl" font-size="84.0" text-anchor="middle">𝄢</text>
+<text x="134.0" y="3097.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="3079.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="3103.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="3085.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="134.0" y="3235.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="152.2" y="3217.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="170.4" y="3241.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
+<text x="188.6" y="3223.4" class="smufl" font-size="26.0" text-anchor="middle">♭</text>
 <text x="229.8" y="3012.8" class="mnum" text-anchor="start">52</text>
 <line x1="752.4" y1="3068.8" x2="752.4" y2="3116.8" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
 <line x1="752.4" y1="3194.8" x2="752.4" y2="3242.8" stroke="#1F2937" stroke-width="1.4" stroke-linecap="butt"/>
@@ -928,7 +929,7 @@
 <line x1="460.7" y1="3110.8" x2="460.7" y2="3070.8" stroke="#111827" stroke-width="1.7" stroke-linecap="butt"/>
 <ellipse cx="239.8" cy="3224.8" rx="6.6" ry="4.55" fill="none" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 3224.8)"/>
 <ellipse cx="239.8" cy="3200.8" rx="6.6" ry="4.55" fill="none" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 239.8 3200.8)"/>
-<text x="541.7" y="3180.0" class="mus" font-size="26.0" text-anchor="middle">♮</text>
+<text x="541.7" y="3180.0" class="smufl" font-size="26.0" text-anchor="middle">♮</text>
 <line x1="548.4" y1="3182.8" x2="570.4" y2="3182.8" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
 <ellipse cx="559.4" cy="3182.8" rx="6.8" ry="4.62" fill="#111827" stroke="#111827" stroke-width="1.3" transform="rotate(-18.0 559.4 3182.8)"/>
 <line x1="548.4" y1="3182.8" x2="570.4" y2="3182.8" stroke="#374151" stroke-width="1.3" stroke-linecap="butt"/>
