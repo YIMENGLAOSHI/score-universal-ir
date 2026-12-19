@@ -1,0 +1,1016 @@
+# title: 纸鸢（Bb 大调 · 136 小节两声部卡农）
+# composer: ScoreIR AI
+# key: Bb Major
+# time: 3/8
+# tempo: Allegretto  ♪=128（tempo map 见 corpus/performance/zhiyuan-tempo.json）
+# voices: rh,lh
+# form: 引子(4)-A1(24)-A2(24)-B1(24)-B2(24)-A3(24)-尾声(12)
+# note: 136 小节；两行谱是对等声部 —— 右手起句、左手晚一小节在下八度模仿，中段角色互换，最后收拢到同度。乐句多从弱起开始，句尾留四分音符或休止换气；和声两小节一换，中段转到 Gm / Eb / Cm 色彩。
+# voice: rh
+r d=1/8 dyn=p ped=down
+F4 d=1/8
+G4 d=1/8
+|
+Bb4 d=1/8
+A4 d=1/8
+F4 d=1/8
+|
+C5 d=1/8 ped=change
+Eb5 d=1/8
+F5 d=1/8
+|
+F5 d=1/4
+r d=1/8 ped=up
+|
+r d=1/8 dyn=mp ped=down
+F4 d=1/8
+G4 d=1/8
+|
+Bb4 d=1/8
+A4 d=1/8
+F4 d=1/8
+|
+F5 d=1/8 ped=change
+Eb5 d=1/8
+C5 d=1/8
+|
+A4 d=1/4
+C5 d=1/8
+|
+D5 d=1/8 ped=change
+Eb5 d=1/8
+G5 d=1/8
+|
+Bb5 d=1/8
+G5 d=1/8
+F5 d=1/8
+|
+Eb5 d=1/8 ped=change
+G5 d=1/8
+Eb5 d=1/8
+|
+D5 d=1/8
+Bb4 d=1/8
+G4 d=1/8
+|
+r d=1/8 ped=change
+F4 d=1/8
+G4 d=1/8
+|
+Bb4 d=1/8
+A4 d=1/8
+F4 d=1/8
+|
+r d=1/8 ped=change
+A4 d=1/8
+C5 d=1/8
+|
+D5 d=1/8
+C5 d=1/8
+A4 d=1/8
+|
+Eb4 d=1/8 ped=change
+G4 d=1/8
+Bb4 d=1/8
+|
+Eb5 d=1/8
+Bb4 d=1/8
+G4 d=1/8
+|
+F5 d=1/8 ped=change
+D5 d=1/8
+Bb4 d=1/8
+|
+D5 d=1/8
+F5 d=1/8
+Bb5 d=1/8
+|
+D5 d=1/8 ped=change
+C5 d=1/8
+A4 d=1/8
+|
+F4 d=1/4
+A4 d=1/8
+|
+F5 d=1/4 ped=change
+Eb5 d=1/8
+|
+C5 d=1/4
+A4 d=1/8
+|
+Eb5 d=1/8 ped=change
+Eb5 d=1/8
+G5 d=1/8
+|
+Eb5 d=1/4
+Bb4 d=1/8
+|
+F4 d=1/8 ped=change
+A4 d=1/8
+Bb4 d=1/8
+|
+Bb4 d=1/4
+r d=1/8 ped=up
+|
+F4 d=1/8 dyn=mp ped=down
+G4 d=1/8
+Bb4 d=1/8
+|
+D5 d=1/8
+Bb4 d=1/8
+A4 d=1/8
+|
+C5 d=1/8 ped=change
+Eb5 d=1/8
+C5 d=1/8
+|
+Bb4 d=1/8
+G4 d=1/8
+Eb4 d=1/8
+|
+r d=1/8 ped=change
+C5 d=1/8
+D5 d=1/8
+|
+F5 d=1/8
+Eb5 d=1/8
+C5 d=1/8
+|
+Bb4 d=1/8 ped=change
+A4 d=1/8
+F4 d=1/8
+|
+D4 d=1/4
+F4 d=1/8
+|
+G4 d=1/8 ped=change
+Bb4 d=1/8
+D5 d=1/8
+|
+G5 d=1/8
+D5 d=1/8
+Bb4 d=1/8
+|
+Bb4 d=1/8 ped=change
+G4 d=1/8
+Eb4 d=1/8
+|
+G4 d=1/8
+Bb4 d=1/8
+Eb5 d=1/8
+|
+r d=1/8 ped=change
+A4 d=1/8
+C5 d=1/8
+|
+D5 d=1/8
+C5 d=1/8
+A4 d=1/8
+|
+Bb4 d=1/8 ped=change
+Bb4 d=1/8
+D5 d=1/8
+|
+Bb4 d=1/4
+F4 d=1/8
+|
+F5 d=1/8 ped=change
+D5 d=1/8
+C5 d=1/8
+|
+A4 d=1/8
+C5 d=1/8
+D5 d=1/8
+|
+G5 d=1/4 ped=change
+F5 d=1/8
+|
+D5 d=1/4
+Bb4 d=1/8
+|
+Eb5 d=1/8 ped=change
+D5 d=1/8
+Bb4 d=1/8
+|
+G4 d=1/4
+Bb4 d=1/8
+|
+F4 d=1/8 ped=change
+A4 d=1/8
+Bb4 d=1/8
+|
+Bb4 d=1/4
+r d=1/8 ped=up
+|
+Bb5 d=1/8 dyn=p ped=down
+G5 d=1/8
+F5 d=1/8
+|
+Eb5 d=1/8
+F5 d=1/8
+G5 d=1/8
+|
+Eb5 d=1/8 ped=change
+Eb5 d=1/8
+G5 d=1/8
+|
+Eb5 d=1/4
+Bb4 d=1/8
+|
+G4 d=1/8 ped=change
+Bb4 d=1/8
+C5 d=1/8
+|
+C5 d=1/4
+r d=1/8
+|
+F5 d=1/4 ped=change
+F5 d=1/8
+|
+C5 d=1/4
+A4 d=1/8
+|
+Bb5 d=1/8 ped=change
+G5 d=1/8
+F5 d=1/8
+|
+Eb5 d=1/8
+F5 d=1/8
+G5 d=1/8
+|
+Eb5 d=1/8 ped=change
+Eb5 d=1/8
+G5 d=1/8
+|
+Eb5 d=1/4
+Bb4 d=1/8
+|
+C5 d=1/8 ped=change
+D5 d=1/8
+F5 d=1/8
+|
+A5 d=1/8
+F5 d=1/8
+Eb5 d=1/8
+|
+Bb4 d=1/8 ped=change
+D5 d=1/8
+C5 d=1/8
+|
+A4 d=1/8
+F4 d=1/8
+D4 d=1/8
+|
+D5 d=1/8 ped=change
+F5 d=1/8
+G5 d=1/8
+|
+G5 d=1/4
+r d=1/8
+|
+Eb5 d=1/4 ped=change
+D5 d=1/8
+|
+Bb4 d=1/4
+G4 d=1/8
+|
+Eb5 d=1/8 ped=change
+C5 d=1/8
+Bb4 d=1/8
+|
+G4 d=1/8
+Bb4 d=1/8
+C5 d=1/8
+|
+C5 d=1/8 ped=change
+Eb5 d=1/8
+F5 d=1/8
+|
+F5 d=1/4
+r d=1/8 ped=up
+|
+Bb4 d=1/8 dyn=mp ped=down
+D5 d=1/8
+F5 d=1/8
+|
+Bb5 d=1/8
+F5 d=1/8
+D5 d=1/8
+|
+Bb4 d=1/8 ped=change
+G4 d=1/8
+Eb4 d=1/8
+|
+G4 d=1/8
+Bb4 d=1/8
+Eb5 d=1/8
+|
+r d=1/8 ped=change
+C5 d=1/8
+D5 d=1/8
+|
+F5 d=1/8
+Eb5 d=1/8
+C5 d=1/8
+|
+G5 d=1/8 ped=change
+F5 d=1/8
+D5 d=1/8
+|
+Bb4 d=1/4
+D5 d=1/8
+|
+Bb4 d=1/8 ped=change
+C5 d=1/8
+Eb5 d=1/8
+|
+G5 d=1/8
+Eb5 d=1/8
+D5 d=1/8
+|
+F5 d=1/8 ped=change
+A5 d=1/8
+F5 d=1/8
+|
+Eb5 d=1/8
+C5 d=1/8
+A4 d=1/8
+|
+Bb4 d=1/8 ped=change
+Bb4 d=1/8
+D5 d=1/8
+|
+Bb4 d=1/4
+F4 d=1/8
+|
+D5 d=1/8 ped=change
+Bb4 d=1/8
+A4 d=1/8
+|
+F4 d=1/8
+A4 d=1/8
+Bb4 d=1/8
+|
+r d=1/8 ped=change
+Eb4 d=1/8
+G4 d=1/8
+|
+A4 d=1/8
+G4 d=1/8
+Eb4 d=1/8
+|
+F4 d=1/8 ped=change
+A4 d=1/8
+C5 d=1/8
+|
+F5 d=1/8
+C5 d=1/8
+A4 d=1/8
+|
+Eb5 d=1/4 ped=change
+D5 d=1/8
+|
+Bb4 d=1/4
+G4 d=1/8
+|
+F4 d=1/8 ped=change
+A4 d=1/8
+Bb4 d=1/8
+|
+Bb4 d=1/4
+r d=1/8 ped=up
+|
+Bb4 d=1/8 dyn=mf ped=down
+D5 d=1/8
+Bb4 d=1/8
+|
+A4 d=1/8
+F4 d=1/8
+D4 d=1/8
+|
+C5 d=1/8 ped=change
+D5 d=1/8
+F5 d=1/8
+|
+A5 d=1/8
+F5 d=1/8
+Eb5 d=1/8
+|
+G5 d=1/8 ped=change
+F5 d=1/8
+D5 d=1/8
+|
+Bb4 d=1/4
+D5 d=1/8
+|
+r d=1/8 ped=change
+Bb4 d=1/8
+C5 d=1/8
+|
+Eb5 d=1/8
+D5 d=1/8
+Bb4 d=1/8
+|
+D5 d=1/8 ped=change
+Bb4 d=1/8
+A4 d=1/8
+|
+F4 d=1/8
+A4 d=1/8
+Bb4 d=1/8
+|
+C5 d=1/8 ped=change
+C5 d=1/8
+Eb5 d=1/8
+|
+C5 d=1/4
+G4 d=1/8
+|
+F5 d=1/4 ped=change
+Eb5 d=1/8
+|
+C5 d=1/4
+A4 d=1/8
+|
+F4 d=1/8 ped=change
+A4 d=1/8
+Bb4 d=1/8
+|
+Bb4 d=1/4
+r d=1/8
+|
+r d=1/8 ped=change
+F4 d=1/8
+A4 d=1/8
+|
+Bb4 d=1/8
+A4 d=1/8
+F4 d=1/8
+|
+F4 d=1/8 ped=change
+A4 d=1/8
+C5 d=1/8
+|
+F5 d=1/8
+C5 d=1/8
+A4 d=1/8
+|
+Bb4 d=1/8 ped=change
+G4 d=1/8
+Eb4 d=1/8
+|
+G4 d=1/8
+Bb4 d=1/8
+Eb5 d=1/8
+|
+F4 d=1/8 ped=change
+A4 d=1/8
+Bb4 d=1/8
+|
+Bb4 d=1/4
+r d=1/8 ped=up
+|
+Bb4 d=1/8 dyn=p ped=down
+D5 d=1/8
+Eb5 d=1/8
+|
+Eb5 d=1/4
+r d=1/8
+|
+F5 d=1/8 ped=change
+F5 d=1/8
+A5 d=1/8
+|
+F5 d=1/4
+C5 d=1/8
+|
+r d=1/8 ped=change
+F4 d=1/8
+G4 d=1/8
+|
+Bb4 d=1/8
+A4 d=1/8
+F4 d=1/8
+|
+Bb4 d=1/8 ped=change
+A4 d=1/8
+F4 d=1/8
+|
+D4 d=1/4
+F4 d=1/8
+|
+Bb4 d=1/8 ped=change
+D5 d=1/8
+Eb5 d=1/8
+|
+Eb5 d=1/4
+r d=1/8
+|
+F4 d=1/8 ped=change
+A4 d=1/8
+Bb4 d=1/8
+|
+Bb4 d=1/4
+r d=1/8 ped=up
+|
+# voice: lh
+r d=3/8
+|
+r d=3/8
+|
+r d=3/8
+|
+r d=3/8
+|
+F4 d=1/4
+r d=1/8
+|
+r d=1/8
+F3 d=1/8
+G3 d=1/8
+|
+Bb3 d=1/8
+Bb3 d=1/8
+F3 d=1/8
+|
+F4 d=1/8
+F4 d=1/8
+C4 d=1/8
+|
+Bb3 d=1/4
+C4 d=1/8
+|
+D4 d=1/8
+Eb4 d=1/8
+G4 d=1/8
+|
+C5 d=1/8
+G4 d=1/8
+F4 d=1/8
+|
+F4 d=1/8
+G4 d=1/8
+Eb4 d=1/8
+|
+D4 d=1/8
+Bb3 d=1/8
+G3 d=1/8
+|
+r d=1/8
+F3 d=1/8
+G3 d=1/8
+|
+Bb3 d=1/8
+A3 d=1/8
+F3 d=1/8
+|
+r d=1/8
+A3 d=1/8
+C4 d=1/8
+|
+Eb4 d=1/8
+C4 d=1/8
+Bb3 d=1/8
+|
+Eb3 d=1/8
+G3 d=1/8
+Bb3 d=1/8
+|
+F4 d=1/8
+Bb3 d=1/8
+G3 d=1/8
+|
+F4 d=1/8
+D4 d=1/8
+Bb3 d=1/8
+|
+D4 d=1/8
+F4 d=1/8
+A4 d=1/8
+|
+D4 d=1/8
+C4 d=1/8
+A3 d=1/8
+|
+F3 d=1/4
+Bb3 d=1/8
+|
+F4 d=1/4
+F4 d=1/8
+|
+C4 d=1/4
+A3 d=1/8
+|
+Eb4 d=1/8
+Eb4 d=1/8
+G4 d=1/8
+|
+F4 d=1/4
+Bb3 d=1/8
+|
+G3 d=1/8
+Bb3 d=1/8
+Bb3 d=1/8
+|
+Bb3 d=1/4
+r d=1/8
+|
+F3 d=1/8
+G3 d=1/8
+C4 d=1/8
+|
+Eb4 d=1/8
+Bb3 d=1/8
+A3 d=1/8
+|
+D4 d=1/8
+Eb4 d=1/8
+C4 d=1/8
+|
+Bb3 d=1/8
+G3 d=1/8
+F3 d=1/8
+|
+r d=1/8
+C4 d=1/8
+D4 d=1/8
+|
+G4 d=1/8
+F4 d=1/8
+C4 d=1/8
+|
+Bb3 d=1/8
+A3 d=1/8
+F3 d=1/8
+|
+Eb3 d=1/4
+F3 d=1/8
+|
+G3 d=1/8
+Bb3 d=1/8
+D4 d=1/8
+|
+G4 d=1/8
+D4 d=1/8
+Bb3 d=1/8
+|
+Bb3 d=1/8
+G3 d=1/8
+Eb3 d=1/8
+|
+G3 d=1/8
+C4 d=1/8
+Eb4 d=1/8
+|
+r d=1/8
+A3 d=1/8
+C4 d=1/8
+|
+D4 d=1/8
+C4 d=1/8
+A3 d=1/8
+|
+Bb3 d=1/8
+Bb3 d=1/8
+D4 d=1/8
+|
+Bb3 d=1/4
+F3 d=1/8
+|
+F4 d=1/8
+D4 d=1/8
+C4 d=1/8
+|
+Bb3 d=1/8
+C4 d=1/8
+D4 d=1/8
+|
+G4 d=1/4
+F4 d=1/8
+|
+C4 d=1/4
+Bb3 d=1/8
+|
+Eb4 d=1/8
+D4 d=1/8
+Bb3 d=1/8
+|
+A3 d=1/4
+Bb3 d=1/8
+|
+G3 d=1/8
+Bb3 d=1/8
+Bb3 d=1/8
+|
+r d=1/8
+Bb2 d=1/8
+D3 d=1/8
+|
+Eb3 d=1/8
+D3 d=1/8
+Bb2 d=1/8
+|
+Eb3 d=1/8
+G3 d=1/8
+Bb3 d=1/8
+|
+Eb4 d=1/8
+Bb3 d=1/8
+G3 d=1/8
+|
+G3 d=1/8
+Eb3 d=1/8
+C3 d=1/8
+|
+Eb3 d=1/8
+G3 d=1/8
+C4 d=1/8
+|
+r d=1/8
+C3 d=1/8
+D3 d=1/8
+|
+F3 d=1/8
+Eb3 d=1/8
+C3 d=1/8
+|
+r d=1/8
+Bb2 d=1/8
+D3 d=1/8
+|
+Eb3 d=1/8
+D3 d=1/8
+Bb2 d=1/8
+|
+Eb3 d=1/8
+G3 d=1/8
+Bb3 d=1/8
+|
+Eb4 d=1/8
+Bb3 d=1/8
+G3 d=1/8
+|
+F3 d=1/8
+F3 d=1/8
+A3 d=1/8
+|
+F3 d=1/4
+C3 d=1/8
+|
+D4 d=1/8
+Bb3 d=1/8
+A3 d=1/8
+|
+F3 d=1/8
+A3 d=1/8
+Bb3 d=1/8
+|
+G3 d=1/8
+F3 d=1/8
+D3 d=1/8
+|
+Bb2 d=1/4
+D3 d=1/8
+|
+Eb3 d=1/4
+D3 d=1/8
+|
+Bb2 d=1/4
+G2 d=1/8
+|
+C4 d=1/8
+Eb4 d=1/8
+C4 d=1/8
+|
+Bb3 d=1/8
+G3 d=1/8
+Eb3 d=1/8
+|
+C3 d=1/8
+Eb3 d=1/8
+F3 d=1/8
+|
+F3 d=1/4
+r d=1/8
+|
+r d=3/8
+|
+r d=3/8
+|
+Bb3 d=1/8
+D4 d=1/8
+Eb4 d=1/8
+|
+G4 d=1/8
+F4 d=1/8
+Eb4 d=1/8
+|
+Bb3 d=1/8
+G3 d=1/8
+F3 d=1/8
+|
+A3 d=1/8
+Bb3 d=1/8
+Eb4 d=1/8
+|
+r d=1/8
+C4 d=1/8
+D4 d=1/8
+|
+G4 d=1/8
+Eb4 d=1/8
+C4 d=1/8
+|
+G4 d=1/8
+F4 d=1/8
+Eb4 d=1/8
+|
+Bb3 d=1/4
+D4 d=1/8
+|
+Bb3 d=1/8
+C4 d=1/8
+Eb4 d=1/8
+|
+G4 d=1/8
+Eb4 d=1/8
+D4 d=1/8
+|
+G4 d=1/8
+Bb4 d=1/8
+F4 d=1/8
+|
+Eb4 d=1/8
+C4 d=1/8
+A3 d=1/8
+|
+Bb3 d=1/8
+Bb3 d=1/8
+D4 d=1/8
+|
+A3 d=1/4
+F3 d=1/8
+|
+D4 d=1/8
+Bb3 d=1/8
+A3 d=1/8
+|
+F3 d=1/8
+A3 d=1/8
+Bb3 d=1/8
+|
+r d=1/8
+F3 d=1/8
+G3 d=1/8
+|
+A3 d=1/8
+G3 d=1/8
+F3 d=1/8
+|
+G3 d=1/8
+Bb3 d=1/8
+C4 d=1/8
+|
+G4 d=1/8
+C4 d=1/8
+A3 d=1/8
+|
+F4 d=1/4
+D4 d=1/8
+|
+Bb3 d=1/4
+G3 d=1/8
+|
+Bb3 d=1/4
+r d=1/8
+|
+C4 d=1/8
+D4 d=1/8
+Bb3 d=1/8
+|
+A3 d=1/8
+F3 d=1/8
+D3 d=1/8
+|
+C4 d=1/8
+D4 d=1/8
+F4 d=1/8
+|
+Bb4 d=1/8
+F4 d=1/8
+F4 d=1/8
+|
+G4 d=1/8
+F4 d=1/8
+D4 d=1/8
+|
+Bb3 d=1/4
+D4 d=1/8
+|
+r d=1/8
+Bb3 d=1/8
+C4 d=1/8
+|
+F4 d=1/8
+D4 d=1/8
+C4 d=1/8
+|
+D4 d=1/8
+C4 d=1/8
+Bb3 d=1/8
+|
+F3 d=1/8
+A3 d=1/8
+Bb3 d=1/8
+|
+C4 d=1/8
+C4 d=1/8
+Eb4 d=1/8
+|
+D4 d=1/4
+G3 d=1/8
+|
+F4 d=1/4
+F4 d=1/8
+|
+D4 d=1/4
+Bb3 d=1/8
+|
+G3 d=1/8
+Bb3 d=1/8
+Bb3 d=1/8
+|
+Bb3 d=1/4
+r d=1/8
+|
+r d=1/8
+F3 d=1/8
+A3 d=1/8
+|
+Bb3 d=1/8
+A3 d=1/8
+F3 d=1/8
+|
+F3 d=1/8
+A3 d=1/8
+C4 d=1/8
+|
+G4 d=1/8
+C4 d=1/8
+Bb3 d=1/8
+|
+Bb3 d=1/8
+G3 d=1/8
+Eb3 d=1/8
+|
+A3 d=1/8
+C4 d=1/8
+Eb4 d=1/8
+|
+G3 d=1/8
+Bb3 d=1/8
+Bb3 d=1/8
+|
+Bb3 d=1/4
+r d=1/8
+|
+C4 d=1/8
+Eb4 d=1/8
+Eb4 d=1/8
+|
+F4 d=1/4
+r d=1/8
+|
+F4 d=1/8
+F4 d=1/8
+A4 d=1/8
+|
+F4 d=1/4
+C4 d=1/8
+|
+r d=1/8
+F3 d=1/8
+G3 d=1/8
+|
+Bb3 d=1/8
+A3 d=1/8
+F3 d=1/8
+|
+Bb3 d=1/8
+A3 d=1/8
+F3 d=1/8
+|
+D3 d=1/4
+F3 d=1/8
+|
+C4 d=1/8
+Eb4 d=1/8
+Eb4 d=1/8
+|
+F4 d=1/4
+r d=1/8
+|
+G3 d=1/8
+Bb3 d=1/8
+Bb3 d=1/8
+|
