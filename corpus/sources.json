@@ -356,6 +356,21 @@
       "file": "piano/yuwen.txt",
       "source": "《余温》F 小调→A♭ 大调→F 大调 4/4 夜曲（88 小节；左手逐小节换音型，第 37 小节转暖，第 77 小节转同主音大调）",
       "license": "CC0"
+    },
+    {
+      "file": "piano/zhiyuan.txt",
+      "source": "《纸鸢》Bb 大调 3/8 两声部卡农（136 小节；右手起句、左手晚一小节在下八度模仿，中段角色互换）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/yujiao.txt",
+      "source": "《雨后街角》Eb 大调 5/4 切分对答（64 小节；右手主题弱位起音跨拍，左手在空隙接句，再现段回到卡农）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/shisui.txt",
+      "source": "《拾穗》F 大调 2/2 可逆对位二重奏（64 小节；主题与对句上下互换）",
+      "license": "CC0"
     }
   ],
   "external": {
