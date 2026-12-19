@@ -371,6 +371,21 @@
       "file": "piano/shisui.txt",
       "source": "《拾穗》F 大调 2/2 可逆对位二重奏（64 小节；主题与对句上下互换）",
       "license": "CC0"
+    },
+    {
+      "file": "piano/jingwei.txt",
+      "source": "《经纬》G 小调 7/8 两声部卡农（104 小节；左手晚一小节在下八度递回，B 段换手领句）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/anyong.txt",
+      "source": "《暗涌》D 小调 12/8 两声部卡农与可逆对位（60 小节；A2 两条线上下互换）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/huiwen.txt",
+      "source": "《回文》B 小调 5/8 镜像卡农（104 小节；右手正读 8 小节、左手倒读同一材料）",
+      "license": "CC0"
     }
   ],
   "external": {

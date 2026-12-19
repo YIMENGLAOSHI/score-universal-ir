@@ -16,18 +16,27 @@
 4. **踏板**：按段落给深度（快速琶音段浅、强音段短、和声内半踏板），
    每次踏板记录时间/深度/持续时长，写进 stats JSON。
 
+参数外置
+--------
+所有数值来自 `corpus/performance/express-default.json`（默认加载），
+单曲需要覆写时写自己的配置，用 `"extends"` 继承默认再给 `sections`
+分段（按小节区间覆写踏板深度、力度上限、踏板最长时值等）。
+《长明》那一版的分段表见 `corpus/performance/express-changming.json`。
+
 输出：perform MIDI + stats JSON（IOI 分布、力度直方图、踏板表、时长）。
 
 用法：
     python tools/perform_express.py --midi examples/rendered_scores/changming/changming.mid \
         --score corpus/scores/piano/changming.txt \
         --tempo-json corpus/performance/changming-tempo.json \
+        --config corpus/performance/express-changming.json \
         --out /tmp/changming-express.mid --stats /tmp/changming-stats.json
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
 import itertools
 import json
 import math
@@ -36,8 +45,68 @@ from pathlib import Path
 
 import mido
 
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_CONFIG_PATH = ROOT / "corpus" / "performance" / "express-default.json"
 PPQ = 480
 DYN_VEL = {"ppp": 26, "pp": 38, "p": 54, "mp": 68, "mf": 84, "f": 102, "ff": 117, "fff": 124}
+
+#: 代码里的兜底默认值与 corpus/performance/express-default.json 一致；
+#: 配置文件缺失时仍能跑，但交付一律显式传 --config。
+DEFAULT_CONFIG = {
+    "name": "express-default",
+    "version": 1,
+    "timing": {
+        "melodyLeadMs": 20, "lhLagMs": 4, "innerBaseMs": 4, "innerSwingMs": 8,
+        "chordRollMs": 9, "chordRollMaxMs": 18, "minOffsetMs": 3,
+        "runDriftMs": 5, "clampMinMs": -30, "clampMaxMs": 18,
+        "durationAlternateMs": 12,
+    },
+    "velocity": {
+        "roles": {"melody": 1.20, "inner": 0.86, "lh": 0.80},
+        "lhSway": 0.05, "phraseArcMin": 0.94, "phraseArcSpan": 0.10,
+        "accentOnbeat": 1.06, "accentMidbeat": 1.02, "accentWeak": 0.97,
+        "finePercent": 6.5, "repeatAlternate": 6, "floor": 12, "cap": 112,
+    },
+    "rubato": {"phraseBars": 4, "sighPercent": 1.2, "pushPercent": 0.6},
+    "pedal": {
+        "defaultDepth": 88, "halfDepth": 72, "lightDepth": 62, "accentDepth": 104,
+        "changeRelease": 12, "changeLeadMs": 30,
+        "introHalfBars": 8, "tailHalfBars": 6, "denseOnsets": 8,
+    },
+    "sections": [],
+}
+
+
+# ---------------------------------------------------------------- 配置
+
+def _merge(base: dict, over: dict) -> dict:
+    out = copy.deepcopy(base)
+    for k, v in over.items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = _merge(out[k], v)
+        else:
+            out[k] = copy.deepcopy(v)
+    return out
+
+
+def load_config(path: Path | None) -> dict:
+    """读配置；支持 `"extends": "<相对本文件的 json>"` 单层继承。"""
+    if path is None or not Path(path).exists():
+        return copy.deepcopy(DEFAULT_CONFIG)
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    parent = data.pop("extends", None)
+    if parent:
+        return _merge(load_config(Path(path).parent / parent), data)
+    return _merge(DEFAULT_CONFIG, data)
+
+
+def section_for(cfg: dict, bar: int) -> dict:
+    """按小节号取第一条命中的分段覆写（不命中返回空表）。"""
+    for sec in cfg.get("sections", []):
+        lo, hi = sec.get("bars", [0, 10 ** 6])
+        if lo <= bar <= hi:
+            return sec
+    return {}
 
 
 # ---------------------------------------------------------------- 读谱面
@@ -47,7 +116,7 @@ def read_score(path: Path) -> dict:
     dyn: list[tuple[int, int]] = []
     pedal: list[tuple[int, str]] = []
     bar, voice, bars = 1, "", 0
-    for ln in path.read_text(encoding="utf-8").splitlines():
+    for ln in Path(path).read_text(encoding="utf-8").splitlines():
         s = ln.strip()
         if s.startswith("# voice:"):
             voice = s.split(":", 1)[1].strip()
@@ -93,7 +162,7 @@ def dyn_curve(dyn: list[tuple[int, int]], total_bars: int) -> list[float]:
 # ---------------------------------------------------------------- tempo map
 
 def load_tempo(path: Path) -> tuple[list[tuple[int, float]], float]:
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
     pts = [(int(b), float(v)) for b, v in data["controlPoints"]]
     return sorted(pts), float(data.get("rubatoPercent", 2.0)) / 100.0
 
@@ -110,18 +179,21 @@ def bpm_at(bar_pos: float, pts: list[tuple[int, float]]) -> float:
     return pts[-1][1]
 
 
-def phrase_shape(bar: float, phrase: int = 4) -> float:
-    """乐句级微整形：句末收 1.2%，句首回正，第 3 小节轻推 0.6%。平滑、无随机。"""
+def phrase_shape(bar: float, cfg: dict) -> float:
+    """乐句级微整形：句末收一点、句首回正、第 3 小节轻推。平滑、无随机。"""
+    phrase = max(1.0, float(cfg["rubato"]["phraseBars"]))
+    sigh = float(cfg["rubato"]["sighPercent"]) / 100.0
+    push = float(cfg["rubato"]["pushPercent"]) / 100.0
     pos = ((bar - 1) % phrase) / phrase
-    return 1.0 - 0.012 * math.sin(math.pi * pos) + 0.006 * math.sin(2 * math.pi * pos)
+    return 1.0 - sigh * math.sin(math.pi * pos) + push * math.sin(2 * math.pi * pos)
 
 
-def beat_seconds(total_beats: int, pts, beats_per_bar: float) -> list[float]:
+def beat_seconds(total_beats: int, pts, beats_per_bar: float, cfg: dict) -> list[float]:
     secs = [0.0]
     t = 0.0
     for beat in range(total_beats):
         bar = 1.0 + beat / beats_per_bar
-        bpm = bpm_at(bar, pts) * phrase_shape(bar)
+        bpm = bpm_at(bar, pts) * phrase_shape(bar, cfg)
         t += 60.0 / bpm
         secs.append(t)
     return secs
@@ -182,13 +254,15 @@ def run_index(notes, bar_ticks: int) -> dict[int, tuple[int, int, int]]:
     return out
 
 
-def timing_offsets(notes, bar_ticks: int) -> list[float]:
+def timing_offsets(notes, bar_ticks: int, cfg: dict) -> list[float]:
     """每个音的起音偏移（毫秒）。旋律先行，低音跟随，和弦滚奏，跑动用线性趋势。"""
+    t = cfg["timing"]
     runs = run_index(notes, bar_ticks)
     groups: dict[tuple[int, int], list[int]] = {}
     for i, (ti, _ch, _p, st, _en) in enumerate(notes):
         groups.setdefault((ti, st), []).append(i)
 
+    roll, roll_max = float(t["chordRollMs"]), float(t["chordRollMaxMs"])
     offs = [0.0] * len(notes)
     for (ti, st), idxs in groups.items():
         ids = sorted(idxs, key=lambda i: notes[i][2])
@@ -198,27 +272,33 @@ def timing_offsets(notes, bar_ticks: int) -> list[float]:
             if i in runs:
                 _rid, k, n = runs[i]
                 frac = k / max(1, n - 1)
-                # 跑动：前半渐快（负偏移递增），后半渐慢；幅度 ±5 ms，线性无随机
-                drift = -5.0 + 10.0 * frac if bar % 2 == 0 else 5.0 - 10.0 * frac
+                # 跑动：前半渐快（负偏移递增），后半渐慢；线性、无随机
+                amp = float(t["runDriftMs"])
+                drift = -amp + 2 * amp * frac if bar % 2 == 0 else amp - 2 * amp * frac
                 base = drift
             else:
-                base = 4.0 + 8.0 * math.sin(0.7 * bar + st / PPQ)
+                base = float(t["innerBaseMs"]) + float(t["innerSwingMs"]) * math.sin(
+                    0.7 * bar + st / PPQ)
             if i == top and ti == 0:
-                base -= 20.0            # 旋律先行 10–30 ms
+                base -= float(t["melodyLeadMs"])         # 旋律先行
             elif ti == 1:
-                base += 4.0
-            # 非旋律音至少偏离 3 ms，避免又贴回网格
-            if abs(base) < 3.0:
-                base = 3.0 if base >= 0 else -3.0
-            base += min(rank * 9.0, 18.0)   # 和弦滚奏：低音先、高音后，最多 18 ms
-            base = max(-30.0, min(18.0, base))
+                base += float(t["lhLagMs"])
+            # 非旋律音至少偏离一点，避免又贴回网格
+            floor = float(t["minOffsetMs"])
+            if abs(base) < floor:
+                base = floor if base >= 0 else -floor
+            base += min(rank * roll, roll_max)     # 和弦滚奏：低音先、高音后
+            base = max(float(t["clampMinMs"]), min(float(t["clampMaxMs"]), base))
             offs[i] = base
     return offs
 
 
 # ---------------------------------------------------------------- 力度
 
-def velocities(notes, bar_ticks: int, curve: list[float], total_bars: int) -> list[int]:
+def velocities(notes, bar_ticks: int, curve: list[float], total_bars: int, cfg: dict) -> list[int]:
+    vcfg = cfg["velocity"]
+    roles = vcfg["roles"]
+    arc_min, arc_span = float(vcfg["phraseArcMin"]), float(vcfg["phraseArcSpan"])
     groups: dict[tuple[int, int], list[int]] = {}
     for i, (ti, _ch, _p, st, _en) in enumerate(notes):
         groups.setdefault((ti, st), []).append(i)
@@ -230,25 +310,32 @@ def velocities(notes, bar_ticks: int, curve: list[float], total_bars: int) -> li
         bar = st // bar_ticks + 1
         beat = (st % bar_ticks) / PPQ
         base = curve[min(bar, total_bars)]
-        phrase = 0.94 + 0.10 * math.sin(math.pi * ((bar - 1) % 4 + beat / 4) / 4)
-        accent = 1.06 if beat < 0.01 else (1.02 if abs(beat - 2) < 0.01 else 0.97)
+        phrase = arc_min + arc_span * math.sin(math.pi * ((bar - 1) % 4 + beat / 4) / 4)
+        accent = (float(vcfg["accentOnbeat"]) if beat < 0.01
+                  else float(vcfg["accentMidbeat"]) if abs(beat - 2) < 0.01
+                  else float(vcfg["accentWeak"]))
         for rank, i in enumerate(ids):
             ti_i, _ch, pitch, st_i, _en = notes[i]
             role = "melody" if (ti_i == 0 and rank == len(ids) - 1) else ("inner" if ti_i == 0 else "lh")
-            gain = {"melody": 1.20, "inner": 0.86, "lh": 0.80}[role]
-            # 同层细差 ±5–8：用音高与起音做确定性散列，不用随机
-            fine = 1.0 + 0.065 * math.sin(0.11 * pitch + 0.017 * st_i + 0.7 * bar)
+            gain = float(roles[role])
+            # 同层细差：用音高与起音做确定性散列，不用随机
+            fine = 1.0 + float(vcfg["finePercent"]) / 100.0 * math.sin(
+                0.11 * pitch + 0.017 * st_i + 0.7 * bar)
             v = base * gain * phrase * accent * fine
             if role == "lh":
-                v = base * 0.80 * phrase * (1.0 + 0.05 * math.sin(0.9 * bar + pitch))
+                v = base * gain * phrase * (
+                    1.0 + float(vcfg["lhSway"]) * math.sin(0.9 * bar + pitch))
             # 同音重复：高低交替，避免每次落在同一层
             prev = last_pitch.get(pitch)
+            alt = float(vcfg["repeatAlternate"])
             if prev and st_i - prev[1] < 2 * PPQ:
-                v += -6 if prev[0] >= v else 6
-            # 强音段不全程顶格：第 81–88 小节留 30% 的音低一档
-            if 81 <= bar <= 88 and (st_i // PPQ) % 3 == 2:
-                v -= 7
-            v = int(max(12, min(118 if 81 <= bar <= 88 else 112, round(v))))
+                v += -alt if prev[0] >= v else alt
+            sec = section_for(cfg, bar)
+            dip = sec.get("velocityDip")
+            if dip and (st_i // PPQ) % int(dip["every"]) == int(dip["at"]):
+                v += float(dip["amount"])
+            cap = float(sec.get("velocityCap", vcfg["cap"]))
+            v = int(max(float(vcfg["floor"]), min(cap, round(v))))
             out[i] = v
             last_pitch[pitch] = (v, st_i)
     return out
@@ -256,16 +343,30 @@ def velocities(notes, bar_ticks: int, curve: list[float], total_bars: int) -> li
 
 # ---------------------------------------------------------------- 踏板
 
-def pedal_events(pedal_marks, bars: int, bar_secs, total_secs: float) -> list[dict]:
-    """把 ped= 标记变成带深度的踏板事件；深度按段落角色给。"""
+def pedal_events(pedal_marks, bars: int, bar_secs, total_secs: float, cfg: dict,
+                 onsets: dict[int, int] | None = None) -> list[dict]:
+    """把 ped= 标记变成带深度的踏板事件；深度按段落角色给。
+
+    深度来源有三层，先到先得：
+    1. `sections` 里显式给的 `pedalDepth`（单曲专用）；
+    2. 通用规则：引子/尾声半踏板（`introHalfBars` / `tailHalfBars`），
+       一小节里起音数 ≥ `denseOnsets` 的密集段浅踩（`lightDepth`）；
+    3. 默认 `defaultDepth`。
+    """
+    pcfg = cfg["pedal"]
+    onsets = onsets or {}
+
     def depth_for(bar: int) -> int:
-        if 81 <= bar <= 88:
-            return 104                      # 强音：深但短
-        if 33 <= bar <= 52:
-            return 62                       # 展开部快速琶音：浅
-        if bar <= 12 or bar >= 125:
-            return 72                       # 引子/尾声：半踏板
-        return 88
+        sec = section_for(cfg, bar)
+        if "pedalDepth" in sec:
+            return int(sec["pedalDepth"])
+        if bar <= int(pcfg.get("introHalfBars", 0)):
+            return int(pcfg["halfDepth"])
+        if bar > bars - int(pcfg.get("tailHalfBars", 0)):
+            return int(pcfg["halfDepth"])
+        if onsets.get(bar, 0) >= int(pcfg.get("denseOnsets", 10 ** 6)):
+            return int(pcfg["lightDepth"])
+        return int(pcfg["defaultDepth"])
 
     events: list[dict] = []
     for i, (bar, kind) in enumerate(pedal_marks):
@@ -277,8 +378,9 @@ def pedal_events(pedal_marks, bars: int, bar_secs, total_secs: float) -> list[di
         nxt = pedal_marks[i + 1][0] if i + 1 < len(pedal_marks) else bars + 1
         t1 = bar_secs.get(nxt, total_secs)
         depth = depth_for(bar)
-        if 81 <= bar <= 88:
-            t1 = min(t1, t0 + 1.1)          # 强音段缩短踏板
+        longest = section_for(cfg, bar).get("pedalMaxSeconds")
+        if longest:
+            t1 = min(t1, t0 + float(longest))   # 强音/快速段：缩短踏板
         events.append({
             "bar": bar, "kind": kind, "start": round(t0, 3),
             "depth": depth, "duration": round(max(0.15, t1 - t0), 3),
@@ -290,7 +392,9 @@ def pedal_events(pedal_marks, bars: int, bar_secs, total_secs: float) -> list[di
 # ---------------------------------------------------------------- 写 MIDI
 
 def write(notes, offs, vels, pedal_ev, secs, total_beats, pts, out: Path,
-          beats_per_bar: float, sig: tuple[int, int]) -> None:
+          beats_per_bar: float, sig: tuple[int, int], cfg: dict) -> None:
+    pcfg = cfg["pedal"]
+    alt_ms = float(cfg["timing"]["durationAlternateMs"]) / 1000.0
     mid = mido.MidiFile(type=1, ticks_per_beat=PPQ)
     conductor = mido.MidiTrack()
     mid.tracks.append(conductor)
@@ -299,7 +403,7 @@ def write(notes, offs, vels, pedal_ev, secs, total_beats, pts, out: Path,
     prev = 0
     for beat in range(1, total_beats):
         bar = 1.0 + beat / beats_per_bar
-        bpm = bpm_at(bar, pts) * phrase_shape(bar)
+        bpm = bpm_at(bar, pts) * phrase_shape(bar, cfg)
         tick = beat * PPQ
         conductor.append(mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(bpm), time=tick - prev))
         prev = tick
@@ -328,9 +432,9 @@ def write(notes, offs, vels, pedal_ev, secs, total_beats, pts, out: Path,
                 continue
             start = tick_to_sec(st, secs) + offs[i] / 1000.0
             end = tick_to_sec(en, secs) + offs[i] / 1000.0
-            # 同音重复的时值长短交替 ±12 ms
+            # 同音重复的时值长短交替
             if (pitch + st // PPQ) % 2:
-                end -= 0.012
+                end -= alt_ms
             msgs.append((max(0, sec_to_tick(start)), 1, mido.Message(
                 "note_on", channel=ch, note=pitch, velocity=vels[i], time=0)))
             msgs.append((max(0, sec_to_tick(end)), 0, mido.Message(
@@ -341,10 +445,12 @@ def write(notes, offs, vels, pedal_ev, secs, total_beats, pts, out: Path,
                 msgs.append((on, 2, mido.Message("control_change", channel=ch, control=64,
                                                  value=0, time=0)))
                 continue
-            # 换踏板：先浅抬到 12（不断音），30 ms 后落到新深度
+            # 换踏板：先浅抬（不断音），再落到新深度；提前量按时间轴精确换算
             if ev["kind"] == "change":
-                msgs.append((max(0, on - sec_to_tick(0.03)), 3, mido.Message(
-                    "control_change", channel=ch, control=64, value=12, time=0)))
+                lead_s = float(pcfg["changeLeadMs"]) / 1000.0
+                msgs.append((max(0, sec_to_tick(ev["start"] - lead_s)), 3, mido.Message(
+                    "control_change", channel=ch, control=64,
+                    value=int(pcfg["changeRelease"]), time=0)))
             msgs.append((on, 2, mido.Message("control_change", channel=ch, control=64,
                                              value=ev["depth"], time=0)))
         msgs.sort(key=lambda x: (x[0], x[1]))
@@ -360,7 +466,7 @@ def write(notes, offs, vels, pedal_ev, secs, total_beats, pts, out: Path,
 
 # ---------------------------------------------------------------- 统计
 
-def stats(notes, offs, vels, pedal_ev, secs, out_json: Path) -> dict:
+def stats(notes, offs, vels, pedal_ev, secs, out_json: Path, cfg: dict | None = None) -> dict:
     dev = sorted(abs(x) for x in offs)
     n = len(dev)
     hist: dict[str, int] = {}
@@ -368,6 +474,7 @@ def stats(notes, offs, vels, pedal_ev, secs, out_json: Path) -> dict:
         key = f"{(v // 8) * 8:3d}-{(v // 8) * 8 + 7:3d}"
         hist[key] = hist.get(key, 0) + 1
     data = {
+        "config": (cfg or {}).get("name", "inline"),
         "notes": len(notes),
         "durationSec": round(secs[-1], 2),
         "ioi": {
@@ -404,8 +511,11 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--stats", default="")
     ap.add_argument("--time-signature", default="4/4")
+    ap.add_argument("--config", default=str(DEFAULT_CONFIG_PATH),
+                    help="演奏参数配置（默认 corpus/performance/express-default.json）")
     a = ap.parse_args()
 
+    cfg = load_config(Path(a.config))
     num, den = (int(x) for x in a.time_signature.split("/"))
     bpb = num * 4.0 / den
     bar_ticks = int(round(PPQ * bpb))
@@ -414,18 +524,22 @@ def main() -> int:
     curve = dyn_curve(score["dyn"], score["bars"])
     total_beats = int(round(score["bars"] * bpb))
     pts, _r = load_tempo(Path(a.tempo_json))
-    secs = beat_seconds(total_beats, pts, bpb)
+    secs = beat_seconds(total_beats, pts, bpb, cfg)
 
     notes = read_notes(Path(a.midi))
-    offs = timing_offsets(notes, bar_ticks)
-    vels = velocities(notes, bar_ticks, curve, score["bars"])
+    offs = timing_offsets(notes, bar_ticks, cfg)
+    vels = velocities(notes, bar_ticks, curve, score["bars"], cfg)
 
     bar_secs = {b: tick_to_sec((b - 1) * bar_ticks, secs) for b in range(1, score["bars"] + 2)}
-    ped = pedal_events(score["pedal"], score["bars"], bar_secs, secs[-1])
+    onsets: dict[int, int] = {}
+    for _h, _ch, _p, st, _en in notes:
+        onsets[st // bar_ticks + 1] = onsets.get(st // bar_ticks + 1, 0) + 1
+    ped = pedal_events(score["pedal"], score["bars"], bar_secs, secs[-1], cfg, onsets)
 
-    write(notes, offs, vels, ped, secs, total_beats, pts, Path(a.out), bpb, (num, den))
-    data = stats(notes, offs, vels, ped, secs, Path(a.stats)) if a.stats else {}
-    print(f"{score['bars']} 小节 · {secs[-1]:.1f}s · {len(notes)} 音 · 踏板 {len(ped)} 段 → {a.out}")
+    write(notes, offs, vels, ped, secs, total_beats, pts, Path(a.out), bpb, (num, den), cfg)
+    data = stats(notes, offs, vels, ped, secs, Path(a.stats), cfg) if a.stats else {}
+    print(f"[{cfg['name']}] {score['bars']} 小节 · {secs[-1]:.1f}s · {len(notes)} 音 · "
+          f"踏板 {len(ped)} 段 → {a.out}")
     if data:
         print(f"IOI σ={data['ioi']['stdMs']}ms max={data['ioi']['maxMs']}ms "
               f"力度层={data['velocity']['layers']} 踏板深度={data['pedal']['depths']}")

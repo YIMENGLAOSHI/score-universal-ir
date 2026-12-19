@@ -1,0 +1,16 @@
+{
+ "durationSec": 201.54,
+ "lufs": -20.0,
+ "truePeakDbfs": -2.9,
+ "clippedSamples": 0,
+ "dropouts": 0,
+ "band2to8kDb": -19.3,
+ "spectralCentroidHz": 574,
+ "sizes": {
+  "huiwen.flac": 8128927,
+  "huiwen-320k.mp3": 8064044,
+  "huiwen-44k1-16.mp3": 8064565,
+  "huiwen-30s.mp3": 721196
+ },
+ "excerptStart": 76.59
+}

@@ -1,0 +1,16 @@
+{
+ "durationSec": 231.26,
+ "lufs": -18.8,
+ "truePeakDbfs": -2.9,
+ "clippedSamples": 0,
+ "dropouts": 0,
+ "band2to8kDb": -20.6,
+ "spectralCentroidHz": 539,
+ "sizes": {
+  "jingwei.flac": 9727377,
+  "jingwei-320k.mp3": 9252524,
+  "jingwei-44k1-16.mp3": 9252614,
+  "jingwei-30s.mp3": 721196
+ },
+ "excerptStart": 87.88
+}

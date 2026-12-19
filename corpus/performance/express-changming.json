@@ -1,0 +1,35 @@
+{
+  "name": "express-changming",
+  "extends": "express-default.json",
+  "note": "《长明》专用覆写：把原来写死在 perform_express.py 里的段落踏板深度/力度上限改成分段表，复现 2026-12-19 那一版交付。通用规则（引子/尾声半踏板、密集段浅踩）在这里关掉，因为这一版的深度已由分段表逐段指定。",
+  "pedal": {
+    "introHalfBars": 0,
+    "tailHalfBars": 0,
+    "denseOnsets": 1000000
+  },
+  "sections": [
+    {
+      "bars": [81, 88],
+      "why": "强音段：深但短，避免糊成一片",
+      "pedalDepth": 104,
+      "pedalMaxSeconds": 1.1,
+      "velocityCap": 118,
+      "velocityDip": {"every": 3, "at": 2, "amount": -7}
+    },
+    {
+      "bars": [33, 52],
+      "why": "展开部快速琶音：浅踏板，音符之间不叠",
+      "pedalDepth": 62
+    },
+    {
+      "bars": [1, 12],
+      "why": "引子：半踏板",
+      "pedalDepth": 72
+    },
+    {
+      "bars": [125, 999],
+      "why": "尾声：半踏板",
+      "pedalDepth": 72
+    }
+  ]
+}
