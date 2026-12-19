@@ -1,0 +1,16 @@
+{
+ "durationSec": 229.79,
+ "lufs": -18.9,
+ "truePeakDbfs": -2.9,
+ "clippedSamples": 0,
+ "dropouts": 0,
+ "band2to8kDb": -21.6,
+ "spectralCentroidHz": 466,
+ "sizes": {
+  "anyong.flac": 9381207,
+  "anyong-320k.mp3": 9193964,
+  "anyong-44k1-16.mp3": 9194100,
+  "anyong-30s.mp3": 721196
+ },
+ "excerptStart": 87.32
+}

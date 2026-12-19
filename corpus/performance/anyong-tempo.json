@@ -1,0 +1,16 @@
+{
+  "piece": "暗涌",
+  "baseTempo": 96,
+  "beatsPerBar": 6.0,
+  "rubatoPercent": 2.5,
+  "note": "12/8 卡农：引子 ♩=88，A1 提到 94，A2 与 B 推到 97/99，再现段略收，尾声落到 84。控制点按小节线性插值；乐句微差由 perform_express 的 phrase_shape 叠。",
+  "controlPoints": [
+    [1, 88],
+    [5, 94],
+    [17, 97],
+    [29, 99],
+    [45, 97],
+    [57, 90],
+    [60, 84]
+  ]
+}

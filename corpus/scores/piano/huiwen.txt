@@ -1,0 +1,691 @@
+# title: 回文（B 小调 · 104 小节镜像卡农）
+# composer: ScoreIR AI
+# key: B minor
+# time: 5/8
+# tempo: Andante  ♩=80（tempo map 见 corpus/performance/huiwen-tempo.json）
+# voices: rh,lh
+# form: 引子(8)-A(24)-B(16)-C(24)-A2(24)-尾声(8)
+# note: 104 小节；两行谱是同一条线的两个方向 —— B 段右手正读 8 小节、左手把同一条线倒读（小节与小节内音序都倒过来，一个音不改）；C 段先各说一遍再并成卡农。其余段落是晚一小节 / 两小节的卡农。5/8 按 2+3 与 3+2 交替分组，句尾留八分休止换气。
+# voice: rh
+r d=5/8 dyn=p ped=down
+|
+r d=5/8
+|
+r d=5/8 ped=change
+|
+r d=5/8
+|
+B4 d=3/8 ped=change
+F#5 d=1/4
+|
+D5 d=3/8
+B4 d=1/8
+B4 d=1/8
+|
+D5 d=1/4 ped=change
+C#5 d=1/8
+A4 d=1/8
+F#4 d=1/8
+|
+A4 d=1/4
+F#4 d=3/8 ped=up
+|
+B4 d=1/4 dyn=mp ped=down
+D5 d=3/8
+|
+F#5 d=3/8
+D5 d=1/4
+|
+D5 d=1/8 ped=change
+E5 d=1/8
+G5 d=3/8
+|
+D5 d=3/8
+B4 d=1/8
+G4 d=1/8
+|
+E4 d=3/8 ped=change
+B4 d=1/4
+|
+G4 d=3/8
+E4 d=1/8
+E4 d=1/8
+|
+G5 d=1/4 ped=change
+F#5 d=1/8
+D5 d=1/8
+B4 d=1/8
+|
+D5 d=1/4
+B4 d=3/8
+|
+G4 d=1/8 ped=change
+B4 d=1/8
+D5 d=3/8
+|
+D5 d=1/4
+B4 d=3/8
+|
+B4 d=1/8 ped=change
+C#5 d=1/8
+E5 d=3/8
+|
+C#5 d=1/4
+B4 d=3/8
+|
+A4 d=3/8 ped=change
+r d=1/4
+|
+C#5 d=1/8
+D5 d=1/8
+C#5 d=3/8
+|
+B4 d=1/4 ped=change
+D5 d=3/8
+|
+F#5 d=3/8
+D5 d=1/4
+|
+E5 d=1/8 ped=change
+C#5 d=1/8
+B4 d=1/8
+G4 d=1/8
+E4 d=1/8
+|
+B4 d=1/4
+G4 d=3/8
+|
+G4 d=3/8 ped=change
+D5 d=1/4
+|
+B4 d=3/8
+G4 d=1/8
+G4 d=1/8
+|
+G5 d=1/4 ped=change
+F#5 d=1/8
+D5 d=1/8
+B4 d=1/8
+|
+D5 d=1/4
+B4 d=3/8
+|
+r d=1/8 ped=change
+B4 d=3/8
+r d=1/8
+|
+B4 d=1/4
+D5 d=3/8 ped=up
+|
+B4 d=1/4 dyn=mf ped=down
+D5 d=3/8
+|
+F#5 d=3/8
+D5 d=1/4
+|
+G5 d=1/8 ped=change
+E5 d=1/8
+D5 d=1/8
+B4 d=1/8
+G4 d=1/8
+|
+D5 d=1/4
+B4 d=3/8
+|
+C#5 d=1/4 ped=change
+B4 d=1/8
+G4 d=1/8
+E4 d=1/8
+|
+G4 d=1/4
+E4 d=3/8
+|
+r d=1/8 ped=change
+B4 d=3/8
+r d=1/8
+|
+B4 d=1/4
+D5 d=3/8
+|
+r d=5/8 ped=change
+|
+r d=5/8
+|
+r d=5/8 ped=change
+|
+r d=5/8
+|
+r d=5/8 ped=change
+|
+r d=5/8
+|
+r d=5/8 ped=change
+|
+r d=5/8 ped=up
+|
+B4 d=3/8 dyn=mp ped=down
+F#5 d=1/4
+|
+D5 d=3/8
+B4 d=1/8
+B4 d=1/8
+|
+B4 d=1/8 ped=change
+C#5 d=1/8
+E5 d=3/8
+|
+C#5 d=1/4
+B4 d=3/8
+|
+D5 d=1/8 ped=change
+E5 d=1/8
+G5 d=3/8
+|
+D5 d=3/8
+B4 d=1/8
+G4 d=1/8
+|
+A4 d=3/8 ped=change
+r d=1/4
+|
+C#5 d=1/8
+D5 d=1/8
+C#5 d=3/8
+|
+r d=5/8 ped=change
+|
+r d=5/8
+|
+r d=5/8 ped=change
+|
+r d=5/8
+|
+r d=5/8 ped=change
+|
+r d=5/8
+|
+r d=5/8 ped=change
+|
+r d=5/8
+|
+B4 d=1/8 ped=change
+D5 d=1/8
+F#5 d=3/8
+|
+F#5 d=1/4
+D5 d=3/8
+|
+D5 d=1/4 ped=change
+C#5 d=1/8
+A4 d=1/8
+F#4 d=1/8
+|
+A4 d=1/4
+F#4 d=3/8
+|
+B4 d=1/8 ped=change
+D5 d=1/8
+E5 d=3/8
+|
+D5 d=1/4
+G4 d=3/8
+|
+r d=1/8 ped=change
+B4 d=3/8
+r d=1/8
+|
+B4 d=1/4
+D5 d=3/8 ped=up
+|
+B4 d=1/4 dyn=mf ped=down
+D5 d=3/8
+|
+F#5 d=3/8
+D5 d=1/4
+|
+F#4 d=3/8 ped=change
+C#5 d=1/4
+|
+A4 d=3/8
+F#4 d=1/8
+F#4 d=1/8
+|
+D4 d=1/8 ped=change
+E4 d=1/8
+G4 d=3/8
+|
+E4 d=1/4
+D4 d=3/8
+|
+B4 d=1/8 ped=change
+C#5 d=1/8
+E5 d=3/8
+|
+B4 d=3/8
+G4 d=1/8
+E4 d=1/8
+|
+G5 d=1/4 ped=change
+F#5 d=1/8
+D5 d=1/8
+B4 d=1/8
+|
+D5 d=1/4
+B4 d=3/8
+|
+A4 d=1/8 ped=change
+C#5 d=1/8
+E5 d=3/8
+|
+E5 d=1/4
+C#5 d=3/8
+|
+D5 d=1/8 ped=change
+B4 d=1/8
+A4 d=1/8
+F#4 d=1/8
+D4 d=1/8
+|
+A4 d=1/4
+F#4 d=3/8
+|
+B4 d=1/8 ped=change
+D5 d=1/8
+E5 d=3/8
+|
+D5 d=1/4
+G4 d=3/8
+|
+G4 d=3/8 ped=change
+r d=1/4
+|
+B4 d=1/8
+C#5 d=1/8
+B4 d=3/8
+|
+F#4 d=1/4 ped=change
+A4 d=3/8
+|
+C#5 d=3/8
+A4 d=1/4
+|
+B4 d=3/8 ped=change
+F#5 d=1/4
+|
+D5 d=3/8
+B4 d=1/8
+B4 d=1/8
+|
+r d=1/8 ped=change
+B4 d=3/8
+r d=1/8
+|
+B4 d=1/4
+D5 d=3/8 ped=up
+|
+G4 d=3/8 dyn=p ped=down
+r d=1/4
+|
+B4 d=1/8
+C#5 d=1/8
+B4 d=3/8
+|
+r d=1/8 ped=change
+F#4 d=3/8
+r d=1/8
+|
+F#4 d=1/4
+A4 d=3/8
+|
+B4 d=3/8
+F#5 d=1/4
+|
+D5 d=3/8
+B4 d=1/8
+B4 d=1/8
+|
+r d=1/8 ped=change
+B4 d=3/8
+r d=1/8
+|
+B4 d=1/4
+D5 d=3/8 ped=up
+|
+# voice: lh
+B2 d=1/4
+D3 d=3/8
+|
+F#3 d=3/8
+D3 d=1/4
+|
+D3 d=1/8
+E3 d=1/8
+G3 d=3/8
+|
+D3 d=3/8
+B2 d=1/8
+G2 d=1/8
+|
+r d=5/8
+|
+r d=5/8
+|
+r d=5/8
+|
+r d=5/8
+|
+r d=5/8
+|
+B3 d=1/4
+D4 d=3/8
+|
+G4 d=3/8
+E4 d=1/4
+|
+D4 d=1/8
+E4 d=1/8
+G4 d=3/8
+|
+E4 d=3/8
+B3 d=1/8
+G3 d=1/8
+|
+E3 d=3/8
+B3 d=1/4
+|
+B3 d=3/8
+E3 d=1/8
+E3 d=1/8
+|
+G4 d=1/4
+F#4 d=1/8
+D4 d=1/8
+B3 d=1/8
+|
+E4 d=1/4
+B3 d=3/8
+|
+G3 d=1/8
+B3 d=1/8
+D4 d=3/8
+|
+E4 d=1/4
+C#4 d=3/8
+|
+C#4 d=1/8
+C#4 d=1/8
+E4 d=3/8
+|
+C#4 d=1/4
+C#4 d=3/8
+|
+A3 d=3/8
+r d=1/4
+|
+D4 d=1/8
+D4 d=1/8
+D4 d=3/8
+|
+B3 d=1/4
+D4 d=3/8
+|
+E4 d=3/8
+D4 d=1/4
+|
+E4 d=1/8
+C#4 d=1/8
+B3 d=1/8
+G3 d=1/8
+E3 d=1/8
+|
+B3 d=1/4
+G3 d=3/8
+|
+G3 d=3/8
+D4 d=1/4
+|
+B3 d=3/8
+G3 d=1/8
+G3 d=1/8
+|
+G4 d=1/4
+F#4 d=1/8
+D4 d=1/8
+B3 d=1/8
+|
+D4 d=1/4
+B3 d=3/8
+|
+r d=1/8
+B3 d=3/8
+r d=1/8
+|
+r d=5/8
+|
+r d=5/8
+|
+r d=5/8
+|
+r d=5/8
+|
+r d=5/8
+|
+r d=5/8
+|
+r d=5/8
+|
+r d=5/8
+|
+D4 d=1/4
+B3 d=3/8
+|
+r d=1/8
+B3 d=3/8
+r d=1/8
+|
+E3 d=1/4
+G3 d=3/8
+|
+E3 d=1/4
+G3 d=1/8
+B3 d=1/8
+C#4 d=1/8
+|
+B3 d=1/4
+D4 d=3/8
+|
+G3 d=1/8
+B3 d=1/8
+D4 d=1/8
+E4 d=1/8
+G4 d=1/8
+|
+D4 d=3/8
+F#4 d=1/4
+|
+D4 d=1/4
+B3 d=3/8
+|
+r d=5/8
+|
+r d=5/8
+|
+r d=5/8
+|
+r d=5/8
+|
+r d=5/8
+|
+r d=5/8
+|
+r d=5/8
+|
+r d=5/8
+|
+C#4 d=1/8
+D4 d=1/8
+C#4 d=3/8
+|
+r d=3/8
+A3 d=1/4
+|
+G3 d=3/8
+B3 d=1/8
+D4 d=1/8
+|
+G4 d=1/8
+E4 d=1/8
+D4 d=3/8
+|
+B3 d=1/4
+C#4 d=3/8
+|
+E4 d=1/8
+C#4 d=1/8
+B3 d=3/8
+|
+B3 d=3/8
+B3 d=1/8
+D4 d=1/8
+|
+F#4 d=3/8
+B3 d=1/4
+|
+r d=5/8
+|
+B3 d=1/8
+D4 d=1/8
+F#4 d=3/8
+|
+F#4 d=1/4
+E4 d=3/8
+|
+D4 d=1/4
+C#4 d=1/8
+A3 d=1/8
+F#3 d=1/8
+|
+B3 d=1/4
+G3 d=3/8
+|
+B3 d=1/8
+D4 d=1/8
+E4 d=3/8
+|
+D4 d=1/4
+G3 d=3/8
+|
+r d=1/8
+B3 d=3/8
+r d=1/8
+|
+r d=5/8
+|
+r d=5/8
+|
+B3 d=1/4
+F#4 d=3/8
+|
+F#4 d=3/8
+D4 d=1/4
+|
+G3 d=3/8
+B3 d=1/4
+|
+G3 d=3/8
+F#3 d=1/8
+F#3 d=1/8
+|
+D3 d=1/8
+E3 d=1/8
+G3 d=3/8
+|
+E3 d=1/4
+D3 d=3/8
+|
+B3 d=1/8
+D4 d=1/8
+E4 d=3/8
+|
+B3 d=3/8
+G3 d=1/8
+E3 d=1/8
+|
+F#4 d=1/4
+F#4 d=1/8
+D4 d=1/8
+B3 d=1/8
+|
+E4 d=1/4
+C#4 d=3/8
+|
+B3 d=1/8
+C#4 d=1/8
+D4 d=3/8
+|
+F#4 d=1/4
+D4 d=3/8
+|
+D4 d=1/8
+B3 d=1/8
+A3 d=1/8
+F#3 d=1/8
+D3 d=1/8
+|
+B3 d=1/4
+G3 d=3/8
+|
+B3 d=1/8
+D4 d=1/8
+E4 d=3/8
+|
+E4 d=1/4
+G3 d=3/8
+|
+A3 d=3/8
+r d=1/4
+|
+C#4 d=1/8
+C#4 d=1/8
+C#4 d=3/8
+|
+G3 d=1/4
+B3 d=3/8
+|
+D4 d=3/8
+A3 d=1/4
+|
+B3 d=3/8
+G4 d=1/4
+|
+D4 d=3/8
+B3 d=1/8
+B3 d=1/8
+|
+r d=5/8
+|
+B3 d=3/8
+r d=1/4
+|
+B3 d=1/8
+C#4 d=1/8
+B3 d=3/8
+|
+r d=1/8
+F#3 d=3/8
+r d=1/8
+|
+G3 d=1/4
+B3 d=3/8
+|
+B3 d=3/8
+F#4 d=1/4
+|
+D4 d=3/8
+B3 d=1/8
+B3 d=1/8
+|
+r d=1/8
+B3 d=3/8
+r d=1/8
+|

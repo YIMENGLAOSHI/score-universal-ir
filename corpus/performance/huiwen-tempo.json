@@ -1,0 +1,16 @@
+{
+  "piece": "回文",
+  "baseTempo": 80,
+  "beatsPerBar": 2.5,
+  "rubatoPercent": 2.5,
+  "note": "5/8：引子 ♩=74，A 段 78，B 段（正读/倒读）78，C 段与再现段推到 82，尾声落到 70。控制点按小节线性插值；乐句微差由 perform_express 的 phrase_shape 叠。",
+  "controlPoints": [
+    [1, 74],
+    [9, 78],
+    [33, 78],
+    [49, 80],
+    [73, 82],
+    [97, 76],
+    [104, 70]
+  ]
+}

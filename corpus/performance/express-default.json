@@ -1,0 +1,52 @@
+{
+  "name": "express-default",
+  "version": 1,
+  "note": "演奏层默认参数（源自《长明》2026-12 那一版的重做）。perform_express.py 默认加载本文件；单曲需要额外覆写时用 \"extends\" + 自己的 sections。units: ms / percent / MIDI velocity。",
+  "timing": {
+    "melodyLeadMs": 20,
+    "lhLagMs": 4,
+    "innerBaseMs": 4,
+    "innerSwingMs": 8,
+    "chordRollMs": 9,
+    "chordRollMaxMs": 18,
+    "minOffsetMs": 3,
+    "runDriftMs": 5,
+    "clampMinMs": -30,
+    "clampMaxMs": 18,
+    "durationAlternateMs": 12
+  },
+  "velocity": {
+    "roles": {
+      "melody": 1.2,
+      "inner": 0.86,
+      "lh": 0.8
+    },
+    "lhSway": 0.05,
+    "phraseArcMin": 0.94,
+    "phraseArcSpan": 0.1,
+    "accentOnbeat": 1.06,
+    "accentMidbeat": 1.02,
+    "accentWeak": 0.97,
+    "finePercent": 6.5,
+    "repeatAlternate": 6,
+    "floor": 12,
+    "cap": 112
+  },
+  "rubato": {
+    "phraseBars": 4,
+    "sighPercent": 1.2,
+    "pushPercent": 0.6
+  },
+  "pedal": {
+    "defaultDepth": 88,
+    "halfDepth": 72,
+    "lightDepth": 62,
+    "accentDepth": 104,
+    "changeRelease": 12,
+    "changeLeadMs": 30,
+    "introHalfBars": 8,
+    "tailHalfBars": 6,
+    "denseOnsets": 8
+  },
+  "sections": []
+}

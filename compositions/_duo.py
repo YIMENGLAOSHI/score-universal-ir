@@ -97,28 +97,42 @@ def scale_shift(notes, ladder: dict[int, str], steps: int):
     return out
 
 
-def fit(bars, ladder: dict[int, str], floor: int, ceil: int):
-    """整句整体移八度，挑一个最贴 [floor, ceil] 的位置（时值不变）。"""
-    best, best_pen = bars, None
+def fit(bars, ladder: dict[int, str], floor: int, ceil: int, ref: float | None = None):
+    """整句整体移八度，挑一个最贴 [floor, ceil] 的位置（时值不变）。
+
+    给 `ref`（上一句的平均音高）时，在音域合格的前提下再挑离它最近的位置 ——
+    否则相邻两句可能一个在 Bb5、一个在 C4，听上去像换了乐器。
+    """
+    best, best_key = bars, None
     for shift in (0, -7, 7, -14, 14):
         cand = bars if shift == 0 else [scale_shift(b, ladder, shift) for b in bars]
         ms = [midi(p) for b in cand for p, _d in b if p != R]
         if not ms:
             return cand
         pen = max(0, max(ms) - ceil) + max(0, floor - min(ms))
-        if best_pen is None or pen < best_pen:
-            best, best_pen = cand, pen
-        if pen == 0:
-            break
+        dist = abs(sum(ms) / len(ms) - ref) if ref is not None else 0.0
+        key = (pen, dist)
+        if best_key is None or key < best_key:
+            best, best_key = cand, key
     return best
 
 
-def cells_of(chords, names, table, ladder, floor: int, ceil: int):
-    """按「和弦根音级数 + 句型名」铺出小节，并逐句做音域收束。"""
+def cells_of(chords, names, table, ladder, floor: int, ceil: int,
+             continuous: bool = False):
+    """按「和弦根音级数 + 句型名」铺出小节，并逐句做音域收束。
+
+    `continuous=True` 时再要求相邻句音区连续（用上一句平均音高挑八度），
+    否则只看音域是否合格 —— 旧作保持原有取法，新作显式打开。
+    """
     bars: list[list[tuple[str, str]]] = []
+    ref: float | None = None
     for root, name in zip(chords, names):
         cell = [realize(b, ladder, root) for b in table[name]]
-        bars.extend(fit(cell, ladder, floor, ceil))
+        fitted = fit(cell, ladder, floor, ceil, ref if continuous else None)
+        bars.extend(fitted)
+        ms = [midi(p) for b in fitted for p, _d in b if p != R]
+        if continuous and ms:
+            ref = sum(ms) / len(ms)
     return bars
 
 
@@ -180,7 +194,7 @@ def dissonance_report(upper_bars, lower_bars, unit: Fraction):
 
 
 def consonance_fix(upper_bars, lower_bars, ladder: dict[int, str], unit: Fraction,
-                   low: int, high: int, target: str = "lower"):
+                   low: int, high: int, target: str = "lower", reach: int = 4):
     """把指定声部里该协和却不协和的音就近改到协和音级上。
 
     target="lower" 改下声部，target="upper" 改上声部（当低声部才是主句时）。
@@ -188,6 +202,7 @@ def consonance_fix(upper_bars, lower_bars, ladder: dict[int, str], unit: Fractio
     并且不越过另一声部（避免声部交叉）。
     """
     rev = {v: k for k, v in ladder.items()}
+    rev_midi = {midi(v): k for k, v in ladder.items()}
     other = _timeline(upper_bars if target == "lower" else lower_bars)
     fixed = [list(b) for b in (lower_bars if target == "lower" else upper_bars)]
 
@@ -222,13 +237,35 @@ def consonance_fix(upper_bars, lower_bars, ladder: dict[int, str], unit: Fractio
 
             if ok(p):
                 continue
-            base = rev[p]
-            for step in (1, -1, 2, -2, 3, -3, 4, -4):
+            # 拼写可能不在音阶里（例如同音被写成 Gb 而不是 F#），按音高找回级数
+            base = rev.get(p, rev_midi.get(midi(p)))
+            if base is None:
+                continue
+            steps = [s for n in range(1, reach + 1) for s in (n, -n)]
+            for step in steps:
                 cand = ladder.get(base + step)
                 if cand and ok(cand):
                     fixed[bi][pi] = (cand, d)
                     break
     return fixed
+
+
+def settle(upper_bars, lower_bars, ladder: dict[int, str], unit: Fraction,
+           low: int, high: int, target: str = "lower", passes: int = 4):
+    """反复修到干净：每轮重算问题处，搜索步数逐步放宽（4 → 6 → 8 …）。
+
+    单轮 `consonance_fix` 只看原始对位，偶尔找不到候选（±4 级会撞音域或越过另一声部），
+    于是留下个别不协和。这里按「改完再查」的方式收敛，改动仍只落在需要的位置。
+    """
+    up, lo = upper_bars, lower_bars
+    for k in range(passes):
+        if not dissonance_report(up, lo, unit):
+            break
+        if target == "lower":
+            lo = consonance_fix(up, lo, ladder, unit, low, high, "lower", 4 + 2 * k)
+        else:
+            up = consonance_fix(up, lo, ladder, unit, low, high, "upper", 4 + 2 * k)
+    return up, lo
 
 
 def events(bar) -> list[str]:

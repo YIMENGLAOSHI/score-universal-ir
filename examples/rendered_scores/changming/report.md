@@ -104,11 +104,18 @@
 | `changming-original.flac` | 13348180 | 318.4 s |
 | `changming-original-320k.mp3` | 12739244 | 318.4 s |
 | `changming-original-30s.mp3` | 721196 | 30 s（第 81 小节起，182.9 s） |
+| `changming-perform.mid` | 24565 | 319.3 s（本版演奏层输出） |
+| `changming-original-perform.mid` | 24455 | 316.9 s（旧演奏层基线） |
 | `performance-stats.json` | 17907 | — |
 
 ## 七、改了什么代码
 
 - 新增 `tools/perform_express.py`：乐句级 rubato、微时差、力度弧、深度踏板，输出 MIDI + 统计 JSON。
+- 参数已外置：`corpus/performance/express-default.json` 是默认值，
+  `corpus/performance/express-changming.json` 是本曲的分段覆写（强音段 104/1.1 s、
+  展开部 62、引子与尾声 72）。用后者重跑本曲，`performance-stats.json` 与上表逐项一致。
+- 本目录原先的 `changming-perform.mid` 是旧演奏层（`tools/perform.py`）的输出，
+  与新版音频对不上；现已改为新版演奏 MIDI，旧文件保留为 `changming-original-perform.mid`。
 - `tools/render_piano.py` 加三个开关：`--pedal-depth`（CC64 当连续深度）、
   `--detune-cents`（确定性去谐）、`--peak`（归一化目标）。不加开关时行为与原来完全一致，
   其他曲目不受影响。
