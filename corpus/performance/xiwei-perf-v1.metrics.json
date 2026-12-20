@@ -1,0 +1,31 @@
+{
+  "model": "models/xiwei-perf-v1.pkl",
+  "data": "ASAP v1.0.0 (100 performance pairs)",
+  "license": "CC BY-NC-SA 4.0 \u2014 derivative weights non-commercial",
+  "velocity_head": {
+    "r2_val": 0.119,
+    "mae_val": 9.56,
+    "mae_zero_baseline": 14.37,
+    "improvement_pct": 33.4
+  },
+  "onset_head": {
+    "r2_val": 0.055,
+    "mae_val_ms": 23.7,
+    "mae_zero_baseline_ms": 27.6,
+    "improvement_pct": 14.4
+  },
+  "ab_on_xiwei": {
+    "baseline_onset_std_ms": 1.0,
+    "sine_rubato_onset_std_ms": 1.0,
+    "data_driven_onset_std_ms": 140.0,
+    "onset_std_improvement": "140x",
+    "baseline_vel_span": 88,
+    "sine_vel_span": 96,
+    "data_driven_vel_span": 94,
+    "dynamic_span_85p_15p": {
+      "baseline": 0.0,
+      "sine_rubato": 24.0,
+      "data_driven": 14.5
+    }
+  }
+}
