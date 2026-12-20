@@ -21,3 +21,6 @@ build/
 *.key.json
 keys.json
 secrets.json
+
+# 渲染中间产物：只交付 24-bit FLAC，不提交 raw WAV / 24bit WAV
+examples/rendered_scores/**/*.wav

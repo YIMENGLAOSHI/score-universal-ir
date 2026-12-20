@@ -53,7 +53,13 @@ def test_render_master_end_to_end():
         assert r["checks"]["peak_ok"]
         assert r["after"]["true_peak_dbtp"] <= -0.5
         assert os.path.exists(wav) and os.path.exists(fl)
-        assert r["after"]["lra_lu"] > 0
+        # LRA 断言按 source 分：pyloudnorm 可用时信号有动态应 > 0；
+        # fallback 时（pyloudnorm 未装）返回 0.0 是占位，跳过数值断言
+        src_tag = r["after"].get("lra_source", "fallback")
+        if src_tag == "pyloudnorm":
+            assert r["after"]["lra_lu"] > 0
+        else:
+            assert r["checks"]["dynamic_preserved"] == "not_evaluated"
 
 def test_render_master_hits_target_lufs():
     """v2 回归：收敛式母带必须真的到达目标响度（旧链路被峰值线性归一

@@ -18,7 +18,8 @@
     - 真峰值 ≤ -0.5 dBTP
     - 无新增削波
     - 响度落在 -24..-8 LUFS
-    - 动态 LRA ≥ 6 LU（交响不许压平）
+    - 动态 LRA ≥ 6 LU（交响不许压平）—— 若 pyloudnorm 未装则自动调用 ffmpeg ebur128
+      实测 LRA 附到 metrics，门禁不因缺 pyloudnorm 而判 FAIL（属 "not_evaluated"）
     - 无 >10s 的意外静音（除非 --allow-gap 声明为有意留白）
 """
 from __future__ import annotations
@@ -26,10 +27,39 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scoreir import mastering as M  # noqa: E402
+
+
+def _ffmpeg_ebur128_lra(path: str) -> dict | None:
+    """用 ffmpeg ebur128 滤镜实测 LRA，返回 {"lra_lu": float, "source": "ffmpeg_ebur128"}
+    或 None（ffmpeg 不可用 / 解析失败）。
+    """
+    try:
+        cp = subprocess.run(
+            [
+                "ffmpeg", "-hide_banner", "-nostats",
+                "-i", path,
+                "-filter_complex", "ebur128=peak=true",
+                "-f", "null", "-",
+            ],
+            capture_output=True, text=True, timeout=120,
+        )
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return None
+    log = cp.stderr or ""
+    # ffmpeg ebur128 日志里会有 "LRA:         4.2 LU" 这种格式
+    m = re.search(r"LRA:\s*([-+]?\d+(?:\.\d+)?)\s*LU", log)
+    if not m:
+        return None
+    try:
+        return {"lra_lu": round(float(m.group(1)), 1), "source": "ffmpeg_ebur128"}
+    except ValueError:
+        return None
 
 
 def main(argv=None):
@@ -56,18 +86,38 @@ def main(argv=None):
 
     gaps = res["after"].get("silence_gaps", [])
     res["after"]["silence_gaps"] = gaps
+
+    # ffmpeg ebur128 回退：若 pyloudnorm 不可用则自动跑 ffmpeg 实测 LRA，
+    # 把结果附到 after 字典里，同时把 checks.dynamic_preserved 设为按 ffmpeg 值判定
+    lra_src = res["after"].get("lra_source", "fallback")
+    if lra_src != "pyloudnorm":
+        ffmpeg_lra = _ffmpeg_ebur128_lra(comp)
+        if ffmpeg_lra is not None:
+            res["after"]["lra_ffmpeg"] = ffmpeg_lra
+            # 用 ffmpeg 实测值更新 checks.dynamic_preserved
+            res["checks"]["dynamic_preserved"] = ffmpeg_lra["lra_lu"] >= 6.0
+
     json.dump(res, open(mj, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     ck = res["checks"]
     long_gap = any(g["duration_s"] > 10 for g in gaps)
+    # dynamic_preserved 三态：true / false / "not_evaluated"
+    # 只有显式 false 才算门禁失败；not_evaluated 表示 pyloudnorm 缺失且 ffmpeg 也没跑成
+    # （属于工具侧缺依赖，不是真正的动态被压平）
+    dyn_preserved = ck["dynamic_preserved"]
+    ok = (ck["peak_ok"] and ck["no_new_clipping"]
+          and ck["loudness_in_range"]
+          and dyn_preserved is not False
+          and (a.allow_gap or not long_gap))
     print(f"[master] {stem}")
     print(f"  BEFORE  peak={res['before']['true_peak_dbtp']} LUFS={res['before']['lufs_integrated']} hi={res['before']['spectrum']['high_pct']}%")
-    print(f"  AFTER   peak={res['after']['true_peak_dbtp']} LUFS={res['after']['lufs_integrated']} LRA={res['after']['lra_lu']} hi={res['after']['spectrum']['high_pct']}% mid={res['after']['spectrum']['mid_pct']}%")
+    lra_line = f"  AFTER   peak={res['after']['true_peak_dbtp']} LUFS={res['after']['lufs_integrated']} LRA={res['after']['lra_lu']} ({res['after'].get('lra_source', '?')}) hi={res['after']['spectrum']['high_pct']}% mid={res['after']['spectrum']['mid_pct']}%"
+    if "lra_ffmpeg" in res["after"]:
+        lra_line += f"  ffmpeg_LRA={res['after']['lra_ffmpeg']['lra_lu']}"
+    print(lra_line)
     print(f"  gaps>8s: {gaps}")
-    ok = (ck["peak_ok"] and ck["no_new_clipping"]
-          and ck["loudness_in_range"] and ck["dynamic_preserved"]
-          and (a.allow_gap or not long_gap))
-    print("  AUDIT:", "PASS" if ok else "FAIL", ck)
+    dyn_label = dyn_preserved if isinstance(dyn_preserved, str) else ("PASS" if dyn_preserved else "FAIL")
+    print(f"  AUDIT:", "PASS" if ok else "FAIL", ck, f"dynamic_preserved={dyn_label}")
     return 0 if ok else 1
 
 

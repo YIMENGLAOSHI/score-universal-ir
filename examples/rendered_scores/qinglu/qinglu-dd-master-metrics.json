@@ -1,32 +1,32 @@
 {
  "before": {
   "sr": 48000,
-  "duration_s": 163.77,
+  "duration_s": 121.76,
   "true_peak_dbtp": -2.84,
-  "lufs_integrated": -20.51,
+  "lufs_integrated": -20.38,
   "lra_lu": 0.0,
-  "rms_dbfs": -20.51,
+  "rms_dbfs": -20.38,
   "clipping_ratio": 0.0,
-  "stereo_corr": 0.223,
+  "stereo_corr": 0.232,
   "spectrum": {
-   "low_pct": 68.0,
-   "mid_pct": 31.9,
+   "low_pct": 67.7,
+   "mid_pct": 32.3,
    "high_pct": 0.0
   },
   "silence_gaps": []
  },
  "after": {
   "sr": 48000,
-  "duration_s": 163.77,
+  "duration_s": 121.76,
   "true_peak_dbtp": -1.66,
   "lufs_integrated": -18.0,
   "lra_lu": 0.0,
   "rms_dbfs": -18.0,
   "clipping_ratio": 0.0,
-  "stereo_corr": 0.235,
+  "stereo_corr": 0.244,
   "spectrum": {
-   "low_pct": 71.1,
-   "mid_pct": 28.9,
+   "low_pct": 70.7,
+   "mid_pct": 29.3,
    "high_pct": 0.0
   },
   "silence_gaps": []
