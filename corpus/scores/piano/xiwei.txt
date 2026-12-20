@@ -1,0 +1,598 @@
+# title: 熹微（E 大调 · 44 小节叙事曲）
+# composer: ScoreIR AI
+# key: E Major
+# time: 4/4
+# tempo: Andante  ♩=72（演奏用 tempo map 见 corpus/performance/xiwei-tempo.json）
+# voices: rh,lh
+# form: Intro(4)-A(8)-B(8)-C1(4)-C2(4)-C3(4)-A'(8)-Coda(4)
+# note: 44 小节；Intro（M1 晨光动机引入）–A（E 宫五声主题陈述）–B（G♯ 大调色彩段）–C（发展 + 高潮 E6 只在第 24 小节一次）–A′（再现加厚）–Coda（回环收束），演奏约 2.5 分钟。右手独立歌唱性旋律，左手轻量分解和弦伴奏；有休止符制造乐句呼吸，避免全量化织体。速度/力度/踏板之外的演奏层（rubato、微时差、分声部力度）不写进谱面。
+# voice: rh
+E4 d=1/4 ped=down dyn=pp
+G#4 d=1/2
+R d=1/4
+|
+E4 d=1/8 dyn=pp
+G#4 d=1/8
+B4 d=1/8
+E5 d=1/8
+G#4 d=1/8
+B4 d=1/8
+E5 d=1/8
+G#5 d=1/8
+|
+E5 d=1/2 ped=change dyn=p
+B4 d=1/2
+|
+R d=1/2 dyn=p
+B4 d=1/4
+A4 d=1/8
+G#4 d=1/8 ped=up
+|
+B4 d=1/2 ped=down dyn=mp
+E5 d=1/2
+|
+F#5 d=1/2
+G#5 d=1/4
+E5 d=1/8
+R d=1/8
+|
+D#5 d=1/8 ped=change cresc=true
+E5 d=1/8
+G#5 d=1/8
+B5 d=1/8
+A5 d=1/8
+G#5 d=1/8
+E5 d=1/8
+D#5 d=1/8
+|
+E5 d=1/2
+B4 d=1/2
+|
+B5 d=1/2 ped=change hairpinEnd=true dyn=mf
+E6 d=1/2
+|
+F#6 d=1/2
+G#6 d=1/4
+G#5 d=1/8
+R d=1/8
+|
+F#5 d=1/8 ped=change dyn=mp
+E5 d=1/8
+D#5 d=1/8
+C#5 d=1/8
+B4 d=1/8
+G#4 d=1/8
+F#4 d=1/8
+E4 d=1/8
+|
+E5 d=1/2 dyn=p
+R d=1/2 ped=up
+|
+C#5 d=1/2 ped=down dyn=mf
+G#5 d=1/2
+|
+C#6 d=1/8
+B5 d=1/8
+A5 d=1/8
+G#5 d=1/8
+F#5 d=1/8
+E5 d=1/8
+D#5 d=1/8
+C#5 d=1/8
+|
+G#5 d=1/2 ped=change cresc=true
+F#5 d=1/2
+|
+G#5 d=1/2
+G#4 d=1/2
+|
+D#5 d=1/2 ped=change
+G#5 d=1/2
+|
+G#6 d=1/8 hairpinEnd=true dyn=f
+F#6 d=1/8
+E6 d=1/8
+D#6 d=1/8
+C#6 d=1/8
+B5 d=1/8
+A5 d=1/8
+G#5 d=1/8
+|
+C#6 d=1/2 ped=change dim=true
+A5 d=1/2
+|
+G#5 d=1/2 hairpinEnd=true dyn=mp
+R d=1/2 ped=up
+|
+E5 d=1/8 ped=down dyn=mf
+G#5 d=1/8
+B5 d=1/8
+E6 d=1/8
+D#6 d=1/8
+B5 d=1/8
+G#5 d=1/8
+E5 d=1/8
+|
+C#6 d=1/8 cresc=true
+B5 d=1/8
+A5 d=1/8
+G#5 d=1/8
+F#5 d=1/8
+E5 d=1/8
+D#5 d=1/8
+C#5 d=1/8
+|
+G#5 d=1/2 ped=change cresc=true
+E5 d=1/2
+|
+E6 d=1/2 hairpinEnd=true dyn=ff
+R d=1/4
+B5 d=1/4 ped=up
+|
+E6 d=1/2 ped=down dyn=ff
+C#6 d=1/2
+|
+B5 d=1/2 dim=true
+A5 d=1/2
+|
+G#5 d=1/2 ped=change dyn=f
+F#5 d=1/2
+|
+E5 d=1/2 dim=true
+D#5 d=1/2 ped=up
+|
+E5 d=1/2 ped=down hairpinEnd=true dyn=mp
+G#5 d=1/2
+|
+B5 d=1/8 dyn=mf
+E6 d=1/8
+G#6 d=1/8
+E6 d=1/8
+D#6 d=1/8
+B5 d=1/8
+G#5 d=1/8
+E5 d=1/8
+|
+D#6 d=1/8 ped=change dim=true
+C#6 d=1/8
+B5 d=1/8
+A5 d=1/8
+G#5 d=1/8
+F#5 d=1/8
+E5 d=1/8
+D#5 d=1/8
+|
+G#5 d=1/2 hairpinEnd=true dyn=p
+E5 d=1/2 ped=up
+|
+B4 d=1/2 ped=down dyn=mf
+E5 d=1/2
+|
+F#5 d=1/2
+G#5 d=1/4
+E5 d=1/8
+R d=1/8
+|
+D#5 d=1/8 ped=change
+E5 d=1/8
+G#5 d=1/8
+B5 d=1/8
+A5 d=1/8
+G#5 d=1/8
+E5 d=1/8
+D#5 d=1/8
+|
+E5 d=1/2 cresc=true
+B4 d=1/2
+|
+B5 d=1/2 ped=change hairpinEnd=true dyn=f
+E6 d=1/2
+|
+F#6 d=1/2
+G#6 d=1/4
+G#5 d=1/8
+R d=1/8
+|
+F#5 d=1/8 ped=change
+E5 d=1/8
+D#5 d=1/8
+C#5 d=1/8
+B4 d=1/8
+G#4 d=1/8
+F#4 d=1/8
+E4 d=1/8
+|
+E5 d=1/2 dyn=p
+R d=1/2 ped=up
+|
+E4 d=1/2 ped=down dyn=p
+G#4 d=1/2
+|
+B4 d=1/8 dyn=pp
+E5 d=1/8
+G#5 d=1/8
+B5 d=1/8
+A5 d=1/8
+G#5 d=1/8
+E5 d=1/8
+B4 d=1/8
+|
+E5 d=1/2 ped=change dyn=pp
+B4 d=1/2
+|
+G#4 d=1/2 dyn=ppp
+E4 d=1/2 ped=up
+|
+# voice: lh
+E2 d=1/8
+B2 d=1/8
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+|
+A2 d=1/8
+E3 d=1/8
+A2 d=1/8
+E3 d=1/8
+C#3 d=1/8
+E3 d=1/8
+C#3 d=1/8
+E3 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E2 d=1/8
+B2 d=1/8
+A2 d=1/8
+B2 d=1/8
+A2 d=1/8
+B2 d=1/8
+|
+C#3 d=1/8
+G#3 d=1/8
+C#3 d=1/8
+G#3 d=1/8
+E3 d=1/8
+G#3 d=1/8
+E3 d=1/8
+G#3 d=1/8
+|
+A2 d=1/8
+E3 d=1/8
+A2 d=1/8
+E3 d=1/8
+C#3 d=1/8
+E3 d=1/8
+C#3 d=1/8
+E3 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+|
+B2 d=1/8
+F#3 d=1/8
+B2 d=1/8
+F#3 d=1/8
+D#3 d=1/8
+F#3 d=1/8
+D#3 d=1/8
+F#3 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+|
+G#2 d=1/8
+D#3 d=1/8
+C#3 d=1/8
+D#3 d=1/8
+G#3 d=1/8
+C#4 d=1/8
+D#4 d=1/8
+C#4 d=1/8
+|
+G#2 d=1/8
+D#3 d=1/8
+C#3 d=1/8
+D#3 d=1/8
+F#3 d=1/8
+C#4 d=1/8
+D#4 d=1/8
+C#4 d=1/8
+|
+C#3 d=1/8
+G#3 d=1/8
+E3 d=1/8
+G#3 d=1/8
+B3 d=1/8
+E4 d=1/8
+G#4 d=1/8
+E4 d=1/8
+|
+C#3 d=1/8
+G#3 d=1/8
+F#3 d=1/8
+G#3 d=1/8
+C#4 d=1/8
+F#4 d=1/8
+G#4 d=1/8
+F#4 d=1/8
+|
+G#2 d=1/8
+D#3 d=1/8
+C#3 d=1/8
+D#3 d=1/8
+G#3 d=1/8
+C#4 d=1/8
+D#4 d=1/8
+C#4 d=1/8
+|
+D2 d=1/8
+A2 d=1/8
+F#2 d=1/8
+A2 d=1/8
+D3 d=1/8
+F#3 d=1/8
+A3 d=1/8
+F#3 d=1/8
+|
+G#2 d=1/8
+D#3 d=1/8
+C#3 d=1/8
+D#3 d=1/8
+F#3 d=1/8
+C#4 d=1/8
+D#4 d=1/8
+C#4 d=1/8
+|
+G#2 d=1/8
+D#3 d=1/8
+C#3 d=1/8
+D#3 d=1/8
+G#3 d=1/8
+C#4 d=1/8
+D#4 d=1/8
+C#4 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+|
+F#2 d=1/8
+C#3 d=1/8
+F#2 d=1/8
+C#3 d=1/8
+A2 d=1/8
+C#3 d=1/8
+A2 d=1/8
+C#3 d=1/8
+|
+B2 d=1/8
+F#3 d=1/8
+B2 d=1/8
+F#3 d=1/8
+D3 d=1/8
+F#3 d=1/8
+D3 d=1/8
+F#3 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+|
+C#3+E3 d=1/8
+G#3+C#4 d=1/8
+E3+C#4 d=1/8
+G#3+E4 d=1/8
+C#3+E3 d=1/8
+G#3+C#4 d=1/8
+E4+G#4 d=1/8
+E4+G#4 d=1/8
+|
+B2+D#3 d=1/8
+F#3+A3 d=1/8
+D#3+A3 d=1/8
+F#3+D#4 d=1/8
+B2+D#3 d=1/8
+F#3+A3 d=1/8
+D#4+F#4 d=1/8
+D#4+F#4 d=1/8
+|
+F#2+A2 d=1/8
+C#3+F#3 d=1/8
+A2+F#3 d=1/8
+C#3+A3 d=1/8
+F#2+A2 d=1/8
+C#3+F#3 d=1/8
+A3+C#4 d=1/8
+A3+C#4 d=1/8
+|
+B2+D#3 d=1/8
+F#3+A3 d=1/8
+D#3+A3 d=1/8
+F#3+D#4 d=1/8
+B2+D#3 d=1/8
+F#3+A3 d=1/8
+D#4+F#4 d=1/8
+D#4+F#4 d=1/8
+|
+E2+G#2 d=1/8
+B2+E3 d=1/8
+G#2+E3 d=1/8
+B2+G#3 d=1/8
+E2+G#2 d=1/8
+B2+E3 d=1/8
+G#3+B3 d=1/8
+G#3+B3 d=1/8
+|
+E2+G#2 d=1/8
+B2+E3 d=1/8
+G#2+E3 d=1/8
+B2+G#3 d=1/8
+E2+G#2 d=1/8
+B2+E3 d=1/8
+G#3+D#4 d=1/8
+G#3+D#4 d=1/8
+|
+A2+C#3 d=1/8
+E3+A3 d=1/8
+C#3+A3 d=1/8
+E3+C#4 d=1/8
+A2+C#3 d=1/8
+E3+A3 d=1/8
+C#4+E4 d=1/8
+C#4+E4 d=1/8
+|
+E2+G#2 d=1/8
+B2+E3 d=1/8
+G#2+E3 d=1/8
+B2+G#3 d=1/8
+E2+G#2 d=1/8
+B2+E3 d=1/8
+G#3+B3 d=1/8
+G#3+B3 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+E3 d=1/8
+G#3 d=1/8
+B3 d=1/8
+G#3 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+A2 d=1/8
+B2 d=1/8
+E3 d=1/8
+A3 d=1/8
+B3 d=1/8
+A3 d=1/8
+|
+C#3 d=1/8
+G#3 d=1/8
+E3 d=1/8
+G#3 d=1/8
+B3 d=1/8
+E4 d=1/8
+G#4 d=1/8
+E4 d=1/8
+|
+A2 d=1/8
+E3 d=1/8
+C#3 d=1/8
+E3 d=1/8
+A3 d=1/8
+C#4 d=1/8
+E4 d=1/8
+C#4 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+E3 d=1/8
+G#3 d=1/8
+B3 d=1/8
+G#3 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+E3 d=1/8
+G#3 d=1/8
+D#4 d=1/8
+G#3 d=1/8
+|
+B2 d=1/8
+F#3 d=1/8
+D#3 d=1/8
+F#3 d=1/8
+A3 d=1/8
+D#4 d=1/8
+F#4 d=1/8
+D#4 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+E3 d=1/8
+G#3 d=1/8
+B3 d=1/8
+G#3 d=1/8
+|
+E2+B2 d=1/2
+G#2+E2 d=1/2
+|
+E2+B2 d=1/2
+G#2+E2 d=1/2
+|
+E2+B2 d=1/2
+G#2+E2 d=1/2
+|
+E2+B2 d=1/2
+G#2+E2 d=1/2
+|
