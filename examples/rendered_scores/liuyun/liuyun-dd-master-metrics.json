@@ -1,47 +1,35 @@
 {
  "before": {
   "sr": 48000,
-  "duration_s": 139.67,
+  "duration_s": 121.04,
   "true_peak_dbtp": -2.84,
-  "lufs_integrated": -21.25,
+  "lufs_integrated": -21.05,
   "lra_lu": 0.0,
-  "rms_dbfs": -21.25,
+  "rms_dbfs": -21.05,
   "clipping_ratio": 0.0,
-  "stereo_corr": 0.186,
+  "stereo_corr": 0.175,
   "spectrum": {
-   "low_pct": 60.8,
-   "mid_pct": 39.2,
+   "low_pct": 59.8,
+   "mid_pct": 40.2,
    "high_pct": 0.0
   },
-  "silence_gaps": [
-   {
-    "start_s": 125.7,
-    "end_s": 134.4,
-    "duration_s": 8.7
-   }
-  ]
+  "silence_gaps": []
  },
  "after": {
   "sr": 48000,
-  "duration_s": 139.67,
-  "true_peak_dbtp": -1.64,
+  "duration_s": 121.04,
+  "true_peak_dbtp": -1.75,
   "lufs_integrated": -18.0,
   "lra_lu": 0.0,
   "rms_dbfs": -18.0,
   "clipping_ratio": 0.0,
-  "stereo_corr": 0.201,
+  "stereo_corr": 0.189,
   "spectrum": {
-   "low_pct": 64.9,
-   "mid_pct": 35.1,
+   "low_pct": 63.8,
+   "mid_pct": 36.1,
    "high_pct": 0.0
   },
-  "silence_gaps": [
-   {
-    "start_s": 125.7,
-    "end_s": 134.4,
-    "duration_s": 8.7
-   }
-  ]
+  "silence_gaps": []
  },
  "spec": {
   "target_lufs": -18.0,

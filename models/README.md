@@ -22,9 +22,9 @@
 | Model | Head | Val R² | Val MAE | Zero MAE | 相对改进 |
 |---|---|---|---|---|---|
 | v1 (100 pairs) | velocity residual | 0.119 | 9.56 vel units | 14.37 | **33.4%** |
-| v1 (100 pairs) | onset deviation | 0.055 | 23.7 ms | 27.6 ms | **14.4%** |
+| v1 (100 pairs) | onset deviation ⚠️ | 0.055 | 23.7 s | 27.6 s | 14.4%（目标无效，见下） |
 | **v2 (500 pairs)** | velocity residual | 0.037 | 23.35 vel units | 24.71 | **5.5%** |
-| **v2 (500 pairs)** | onset deviation | 0.032 | 60.0 ms | 64.8 ms | **7.4%** |
+| **v2 (500 pairs)** | onset deviation ⚠️ | 0.032 | 60.0 s | 64.8 s | 7.4%（目标无效，已停用） |
 
 > ⚠️ **R² 下降 ≠ 模型变差**。v2 R² 从 v1 的 0.119 降到 0.037，
 > 直接原因是 baseline 定义从"硬编码 80"改成了"score 实际 velocity"：
@@ -33,6 +33,24 @@
 > **两个模型的 MAE 改进率（相对 zero-baseline）才是真实性能指标**：v2 vel 5.5%、onset 7.4%，
 > 与 v1 的 33.4%、14.4% 比例合理（v1 只拟合窄 residual，自然改进率高）。
 > 推理端通过 residual 去中心化（减均值）消除 baseline 水平偏移后，v2 效果与 v1 相当。
+
+### ⚠️ onset head 不可用（已默认停用）
+
+`onset_head.mae_val ≈ 60` **单位是秒，不是毫秒**。根因不是模型容量，而是训练目标本身无效：
+
+| 检查 | 实测 | 含义 |
+|---|---|---|
+| ASAP 同曲 score vs performer 总时长 | 1.06× ~ 1.69× | 两文件速度基准不同 |
+| `performer_onset − score_onset` 全库统计 | mean +45 s, std 100 s | 差值 = 累积 tempo 比例，不是微表情 |
+| 改用"拍"为单位 | mean +45 拍, p90 413 拍 | 音符配对本身错（贪心 pitch+duration 不可靠） |
+
+结论：ASAP 的 score 与 performance 需要 **DTW / score-following 对齐**才能得到有意义的
+onset 偏差；在当前配对方式下它是纯噪声。`tools/apply_performance.py` 因此加入可用性门禁：
+`onset_head.mae_val ≥ 0.2 s` 时自动停用 onset 抖动（`onset_head=OFF`），时间轴完全交给
+`tools/perform.py` 的确定性 tempo map；velocity head 保留（velocity 与时间基准无关，仍然有效）。
+
+若强行启用旧的 onset head，会让每个音被抖动 ±20~35 秒，把 2 分钟曲子拉长到 2:44 并制造整秒数字静音
+（2026-12-20 三首《清露》《松风》《流云》"几乎没声音"事故即由此而来）。
 
 ## How to Use (推理)
 

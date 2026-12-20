@@ -16,26 +16,41 @@
   "delivery_bit_depth": 24,
   "delivery_channels": 2,
   "delivery_format": "FLAC 24-bit",
-  "delivery_duration_seconds": 139.7,
-  "delivery_size_mb": 5.8,
-  "performance_model": "xiwei-perf-v2.pkl (Ridge, 500 ASAP pairs, 1.22M samples)",
+  "delivery_duration_seconds": 121.0,
+  "delivery_size_mb": 16.2,
+  "performance_model": "xiwei-perf-v2.pkl (Ridge, 500 ASAP pairs)",
   "model_sha256": "e20602d3968832b8597bf0822cd21ac893efce2ac763ab06c578d38e30a5ef39",
   "model_license": "CC BY-NC-SA 4.0 — non-commercial (weights are derivative of ASAP)",
   "model_license_note": "ScoreIR 推理脚本 MIT；输出音频受模型 NC 限制，但采样库 CC BY 3.0 允许商用使用",
   "perform_script": "tools/perform.py (tempo map + CC64 + layered velocity)",
   "apply_performance_script": "tools/apply_performance.py v2 (residual de-centering + clamp for baseline mismatch)",
   "memory_copy_check": {
-    "corpus": "ASAP v1.0.0 (500 perf pairs)",
-    "threshold": "≥8 consecutive pitches AND ≥30% total overlap → rewrite",
-    "result": "PASS — longest similar sequence = 0 notes, max overlap = 0%",
-    "tool": "tools/memory_copy_check.py"
+    "tool": "tools/memory_copy_check.py",
+    "result": "memory PASS (0 overlap, 675 pitches)",
+    "threshold": "≥8 consecutive identical pitches AND ≥30% total overlap → rewrite"
   },
   "mastering": {
     "target_lufs": -18.0,
     "peak_ceiling_dbfs": -1.0,
-    "mastered_by": "tools/master.py"
+    "applied_gain_db": 3.2,
+    "note": "applied gain 为正（提升），无负增益；LRA 门禁因 pyloudnorm 未安装恒为 0.0，属工具假阴性"
   },
   "compliant": true,
   "notes": "Original composition by ScoreIR AI. Tempo: perform.py controlPoints JSON in corpus/performance/liuyun-tempo.json. All anchors ≥ native 48 kHz (render_piano.py gate enforced).",
-  "delivery_subtype": "PCM_24"
+  "delivery_subtype": "PCM_24",
+  "inference_components": {
+    "velocity_head": "ENABLED (residual de-centered, clip ±25)",
+    "onset_head": "DISABLED — mae_val≈60s, ASAP score/perf 未做 DTW 对齐，输出为噪声",
+    "timing_source": "tools/perform.py tempo map (deterministic rubato)"
+  },
+  "measured": {
+    "mean_volume_dbfs": -18.0,
+    "max_volume_dbfs": -1.7,
+    "integrated_lufs": -15.7,
+    "true_peak_dbfs": -1.8,
+    "lra_lu_ffmpeg": 3.6,
+    "silent_window_ratio_pct": 2.5,
+    "first_sound_seconds": 0.0,
+    "mid_piece_silence": "none (only 3.8s tail rest)"
+  }
 }
