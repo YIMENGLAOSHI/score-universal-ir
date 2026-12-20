@@ -36,7 +36,7 @@
 
 ### ⚠️ onset head 不可用（已默认停用）
 
-`onset_head.mae_val ≈ 60` **单位是秒，不是毫秒**。根因不是模型容量，而是训练目标本身无效：
+`onset_head.mae_val ≈ 60 s`（注意：是秒，不是毫秒）。根因不是模型容量，而是训练目标本身无效：
 
 | 检查 | 实测 | 含义 |
 |---|---|---|
@@ -45,9 +45,10 @@
 | 改用"拍"为单位 | mean +45 拍, p90 413 拍 | 音符配对本身错（贪心 pitch+duration 不可靠） |
 
 结论：ASAP 的 score 与 performance 需要 **DTW / score-following 对齐**才能得到有意义的
-onset 偏差；在当前配对方式下它是纯噪声。`tools/apply_performance.py` 因此加入可用性门禁：
-`onset_head.mae_val ≥ 0.2 s` 时自动停用 onset 抖动（`onset_head=OFF`），时间轴完全交给
-`tools/perform.py` 的确定性 tempo map；velocity head 保留（velocity 与时间基准无关，仍然有效）。
+onset 偏差；在当前配对方式下它是纯噪声。`tools/apply_performance.py` 因此内置了 onset 可用性门禁——
+**这是默认行为，不需要调用方传任何参数覆盖**：`onset_head.mae_val` 单位为秒，
+当 `mae_val ≥ 0.2 s` 时自动把 onset_offset 清零（报告 `onset_head=DISABLED`），
+时间轴完全交给 `tools/perform.py` 的确定性 tempo map；velocity head 保留（velocity 与时间基准无关，仍然有效）。
 
 若强行启用旧的 onset head，会让每个音被抖动 ±20~35 秒，把 2 分钟曲子拉长到 2:44 并制造整秒数字静音
 （2026-12-20 三首《清露》《松风》《流云》"几乎没声音"事故即由此而来）。

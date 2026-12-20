@@ -38,6 +38,12 @@ FEATURE_NAMES = [
     'chord_size', 'pedal_down', 'sustain_prev',
 ]
 
+# onset head 可用性门槛（秒）—— 小于此值才算"毫秒级微表情"。
+# 这是**默认行为，无 CLI 参数可覆盖**：apply_performance_to_midi() 内部按模型自身
+# mae_val 自动判定，不在 main() argparse 暴露开关。任何需要启用 onset head 的训练
+# 都必须先对 ASAP score/perf 做 DTW 对齐（tools/train_performance.py 的遗留问题）。
+ONSET_USABLE_MAX_S = 0.20
+
 
 def load_model(path: str) -> dict[str, Any]:
     with open(path, 'rb') as f:
@@ -229,15 +235,15 @@ def apply_performance_to_midi(mid: mido.MidiFile, model: dict[str, Any]) -> mido
         vel_clip = 25.0
     vel_resid = np.clip(vel_resid, -vel_clip, vel_clip)
 
-    # onset offset 同样处理
-    # --- onset head 可用性门禁 ---
+    # --- onset head 可用性门禁（默认行为，无 CLI 参数覆盖） ---
     # 根因：ASAP 的 score MIDI 与 performer MIDI 速度基准不同（实测同曲 1.06~1.69x），
     # 且音符配对未做 DTW，导致训练目标 onset_deviation = performer_onset - score_onset
     # 的量级是数十秒（v2 mae_val≈60s）。这不是毫秒级微表情，而是噪声。
     # 未完成 DTW 对齐前一律停用，时间轴完全交给 perform.py 的确定性 tempo map。
+    # 判定：模型 metrics.onset_head.mae_val（单位：秒）< ONSET_USABLE_MAX_S(0.20s) 才算可用。
     onset_metrics = (model.get('metrics') or {}).get('onset_head', {}) or {}
     onset_mae = onset_metrics.get('mae_val')
-    onset_usable = isinstance(onset_mae, (int, float)) and 0.0 < float(onset_mae) < 0.20
+    onset_usable = isinstance(onset_mae, (int, float)) and 0.0 < float(onset_mae) < ONSET_USABLE_MAX_S
     if onset_usable:
         onset_mean_offset = onset_offset.mean()
         onset_offset = onset_offset - onset_mean_offset
@@ -341,7 +347,8 @@ def main() -> int:
         dur_out = notes_out[-1]['onset_sec'] + notes_out[-1]['duration_sec']
         onset_metrics = (model.get('metrics') or {}).get('onset_head', {}) or {}
         onset_mae = onset_metrics.get('mae_val')
-        onset_state = ('ON' if isinstance(onset_mae, (int, float)) and 0.0 < float(onset_mae) < 0.20
+        onset_state = ('ON' if isinstance(onset_mae, (int, float))
+                       and 0.0 < float(onset_mae) < ONSET_USABLE_MAX_S
                        else f"OFF (onset_head mae_val={onset_mae})")
         print(f"[apply] notes={len(notes_in)} → {len(notes_out)}")
         print(f"  in  vel: mean={vel_in.mean():.1f} std={vel_in.std():.1f} range=[{vel_in.min()},{vel_in.max()}]")

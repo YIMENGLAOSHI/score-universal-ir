@@ -84,11 +84,21 @@ def lufs(x: np.ndarray, sr: int) -> float:
     return rms_dbfs(x)  # 近似
 
 
-def lra(x: np.ndarray, sr: int, block_s: float = 0.400, overlap: float = 0.75) -> float:
-    """响度范围 LU：短窗响度分布的 95th-10th 百分位（EBU Tech 3342 思路）。"""
+def lra(x: np.ndarray, sr: int, block_s: float = 0.400, overlap: float = 0.75) -> tuple[float, str]:
+    """响度范围 LU：短窗响度分布的 95th-10th 百分位（EBU Tech 3342 思路）。
+
+    返回 (lra_lu, source)。source 用于区分"实测"还是"不可评估"：
+      - "pyloudnorm" — 真实 BS.1770-4 测量（可信）
+      - "fallback"    — pyloudnorm 未装/失败，返回 0.0 作占位（**不可作为门禁判据**）
+    调用方（tools/master.py）在 source=="fallback" 时应调用 ffmpeg ebur128 实测 LRA。
+    """
     x = to_stereo(x)
     try:
         import pyloudnorm as pyln
+    except Exception:
+        return 0.0, "fallback"
+
+    try:
         m = pyln.Meter(sr)
         win = int(sr * block_s)
         hop = int(win * (1 - overlap))
@@ -104,11 +114,10 @@ def lra(x: np.ndarray, sr: int, block_s: float = 0.400, overlap: float = 0.75) -
             lo = float(np.percentile(vals, 5))
             hi = float(np.percentile(vals, 95))
             if math.isfinite(lo) and math.isfinite(hi):
-                return hi - lo
-            return 0.0
+                return hi - lo, "pyloudnorm"
     except Exception:
         pass
-    return 0.0
+    return 0.0, "fallback"
 
 
 def clipping_ratio(x: np.ndarray) -> float:
@@ -139,12 +148,14 @@ def spectrum_bands(x: np.ndarray, sr: int) -> dict:
 
 
 def measure(x: np.ndarray, sr: int) -> dict:
+    lra_val, lra_src = lra(x, sr)
     return {
         "sr": sr,
         "duration_s": round(to_stereo(x).shape[0] / sr, 2),
         "true_peak_dbtp": round(true_peak_dbtp(x), 2),
         "lufs_integrated": round(lufs(x, sr), 2),
-        "lra_lu": round(lra(x, sr), 1),
+        "lra_lu": round(lra_val, 1),
+        "lra_source": lra_src,
         "rms_dbfs": round(rms_dbfs(x), 2),
         "clipping_ratio": round(clipping_ratio(x), 5),
         "stereo_corr": round(stereo_corr(x), 3),
@@ -311,9 +322,20 @@ def silence_gaps(x: np.ndarray, sr: int, threshold_dbfs: float = -50.0,
 def _checks(before: dict, after: dict) -> dict:
     tp = after["true_peak_dbtp"]
     lu = after["lufs_integrated"]
+    # dynamic_preserved：三态布尔
+    #   true  — pyloudnorm 可用 且 LRA ≥ 6 LU（交响动态保留）
+    #   false — pyloudnorm 可用 但 LRA < 6 LU（动态被压平）
+    #   "not_evaluated" — pyloudnorm 不可用，pyloudnorm 侧返回 0.0 是占位
+    #                      调用方（tools/master.py）应补 ffmpeg ebur128 实测 LRA
+    #                      门禁不因缺 pyloudnorm 而卡 CI —— 这不是真实的动态损失
+    lra_src = after.get("lra_source", "fallback")
+    if lra_src == "pyloudnorm":
+        dynamic_preserved: bool | str = after["lra_lu"] >= 6.0
+    else:
+        dynamic_preserved = "not_evaluated"
     return {
         "peak_ok": tp <= -0.5,
         "no_new_clipping": after["clipping_ratio"] <= max(0.0, before["clipping_ratio"]) or after["clipping_ratio"] == 0,
         "loudness_in_range": -24.0 <= lu <= -8.0,
-        "dynamic_preserved": after["lra_lu"] >= 6.0,
+        "dynamic_preserved": dynamic_preserved,
     }

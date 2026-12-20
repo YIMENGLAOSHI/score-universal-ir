@@ -10,8 +10,8 @@
   },
   "onset_head": {
     "r2_val": 0.055,
-    "mae_val_ms": 23.7,
-    "mae_zero_baseline_ms": 27.6,
+    "mae_val_s": 23.7,
+    "mae_zero_baseline_s": 27.6,
     "improvement_pct": 14.4
   },
   "ab_on_xiwei": {
