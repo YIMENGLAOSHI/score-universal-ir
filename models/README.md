@@ -2,6 +2,9 @@
 
 本目录存放从**人类演奏数据**训练的表现层模型（velocity + onset 偏移）。
 
+> 结构化文档见 [model-card.md](./model-card.md)（含完整模型卡 + 可复现清单）与 [inference-pipeline.md](./inference-pipeline.md)（方法节）。
+> 训练数据不在本仓库入库——见 [data-manifest.json](./data-manifest.json) 记录来源、许可与可复现划分脚本。
+
 ## What It Does
 
 **输入**：ScoreIR 编译出的 MIDI（量化 velocity=80，onset 在拍上）
