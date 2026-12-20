@@ -86,6 +86,22 @@ def sec_to_ticks(sec_offset: float, tpb: int, tempo_us: int) -> int:
     return int(round(sec_offset * 1_000_000 / (tempo_us / tpb)))
 
 
+def tempo_at_tick(ticks: int, tempo_map: list[tuple[int, int]]) -> int:
+    """返回该 tick 处生效的 tempo（微秒/拍）。
+
+    修复点：channel track 里没有 set_tempo，若用“本轨最后一次 set_tempo”会恒为
+    500000（120 bpm），导致 sec→tick 换算速率错 1.5~1.8 倍，微小偏移被放大成秒级位移。
+    这里统一从全局 conductor tempo map 查询。
+    """
+    cur = tempo_map[0][1]
+    for tk, tempo in tempo_map:
+        if tk <= ticks:
+            cur = tempo
+        else:
+            break
+    return cur
+
+
 # ---------------------------------------------------------------- notes 提取
 
 def extract_midi_notes(mid: mido.MidiFile, tempo_map: list[tuple[int, int]] | None = None) -> list[dict[str, Any]]:
@@ -128,7 +144,8 @@ def extract_midi_notes(mid: mido.MidiFile, tempo_map: list[tuple[int, int]] | No
                         'channel': msg.channel,
                         'track': ti,
                         'pedal_at_onset': pedal_state,
-                        'local_tempo_us': local_tempo,
+                        # 用全局 tempo map 查该音起点的真实 tempo（channel 轨没有 set_tempo）
+                        'local_tempo_us': tempo_at_tick(onset_tk, tempo_map),
                         'onset_sec': ticks_to_sec(onset_tk, tpb, tempo_map),
                         'duration_sec': ticks_to_sec(abs_ticks, tpb, tempo_map) - ticks_to_sec(onset_tk, tpb, tempo_map),
                     })
@@ -206,20 +223,33 @@ def apply_performance_to_midi(mid: mido.MidiFile, model: dict[str, Any]) -> mido
 
     try:
         mae_val = model['metrics']['velocity_head']['mae_val']
-        vel_clip = max(15.0, 3.0 * mae_val)   # 至少 ±15
-    except (KeyError, TypeError):
+        # mae 是 velocity 单位（0-127 量纲），×3 后仍需硬上限，否则 ±70 会吃掉全部动态
+        vel_clip = min(25.0, max(12.0, 2.5 * float(mae_val)))
+    except (KeyError, TypeError, ValueError):
         vel_clip = 25.0
     vel_resid = np.clip(vel_resid, -vel_clip, vel_clip)
 
     # onset offset 同样处理
-    onset_mean_offset = onset_offset.mean()
-    onset_offset = onset_offset - onset_mean_offset
-    try:
-        onset_mae_val = model['metrics']['onset_head']['mae_val']
-        onset_clip = max(0.05, 5.0 * onset_mae_val)   # 至少 ±50ms
-    except (KeyError, TypeError):
-        onset_clip = 0.10
-    onset_offset = np.clip(onset_offset, -onset_clip, onset_clip)
+    # --- onset head 可用性门禁 ---
+    # 根因：ASAP 的 score MIDI 与 performer MIDI 速度基准不同（实测同曲 1.06~1.69x），
+    # 且音符配对未做 DTW，导致训练目标 onset_deviation = performer_onset - score_onset
+    # 的量级是数十秒（v2 mae_val≈60s）。这不是毫秒级微表情，而是噪声。
+    # 未完成 DTW 对齐前一律停用，时间轴完全交给 perform.py 的确定性 tempo map。
+    onset_metrics = (model.get('metrics') or {}).get('onset_head', {}) or {}
+    onset_mae = onset_metrics.get('mae_val')
+    onset_usable = isinstance(onset_mae, (int, float)) and 0.0 < float(onset_mae) < 0.20
+    if onset_usable:
+        onset_mean_offset = onset_offset.mean()
+        onset_offset = onset_offset - onset_mean_offset
+        onset_clip = max(0.03, min(0.10, 3.0 * float(onset_mae)))
+        onset_offset = np.clip(onset_offset, -onset_clip, onset_clip)
+        onset_status = f"ON (mae={float(onset_mae)*1000:.1f}ms, clip=±{onset_clip*1000:.0f}ms)"
+    else:
+        onset_offset = np.zeros_like(onset_offset)
+        onset_status = (
+            f"DISABLED (mae_val={'N/A' if onset_mae is None else f'{float(onset_mae):.1f}s'} "
+            f"不可用：ASAP score/perf 未做 DTW 对齐)"
+        )
 
     # 对每个 note：新 vel = 原始 vel + residual  → 模型学的是 performer - score_actual_vel
     # 新 onset_sec = 原 onset_sec + onset_offset
@@ -307,9 +337,16 @@ def main() -> int:
     if notes_in and notes_out:
         vel_in = np.array([n['velocity'] for n in notes_in])
         vel_out = np.array([n['velocity'] for n in notes_out])
+        dur_in = notes_in[-1]['onset_sec'] + notes_in[-1]['duration_sec']
+        dur_out = notes_out[-1]['onset_sec'] + notes_out[-1]['duration_sec']
+        onset_metrics = (model.get('metrics') or {}).get('onset_head', {}) or {}
+        onset_mae = onset_metrics.get('mae_val')
+        onset_state = ('ON' if isinstance(onset_mae, (int, float)) and 0.0 < float(onset_mae) < 0.20
+                       else f"OFF (onset_head mae_val={onset_mae})")
         print(f"[apply] notes={len(notes_in)} → {len(notes_out)}")
         print(f"  in  vel: mean={vel_in.mean():.1f} std={vel_in.std():.1f} range=[{vel_in.min()},{vel_in.max()}]")
         print(f"  out vel: mean={vel_out.mean():.1f} std={vel_out.std():.1f} range=[{vel_out.min()},{vel_out.max()}]")
+        print(f"  dur: {dur_in:.2f}s → {dur_out:.2f}s   onset_head={onset_state}")
     return 0
 
 
