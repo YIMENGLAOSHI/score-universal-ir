@@ -1,0 +1,54 @@
+{
+ "before": {
+  "sr": 48000,
+  "duration_s": 178.01,
+  "true_peak_dbtp": -2.84,
+  "lufs_integrated": -24.38,
+  "lra_lu": 0.0,
+  "lra_source": "fallback",
+  "rms_dbfs": -24.38,
+  "clipping_ratio": 0.0,
+  "stereo_corr": 0.366,
+  "spectrum": {
+   "low_pct": 69.3,
+   "mid_pct": 29.1,
+   "high_pct": 1.6
+  },
+  "silence_gaps": []
+ },
+ "after": {
+  "sr": 48000,
+  "duration_s": 178.01,
+  "true_peak_dbtp": -1.69,
+  "lufs_integrated": -18.01,
+  "lra_lu": 5.4,
+  "lra_source": "fallback",
+  "rms_dbfs": -18.01,
+  "clipping_ratio": 0.0,
+  "stereo_corr": 0.383,
+  "spectrum": {
+   "low_pct": 71.1,
+   "mid_pct": 27.0,
+   "high_pct": 1.8
+  },
+  "silence_gaps": [],
+  "lra_ffmpeg": {
+   "lra_lu": 5.4,
+   "source": "ffmpeg_ebur128"
+  }
+ },
+ "spec": {
+  "target_lufs": -18.0,
+  "ceiling_dbtp": -1.0,
+  "high_shelf_db": 3.5,
+  "high_f": 6000.0,
+  "mid_cut_db": -1.5,
+  "mid_f": 1200.0
+ },
+ "checks": {
+  "peak_ok": true,
+  "no_new_clipping": true,
+  "loudness_in_range": true,
+  "dynamic_preserved": true
+ }
+}

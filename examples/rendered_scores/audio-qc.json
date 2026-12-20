@@ -167,27 +167,193 @@
         "mid_silent_ok": true,
         "overall": "PASS"
       }
+    },
+    "duanxian": {
+      "title": "断弦",
+      "title_en": "Duanxian",
+      "key": "C natural minor → A♭ major (同主音大小调)",
+      "time_signature": "6/8",
+      "tempo_note": "♩.=50 (Largo, base)",
+      "modulation": "第 25 小节 Cmin → A♭maj，同主音大小调转换",
+      "bars": 48,
+      "midi_duration_s": 174.01,
+      "render_duration_s": 178.01,
+      "left_hand_texture": "pulse6 — 6 八分 rest+b+t rest+b+f rest+b+t 重音脉冲织体，四变体 (a稳定/b色彩/c推进/d密集)",
+      "master": {
+        "true_peak_dbfs": -1.69,
+        "integrated_lufs": -18.01,
+        "lra_lu": 5.4,
+        "lra_source": "ffmpeg_ebur128",
+        "before_lufs": -24.38
+      },
+      "per_second_rms": {
+        "median_dbfs": -19.98,
+        "silent_pct_lt_-50dbfs": 1.69,
+        "first_sound_at_sec": 0,
+        "mid_section_max_consecutive_silent_sec": 0,
+        "global_max_consecutive_silent_excl_tail_sec": 1
+      },
+      "onset_head": "OFF (mae_val=59.99s, ≥ 0.20s 门槛)",
+      "memory_copy_check": {
+        "pairwise_soprano_overlap_max": 0,
+        "min_match_len": 8
+      },
+      "gate": {
+        "peak_ok": true,
+        "loudness_ok": true,
+        "dynamic_ok": true,
+        "mid_silent_ok": true,
+        "overall": "PASS"
+      }
+    },
+    "benlei": {
+      "title": "奔雷",
+      "title_en": "Benlei",
+      "key": "D major → B minor (关系小调)",
+      "time_signature": "4/4",
+      "tempo_note": "♩=140 (Presto, base)",
+      "modulation": "第 32 小节 Dmaj → Bmin，关系小调转换",
+      "bars": 72,
+      "midi_duration_s": 128.55,
+      "render_duration_s": 132.55,
+      "left_hand_texture": "chord8 — 4 组 × 2 个八分三和弦刺，四变体 (a稳定/b色彩/c密集/d八度交替)",
+      "master": {
+        "true_peak_dbfs": -1.99,
+        "integrated_lufs": -18.0,
+        "lra_lu": 2.6,
+        "lra_source": "ffmpeg_ebur128",
+        "before_lufs": -19.18
+      },
+      "per_second_rms": {
+        "median_dbfs": -20.09,
+        "silent_pct_lt_-50dbfs": 2.27,
+        "first_sound_at_sec": 0,
+        "mid_section_max_consecutive_silent_sec": 0,
+        "global_max_consecutive_silent_excl_tail_sec": 1
+      },
+      "onset_head": "OFF (mae_val=59.99s, ≥ 0.20s 门槛)",
+      "memory_copy_check": {
+        "pairwise_soprano_overlap_max": 0,
+        "min_match_len": 8
+      },
+      "gate": {
+        "peak_ok": true,
+        "loudness_ok": true,
+        "dynamic_ok": true,
+        "mid_silent_ok": true,
+        "overall": "PASS"
+      }
+    },
+    "yuanyan": {
+      "title": "远烟",
+      "title_en": "Yuanyan",
+      "key": "A# minor → C# major (等音/关系大调)",
+      "time_signature": "3/4",
+      "tempo_note": "♩=58 (Andante, base)",
+      "modulation": "第 18 小节 A#min → C#maj，等音转换",
+      "bars": 40,
+      "midi_duration_s": 131.24,
+      "render_duration_s": 135.24,
+      "left_hand_texture": "ripple3 — 3 四分波涟漪 完整三和弦→缺根→低音，四变体 (a稳定/b色彩/c推进/d收束)",
+      "master": {
+        "true_peak_dbfs": -1.64,
+        "integrated_lufs": -18.0,
+        "lra_lu": 4.0,
+        "lra_source": "ffmpeg_ebur128",
+        "before_lufs": -21.07
+      },
+      "per_second_rms": {
+        "median_dbfs": -19.77,
+        "silent_pct_lt_-50dbfs": 2.22,
+        "first_sound_at_sec": 0,
+        "mid_section_max_consecutive_silent_sec": 0,
+        "global_max_consecutive_silent_excl_tail_sec": 1
+      },
+      "onset_head": "OFF (mae_val=59.99s, ≥ 0.20s 门槛)",
+      "memory_copy_check": {
+        "pairwise_soprano_overlap_max": 0,
+        "min_match_len": 8
+      },
+      "gate": {
+        "peak_ok": true,
+        "loudness_ok": true,
+        "dynamic_ok": true,
+        "mid_silent_ok": true,
+        "overall": "PASS"
+      }
+    },
+    "jijian": {
+      "title": "急涧",
+      "title_en": "Jijian",
+      "key": "G Mixolydian → D Dorian (调式交替)",
+      "time_signature": "2/2",
+      "tempo_note": "♩=84 (Moderato, base)",
+      "modulation": "第 28 小节 G Mixolydian → D Dorian，调式交替保留降七级色彩",
+      "bars": 44,
+      "midi_duration_s": 136.56,
+      "render_duration_s": 140.56,
+      "left_hand_texture": "burst4 — 16 十六分组短促冲，四变体 (a短促/b交替/c持续/d渐缓)",
+      "master": {
+        "true_peak_dbfs": -1.85,
+        "integrated_lufs": -18.0,
+        "lra_lu": 6.7,
+        "lra_source": "ffmpeg_ebur128",
+        "before_lufs": -22.65
+      },
+      "per_second_rms": {
+        "median_dbfs": -20.71,
+        "silent_pct_lt_-50dbfs": 6.43,
+        "first_sound_at_sec": 0,
+        "mid_section_max_consecutive_silent_sec": 0,
+        "global_max_consecutive_silent_excl_tail_sec": 2
+      },
+      "onset_head": "OFF (mae_val=59.99s, ≥ 0.20s 门槛)",
+      "memory_copy_check": {
+        "pairwise_soprano_overlap_max": 0,
+        "min_match_len": 8
+      },
+      "gate": {
+        "peak_ok": true,
+        "loudness_ok": true,
+        "dynamic_ok": true,
+        "mid_silent_ok": true,
+        "overall": "PASS"
+      }
     }
   },
   "cross_piece": {
-    "memory_copy_check_all_pairs_max_overlap": 0,
+    "memory_copy_check_all_pairs_max_overlap_soprano_only": 0,
+    "memory_copy_check_method": "Soprano-only pairwise 8-consecutive pitch overlap (chord artifacts excluded via single-voice extraction)",
     "time_signatures": [
       "4/4",
+      "6/8",
       "9/8",
       "5/8",
-      "2/4"
+      "3/4",
+      "2/4",
+      "2/2"
     ],
-    "keys_non_C_major": [
+    "base_tempo_range": "♩.=50 ~ ♩=140 (≤52 慢板 & ≥132 快板满足)",
+    "keys_including_all_new": [
       "B♭ Major",
       "F natural minor",
       "E Mixolydian",
-      "G Major"
+      "G Major",
+      "C natural minor → A♭ major (mod)",
+      "D major → B minor (mod)",
+      "A# minor → C# major (mod)",
+      "G Mixolydian → D Dorian (mode shift)"
     ],
     "left_hand_textures_unique": [
       "arp16",
       "weave9",
       "stagger5",
-      "drone4"
-    ]
+      "drone4",
+      "pulse6",
+      "chord8",
+      "ripple3",
+      "burst4"
+    ],
+    "cross_piece_pairwise_soprano_overlap_all_8_pieces": 0
   }
 }
