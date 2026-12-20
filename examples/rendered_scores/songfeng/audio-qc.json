@@ -1,0 +1,41 @@
+{
+  "piece": "songfeng",
+  "title_cn": "松风",
+  "key": "A natural minor",
+  "time_signature": "6/8",
+  "bars": 36,
+  "sample_library": "Slender Salamander Grand Piano V3 (Alexander Holm)",
+  "source": "archive.org/details/SalamanderGrandPianoV3 via musical-artifacts.com mirror",
+  "native_sample_rate_hz": 48000,
+  "native_bit_depth": 24,
+  "native_channels": 2,
+  "license": "CC BY 3.0 (allow commercial)",
+  "anchor_count": 30,
+  "anchor_format": "MIDI note number .wav (v8.5-PA middle velocity layer)",
+  "delivery_sample_rate_hz": 48000,
+  "delivery_bit_depth": 24,
+  "delivery_channels": 2,
+  "delivery_format": "FLAC 24-bit",
+  "delivery_duration_seconds": 134.8,
+  "delivery_size_mb": 4.9,
+  "performance_model": "xiwei-perf-v2.pkl (Ridge, 500 ASAP pairs, 1.22M samples)",
+  "model_sha256": "e20602d3968832b8597bf0822cd21ac893efce2ac763ab06c578d38e30a5ef39",
+  "model_license": "CC BY-NC-SA 4.0 — non-commercial (weights are derivative of ASAP)",
+  "model_license_note": "ScoreIR 推理脚本 MIT；输出音频受模型 NC 限制，但采样库 CC BY 3.0 允许商用使用",
+  "perform_script": "tools/perform.py (tempo map + CC64 + layered velocity)",
+  "apply_performance_script": "tools/apply_performance.py v2 (residual de-centering + clamp for baseline mismatch)",
+  "memory_copy_check": {
+    "corpus": "ASAP v1.0.0 (500 perf pairs)",
+    "threshold": "≥8 consecutive pitches AND ≥30% total overlap → rewrite",
+    "result": "PASS — longest similar sequence = 0 notes, max overlap = 0%",
+    "tool": "tools/memory_copy_check.py"
+  },
+  "mastering": {
+    "target_lufs": -18.0,
+    "peak_ceiling_dbfs": -1.0,
+    "mastered_by": "tools/master.py"
+  },
+  "compliant": true,
+  "notes": "Original composition by ScoreIR AI. Tempo: perform.py controlPoints JSON in corpus/performance/songfeng-tempo.json. All anchors ≥ native 48 kHz (render_piano.py gate enforced).",
+  "delivery_subtype": "PCM_24"
+}
