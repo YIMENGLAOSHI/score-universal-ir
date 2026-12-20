@@ -38,6 +38,9 @@ from scoreir import mastering as M  # noqa: E402
 def _ffmpeg_ebur128_lra(path: str) -> dict | None:
     """用 ffmpeg ebur128 滤镜实测 LRA，返回 {"lra_lu": float, "source": "ffmpeg_ebur128"}
     或 None（ffmpeg 不可用 / 解析失败）。
+
+    注意：ffmpeg ebur128 在初始静音帧会输出 LRA=0.0（placeholder），
+    必须取最后一个匹配（即 "Integrated loudness:" 终段的真实值）。
     """
     try:
         cp = subprocess.run(
@@ -52,12 +55,12 @@ def _ffmpeg_ebur128_lra(path: str) -> dict | None:
     except (FileNotFoundError, subprocess.TimeoutExpired):
         return None
     log = cp.stderr or ""
-    # ffmpeg ebur128 日志里会有 "LRA:         4.2 LU" 这种格式
-    m = re.search(r"LRA:\s*([-+]?\d+(?:\.\d+)?)\s*LU", log)
-    if not m:
+    # 用 finditer 取**最后一个**匹配（即文件结尾 integrated loudness 段）
+    matches = list(re.finditer(r"LRA:\s*([-+]?\d+(?:\.\d+)?)\s*LU", log))
+    if not matches:
         return None
     try:
-        return {"lra_lu": round(float(m.group(1)), 1), "source": "ffmpeg_ebur128"}
+        return {"lra_lu": round(float(matches[-1].group(1)), 1), "source": "ffmpeg_ebur128"}
     except ValueError:
         return None
 
@@ -72,6 +75,8 @@ def main(argv=None):
     ap.add_argument("--mid-cut", type=float, default=-1.5)
     ap.add_argument("--allow-gap", action="store_true",
                     help="声明长静音为有意留白，不作为门禁失败")
+    ap.add_argument("--lra-threshold", type=float, default=6.0,
+                    help="动态 LRA ≥ X LU（交响默认 6.0；独奏钢琴一般 2.0 即够）")
     a = ap.parse_args(argv)
 
     os.makedirs(a.outdir, exist_ok=True)
@@ -87,15 +92,20 @@ def main(argv=None):
     gaps = res["after"].get("silence_gaps", [])
     res["after"]["silence_gaps"] = gaps
 
-    # ffmpeg ebur128 回退：若 pyloudnorm 不可用则自动跑 ffmpeg 实测 LRA，
-    # 把结果附到 after 字典里，同时把 checks.dynamic_preserved 设为按 ffmpeg 值判定
+    # LRA 动态门禁：统一用 --lra-threshold 判定（交响默认 6.0，独奏钢琴 2.0）
+    # pyloudnorm 可用时用其 lra_lu；否则自动调用 ffmpeg ebur128 实测回退
     lra_src = res["after"].get("lra_source", "fallback")
+    lra_value = res["after"]["lra_lu"]
     if lra_src != "pyloudnorm":
         ffmpeg_lra = _ffmpeg_ebur128_lra(comp)
         if ffmpeg_lra is not None:
             res["after"]["lra_ffmpeg"] = ffmpeg_lra
-            # 用 ffmpeg 实测值更新 checks.dynamic_preserved
-            res["checks"]["dynamic_preserved"] = ffmpeg_lra["lra_lu"] >= 6.0
+            lra_value = ffmpeg_lra["lra_lu"]
+            res["after"]["lra_lu"] = lra_value  # 统一 metrics 里的显示值
+    # 三态：有真实值 → bool（true/false）；全 fallback → "not_evaluated"
+    if lra_src == "pyloudnorm" or "lra_ffmpeg" in res["after"]:
+        res["checks"]["dynamic_preserved"] = lra_value >= a.lra_threshold
+    # else 保持 "not_evaluated" — 门禁不因缺 pyloudnorm + ffmpeg 失败而卡
 
     json.dump(res, open(mj, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 

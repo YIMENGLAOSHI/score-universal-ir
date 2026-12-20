@@ -1,0 +1,414 @@
+# title: 山岚（E 混合利底亚 · 40 小节飘移）
+# composer: ScoreIR AI
+# key: E Mixolydian
+# time: 5/8
+# tempo: Moderato  ♩.=72
+# voices: rh,lh
+# form: Intro(4)-A(8)-B(8)-B'(8)-Coda(12)
+# note: 40 小节；Intro（山岚飘移引子）– A（E 五声主题）– B（中段 F#m/D/C#m 色彩）– B'（B5 高潮只一次）– Coda（E 混合利底亚飘移收束）。左手 stagger5 三种变体：低音-五点刺、和弦双音点刺、八度低音 punch。右手 E 混合利底亚（E F# G# A B C# D E，V 级 D 大三飘移感）。演奏约 2 分 10 秒。
+# voice: rh
+E4 d=1/8 ped=down dyn=pp
+G#4 d=1/8
+B4 d=1/8
+D5 d=1/8
+F#5 d=1/8
+|
+F#5 d=1/4
+B4 d=1/4
+D5 d=1/8
+|
+G#5 d=1/8 ped=change dyn=p
+F#5 d=1/8
+E5 d=1/8
+D5 d=1/8
+B4 d=1/8
+|
+A5 d=1/4
+F#5 d=1/4
+E5 d=1/8 ped=up
+|
+B5 d=1/8 ped=down dyn=p
+D6 d=1/8
+G#5 d=1/8
+F#5 d=1/8
+E5 d=1/8
+|
+B5 d=1/4
+E6 d=1/4
+D6 d=1/8
+|
+D6 d=1/8 ped=change cresc=true
+F#6 d=1/8
+A6 d=1/8
+G#6 d=1/8
+F#6 d=1/8
+|
+B6 d=1/4 hairpinEnd=true dyn=mp
+F#6 d=1/4
+D6 d=1/8
+|
+C#6 d=1/8 ped=change dyn=mp
+E6 d=1/8
+G#6 d=1/8
+F#6 d=1/8
+E6 d=1/8
+|
+G#6 d=1/4
+D6 d=1/4
+B5 d=1/8
+|
+A6 d=1/8 ped=change cresc=true
+C#7 d=1/8
+E7 d=1/8
+D7 d=1/8
+C#7 d=1/8
+|
+E7 d=1/4 hairpinEnd=true dyn=p
+B6 d=1/4
+A6 d=1/8 ped=up
+|
+F#7 d=1/8 ped=down dyn=mp
+A7 d=1/8
+C#8 d=1/8
+B7 d=1/8
+A7 d=1/8
+|
+C#8 d=1/4
+F#8 d=1/4
+E8 d=1/8
+|
+E7 d=1/8 ped=change cresc=true
+G#7 d=1/8
+B7 d=1/8
+D8 d=1/8
+F#8 d=1/8
+|
+B7 d=1/4 hairpinEnd=true dyn=mf
+E8 d=1/4
+G#8 d=1/8
+|
+D7 d=1/8 ped=change
+F#7 d=1/8
+A7 d=1/8
+G#7 d=1/8
+F#7 d=1/8
+|
+A7 d=1/4
+D8 d=1/4
+F#8 d=1/8
+|
+C#7 d=1/8 ped=change cresc=true
+E7 d=1/8
+G#7 d=1/8
+F#7 d=1/8
+E7 d=1/8
+|
+G#7 d=1/4 hairpinEnd=true dyn=mp
+C#8 d=1/4
+B7 d=1/8 ped=up
+|
+F#7 d=1/8 ped=down dyn=mf
+A7 d=1/8
+C#8 d=1/8
+B7 d=1/8
+A7 d=1/8
+|
+C#8 d=1/4
+F#8 d=1/4
+E8 d=1/8
+|
+E7 d=1/8 ped=change cresc=true
+G#7 d=1/8
+B7 d=1/8
+D8 d=1/8
+F#8 d=1/8
+|
+B8 d=1/4 hairpinEnd=true dyn=f
+E8 d=1/4
+G#8 d=1/8
+|
+D8 d=1/8 ped=change
+F#8 d=1/8
+A8 d=1/8
+G#8 d=1/8
+F#8 d=1/8
+|
+A8 d=1/4
+D9 d=1/4
+F#9 d=1/8
+|
+B8 d=1/8 ped=change cresc=true
+D9 d=1/8
+G#8 d=1/8
+F#8 d=1/8
+E8 d=1/8
+|
+B5 d=1/4 hairpinEnd=true dyn=ff
+E5 d=1/4
+D5 d=1/8 ped=up
+|
+E4 d=1/4 ped=down dyn=mp
+G#4 d=1/4
+B4 d=1/8
+|
+B4 d=1/4
+E5 d=1/4
+G#5 d=1/8
+|
+D5 d=1/4 ped=change
+F#5 d=1/4
+A5 d=1/8
+|
+A5 d=1/4
+D6 d=1/4
+F#6 d=1/8
+|
+C#6 d=1/4 ped=change
+E6 d=1/4
+G#6 d=1/8
+|
+G#6 d=1/4
+D6 d=1/4
+B5 d=1/8
+|
+A6 d=1/4 ped=change cresc=true
+C#7 d=1/4
+E7 d=1/8
+|
+E7 d=1/4 hairpinEnd=true dyn=mp
+B6 d=1/4
+A6 d=1/8
+|
+E5 d=1/4 ped=change dyn=p
+G#5 d=1/4
+B5 d=1/8
+|
+B5 d=1/4
+E6 d=1/4
+D6 d=1/8
+|
+E5 d=1/4 ped=change dim=true dyn=pp
+G#5 d=1/4
+B5 d=1/8
+|
+E5 d=1/4 dyn=ppp
+G#5 d=1/4
+E5 d=1/8 ped=up
+|
+# voice: lh
+E2 d=1/8
+B2 d=1/8
+E2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+|
+D2 d=1/8
+A2 d=1/8
+D2 d=1/8
+F#2 d=1/8
+A2 d=1/8
+|
+C#1 d=1/8
+G#1 d=1/8
+C#1 d=1/8
+E1 d=1/8
+G#1 d=1/8
+|
+A1 d=1/8
+E2 d=1/8
+A1 d=1/8
+C#2 d=1/8
+E2 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+|
+E2 d=1/8
+B2 d=1/8
+E2 d=1/8
+G#2 d=1/8
+B2 d=1/8
+|
+D2 d=1/8
+A2 d=1/8
+D2 d=1/8
+F#2 d=1/8
+A2 d=1/8
+|
+D2 d=1/8
+A2 d=1/8
+D2 d=1/8
+F#2 d=1/8
+A2 d=1/8
+|
+C#1 d=1/8
+G#1 d=1/8
+C#1 d=1/8
+E1 d=1/8
+G#1 d=1/8
+|
+C#1 d=1/8
+G#1 d=1/8
+C#1 d=1/8
+E1 d=1/8
+G#1 d=1/8
+|
+A1 d=1/8
+E2 d=1/8
+A1 d=1/8
+C#2 d=1/8
+E2 d=1/8
+|
+A1 d=1/8
+E2 d=1/8
+A1 d=1/8
+C#2 d=1/8
+E2 d=1/8
+|
+F#1+C#2 d=1/8
+F#1+C#2 d=1/8
+F#1 d=1/8
+A1+C#2 d=1/8
+F#1+C#2 d=1/8
+|
+F#1+C#2 d=1/8
+F#1+C#2 d=1/8
+F#1 d=1/8
+A1+C#2 d=1/8
+F#1+C#2 d=1/8
+|
+E2+B2 d=1/8
+E2+B2 d=1/8
+E2 d=1/8
+G#2+B2 d=1/8
+E2+B2 d=1/8
+|
+E2+B2 d=1/8
+E2+B2 d=1/8
+E2 d=1/8
+G#2+B2 d=1/8
+E2+B2 d=1/8
+|
+D2+A2 d=1/8
+D2+A2 d=1/8
+D2 d=1/8
+F#2+A2 d=1/8
+D2+A2 d=1/8
+|
+D2+A2 d=1/8
+D2+A2 d=1/8
+D2 d=1/8
+F#2+A2 d=1/8
+D2+A2 d=1/8
+|
+C#1+G#1 d=1/8
+C#1+G#1 d=1/8
+C#1 d=1/8
+E1+G#1 d=1/8
+C#1+G#1 d=1/8
+|
+C#1+G#1 d=1/8
+C#1+G#1 d=1/8
+C#1 d=1/8
+E1+G#1 d=1/8
+C#1+G#1 d=1/8
+|
+F#1+F#2 d=1/8
+F#1+F#2 d=1/8
+F#1 d=1/8
+C#2 d=1/8
+A1 d=1/8
+|
+F#1+F#2 d=1/8
+F#1+F#2 d=1/8
+F#1 d=1/8
+C#2 d=1/8
+A1 d=1/8
+|
+E2+E3 d=1/8
+E2+E3 d=1/8
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+|
+E2+E3 d=1/8
+E2+E3 d=1/8
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+|
+D2+D3 d=1/8
+D2+D3 d=1/8
+D2 d=1/8
+A2 d=1/8
+F#2 d=1/8
+|
+D2+D3 d=1/8
+D2+D3 d=1/8
+D2 d=1/8
+A2 d=1/8
+F#2 d=1/8
+|
+E2+E3 d=1/8
+E2+E3 d=1/8
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+|
+E2+E3 d=1/8
+E2+E3 d=1/8
+E2 d=1/8
+B2 d=1/8
+G#2 d=1/8
+|
+E2+G#2+B2 d=1/4
+E2+G#2 d=1/4
+E2 d=1/8
+|
+E2+G#2+B2 d=1/4
+E2+G#2 d=1/4
+E2 d=1/8
+|
+D2+F#2+A2 d=1/4
+D2+F#2 d=1/4
+D2 d=1/8
+|
+D2+F#2+A2 d=1/4
+D2+F#2 d=1/4
+D2 d=1/8
+|
+C#1+E1+G#1 d=1/4
+C#1+E1 d=1/4
+C#1 d=1/8
+|
+C#1+E1+G#1 d=1/4
+C#1+E1 d=1/4
+C#1 d=1/8
+|
+A1+C#2+E2 d=1/4
+A1+C#2 d=1/4
+A1 d=1/8
+|
+A1+C#2+E2 d=1/4
+A1+C#2 d=1/4
+A1 d=1/8
+|
+E2+G#2+B2 d=1/4
+E2+G#2 d=1/4
+E2 d=1/8
+|
+E2+G#2+B2 d=1/4
+E2+G#2 d=1/4
+E2 d=1/8
+|
+E2+G#2+B2 d=1/4
+E2+G#2 d=1/4
+E2 d=1/8
+|
+E2+G#2+B2 d=1/4
+E2+G#2 d=1/4
+E2 d=1/8
+|

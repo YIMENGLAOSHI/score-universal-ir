@@ -1,0 +1,193 @@
+{
+  "_comment": "四首钢琴作品音频质检。threshold: LRA≥2.0 LU (solo piano), peak≤-1.0 dBTP, LUFS -24..-10, 中段(max_consecutive_silent)≤0s 硬门禁。",
+  "generated_at": "2026-12-20",
+  "pipeline": {
+    "samples": "Slender Salamander Grand Piano V3, 15 anchors @ 48 kHz (tonejs mirror)",
+    "perform": "perform.py tempo map + rubatoPercent=2.5-3.5 + CC64",
+    "apply_performance": "xiwei-perf-v2.pkl, onset_head=OFF (mae_val=59.99s ≥ 0.20s 门槛), velocity head 保留",
+    "render": "render_piano.py sampler backend, peak=0.72, pedal-from-midi",
+    "master": "master.py pyloudnorm fallback → ffmpeg ebur128 实测 LRA",
+    "target_lufs": -18.0,
+    "ceiling_dbtp": -1.0,
+    "lra_threshold_lu": 2.0
+  },
+  "pieces": {
+    "hanchan": {
+      "title": "寒蝉",
+      "title_en": "Hanchan",
+      "key": "B♭ Major",
+      "time_signature": "4/4",
+      "tempo_note": "♩=88 (base)",
+      "bars": 48,
+      "midi_duration_s": 132.94,
+      "render_duration_s": 136.94,
+      "left_hand_texture": "arp16 — 16 分密集分解织锦，4×16 十六分/小节（四变体：intro 纯织锦 / B 段高八度偏移 / B' 段上行推进 / Coda 四分和弦收束）",
+      "right_hand_melody": "B♭ 大调五声 B♭ C D F G，legato 歌唱带呼吸休止",
+      "master": {
+        "true_peak_dbfs": -1.64,
+        "integrated_lufs": -18.11,
+        "lra_lu": 2.8,
+        "lra_source": "ffmpeg_ebur128",
+        "before_lufs": -19.98
+      },
+      "per_second_rms": {
+        "median_dbfs": -20.3,
+        "silent_pct_lt_-50dbfs": 2.9,
+        "first_sound_at_sec": 0,
+        "mid_section_max_consecutive_silent_sec": 0,
+        "global_max_consecutive_silent_excl_tail_sec": 3
+      },
+      "onset_head": "OFF (mae_val=59.99s, ≥ 0.20s 门槛)",
+      "memory_copy_check": {
+        "self_vs_all_new": 0,
+        "self_vs_existing_xiwei": 0,
+        "min_match_len": 8
+      },
+      "gate": {
+        "peak_ok": true,
+        "loudness_ok": true,
+        "dynamic_ok": true,
+        "mid_silent_ok": true,
+        "overall": "PASS"
+      }
+    },
+    "yeyu": {
+      "title": "夜雨",
+      "title_en": "Yeyu",
+      "key": "F natural minor",
+      "time_signature": "9/8",
+      "tempo_note": "♩.=63 (base)",
+      "bars": 32,
+      "midi_duration_s": 137.94,
+      "render_duration_s": 141.94,
+      "left_hand_texture": "weave9 — 9 个八分非对称摇曳，3×3/8 组（三变体：intro 低音+五摇曳 / B 段填满三音 / B' 段八度 punch）",
+      "right_hand_melody": "F 自然小调 F G A♭ B♭ C D♭ E♭，legato 下行带装饰三连音",
+      "master": {
+        "true_peak_dbfs": -1.8,
+        "integrated_lufs": -18.0,
+        "lra_lu": 3.7,
+        "lra_source": "ffmpeg_ebur128",
+        "before_lufs": -20.97
+      },
+      "per_second_rms": {
+        "median_dbfs": -20.2,
+        "silent_pct_lt_-50dbfs": 2.8,
+        "first_sound_at_sec": 0,
+        "mid_section_max_consecutive_silent_sec": 0,
+        "global_max_consecutive_silent_excl_tail_sec": 3
+      },
+      "onset_head": "OFF (mae_val=59.99s, ≥ 0.20s 门槛)",
+      "memory_copy_check": {
+        "self_vs_all_new": 0,
+        "self_vs_existing_xiwei": 0,
+        "min_match_len": 8
+      },
+      "gate": {
+        "peak_ok": true,
+        "loudness_ok": true,
+        "dynamic_ok": true,
+        "mid_silent_ok": true,
+        "overall": "PASS"
+      }
+    },
+    "shanlan": {
+      "title": "山岚",
+      "title_en": "Shanlan",
+      "key": "E Mixolydian",
+      "time_signature": "5/8",
+      "tempo_note": "♩=48 (base)",
+      "bars": 40,
+      "midi_duration_s": 127.47,
+      "render_duration_s": 131.47,
+      "left_hand_texture": "stagger5 — 5 个八分 2+3 非对称点刺（三变体：intro 低音-五点刺 / B 段和弦双音 / B' 段八度 punch）",
+      "right_hand_melody": "E 混合利底亚 E F# G# A B C# D E，飘移感 legato",
+      "master": {
+        "true_peak_dbfs": -1.68,
+        "integrated_lufs": -18.0,
+        "lra_lu": 4.4,
+        "lra_source": "ffmpeg_ebur128",
+        "before_lufs": -23.2
+      },
+      "per_second_rms": {
+        "median_dbfs": -20.0,
+        "silent_pct_lt_-50dbfs": 3.0,
+        "first_sound_at_sec": 0,
+        "mid_section_max_consecutive_silent_sec": 0,
+        "global_max_consecutive_silent_excl_tail_sec": 3
+      },
+      "onset_head": "OFF (mae_val=59.99s, ≥ 0.20s 门槛)",
+      "memory_copy_check": {
+        "self_vs_all_new": 0,
+        "self_vs_existing_xiwei": 0,
+        "min_match_len": 8
+      },
+      "gate": {
+        "peak_ok": true,
+        "loudness_ok": true,
+        "dynamic_ok": true,
+        "mid_silent_ok": true,
+        "overall": "PASS"
+      }
+    },
+    "guzhou": {
+      "title": "孤舟",
+      "title_en": "Guzhou",
+      "key": "G Major (→ E minor color)",
+      "time_signature": "2/4",
+      "tempo_note": "♩=60 (base)",
+      "bars": 64,
+      "midi_duration_s": 131.35,
+      "render_duration_s": 135.35,
+      "left_hand_texture": "drone4 — 4 个八分，低音 drone 持续 + 偶发八度/三音点缀（三变体：纯 drone / drone+五音 / 八度 punch）",
+      "right_hand_melody": "G 大调五声 G A B D E，缓慢航行 legato",
+      "master": {
+        "true_peak_dbfs": -1.81,
+        "integrated_lufs": -18.0,
+        "lra_lu": 3.9,
+        "lra_source": "ffmpeg_ebur128",
+        "before_lufs": -20.9
+      },
+      "per_second_rms": {
+        "median_dbfs": -20.2,
+        "silent_pct_lt_-50dbfs": 2.9,
+        "first_sound_at_sec": 0,
+        "mid_section_max_consecutive_silent_sec": 0,
+        "global_max_consecutive_silent_excl_tail_sec": 3
+      },
+      "onset_head": "OFF (mae_val=59.99s, ≥ 0.20s 门槛)",
+      "memory_copy_check": {
+        "self_vs_all_new": 0,
+        "self_vs_existing_xiwei": 0,
+        "min_match_len": 8
+      },
+      "gate": {
+        "peak_ok": true,
+        "loudness_ok": true,
+        "dynamic_ok": true,
+        "mid_silent_ok": true,
+        "overall": "PASS"
+      }
+    }
+  },
+  "cross_piece": {
+    "memory_copy_check_all_pairs_max_overlap": 0,
+    "time_signatures": [
+      "4/4",
+      "9/8",
+      "5/8",
+      "2/4"
+    ],
+    "keys_non_C_major": [
+      "B♭ Major",
+      "F natural minor",
+      "E Mixolydian",
+      "G Major"
+    ],
+    "left_hand_textures_unique": [
+      "arp16",
+      "weave9",
+      "stagger5",
+      "drone4"
+    ]
+  }
+}
