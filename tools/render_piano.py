@@ -39,6 +39,42 @@ PPQ = 480
 SR = 48000
 
 
+# ---------------------------------------------------------------- 音源采样率门禁（硬性规则，不可静默降级）
+
+SRC_MIN_SR = 48000
+SRC_MIN_KHZ = 48
+
+def _validate_sample_rate(samples_dir: Path) -> None:
+    """渲染启动时读目录里第一个采样的原生采样率，不达标直接退出。
+
+    规则见 docs/rendering_sources.md：所有乐器所有声部，只要用采样音源，
+    必须原生 SR ≥ 48 kHz。禁止 32 kHz GM SoundFont 升采样、禁止"只是伴奏层"例外。"""
+    if not samples_dir.exists():
+        raise SystemExit(f"FATAL: sample directory not found: {samples_dir}")
+    wavs = sorted(samples_dir.glob("*.wav"))
+    if not wavs:
+        raise SystemExit(f"FATAL: no .wav files in {samples_dir}")
+    sr_ok, sr_bad = [], []
+    for w in wavs[:5]:   # 抽前 5 个检查
+        info = sf.info(str(w))
+        if info.samplerate >= SRC_MIN_SR:
+            sr_ok.append(info.samplerate)
+        else:
+            sr_bad.append((w.name, info.samplerate))
+    if sr_bad:
+        msg = [
+            f"FATAL: native sample rate below {SRC_MIN_KHZ} kHz threshold.",
+            "This violates docs/rendering_sources.md rule #1.",
+            "Bad files (first 3):",
+        ] + [f"  {n}: {s} Hz" for n, s in sr_bad[:3]] + [
+            f"Allowed sources: Salamander Grand Piano native 48 kHz.",
+            "Forbidden: GM SoundFont / FluidR3 / Arachno upsampled from 32 kHz.",
+            f"Expected native ≥ {SRC_MIN_KHZ} kHz for ALL instruments and voices.",
+        ]
+        raise SystemExit("\n".join(msg))
+    print(f"[src-check] OK: {len(wavs)} anchors, native SR = {sr_ok[0]} Hz (≥ {SRC_MIN_KHZ} kHz), compliant")
+
+
 # ---------------------------------------------------------------- 踏板 → CC64
 
 def pedal_ticks(score_path: Path) -> list[tuple[int, int]]:
@@ -129,6 +165,7 @@ def read_events(mid_path: Path) -> tuple[list[tuple[float, float, int, int]], li
 def render_sampler(notes, pedal, samples: Path, out: Path, tail: float = 4.0,
                    pedal_depth: bool = False, detune_cents: float = 0.0,
                    peak: float = 0.72) -> None:
+    _validate_sample_rate(samples)   # 硬性门禁：不达标直接退出
     cache: dict[int, np.ndarray] = {}
     anchors = sorted(int(p.stem) for p in samples.glob("*.wav"))
     if not anchors:

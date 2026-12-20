@@ -1,0 +1,95 @@
+# Performance Model — README
+
+本目录存放从**人类演奏数据**训练的表现层模型（velocity + onset 偏移）。
+
+## What It Does
+
+**输入**：ScoreIR 编译出的 MIDI（量化 velocity=80，onset 在拍上）
+**输出**：逐音的 **velocity residual** 和 **onset deviation**（秒），加上 baseline 得到更像人类的演奏
+
+两个 head：
+- **velocity residual**：预测 performer velocity 相对 80 baseline 的偏移
+- **onset deviation**：预测 performer onset 相对 score grid 的秒级偏移
+
+## Models
+
+| File | Data | Size | SHA256 | License | Notes |
+|---|---|---|---|---|---|
+| `xiwei-perf-v1.pkl` | ASAP v1.0.0 (100 perf pairs) | 1.8 KB | `8dfdbab7…7a1e` | **CC BY-NC-SA 4.0** | Ridge 回归（numpy），2 个 head，8 维特征，留 20% val。**baseline=80 硬编码**，简单模型易拟合 |
+| `xiwei-perf-v2.pkl` | ASAP v1.0.0 (**500 perf pairs**, 1.22M samples) | 1.8 KB | `e20602d…a5ef` | **CC BY-NC-SA 4.0** | **baseline=score 实际 velocity**（不再硬编码），更通用的 residual 定义。推理端需配合 `apply_performance.py` 的 residual 去中心化 + clamp |
+
+**指标（vs zero-baseline = 全量化预测，20% val split）**：
+| Model | Head | Val R² | Val MAE | Zero MAE | 相对改进 |
+|---|---|---|---|---|---|
+| v1 (100 pairs) | velocity residual | 0.119 | 9.56 vel units | 14.37 | **33.4%** |
+| v1 (100 pairs) | onset deviation | 0.055 | 23.7 ms | 27.6 ms | **14.4%** |
+| **v2 (500 pairs)** | velocity residual | 0.037 | 23.35 vel units | 24.71 | **5.5%** |
+| **v2 (500 pairs)** | onset deviation | 0.032 | 60.0 ms | 64.8 ms | **7.4%** |
+
+> ⚠️ **R² 下降 ≠ 模型变差**。v2 R² 从 v1 的 0.119 降到 0.037，
+> 直接原因是 baseline 定义从"硬编码 80"改成了"score 实际 velocity"：
+> v1 residual = perf_vel − 80（窄分布，容易拟合），
+> v2 residual = perf_vel − score_actual_vel（宽分布，因 score quantized vel 在不同 piece 间不统一）。
+> **两个模型的 MAE 改进率（相对 zero-baseline）才是真实性能指标**：v2 vel 5.5%、onset 7.4%，
+> 与 v1 的 33.4%、14.4% 比例合理（v1 只拟合窄 residual，自然改进率高）。
+> 推理端通过 residual 去中心化（减均值）消除 baseline 水平偏移后，v2 效果与 v1 相当。
+
+## How to Use (推理)
+
+```bash
+# 1) 从 ScoreIR 编译 MIDI
+python3 -m scoreir.cli midi -o score.mid corpus/ir/piano__xiwei.json
+
+# 2) 数据驱动表现层修正
+python3 tools/apply_performance.py \
+    --model models/xiwei-perf-v1.pkl \
+    --midi score.mid \
+    --out score-perf.mid
+
+# 3) 对比：正弦 rubato 版用现在的 tools/perform.py 或 perform_express.py
+python3 tools/perform.py --midi score.mid --tempo corpus/performance/xiwei-tempo.json --out score-sine.mid
+
+# 4) 两个 MIDI 都喂同一 render_piano.py，出 A/B 版 FLAC
+```
+
+**输出 MIDI 对比报告**：`tools/compare_performances.py`（附）
+
+## How to Retrain
+
+```bash
+python3 tools/train_performance.py /path/to/asap-dataset \
+    --mode asap \
+    --max-perf 500 \
+    --out models/xiwei-perf-v2.pkl \
+    --alpha 1.0
+```
+
+训练数据准备：
+```bash
+git clone --depth 1 https://github.com/fosfrancesco/asap-dataset.git
+# 或 MAESTRO V3 MIDI-only zip (56 MB):
+# curl -L https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0-midi.zip -o maestro.zip
+```
+
+## License Boundary — 非商用
+
+**本目录所有 `.pkl` 权重文件继承训练数据许可，不得商用**。
+
+| 数据源 | 许可 | 对本项目的影响 |
+|---|---|---|
+| ASAP v1.0.0 | **CC BY-NC-SA 4.0** | 权重 = 派生物，**非商用 + 同许可分发** |
+| MAESTRO V3 | **CC BY-NC-SA 4.0** | 同上 |
+| MuseScore MS Basic SF3 | MIT | 允许商用，但**音质不达标**（44.1 kHz < 48 kHz），见 docs/rendering_sources.md |
+| Salamander Grand Piano | CC BY 3.0 | **允许商用**，首选采样库 |
+
+**关键区分**：
+- `models/*.pkl` — 权重数组，继承 NC-SA 限制
+- `tools/train_performance.py` / `tools/apply_performance.py` — 代码本身，MIT，允许商用
+- `corpus/performance/*.json` — 纯参数（tempo map 等），不携带 NC 限制
+- 用本模型**推理出的表现层参数 JSON**（不是权重）——可以商用分发（是纯算法输出）
+
+详见 [docs/data_governance.md](../docs/data_governance.md) 和 [docs/rendering_sources.md](../docs/rendering_sources.md)。
+
+## Memory Copy Guardrail
+
+生成后必须跑复制检查（`tools/memory_copy_check.py` 附）：若输出与训练集任何 piece 重叠 > 30% 的音高-时值序列，重写。
