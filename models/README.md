@@ -26,9 +26,13 @@
 | **v2 (500 pairs)** | velocity residual | 0.037 | 23.35 vel units | 24.71 | **5.5%** |
 | **v2 (500 pairs)** | onset deviation | 0.032 | 60.0 ms | 64.8 ms | **7.4%** |
 
-> v2 residual 更宽是因为 baseline 定义从"硬编码 80"改成了"score 实际 velocity"，
-> score MIDI 里的 quantized velocity 在不同 piece/出版社之间并非统一值。
-> 推理端通过 residual 去中心化消除 baseline 水平偏移后效果与 v1 相当。
+> ⚠️ **R² 下降 ≠ 模型变差**。v2 R² 从 v1 的 0.119 降到 0.037，
+> 直接原因是 baseline 定义从"硬编码 80"改成了"score 实际 velocity"：
+> v1 residual = perf_vel − 80（窄分布，容易拟合），
+> v2 residual = perf_vel − score_actual_vel（宽分布，因 score quantized vel 在不同 piece 间不统一）。
+> **两个模型的 MAE 改进率（相对 zero-baseline）才是真实性能指标**：v2 vel 5.5%、onset 7.4%，
+> 与 v1 的 33.4%、14.4% 比例合理（v1 只拟合窄 residual，自然改进率高）。
+> 推理端通过 residual 去中心化（减均值）消除 baseline 水平偏移后，v2 效果与 v1 相当。
 
 ## How to Use (推理)
 
