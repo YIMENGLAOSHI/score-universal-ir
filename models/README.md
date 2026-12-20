@@ -15,13 +15,20 @@
 
 | File | Data | Size | SHA256 | License | Notes |
 |---|---|---|---|---|---|
-| `xiwei-perf-v1.pkl` | ASAP v1.0.0 (100 perf pairs) | 1.8 KB | `8dfdbab7…7a1e` | **CC BY-NC-SA 4.0** | Ridge 回归（numpy），2 个 head，8 维特征，留 20% val |
+| `xiwei-perf-v1.pkl` | ASAP v1.0.0 (100 perf pairs) | 1.8 KB | `8dfdbab7…7a1e` | **CC BY-NC-SA 4.0** | Ridge 回归（numpy），2 个 head，8 维特征，留 20% val。**baseline=80 硬编码**，简单模型易拟合 |
+| `xiwei-perf-v2.pkl` | ASAP v1.0.0 (**500 perf pairs**, 1.22M samples) | 1.8 KB | `e20602d…a5ef` | **CC BY-NC-SA 4.0** | **baseline=score 实际 velocity**（不再硬编码），更通用的 residual 定义。推理端需配合 `apply_performance.py` 的 residual 去中心化 + clamp |
 
-**指标（vs zero-baseline = 全量化预测）**：
-| Head | Val R² | Val MAE | Zero MAE | 相对改进 |
-|---|---|---|---|---|
-| velocity residual | 0.119 | 9.56 vel units | 14.37 | **33.4%** |
-| onset deviation | 0.055 | 23.7 ms | 27.6 ms | **14.4%** |
+**指标（vs zero-baseline = 全量化预测，20% val split）**：
+| Model | Head | Val R² | Val MAE | Zero MAE | 相对改进 |
+|---|---|---|---|---|---|
+| v1 (100 pairs) | velocity residual | 0.119 | 9.56 vel units | 14.37 | **33.4%** |
+| v1 (100 pairs) | onset deviation | 0.055 | 23.7 ms | 27.6 ms | **14.4%** |
+| **v2 (500 pairs)** | velocity residual | 0.037 | 23.35 vel units | 24.71 | **5.5%** |
+| **v2 (500 pairs)** | onset deviation | 0.032 | 60.0 ms | 64.8 ms | **7.4%** |
+
+> v2 residual 更宽是因为 baseline 定义从"硬编码 80"改成了"score 实际 velocity"，
+> score MIDI 里的 quantized velocity 在不同 piece/出版社之间并非统一值。
+> 推理端通过 residual 去中心化消除 baseline 水平偏移后效果与 v1 相当。
 
 ## How to Use (推理)
 

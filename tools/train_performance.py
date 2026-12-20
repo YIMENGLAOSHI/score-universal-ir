@@ -300,7 +300,7 @@ def main() -> int:
         'feature_names': ['pitch_norm', 'beat_in_bar', 'duration_sec',
                           'gap_before', 'gap_after', 'chord_size',
                           'pedal_down', 'sustain_prev_attack'],
-        'target_velocity_residual': 'performer_velocity - 80 (score baseline)',
+        'target_velocity_residual': 'performer_velocity - score_actual_velocity (score MIDI 里已量化的 velocity)',
         'target_onset_deviation': 'performer_onset_sec - score_onset_sec',
         'velocity_head': {
             'r2_train': vel['r2'], 'r2_val': vel_va_r2,
