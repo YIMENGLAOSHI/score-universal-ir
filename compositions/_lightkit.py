@@ -42,21 +42,27 @@ def check_bar(events: list[str], beats: Fraction | int) -> None:
         raise ValueError(f"小节时值 {total} != {beats}: {events}")
 
 
-def render(head: list[str], sections, beats, *, tail_comment: str = "") -> str:
-    """sections: [(段名, [(rh_events, lh_events), ...]), ...]"""
+def render(head: list[str], sections, beats, voices=("rh", "lh"), *, tail_comment: str = "") -> str:
+    """sections: [(段名, [(voice1_events, voice2_events, ...), ...]), ...]
+
+    Default 2 voices (rh, lh). Pass voices=("rh","ml","lh") for 3 voices.
+    Each voice line group is checked against `beats` total duration.
+    """
 
     for _name, bars in sections:
-        for rh, lh in bars:
-            check_bar(rh, beats)
-            check_bar(lh, beats)
+        for bar in bars:
+            for evts in bar:
+                check_bar(evts, beats)
 
     form = "-".join(f"{name}({len(bars)})" for name, bars in sections)
     total = sum(len(bars) for _name, bars in sections)
     lines = [h.format(form=form, total=total) if "{" in h else h for h in head]
-    for voice in ("rh", "lh"):
+
+    for vi, voice in enumerate(voices):
         lines.append(f"# voice: {voice}")
         for _name, bars in sections:
-            for rh, lh in bars:
-                lines.extend(rh if voice == "rh" else lh)
+            for bar in bars:
+                evts = bar[vi] if vi < len(bar) else []
+                lines.extend(evts)
                 lines.append("|")
     return "\n".join(lines) + "\n"

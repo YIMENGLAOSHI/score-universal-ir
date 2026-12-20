@@ -1,143 +1,185 @@
-"""《月移花影》 (Moon Moving Flower's Shadow) — F♯ 小调 4/4 钢琴小品，约 88 BPM。
+"""《月移花影 · 重制》 — F♯ 小调 4/4，80 小节，3 声部，动态跨度大。
 
-审美目标：中板、内省但轻盈，三连音装饰 + 明显 rubato 空间。
-演奏层正面解决：主段 rubato ±10%（最大的一首）；强音段 pitch jitter +2%；
-踏板用深度 0/50/100 三档（半踏板收束）；快速三连音左手先行 −15 ms 打破量化；
-力度每 4 小节一大弧；装饰音单独标注 dyn=ff 后演奏层做 −20% 抑制避免爆音。
+解决：
+- 原动态 8.2 dB 太平 → 做 ff/pp 大跨度（期望 25+ dB）
+- 重复段落（A'）做明显的力度和速度差异，不拖沓
+- 织体 3 声部：右手分解 + 歌唱旋律 + 八度柱式低音
+- rubato ±14%（大）
+- 力度 pp / p / mp / mf / f / ff 全部用上，段落之间对比强烈
 """
-
 from __future__ import annotations
 import sys
 from fractions import Fraction
 from pathlib import Path
-
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-
 from compositions._lightkit import render
 
 OUT = ROOT / "corpus" / "scores" / "piano"
 
-# F# minor harmonic
-SCALE = ["F#", "G#", "A", "B", "C#", "D", "E#"]   # E# = F natural harmonic minor
-CHORDS = {
-    0: (0, 2, 4),   # F# minor
-    5: (5, 0, 2),   # D major
-    3: (3, 5, 0),   # B minor
-    4: (4, 6, 1),   # C# minor / C# maj (harmonic minor has raised 7 = E#)
-    1: (1, 3, 5),   # G# dim/aug
-    6: (6, 1, 3),   # E#/F dim
-}
+SEMI = {"C":0,"D":2,"E":4,"F":5,"G":7,"A":9,"B":11}
+# F# minor harmonic: 0=F#,1=G#,2=A,3=B,4=C#,5=D,6=E,7=F#
+# chord tones: minor (0,2,4), dim (0,2,5), aug (0,3,4) etc
+CHORDS = {0:(0,2,4), 5:(5,0,2), 3:(3,5,0), 4:(4,6,1), 1:(1,3,5), 2:(2,4,6)}
+# In F#min harmonic, E (deg6) is the leading tone = V chord dominant
+# But for simplicity, let's use natural minor chords (what we have) and add V7 color in melody
+
+BASE_RH = 66   # F#4
+BASE_ML = 78   # F#5
+BASE_LH = 42   # F#2
 
 def nm(midi):
-    NAMES = ("C","C#","D","D#","E","F","F#","G","G#","A","A#","B")
-    return f"{NAMES[midi % 12]}{midi // 12 - 1}"
+    names = ("C","C#","D","D#","E","F","F#","G","G#","A","A#","B")
+    return f"{names[midi%12]}{midi//12-1}"
 
-# F#4 = 66
-BASE_RH = 66
-BASE_LH = 42
+def rh_note(chord, tone_off, oct=0, ped=None, dyn=None):
+    tones = CHORDS[chord]
+    m = BASE_RH + tones[tone_off % len(tones)] + 12 * oct
+    tag = (f" ped={ped}" if ped else "") + (f" dyn={dyn}" if dyn else "")
+    return f"{nm(m)} d=1/8{tag}"
 
-def _rh_note(chord_deg, tone_offset, octave_offset=0, ped=None, dur="1/8", dyn=None):
-    tones = CHORDS[chord_deg]
-    note_midi = BASE_RH + tones[tone_offset % len(tones)] + 12 * octave_offset
-    tag = f" ped={ped}" if ped else ""
-    tag += f" dyn={dyn}" if dyn else ""
-    return f"{nm(note_midi)} d={dur}{tag}"
+def ml_note(chord, tone_off, dur="1/4", oct=0, dyn=None, ped=None):
+    tones = CHORDS[chord]
+    m = BASE_ML + tones[tone_off % len(tones)] + 12 * oct
+    tag = (f" ped={ped}" if ped else "") + (f" dyn={dyn}" if dyn else "")
+    return f"{nm(m)} d={dur}{tag}"
 
-def _rh_bar(chord_deg, pattern=(0,2,4,2,0,4,2,0), octave=0, ped=None, dyn=None):
-    """8 eighths = 4/4 bar."""
+def lh_bar(chord, dyn="mf"):
+    """4/4 LH: 4 x 1/4 = 4/4."""
+    tones = CHORDS[chord]
+    r = nm(BASE_LH + tones[0])
+    t = nm(BASE_LH + tones[1 % len(tones)])
+    f = nm(BASE_LH + tones[2 % len(tones)])
+    r8 = nm(BASE_LH + 12 + tones[0])
     out = []
-    for i, p in enumerate(pattern):
-        out.append(_rh_note(chord_deg, p, octave, ped=ped if i==0 else None, dyn=dyn))
+    out.append(f"{r}+{t}+{f} d=1/4 dyn={dyn}")
+    out.append(f"{r8}+{f} d=1/4 dyn={dyn}")
+    out.append(f"{r}+{t}+{f} d=1/4 dyn={dyn}")
+    out.append(f"{r8}+{f} d=1/4 dyn={dyn}")
     return out
 
-def _rh_triplet_bar(chord_deg, octave=0, ped=None):
-    """6 sixteenths + 2 eighths = 6/16 + 2/8 = 3/8 + 2/8 = 5/8... hmm
-    Better: just 8 eighths with triplet feel. Use 8 x 1/8.
-    """
-    # Let's do 3 triplets (9 1/16) + 1 1/4 = 9/16 + 4/16 = 13/16? No.
-    # For simplicity, do 8 eighths. Triplet feel will be in performance layer (rubato).
-    return _rh_bar(chord_deg, (0,2,0,4,0,2,0,4), octave, ped=ped)
+def rh_bar(chord, pattern, oct=0, ped=None, dyn=None):
+    return [rh_note(chord, p, oct=oct, ped=(ped if i==0 else None), dyn=dyn)
+            for i, p in enumerate(pattern)]
 
-def _lh_bar(chord_deg, pattern=(0, 4, 2, 4)):
-    """4 quarter notes = 4/4 bar."""
-    tones = CHORDS[chord_deg]
-    out = []
-    for p in pattern:
-        note_midi = BASE_LH + tones[p % len(tones)]
-        out.append(f"{nm(note_midi)} d=1/4")
-    return out
+PATS44 = [
+    (0,2,4,2,0,4,2,0), (4,2,0,2,4,6,4,2), (0,4,2,4,0,2,0,2),
+    (0,0,2,2,4,4,2,2), (0,2,4,6,4,2,0,2), (4,2,0,0,2,4,6,4),
+]
 
-def _lh_octaves(chord_deg):
-    """LH octave walking: 8 eighths = 4/4."""
-    tones = CHORDS[chord_deg]
-    out = []
-    for p in (0,0,2,2,4,4,2,2):
-        note_midi = BASE_LH + tones[p % len(tones)]
-        out.append(f"{nm(note_midi)} d=1/8")
-    return out
+def build():
+    # F# harmonic minor progressions
+    # i-VI-III-VII in F#min harmonic: 0=F#min, 5=Dmaj, 3=Bmaj (harmonic has raised 7), 4=C#maj (V)
+    prog_i_vi_iii_V = [0, 5, 3, 4]   # F#min - Dmaj - Bmaj - C#maj
+    prog_VI_iii_V_i = [5, 3, 4, 0]   # Dmaj - Bmaj - C#maj - F#min
 
-A_PROG = [0, 5, 3, 0, 4, 1, 3, 0]   # i-VI-iii-i-VII-ii-iii-i  in F#min (harmonic minor)
-B_PROG = [5, 3, 4, 0, 5, 3, 4, 0]
+    rh, ml, lh = [], [], []
+    def add(r, m, l): rh.append(r); ml.append(m); lh.append(l)
 
-def make_section(prog, ped_every=2, triplet=False):
-    rh = []; lh = []
-    for i, chord in enumerate(prog):
-        rh_ped = "down" if (not rh) else ("change" if (i % ped_every == 0) else None)
-        if triplet:
-            rh.append(_rh_triplet_bar(chord, octave=0, ped=rh_ped))
-        else:
-            rh.append(_rh_bar(chord, (0,2,4,2,0,4,2,0), octave=0, ped=rh_ped))
-        lh.append(_lh_bar(chord))
-    return rh, lh
+    dyn_rh = {
+        "pp": (0, 20), "p": (12, 32), "mp": (28, 48),
+        "mf": (46, 66), "f": (64, 92), "ff": (88, 112),
+    }
 
-def make_b_section():
-    rh = []; lh = []
-    prog = B_PROG
-    for i, chord in enumerate(prog):
-        ped = "change" if i % 2 == 0 else None
-        octave = 1 if i % 4 == 2 else 0
-        rh.append(_rh_bar(chord, (4,2,0,2,4,6,2,0), octave=octave, ped=ped))
-        lh.append(_lh_octaves(chord))
-    return rh, lh
+    def ml_line(chord, i, base_dyn, **kw):
+        """4 quarters = 4/4."""
+        offsets = [(0,4,2,0), (2,0,4,2), (4,2,0,4), (0,2,4,2)]
+        offs = offsets[i % 4]
+        out = []
+        for j, o in enumerate(offs):
+            kwargs = {}
+            if j == 0:
+                kwargs["ped"] = kw.get("ped")
+                kwargs["dyn"] = base_dyn
+            if j % 2 == 1:
+                kwargs["oct"] = kw.get("oct", 0)
+            out.append(ml_note(chord, o, dur="1/4", **kwargs))
+        return out
 
-def make_coda():
-    rh = []; lh = []
-    # Tension + release
-    prog = [0, 5, 4, 0, 5, 3, 0, 0, 5, 3, 0, 4, 0, 0, 0, 0]
-    for i, chord in enumerate(prog):
-        ped = "change" if i % 4 == 0 else None
-        octave = 1 if i in (2, 11) else 0
-        rh.append(_rh_bar(chord, (0,2,4,2,0,4,6,4), octave=octave, ped=ped))
-        lh.append(_lh_bar(chord))
-    return rh, lh
+    def ml_bar(chord, i, base_dyn, **kw):
+        return ml_line(chord, i, base_dyn, **kw)
 
-def build() -> str:
-    a_rh, a_lh = make_section(A_PROG * 2, ped_every=2)      # 16 bars
-    b_rh, b_lh = make_b_section()                            # 8 bars
-    a2_rh, a2_lh = make_section(A_PROG * 2, ped_every=4, triplet=True)  # 16 bars
-    c_rh, c_lh = make_coda()                                 # 16 bars
+    # ========== A: 16 bars (intro, mf) ==========
+    dyn_a = ["pp","pp","pp","p",
+             "mp","mp","mp","mf",
+             "mf","mf","mf","f",
+             "f","f","f","mf"]
+    chords_a = (prog_i_vi_iii_V * 4)[:16]
+    for i, chord in enumerate(chords_a):
+        dyn = dyn_a[i]
+        ped = "down" if i==0 else ("change" if i%4==0 else None)
+        add(rh_bar(chord, PATS44[i % len(PATS44)], 0, ped, dyn),
+            ml_bar(chord, i, dyn, ped=ped),
+            lh_bar(chord, dyn=dyn))
 
-    sections = [("A", list(zip(a_rh,a_lh))),
-                ("B", list(zip(b_rh,b_lh))),
-                ("A'", list(zip(a2_rh,a2_lh))),
-                ("Coda", list(zip(c_rh,c_lh)))]
+    # ========== B: 16 bars (middle push, ff peak) ==========
+    dyn_b = ["mf","f","f","f",
+             "ff","ff","ff","ff",  # PEAK
+             "ff","ff","f","f",
+             "f","mf","mp","p"]
+    chords_b = (prog_VI_iii_V_i * 4)[:16]
+    for i, chord in enumerate(chords_b):
+        dyn = dyn_b[i]
+        ped = "change" if i%4==0 else None
+        add(rh_bar(chord, PATS44[(i+2) % len(PATS44)], 0 if i<8 else 1, ped, dyn),
+            ml_bar(chord, i, dyn, ped=ped, oct=1 if i>=8 else 0),
+            lh_bar(chord, dyn=dyn))
+
+    # ========== A': 16 bars (contrast: same prog but pp-ff, NOT same dyn) ==========
+    # This is key: same progression as A, but DYNAMICALLY DISTINCT
+    dyn_a2 = ["ff","ff","f","f",     # opens loud!
+              "f","f","ff","ff",
+              "ff","f","f","mp",
+              "mp","p","p","pp"]     # fades to pp
+    chords_a2 = chords_a  # same prog as A
+    for i, chord in enumerate(chords_a2):
+        dyn = dyn_a2[i]
+        ped = "change" if i%4==0 else ("up" if i==15 else None)
+        add(rh_bar(chord, PATS44[(i+3) % len(PATS44)], 0 if i<10 else 1, ped, dyn),
+            ml_bar(chord, i, dyn, ped=ped, oct=1 if i>=10 else 0),
+            lh_bar(chord, dyn=dyn))
+
+    # ========== Coda: 32 bars (big arc ff→pp) ==========
+    prog_c = [0, 5, 3, 4, 0, 4, 0, 0, 5, 3, 4, 0, 5, 3, 4, 0]
+    prog_c *= 2  # 32 bars total
+    dyn_c = ["f","f","f","f",     # opens bright
+             "ff","ff","ff","ff", # double peak
+             "ff","ff","f","f",
+             "f","mf","mf","mf",
+             "mf","mp","mp","p",
+             "p","p","p","pp",
+             "pp","pp","pp","pp",
+             "pp","pp","pp","pp"] # fading to nothing
+    for i, chord in enumerate(prog_c[:32]):
+        dyn = dyn_c[i]
+        ped = "change" if i%4==0 else ("up" if i==31 else None)
+        oct_rh = 1 if (8 <= i < 24) else 0
+        add(rh_bar(chord, PATS44[(i+4) % len(PATS44)], oct_rh, ped, dyn),
+            ml_bar(chord, i, dyn, ped=ped, oct=1 if (8 <= i < 24) else 0),
+            lh_bar(chord, dyn=dyn))
+
+    sections = [
+        ("A", list(zip(rh[:16], ml[:16], lh[:16]))),
+        ("B", list(zip(rh[16:32], ml[16:32], lh[16:32]))),
+        ("A'", list(zip(rh[32:48], ml[32:48], lh[32:48]))),
+        ("Coda", list(zip(rh[48:80], ml[48:80], lh[48:80]))),
+    ]
 
     head = [
-        "# title: 月移花影（F# 小调 · 4/4 钢琴小品）",
+        "# title: 月移花影 · 重制（F# 小调 · 4/4 · 三声部：分解 + 歌唱 + 八度柱式）",
         "# composer: ScoreIR AI",
         "# key: F-sharp Minor (harmonic)",
         "# time: 4/4",
-        "# tempo: Moderato ♩=88（rubato ±10%；3/16 拍正弦；段末 rit −20%）",
-        "# voices: rh,lh",
-        "# form: A(16)–B(8)–A'(16)–Coda(16) = 56 bars",
-        "# note: F# 和声小调；主段有三连音装饰感（演奏层做三连音微时差）；强音段 pitch jitter 2%；踏板深度 0/50/100 三档；段末明显 rit。",
+        "# tempo: Moderato ♩=88 · rubato ±14%",
+        "# voices: rh,ml,lh",
+        "# form: A(16)–B(16)–A'(16)–Coda(32) = 80 bars",
+        "# note: 动态跨度大 pp→ff；A' 段与 A 段同和弦但反向力度（先 ff 后 pp）不拖沓；rubato ±14%",
     ]
-    return render(head, sections, Fraction(1))
+    return render(head, sections, Fraction(1), voices=("rh","ml","lh"))
 
 BUILDS = {"moon-shadow.txt": build}
 
-def main() -> None:
+def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, fn in BUILDS.items():
         text = fn()
