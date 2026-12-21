@@ -14,7 +14,7 @@ A4 d=1/8
 C5 d=1/8
 E5 d=1/8
 |
-A4 d=1/2 dyn=pp
+A4 d=1/2
 E4 d=1/4
 |
 G4 d=1/8 ped=change dyn=p
@@ -24,127 +24,7 @@ D4 d=1/8
 C4 d=1/8
 B3 d=1/8
 |
-A4 d=1/2 dyn=p
-R d=1/4 ped=up
-|
-E5 d=1/8 ped=down dyn=p
-D5 d=1/8
-C5 d=1/8
-B4 d=1/8
-A4 d=1/8
-G4 d=1/8
-|
-E5 d=1/2
-C5 d=1/4
-|
-A4 d=1/8 ped=change cresc=true
-B4 d=1/8
-C5 d=1/8
-D5 d=1/8
-E5 d=1/8
-F5 d=1/8
-|
-A5 d=1/2 hairpinEnd=true dyn=mp
-R d=1/4
-|
-G5 d=1/8 ped=change dyn=mp
-F5 d=1/8
-E5 d=1/8
-D5 d=1/8
-C5 d=1/8
-B4 d=1/8
-|
-E5 d=1/2
-B4 d=1/4
-|
-A4 d=1/8 ped=change cresc=true
-G4 d=1/8
-F4 d=1/8
-E4 d=1/8
-D4 d=1/8
-C4 d=1/8
-|
-A4 d=1/2 hairpinEnd=true dyn=p
-R d=1/4 ped=up
-|
-C5 d=1/8 ped=down dyn=mp
-B4 d=1/8
-A4 d=1/8
-G4 d=1/8
-F4 d=1/8
-E4 d=1/8
-|
-C5 d=1/2
-G4 d=1/4
-|
-D5 d=1/8 ped=change cresc=true
-C5 d=1/8
-B4 d=1/8
-A4 d=1/8
-G#4 d=1/8
-A4 d=1/8
-|
-E5 d=1/2 hairpinEnd=true dyn=mf
-R d=1/4
-|
-E4 d=1/8 ped=change
-F4 d=1/8
-G4 d=1/8
-A4 d=1/8
-B4 d=1/8
-C5 d=1/8
-|
-E5 d=1/2
-C5 d=1/4
-|
-B4 d=1/8 ped=change dim=true
-A4 d=1/8
-G4 d=1/8
-F4 d=1/8
-E4 d=1/8
-D4 d=1/8
-|
-A4 d=1/2 hairpinEnd=true dyn=p
-R d=1/4 ped=up
-|
-E5 d=1/8 ped=down dyn=mf
-F5 d=1/8
-G5 d=1/8
-A5 d=1/8
-B5 d=1/8
-C6 d=1/8
-|
-C6 d=1/2
-B5 d=1/4
-|
-A5 d=1/8 ped=change cresc=true
-G#5 d=1/8
-A5 d=1/8
-B5 d=1/8
-C6 d=1/8
-D6 d=1/8
-|
-A5 d=1/2 hairpinEnd=true dyn=ff
-R d=1/4
-|
-G5 d=1/8 ped=change dyn=mp
-F5 d=1/8
-E5 d=1/8
-D5 d=1/8
-C5 d=1/8
-B4 d=1/8
-|
-E5 d=1/2
-C5 d=1/4
-|
-A4 d=1/8 ped=change dim=true
-G4 d=1/8
-F4 d=1/8
-E4 d=1/8
-D4 d=1/8
-C4 d=1/8
-|
-A4 d=1/2 hairpinEnd=true dyn=p
+A4 d=1/2
 R d=1/4 ped=up
 |
 E5 d=1/8 ped=down dyn=p
@@ -164,7 +44,127 @@ D5 d=1/8
 E5 d=1/8
 F5 d=1/8
 |
-A5 d=1/2 cresc=true dyn=mp
+A5 d=1/2 dyn=mp
+R d=1/4
+|
+G5 d=1/8 ped=change
+F5 d=1/8
+E5 d=1/8
+D5 d=1/8
+C5 d=1/8
+B4 d=1/8
+|
+E5 d=1/2
+B4 d=1/4
+|
+A4 d=1/8 ped=change
+G4 d=1/8
+F4 d=1/8
+E4 d=1/8
+D4 d=1/8
+C4 d=1/8
+|
+A4 d=1/2 dyn=p
+R d=1/4 ped=up
+|
+C5 d=1/8 ped=down dyn=mp
+B4 d=1/8
+A4 d=1/8
+G4 d=1/8
+F4 d=1/8
+E4 d=1/8
+|
+C5 d=1/2
+G4 d=1/4
+|
+D5 d=1/8 ped=change
+C5 d=1/8
+B4 d=1/8
+A4 d=1/8
+G#4 d=1/8
+A4 d=1/8
+|
+E5 d=1/2 dyn=mf
+R d=1/4
+|
+E4 d=1/8 ped=change
+F4 d=1/8
+G4 d=1/8
+A4 d=1/8
+B4 d=1/8
+C5 d=1/8
+|
+E5 d=1/2
+C5 d=1/4
+|
+B4 d=1/8 ped=change
+A4 d=1/8
+G4 d=1/8
+F4 d=1/8
+E4 d=1/8
+D4 d=1/8
+|
+A4 d=1/2 dyn=p
+R d=1/4 ped=up
+|
+E5 d=1/8 ped=down dyn=mf
+F5 d=1/8
+G5 d=1/8
+A5 d=1/8
+B5 d=1/8
+C6 d=1/8
+|
+C6 d=1/2
+B5 d=1/4
+|
+A5 d=1/8 ped=change
+G#5 d=1/8
+A5 d=1/8
+B5 d=1/8
+C6 d=1/8
+D6 d=1/8
+|
+A5 d=1/2 dyn=ff
+R d=1/4
+|
+G5 d=1/8 ped=change dyn=mp
+F5 d=1/8
+E5 d=1/8
+D5 d=1/8
+C5 d=1/8
+B4 d=1/8
+|
+E5 d=1/2
+C5 d=1/4
+|
+A4 d=1/8 ped=change
+G4 d=1/8
+F4 d=1/8
+E4 d=1/8
+D4 d=1/8
+C4 d=1/8
+|
+A4 d=1/2 dyn=p
+R d=1/4 ped=up
+|
+E5 d=1/8 ped=down
+D5 d=1/8
+C5 d=1/8
+B4 d=1/8
+A4 d=1/8
+G4 d=1/8
+|
+E5 d=1/2
+C5 d=1/4
+|
+A4 d=1/8 ped=change
+B4 d=1/8
+C5 d=1/8
+D5 d=1/8
+E5 d=1/8
+F5 d=1/8
+|
+A5 d=1/2 dyn=mp
 R d=1/4 ped=up
 |
 C5 d=1/8 ped=down

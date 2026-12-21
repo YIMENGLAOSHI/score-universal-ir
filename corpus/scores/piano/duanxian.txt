@@ -30,7 +30,7 @@ Bb4 d=1/8
 D5 d=1/8
 F5 d=1/8
 |
-R d=1/4 dim=true dyn=ppp
+R d=1/4 dyn=ppp
 R d=1/2 ped=up
 |
 C5 d=1/8 ped=down dyn=p
@@ -47,21 +47,21 @@ Eb5 d=1/8
 C5 d=1/8
 Eb5 d=1/8
 |
-Eb5 d=1/8 ped=change cresc=true
+Eb5 d=1/8 ped=change
 G5 d=1/8
 Bb5 d=1/8
 D6 d=1/8
 Bb5 d=1/8
 G5 d=1/8
 |
-Eb6 d=1/8 hairpinEnd=true dyn=mp
+Eb6 d=1/8 dyn=mp
 D6 d=1/8
 Bb5 d=1/8
 G5 d=1/8
 Eb5 d=1/8
 G5 d=1/8
 |
-Bb5 d=1/8 ped=change dyn=mp
+Bb5 d=1/8 ped=change
 D6 d=1/8
 F6 d=1/8
 Ab5 d=1/8
@@ -75,18 +75,18 @@ D6 d=1/8
 Bb5 d=1/8
 D6 d=1/8
 |
-Ab5 d=1/8 ped=change cresc=true
+Ab5 d=1/8 ped=change
 C6 d=1/8
 Eb6 d=1/8
 G6 d=1/8
 Eb6 d=1/8
 C6 d=1/8
 |
-C5 d=1/4 hairpinEnd=true dyn=p
+C5 d=1/4 dyn=p
 R d=1/4
 R d=1/4 ped=up
 |
-C5 d=1/8 ped=down dyn=p
+C5 d=1/8 ped=down
 Eb5 d=1/8
 G5 d=1/8
 Bb5 d=1/8
@@ -114,14 +114,14 @@ Bb5 d=1/8
 G5 d=1/8
 Eb5 d=1/8
 |
-Bb5 d=1/8 ped=change cresc=true
+Bb5 d=1/8 ped=change
 D6 d=1/8
 F6 d=1/8
 Ab6 d=1/8
 Bb6 d=1/8
 D7 d=1/8
 |
-Ab7 d=1/8 hairpinEnd=true dyn=mp
+Ab7 d=1/8 dyn=mp
 G7 d=1/8
 F7 d=1/8
 Ab6 d=1/8
@@ -160,14 +160,14 @@ D6 d=1/8
 C6 d=1/8
 Bb5 d=1/8
 |
-Eb7 d=1/8 cresc=true
+Eb7 d=1/8
 D7 d=1/8
 Bb6 d=1/8
 G6 d=1/8
 Eb6 d=1/8
 C6 d=1/8
 |
-Ab6 d=1/8 ped=change hairpinEnd=true dyn=f mod=Cmin→Abmaj
+Ab6 d=1/8 ped=change dyn=f mod=Cmin→Abmaj
 Eb7 d=1/8
 Ab7 d=1/8
 C8 d=1/8
@@ -220,14 +220,14 @@ Ab7 d=1/8
 G7 d=1/8
 F7 d=1/8
 |
-Bb7 d=1/8 ped=change cresc=true
+Bb7 d=1/8 ped=change
 D8 d=1/8
 F8 d=1/8
 Ab8 d=1/8
 F8 d=1/8
 D8 d=1/8
 |
-Ab8 d=1/8 hairpinEnd=true dyn=ff
+Ab8 d=1/8 dyn=ff
 D8 d=1/8
 F8 d=1/8
 Ab8 d=1/8
@@ -245,25 +245,25 @@ Ab8 d=1/4
 R d=1/4
 R d=1/4
 |
-G8 d=1/8 ped=change cresc=true
+G8 d=1/8 ped=change
 B8 d=1/8
 D9 d=1/8
 F9 d=1/8
 D9 d=1/8
 B8 d=1/8
 |
-Bb8 d=1/4 cresc=true
+B8 d=1/4
 R d=1/4
 R d=1/4
 |
-Ab8 d=1/8 ped=change cresc=true
+Ab8 d=1/8 ped=change
 C9 d=1/8
 Eb9 d=1/8
 G9 d=1/8
 Eb9 d=1/8
 C9 d=1/8
 |
-Ab9 d=1/4 hairpinEnd=true dyn=fff
+Ab9 d=1/4 dyn=fff
 R d=1/4
 R d=1/4 ped=up
 |
@@ -271,36 +271,36 @@ Ab6 d=1/4 ped=down dyn=f
 Ab6 d=1/4
 Ab6 d=1/4
 |
-Ab6 d=1/8 dim=true dyn=mp
+Ab6 d=1/8 dyn=mp
 C7 d=1/8
 Eb7 d=1/8
 Ab7 d=1/8
 Eb7 d=1/8
 C7 d=1/8
 |
-Eb7 d=1/4 ped=change dyn=mp
+Eb7 d=1/4 ped=change
 Eb7 d=1/4
 Eb7 d=1/4
 |
-Eb7 d=1/8 dim=true dyn=p
+Eb7 d=1/8 dyn=p
 Bb7 d=1/8
 D8 d=1/8
 Eb8 d=1/8
 D8 d=1/8
 Bb7 d=1/8
 |
-Bb7 d=1/4 ped=change dyn=p
+Bb7 d=1/4 ped=change
 Bb7 d=1/4
 Bb7 d=1/4
 |
-Bb7 d=1/8 dim=true dyn=pp
+Bb7 d=1/8 dyn=pp
 D8 d=1/8
 F8 d=1/8
 Bb8 d=1/8
 F8 d=1/8
 D8 d=1/8
 |
-Ab6 d=1/2 ped=change dyn=pp
+Ab6 d=1/2 ped=change
 Eb7 d=1/8
 C7 d=1/8
 |

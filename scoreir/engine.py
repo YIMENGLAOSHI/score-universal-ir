@@ -545,7 +545,11 @@ def decompile(bundle: IRBundle, registry: RuleRegistry) -> str:
     line_index: int | None = None
     for node in bundle.nodes:
         if node.type == "header":
-            lines.append(f"# {node.analysis.get('key', '')}: {node.analysis.get('value', '')}")
+            # 头部/注释行按原文（surface）吐回：只有 `# key: value` 才在编译时被拆成
+            # key/value，反编译若按 `key + ': ' + value` 重建，会把不带冒号的散文注释
+            # （value 为空）加上一个多余的 `: `，破坏字面逐字节往返。与宏指令一致用 surface。
+            lines.append(node.surface if node.surface is not None
+                         else f"# {node.analysis.get('key', '')}: {node.analysis.get('value', '')}")
             line_index = None
         elif node.type == "barline":
             lines.append("|")

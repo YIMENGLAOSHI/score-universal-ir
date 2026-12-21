@@ -386,6 +386,81 @@
       "file": "piano/huiwen.txt",
       "source": "《回文》B 小调 5/8 镜像卡农（104 小节；右手正读 8 小节、左手倒读同一材料）",
       "license": "CC0"
+    },
+    {
+      "file": "piano/benlei.txt",
+      "source": "原创：奔雷（D 大调 → B 小调 · 4/4 · Presto ♩=140 · 72 小节）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/duanxian.txt",
+      "source": "原创：断弦（C 小调 → A♭ 大调 · 6/8 · Largo ♩.=50 · 48 小节）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/guzhou.txt",
+      "source": "原创：孤舟（G 大调 · 64 小节航行）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/hanchan.txt",
+      "source": "原创：寒蝉（B♭ 大调 · 48 小节快板）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/jijian.txt",
+      "source": "原创：急涧（G Mixolydian → D Dorian · 2/2 · Moderato ♩=84 · 44 小节）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/liuyun.txt",
+      "source": "原创：流云（D 大调 · 46 小节快板）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/moon-shadow.txt",
+      "source": "原创：月移花影 · 重制（F# 小调 · 4/4 · 三声部：分解 + 歌唱 + 八度柱式）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/qinglu.txt",
+      "source": "原创：清露（C 大调 · 48 小节华尔兹）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/rain-under-eaves.txt",
+      "source": "原创：檐下听雨 · 重制（Eb 大调 · 3/8 · 三声部：琶音 + 歌唱 + 八度柱式）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/shanlan.txt",
+      "source": "原创：山岚（E 混合利底亚 · 40 小节飘移）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/songfeng.txt",
+      "source": "原创：松风（A 自然小调 · 56 小节松涛）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/wind-through-pine.txt",
+      "source": "原创：风入松 · 重制（A 大调 · 4/4 · 三声部：分解 + 歌唱旋律 + 柱式八度）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/xiwei.txt",
+      "source": "原创：熹微（E 大调 · 44 小节叙事曲）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/yeyu.txt",
+      "source": "原创：夜雨（F 自然小调 · 32 小节三连音摇曳）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/yuanyan.txt",
+      "source": "原创：远烟（A# 小调 → C# 大调 · 3/4 · Andante ♩=58 · 40 小节）",
+      "license": "CC0"
     }
   ],
   "external": {
