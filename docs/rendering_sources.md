@@ -45,12 +45,31 @@ if info.samplerate < 48000:
    不是 GM 音色库升采样"；**不能**声称"原生采样率 ≥48 kHz"。历史 `audio-qc.json` 里的
    `native_sample_rate_hz: 48000` 字段名沿用的是这个误记，实际语义是交付采样率。
 
-**要真正闭合，需要二选一**（本分支未做，只把口径改诚实）：
-- 取得 Salamander 的真 48 kHz 原始发行（非 tonejs mp3 镜像），或
-- 把强制规则改写为"交付 48 kHz + 来源为真实乐器实录"，并显式允许已登记的 44.1→48 kHz 重采样。
+**要真正闭合"原生采样率"这一条，仍需二选一**（本分支只做了口径更正，没有替换音源）：
+- 取得 Salamander 的 **48 kHz / 24-bit 原始发行**（该录音确实是 48k/24bit 录的，
+  tonejs 镜像只是 44.1k/16bit 再版的 mp3 派生物），把该压缩包 sha256 钉进台账后本规则字面成立；或
+- 把本文件的强制规则改写为"交付 48 kHz + 来源为真实乐器实录"，并显式登记本次 44.1→48 kHz 重采样。
 
-同时 `--samples` 门禁应改成校验"来源指纹"（锚点 WAV 的 sha256 对照 `models/salamander-sha256.json` 一类台账），
-而不是只看采样率。
+### 来源指纹门禁（已落地）
+
+`tools/salamander_anchors.sha256.json` 钉住 16 个源 mp3 的 sha256 / 字节数 / 解码采样率，
+`tools/prepare_salamander.py` 负责"下载或复核 → 真重采样 → 写 `provenance.json`"，
+`tools/render_piano.py::_validate_sample_provenance` 在渲染前把 `--samples` 目录钉回这份台账：
+
+| 判据 | 抓得住什么 | 阈值 |
+|---|---|---|
+| 时长守恒 `len(x)/SR ÷ 源时长 ≈ 1` | **只改文件头的假重采样**（44.1k 样本贴 48k 标签会漂 0.0812） | 1% |
+| 锚点集合与 provenance 声明的 MIDI 音号一致 | 缺音 / 多音 / 偷换锚点 | 精确匹配 |
+| 容器 SR = 48000 | 规格回退 | 精确匹配 |
+| provenance 记录的台账 sha256 vs 当前台账 | 来源规格被事后改动 | WARN |
+| 源 mp3 仍在缓存时逐字节复核 sha256 | 源文件被替换/截断 | 精确匹配 |
+
+⚠️ **soundfile 不做重采样**：`sf.write(path, data, 48000)` 只改文件头，样本一动不动，
+播放时快 1.0884 倍、音高抬高约 1.47 个半音。无 ffmpeg 环境必须用
+`scipy.signal.resample_poly`（`prepare_salamander.py` 即如此），并靠上面的时长判据兜住。
+
+默认**缺 `provenance.json` 即硬失败**（不做静默降级）；复跑历史产物可加
+`--allow-unverified-samples`，但会在日志里留 WARN。
 
 ## Per-Delivery Manifest
 
@@ -114,18 +133,30 @@ print('Done. 16 anchors at 48 kHz (resampled).')
 "
 ```
 
-**无 ffmpeg 的等价做法**（本机即无 ffmpeg；`soundfile>=0.12` 自带 libsndfile 可直接解 mp3）：
+**推荐路径（不依赖 ffmpeg，且自带指纹）**：
+
+```bash
+python3 tools/prepare_salamander.py --out-dir /tmp/salamander
+# 校验已生成的一批：
+python3 tools/prepare_salamander.py --out-dir /tmp/salamander --verify-only
+```
+
+⚠️ **不要手写 `sf.write(path, data, 48000)` 来"转 48 kHz"**：soundfile 不做重采样，
+它只把 44100 的样本贴上 48000 的标签，结果快 1.0884 倍、音高偏高约 1.47 个半音，
+而文件头检查完全看不出来。真要手写，必须像下面这样显式重采样：
 
 ```bash
 python3 -c "
-import soundfile as sf, os
+import soundfile as sf, numpy as np
+from scipy.signal import resample_poly
 semi = {'C':0,'D':2,'E':4,'F':5,'G':7,'A':9,'B':11}
 for mp3 in sorted(os.listdir('/tmp/salamander_mp3')):
     note = mp3[:-4]
     midi = 12*(int(note[1])-4) + 60 + semi[note[0]]
-    data, sr_in = sf.read(f'/tmp/salamander_mp3/{mp3}')   # 实测 sr_in = 44100
+    data, sr = sf.read(f'/tmp/salamander_mp3/{mp3}', dtype='float64')   # sr = 44100
+    g = np.gcd(int(sr), 48000)
+    data = resample_poly(data, 48000//g, int(sr)//g, axis=0)            # 真的换样本
     sf.write(f'/tmp/salamander/wav/{midi}.wav', data, 48000, subtype='PCM_16')
-print('Done. 16 anchors @48kHz stereo PCM_16.')
 "
 ```
 

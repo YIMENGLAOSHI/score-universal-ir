@@ -23,6 +23,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -82,6 +83,88 @@ def _validate_sample_rate(samples_dir: Path) -> None:
         raise SystemExit("\n".join(msg))
     print(f"[src-check] OK: {len(wavs)} anchors, container SR = {sr_ok[0]} Hz (≥ {SRC_MIN_KHZ} kHz). "
           "Delivery spec compliant; native capture rate NOT verified by this check.")
+
+
+# ---------------------------------------------------------------- 来源指纹门禁
+
+LEDGER_DEFAULT = Path(__file__).resolve().parent / "salamander_anchors.sha256.json"
+FAKE_RESAMPLE_DRIFT = 1.0 - 44100 / 48000      # = 0.08125：只改文件头时的时长漂移
+DURATION_DRIFT_TOL = 0.01                       # 真重采样应保持时长（留 1% 给裁剪/对齐）
+
+
+def _find_provenance(samples_dir: Path) -> Path | None:
+    """provenance.json 由 tools/prepare_salamander.py 写在 wav 目录或其父目录。"""
+    for cand in (samples_dir / "provenance.json", samples_dir.parent / "provenance.json"):
+        if cand.exists():
+            return cand
+    return None
+
+
+def _validate_sample_provenance(samples_dir: Path, allow_unverified: bool = False,
+                                ledger_path: Path = LEDGER_DEFAULT) -> None:
+    """把 `--samples` 里的 wav 钉回台账记录的那份源音频。
+
+    `_validate_sample_rate` 只能看见文件头，钉不住来源；这里做三件它能做而前者做不到的事：
+    1. **时长守恒**：真重采样保持时长；把 44.1 kHz 数据直接标成 48 kHz 会少 8.1%
+       —— 渲染结果整体偏高约 1.47 个半音，而文件头检查完全看不出来。
+    2. **锚点集合**：目录里的音号必须与 provenance 声明的 midi 集合一致（缺音/多音/换音）。
+    3. **台账一致性**：provenance 记录的台账 sha256 与当前台账不符时报警（来源规格被改过）。
+
+    `allow_unverified=True` 只用于跑通历史产物，会在输出里显式留痕，不是静默降级。
+    """
+    prov_path = _find_provenance(samples_dir)
+    if prov_path is None:
+        if allow_unverified:
+            print("[src-prov] WARN: 找不到 provenance.json，来源未核对"
+                  "（--allow-unverified-samples；请改用 tools/prepare_salamander.py 生成）")
+            return
+        raise SystemExit(
+            "FATAL: --samples 目录没有 provenance.json，无法确认这批 wav 是从哪份音频变出来的。\n"
+            f"  找过：{samples_dir / 'provenance.json'} 和 {samples_dir.parent / 'provenance.json'}\n"
+            "  生成：python3 tools/prepare_salamander.py --out-dir <dir>（会校验源 sha256 并真重采样）\n"
+            "  仅历史产物复跑：加 --allow-unverified-samples（会在日志里留 WARN）"
+        )
+
+    prov = json.loads(prov_path.read_text(encoding="utf-8"))
+    anchors = prov.get("anchors") or {}
+    if not anchors:
+        raise SystemExit(f"FATAL: {prov_path} 里没有 anchors 字段")
+
+    if ledger_path.exists() and prov.get("ledger_sha256"):
+        import hashlib
+        now = hashlib.sha256(ledger_path.read_bytes()).hexdigest()
+        if now != prov["ledger_sha256"]:
+            print("[src-prov] WARN: 台账在采样生成后被改动，建议重跑 prepare_salamander.py")
+
+    got = {int(p.stem) for p in samples_dir.glob("*.wav") if p.stem.isdigit()}
+    want = {int(rec["midi"]) for rec in anchors.values()}
+    if got != want:
+        raise SystemExit(
+            "FATAL: 锚点集合与 provenance 不符。\n"
+            f"  目录多出: {sorted(got - want)}\n"
+            f"  目录缺少: {sorted(want - got)}"
+        )
+
+    bad = []
+    for note, rec in sorted(anchors.items()):
+        w = samples_dir / f"{rec['midi']}.wav"
+        x, sr_w = sf.read(str(w))
+        if sr_w != SRC_MIN_SR:
+            bad.append(f"  {note}(midi {rec['midi']}): 容器 SR={sr_w} != {SRC_MIN_SR}")
+            continue
+        drift = abs((len(x) / sr_w) / rec["duration_in_sec"] - 1.0)
+        if drift > DURATION_DRIFT_TOL:
+            hint = " ← 典型『只改文件头』特征（44.1k 样本贴 48k 标签）" \
+                if abs(drift - FAKE_RESAMPLE_DRIFT) < 0.005 else ""
+            bad.append(f"  {note}(midi {rec['midi']}): 时长漂移 {drift:.4f}{hint}")
+    if bad:
+        raise SystemExit(
+            "FATAL: 采样来源指纹不过（时长不守恒 = 不是真重采样）：\n" + "\n".join(bad)
+        )
+
+    resampled = sum(1 for r in anchors.values() if r.get("resampled"))
+    print(f"[src-prov] OK: {len(anchors)} 锚点指纹吻合（{resampled} 个经真重采样，"
+          f"源 SR={prov.get('native_capture_sr_of_these_files', '?')} → 交付 {SRC_MIN_SR}）")
 
 
 # ---------------------------------------------------------------- 踏板 → CC64
@@ -173,8 +256,9 @@ def read_events(mid_path: Path) -> tuple[list[tuple[float, float, int, int]], li
 
 def render_sampler(notes, pedal, samples: Path, out: Path, tail: float = 4.0,
                    pedal_depth: bool = False, detune_cents: float = 0.0,
-                   peak: float = 0.72) -> None:
-    _validate_sample_rate(samples)   # 硬性门禁：不达标直接退出
+                   peak: float = 0.72, allow_unverified_samples: bool = False) -> None:
+    _validate_sample_rate(samples)   # 硬性门禁：容器采样率不达标直接退出
+    _validate_sample_provenance(samples, allow_unverified=allow_unverified_samples)  # 来源指纹
     cache: dict[int, np.ndarray] = {}
     anchors = sorted(int(p.stem) for p in samples.glob("*.wav"))
     if not anchors:
@@ -338,6 +422,8 @@ def main() -> int:
     ap.add_argument("--detune-cents", type=float, default=0.0,
                     help="同音重复的去谐幅度（±cents，确定性，不用随机数）")
     ap.add_argument("--peak", type=float, default=0.72, help="归一化后的峰值（0–1）")
+    ap.add_argument("--allow-unverified-samples", action="store_true",
+                    help="缺 provenance.json 时仍继续（仅用于复跑历史产物，会在日志留 WARN）")
     a = ap.parse_args()
 
     out = Path(a.out)
@@ -354,7 +440,8 @@ def main() -> int:
     if a.backend == "sampler":
         notes, pedal = read_events(src)
         render_sampler(notes, pedal, Path(a.samples), out / f"{a.stem}.wav",
-                       pedal_depth=a.pedal_depth, detune_cents=a.detune_cents, peak=a.peak)
+                       pedal_depth=a.pedal_depth, detune_cents=a.detune_cents, peak=a.peak,
+                       allow_unverified_samples=a.allow_unverified_samples)
     else:
         wav44 = out / "taihen-piano-44k.wav"
         render_musescore(Path(a.musescore), src, wav44)
