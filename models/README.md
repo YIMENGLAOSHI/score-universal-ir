@@ -18,8 +18,8 @@
 
 | File | Data | Size | SHA256 | License | Notes |
 |---|---|---|---|---|---|
-| `xiwei-perf-v1.pkl` | ASAP v1.0.0 (100 perf pairs) | 1.8 KB | `8dfdbab7…7a1e` | **CC BY-NC-SA 4.0** | Ridge 回归（numpy），2 个 head，8 维特征，留 20% val。**baseline=80 硬编码**，简单模型易拟合 |
-| `xiwei-perf-v2.pkl` | ASAP v1.0.0 (**500 perf pairs**, 1.22M samples) | 1.8 KB | `e20602d…a5ef` | **CC BY-NC-SA 4.0** | **baseline=score 实际 velocity**（不再硬编码），更通用的 residual 定义。推理端需配合 `apply_performance.py` 的 residual 去中心化 + clamp |
+| `xiwei-perf-v1.pkl` | ASAP v1.0 (100 perf pairs) | 1.8 KB | `8dfdbab7…7a1e` | **CC BY-NC-SA 4.0** | Ridge 回归（numpy），2 个 head，8 维特征，留 20% val。**baseline=80 硬编码**，简单模型易拟合 |
+| `xiwei-perf-v2.pkl` | ASAP v1.0 (**500 perf pairs**, 1.22M samples) | 1.8 KB | `e20602d…a5ef` | **CC BY-NC-SA 4.0** | **baseline=score 实际 velocity**（不再硬编码），更通用的 residual 定义。推理端需配合 `apply_performance.py` 的 residual 去中心化 + clamp |
 
 **指标（vs zero-baseline = 全量化预测，20% val split）**：
 | Model | Head | Val R² | Val MAE | Zero MAE | 相对改进 |
@@ -88,9 +88,12 @@ python3 tools/train_performance.py /path/to/asap-dataset \
 
 训练数据准备：
 ```bash
-git clone --depth 1 https://github.com/fosfrancesco/asap-dataset.git
-# 或 MAESTRO V3 MIDI-only zip (56 MB):
+# 必须钉 tag：不写 --branch 会拿 master（=v1.2 的 commit afc815c），
+# 与本目录权重声明的 v1.0（28483cb）不是同一份数据。
+git clone --depth 1 --branch v1.0 https://github.com/fosfrancesco/asap-dataset.git
+# 或 MAESTRO V3 MIDI-only zip (56 MB)：
 # curl -L https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0-midi.zip -o maestro.zip
+# ⚠️ 该 zip 里 MIDI 的后缀是 .midi（1276 个）而不是 .mid，按 *.mid 过滤会得 0 个。
 ```
 
 ## License Boundary — 非商用
@@ -99,7 +102,7 @@ git clone --depth 1 https://github.com/fosfrancesco/asap-dataset.git
 
 | 数据源 | 许可 | 对本项目的影响 |
 |---|---|---|
-| ASAP v1.0.0 | **CC BY-NC-SA 4.0** | 权重 = 派生物，**非商用 + 同许可分发** |
+| ASAP v1.0 | **CC BY-NC-SA 4.0** | 权重 = 派生物，**非商用 + 同许可分发** |
 | MAESTRO V3 | **CC BY-NC-SA 4.0** | 同上 |
 | MuseScore MS Basic SF3 | MIT | 允许商用，但**音质不达标**（44.1 kHz < 48 kHz），见 docs/rendering_sources.md |
 | Salamander Grand Piano | CC BY 3.0 | **允许商用**，首选采样库 |
