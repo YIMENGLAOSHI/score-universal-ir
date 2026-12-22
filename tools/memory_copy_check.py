@@ -141,8 +141,17 @@ def main() -> int:
                   f"query[{h['query_start']}:{h['query_end']}]")
         return 1
     else:
-        print(f"\n[PASS] 无直接搬运（最长相似序列 = {hits[0]['hit_length'] if hits else 0} 音，"
-              f"所有 < {MIN_MATCH_LEN}，max overlap = {hits[0]['overlap_pct'] if hits else 0}）")
+        # 原来这里打印的是硬编码的"所有 < MIN_MATCH_LEN"，并不是算出来的：
+        # 只要 overlap 未达 30% 触发线，即使存在长度 ≥ MIN_MATCH_LEN 的相似序列，
+        # 这句话也会照样声称"所有 < 8"。PASS 的判据是 overlap 比例，不是命中长度，
+        # 所以结论本身没错，但汇总行必须如实报实测值，否则通过文本就在说谎。
+        longest = max((h['hit_length'] for h in hits), default=0)
+        at_len = sum(1 for h in hits if h['hit_length'] >= MIN_MATCH_LEN)
+        max_ov = max((h['overlap_pct'] for h in hits), default=0.0)
+        tail = (f"；其中 {at_len} 处 ≥ {MIN_MATCH_LEN} 音（未达 {OVERLAP_THRESHOLD:.0%} 触发线）"
+                if at_len else f"；无 ≥ {MIN_MATCH_LEN} 音的相似序列")
+        print(f"\n[PASS] 未触发重写线（最长相似序列 = {longest} 音{tail}，"
+              f"max overlap = {max_ov:.2%}）")
     return 0
 
 
