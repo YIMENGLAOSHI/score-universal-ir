@@ -1,6 +1,7 @@
 """ASAP / MAESTRO 训练流水线：score → features → model → velocity/onset 偏移。
 
-ASAP 模式：每个 piece 目录下有 midi_score.mid（量化谱面 baseline）和 performer.mid（Disklavier 实录）。
+ASAP 模式：每个 piece 目录下有 midi_score.mid（量化谱面 baseline）+ 若干以演奏者 ID
+  命名的实录 MIDI（如 Ali01.mid；ASAP v1.0 中**不存在名为 performer.mid 的文件**）。
   对齐两个 MIDI → 特征来自 score → 标签来自 performer 的 velocity 和 onset 偏移。
 MAESTRO 模式：只有 performer MIDI，自动估计 grid。
 
@@ -183,12 +184,20 @@ def build_samples_asap(score_midi: str, perf_midi: str) -> list[Sample]:
 # ---------------------------------------------------------------- ASAP 扫描
 
 def scan_asap(root: str, max_perf: int) -> list[tuple[str, str]]:
-    """扫描 ASAP 目录：递归找每个 piece 目录下的 midi_score.mid + performer.mid。"""
+    """扫描 ASAP 目录：递归找每个 piece 目录下的 midi_score.mid + 演奏者实录 MIDI。
+
+    `max_perf` 的单位是 **(score, performer) 对**，不是 piece 目录数。
+    两级枚举都**必须排序**：`Path.glob` 顺序依赖文件系统，不排序时同一份
+    `--max-perf` 在不同机器上会截到不同的样本集，训练结果无法复现。
+    已知口径偏差：按排序路径截断会先吃满字母序靠前的 composer
+    （ASAP v1.0 实测前 500 对只覆盖 4 个 composer），要跨作曲家覆盖
+    就得不设 `--max-perf` 或按 composer 轮转取样。
+    """
     pairs = []
     root_p = Path(root)
     for score_midi in sorted(root_p.rglob('midi_score.mid')):
         piece_dir = score_midi.parent
-        for perf_midi in piece_dir.glob('*.mid'):
+        for perf_midi in sorted(piece_dir.glob('*.mid')):
             if perf_midi.name == 'midi_score.mid':
                 continue
             pairs.append((str(score_midi), str(perf_midi)))
@@ -289,7 +298,7 @@ def main() -> int:
     onset_imp = (onset_mae_0 - onset_va_mae) / onset_mae_0 * 100 if onset_mae_0 > 0 else 0.0
 
     metrics = {
-        'dataset': 'ASAP v1.0.0 (aligned MIDI scores + Disklavier performances)',
+        'dataset': 'ASAP v1.0 (aligned MIDI scores + Disklavier performances)',
         'license': 'CC BY-NC-SA 4.0 (derivative weights carry NC restriction)',
         'note': 'See docs/data_governance.md — weights are non-commercial.',
         'perf_pairs': len(pairs),

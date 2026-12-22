@@ -75,7 +75,7 @@ def sliding_match(src: list[int], tgt: list[int], min_len: int = MIN_MATCH_LEN) 
 
 
 def scan_corpus(corpus_root: str, max_perf: int, query_pitches: list[int]) -> list[dict[str, Any]]:
-    """扫描训练集每个 performer.mid，找与 query 的重叠。"""
+    """扫描训练集每个演奏者实录 MIDI（ASAP 以演奏者 ID 命名，非 performer.mid），找与 query 的重叠。"""
     hits_report: list[dict[str, Any]] = []
     root = Path(corpus_root)
     score_mids = sorted(root.rglob('midi_score.mid'))
@@ -84,7 +84,7 @@ def scan_corpus(corpus_root: str, max_perf: int, query_pitches: list[int]) -> li
         if checked >= max_perf:
             break
         piece_dir = smid.parent
-        for pmid in piece_dir.glob('*.mid'):
+        for pmid in sorted(piece_dir.glob('*.mid')):
             if pmid.name == 'midi_score.mid':
                 continue
             try:
