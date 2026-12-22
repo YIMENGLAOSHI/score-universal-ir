@@ -45,10 +45,16 @@ SRC_MIN_SR = 48000
 SRC_MIN_KHZ = 48
 
 def _validate_sample_rate(samples_dir: Path) -> None:
-    """渲染启动时读目录里第一个采样的原生采样率，不达标直接退出。
+    """渲染启动时读目录里采样的容器采样率，不达标直接退出。
 
-    规则见 docs/rendering_sources.md：所有乐器所有声部，只要用采样音源，
-    必须原生 SR ≥ 48 kHz。禁止 32 kHz GM SoundFont 升采样、禁止"只是伴奏层"例外。"""
+    规则见 docs/rendering_sources.md：禁止把 GM SoundFont（32 kHz 合成）当作交付音源。
+
+    ⚠️ 口径说明（2026-12-21）：本函数只能看到 `.wav` **文件头里的采样率**，
+    看不到它是怎么来的——任何 44.1 kHz 源重采样存盘都会通过。所以它证明的是
+    "交付规格 = 48 kHz"，**不是**"原生采集采样率 ≥ 48 kHz"。
+    docs/rendering_sources.md 的强制规则原文要求的是后者，两者之间有已知缺口
+    （详见该文件"口径更正"节）。真正的来源指纹校验应对照锚点 WAV 的 sha256 台账。
+    """
     if not samples_dir.exists():
         raise SystemExit(f"FATAL: sample directory not found: {samples_dir}")
     wavs = sorted(samples_dir.glob("*.wav"))
@@ -63,16 +69,19 @@ def _validate_sample_rate(samples_dir: Path) -> None:
             sr_bad.append((w.name, info.samplerate))
     if sr_bad:
         msg = [
-            f"FATAL: native sample rate below {SRC_MIN_KHZ} kHz threshold.",
+            f"FATAL: sample rate below {SRC_MIN_KHZ} kHz threshold.",
             "This violates docs/rendering_sources.md rule #1.",
             "Bad files (first 3):",
         ] + [f"  {n}: {s} Hz" for n, s in sr_bad[:3]] + [
-            f"Allowed sources: Salamander Grand Piano native 48 kHz.",
+            f"Allowed source: Salamander Grand Piano (delivered at {SRC_MIN_KHZ} kHz).",
             "Forbidden: GM SoundFont / FluidR3 / Arachno upsampled from 32 kHz.",
-            f"Expected native ≥ {SRC_MIN_KHZ} kHz for ALL instruments and voices.",
+            f"Expected delivery ≥ {SRC_MIN_KHZ} kHz for ALL instruments and voices.",
+            "Note: this check reads the WAV container rate only — it does NOT prove the",
+            "      source was natively captured at >= 48 kHz.",
         ]
         raise SystemExit("\n".join(msg))
-    print(f"[src-check] OK: {len(wavs)} anchors, native SR = {sr_ok[0]} Hz (≥ {SRC_MIN_KHZ} kHz), compliant")
+    print(f"[src-check] OK: {len(wavs)} anchors, container SR = {sr_ok[0]} Hz (≥ {SRC_MIN_KHZ} kHz). "
+          "Delivery spec compliant; native capture rate NOT verified by this check.")
 
 
 # ---------------------------------------------------------------- 踏板 → CC64

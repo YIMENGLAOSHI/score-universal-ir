@@ -8,7 +8,7 @@
 
 | # | Source | Native SR | Format | License | Origin | Anchor Count | Notes |
 |---|---|---|---|---|---|---|---|
-| 1 | **Salamander Grand Piano** (tonejs mirror) | **48 kHz** stereo | WAV / MP3→WAV | **CC BY 3.0** （镜像保留原许可） | `https://tonejs.github.io/audio/salamander/` / 原作者 Alexander Holm | 16 anchors (A0–C8, 2/octave) | **首选钢琴音源**；纯 Disklavier 录制、原生 48 kHz、体积小（~20MB 解压） |
+| 1 | **Salamander Grand Piano** (tonejs mirror) | **44.1 kHz 实测**（镜像 mp3 解码即 44100 Hz），交付重采样到 48 kHz | MP3→WAV | **CC BY 3.0** （镜像保留原许可） | `https://tonejs.github.io/audio/salamander/` / 原作者 Alexander Holm | 16 anchors (A0–C8, 2/octave) | **当前唯一允许的钢琴音源**；纯 Disklavier 录制、体积小。⚠️ 本行此前写"原生 48 kHz"，2026-12-21 用 soundfile 逐文件实测为 **44100 Hz**，见下节"口径更正" |
 | 2 | 后续可添加的其他乐器采样库（吉他、弦乐、打击乐等） | — 要求 ≥48 kHz — | — | 必须非商用冲突 | — | — | 每条入库前必须先更新本文件 |
 | 2 | Salamander Grand Piano (原始 16-bit) | 44.1 kHz — **不达标** | WAV | CC BY 3.0 | JAXA | 同 16 anchors | **禁止用于交付**（原生 44.1 kHz < 48 kHz 阈值）；仅可用于开发/对比 |
 | 3 | MuseScore MS Basic SF3 | 44.1 kHz | SF3 | MIT | MuseScore | — | **仅参考后端**（`--backend musescore`），不得用于交付；音色暗、动态平 |
@@ -17,20 +17,40 @@
 
 ## Threshold Enforcement
 
-**Rule**: `native_sample_rate >= 48000` AND source IS in Allowed #1.
+**Rule**: `container_sample_rate >= 48000` AND source IS in Allowed #1.
 
-**Check location**: `tools/render_piano.py` — `--samples` 参数指向的目录，在启动时扫描所有 `.wav` 文件的实际采样率：
+**Check location**: `tools/render_piano.py::_validate_sample_rate` — `--samples` 指向的目录，启动时抽样前 5 个 `.wav` 读其容器采样率：
 
 ```python
 import soundfile as sf
-first = sf.read(os.path.join(samples_dir, os.listdir(samples_dir)[0]))
-sr = sf.info(first).samplerate
-if sr < 48000:
-    raise SystemExit(f"FATAL: native sample rate {sr} Hz < 48 kHz threshold. "
-                     f"Use Salamander Grand Piano (48 kHz), not GM SoundFont upsampled.")
+info = sf.info(os.path.join(samples_dir, wavs[0]))
+if info.samplerate < 48000:
+    raise SystemExit(f"FATAL: sample rate {info.samplerate} Hz < 48 kHz threshold.")
 ```
 
 **行为**：不达标 → 直接 `raise SystemExit` 报错退出，**不做任何静默降级**。
+
+### 口径更正（2026-12-21 实测）
+
+本节此前把这条门禁描述成"检查**原生**采样率"，实测对不上，据此更正三点：
+
+1. **门禁检的是容器/交付采样率，不是原生采集采样率。** `render_piano.py` 读的是本地 `.wav` 头里的
+   `samplerate`。只要把任何文件重采样成 48 kHz 存盘，这条检查就会通过——它拦不住"44.1 kHz 升采样"这件事本身，
+   而本文件开头的强制规则恰恰写着"禁止任何形式的低采样率音色库升采样"。
+   也就是说：**规则与门禁之间有一道已知缺口，门禁目前只是交付规格的兜底，不是原生性的证明。**
+2. **唯一允许音源（Allowed #1）按本规则的字面口径并不达标**：tonejs 镜像的 16 个 mp3 解码后都是
+   `44100 Hz`（soundfile 逐文件实测），"原生 48 kHz"是误记。当前流水线先 mp3 → 重采样 48 kHz WAV 再入库，
+   属于本文件禁止的"低采样率升采样"，只是它比 GM SoundFont（32 kHz 合成）干净得多。
+3. **因此现在的真实声称边界是**："交付物是 48 kHz 立体声、来源是 Disklavier 实录的 Salamander 采样（CC BY 3.0），
+   不是 GM 音色库升采样"；**不能**声称"原生采样率 ≥48 kHz"。历史 `audio-qc.json` 里的
+   `native_sample_rate_hz: 48000` 字段名沿用的是这个误记，实际语义是交付采样率。
+
+**要真正闭合，需要二选一**（本分支未做，只把口径改诚实）：
+- 取得 Salamander 的真 48 kHz 原始发行（非 tonejs mp3 镜像），或
+- 把强制规则改写为"交付 48 kHz + 来源为真实乐器实录"，并显式允许已登记的 44.1→48 kHz 重采样。
+
+同时 `--samples` 门禁应改成校验"来源指纹"（锚点 WAV 的 sha256 对照 `models/salamander-sha256.json` 一类台账），
+而不是只看采样率。
 
 ## Per-Delivery Manifest
 
@@ -66,7 +86,7 @@ if sr < 48000:
 | 《长明》changming | 同上 / 不确定 | — | ❓ 待核 | 检查 manifest |
 | 《熹微》xiwei | Salamander Grand Piano | **48 kHz** | ✅ **达标** | — |
 
-**结论**：上一轮"音色刺耳、像廉价 MIDI"反馈的根因——用了 GM SoundFont（32 kHz 升采样到 48 kHz）。Salamander 是原生 48 kHz 真实 Disklavier 录制，从根源解决。
+**结论**：上一轮"音色刺耳、像廉价 MIDI"反馈的根因——用了 GM SoundFont（32 kHz 升采样到 48 kHz）。Salamander 是真实 Disklavier 实录，从根源解决"合成 GM 音色"的问题。**但"原生 48 kHz"这一句是误记**：2026-12-21 对 tonejs 镜像 16 个 mp3 逐文件 `soundfile.info` 实测为 44100 Hz（见上方"口径更正"）。所以本条结论成立的部分是"来源换成真实乐器实录"，不成立的部分是"原生采样率达标"。上表《熹微》xiwei 的"✅ 达标"同样只到交付 48 kHz 这一层。
 
 ## How to Prepare Salamander Samples
 
@@ -78,7 +98,8 @@ for note in A0 A1 A2 A3 A4 A5 A6 A7 C1 C2 C3 C4 C5 C6 C7 C8; do
     "https://tonejs.github.io/audio/salamander/${note}.mp3"
 done
 
-# Convert to 48 kHz stereo, name by MIDI note number
+# Convert to 48 kHz stereo (容器/交付采样率，非原生), name by MIDI note number
+# 注意：这一步是 44.1→48 kHz 重采样，只满足交付规格，不构成"原生 ≥48 kHz"的证据。
 python3 -c "
 import subprocess, os
 for mp3 in os.listdir('/tmp/salamander_mp3'):
@@ -89,16 +110,36 @@ for mp3 in os.listdir('/tmp/salamander_mp3'):
     subprocess.run(['ffmpeg','-loglevel','error','-y','-i',
       f'/tmp/salamander_mp3/{mp3}','-ar','48000','-ac','2',
       f'/tmp/salamander/wav/{midi}.wav'], check=True)
-print('Done. 16 anchors at 48 kHz.')
+print('Done. 16 anchors at 48 kHz (resampled).')
 "
-# 校验：
+```
+
+**无 ffmpeg 的等价做法**（本机即无 ffmpeg；`soundfile>=0.12` 自带 libsndfile 可直接解 mp3）：
+
+```bash
 python3 -c "
-import soundfile as sf, os, sys
-first = sorted(os.listdir('/tmp/salamander/wav'))[0]
-sr = sf.info(f'/tmp/salamander/wav/{first}').samplerate
-assert sr >= 48000, f'FAIL native SR={sr}'
-print(f'OK: {len(os.listdir(\"/tmp/salamander/wav\"))} anchors, native SR={sr} Hz')
+import soundfile as sf, os
+semi = {'C':0,'D':2,'E':4,'F':5,'G':7,'A':9,'B':11}
+for mp3 in sorted(os.listdir('/tmp/salamander_mp3')):
+    note = mp3[:-4]
+    midi = 12*(int(note[1])-4) + 60 + semi[note[0]]
+    data, sr_in = sf.read(f'/tmp/salamander_mp3/{mp3}')   # 实测 sr_in = 44100
+    sf.write(f'/tmp/salamander/wav/{midi}.wav', data, 48000, subtype='PCM_16')
+print('Done. 16 anchors @48kHz stereo PCM_16.')
 "
+```
+
+```bash
+# 校验（记录容器采样率 + 逐锚点 sha256 台账，供 --samples 门禁比对来源指纹）
+python3 -c "
+import soundfile as sf, os
+d = '/tmp/salamander/wav'
+files = sorted(os.listdir(d), key=lambda p: int(p.split('.')[0]))
+srs = {sf.info(os.path.join(d, f)).samplerate for f in files}
+assert srs == {48000}, f'FAIL container SR set={srs}'
+print(f'OK: {len(files)} anchors, container SR=48000 Hz（源 mp3 为 44100 Hz 重采样而来）')
+"
+```
 ```
 
 ## License Boundary
