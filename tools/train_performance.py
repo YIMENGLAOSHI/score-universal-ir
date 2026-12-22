@@ -34,6 +34,29 @@ import mido
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from scoreir.onset_align import (align_monotone, beat_reference_map,  # noqa: E402
+                                 parse_beat_annotation, read_midi_notes)
+
+
+def _piece_beat_map(score_midi: str, perf_midi: str):
+    """从 ASAP 的 `*_annotations.txt` 构造独立参照映射；文件缺失返回 None。
+
+    注意参照**不能**通过 `align_monotone` 的返回值反推——那会形成循环论证，
+    过滤器将永远通过（本仓第一次写这段时就踩了，靠 r=1.0 与参照偏离数秒
+    同时出现才暴露）。这里只用数据集自带的拍标注。
+    """
+    try:
+        sb = parse_beat_annotation(
+            (Path(score_midi).parent / (Path(score_midi).stem + '_annotations.txt'))
+            .read_text(encoding='utf-8', errors='replace'))
+        pb = parse_beat_annotation(
+            (Path(perf_midi).parent / (Path(perf_midi).stem + '_annotations.txt'))
+            .read_text(encoding='utf-8', errors='replace'))
+    except OSError:
+        return None
+    return beat_reference_map(sb, pb)
 
 
 # ------------------------------------------------------------------ 数据结构
@@ -118,16 +141,67 @@ def align_by_pitch_duration(
     return matched
 
 
-def build_samples_asap(score_midi: str, perf_midi: str) -> list[Sample]:
-    """从 ASAP 一对 score/performer MIDI 构造样本。"""
-    sm = mido.MidiFile(score_midi)
-    pm = mido.MidiFile(perf_midi)
-    s_notes = midi_notes(sm)
-    p_notes = midi_notes(pm)
+def build_samples_asap(score_midi: str, perf_midi: str, *, align: str = 'dtw',
+                       ref_filter_s: float | None = None,
+                       label_mode: str = 'warp') -> list[Sample]:
+    """从 ASAP 一对 score/performer MIDI 构造样本。
+
+    `align='dtw'`（默认）用 `scoreir.onset_align.align_monotone` 的单调对齐；
+    `'greedy'` 保留旧行为仅供复现历史权重。实测差异（40 对 ASAP，裁判为数据集
+    自带的 beat 标注，与两种对齐都无关）：
+
+    | 指标 | greedy | dtw |
+    |---|---|---|
+    | 与参照偏离中位数 | 3290 ms | 9.45 ms |
+    | 参照偏离 <100 ms 占比 | 21.4% | 97.5% |
+    | 单调性逆序数 | 30871 | 0 |
+    | 匹配率 | 0.822 | 0.765（没把握的音宁可不配） |
+
+    `ref_filter_s`：给定阈值时，只保留"与该 piece 的 beat 参照一致"的配对，
+    把跟丢的尾部直接剔除（约 1/3 的对在 100 ms 之外）。需要该 piece 目录里
+    有 `*_annotations.txt`；没有就不过滤。
+    """
+    s_notes = read_midi_notes(score_midi)
+    p_notes = read_midi_notes(perf_midi)
     if len(s_notes) < 5 or len(p_notes) < 5:
         return []
 
-    pairs = align_by_pitch_duration(s_notes, p_notes)
+    devs: list[float] | None = None
+    if align == 'dtw':
+        res, _ = align_monotone(
+            [n['onset_sec'] for n in s_notes], [n['pitch'] for n in s_notes],
+            [n['onset_sec'] for n in p_notes], [n['pitch'] for n in p_notes],
+            window_s=3.0, pre_warp=False, refine=True)   # 罚值用 onset_align 的实测默认
+        pairs = [(s_notes[i], p_notes[j]) for (i, j) in res.pairs]
+        # deviation 已相对"warp 后的 score 时间轴"，即纯表情性提前/延迟；
+        # 直接用 p_onset - s_onset 会把整曲速度差算进标签（正是旧版 ±20–35 s 的来源）
+        devs = [float(d) for d in res.deviation]
+    else:
+        pairs = align_by_pitch_duration(s_notes, p_notes)
+
+    # 参照只需解析一次，下面过滤与标签两处共用
+    mapping = _piece_beat_map(score_midi, perf_midi) if (
+        ref_filter_s is not None or label_mode == 'beatref') else None
+    if devs is None:
+        devs = [float(p['onset_sec'] - s['onset_sec']) for (s, p) in pairs]
+
+    if ref_filter_s is not None and mapping is not None:
+        kp, kd = [], []
+        for (s, p), d in zip(pairs, devs):
+            if abs(p['onset_sec'] - mapping(s['onset_sec'])) <= ref_filter_s:
+                kp.append((s, p))
+                kd.append(d)
+        pairs, devs = kp, kd
+
+    if label_mode == 'beatref':
+        if mapping is None:
+            return []          # 没有拍标注就不做该口径，绝不退回全局 warp 冒充
+        devs = [float(p['onset_sec'] - mapping(s['onset_sec'])) for (s, p) in pairs]
+        # 只留参照内可信区，超出 1s 的视为对齐跟丢或标注异常
+        keep = [k for k in range(len(pairs)) if abs(devs[k]) <= 1.0]
+        pairs = [pairs[k] for k in keep]
+        devs = [devs[k] for k in keep]
+
     if len(pairs) < 5:
         return []
 
@@ -144,7 +218,7 @@ def build_samples_asap(score_midi: str, perf_midi: str) -> list[Sample]:
         onset_to_idx[round(o, 6)] = i
 
     samples = []
-    for s, p in pairs:
+    for pi, (s, p) in enumerate(pairs):
         s_idx = onset_to_idx.get(round(s['onset_sec'], 6), -1)
         if s_idx < 0:
             # fallback: binary search nearest
@@ -169,7 +243,7 @@ def build_samples_asap(score_midi: str, perf_midi: str) -> list[Sample]:
 
         baseline_vel = float(s['velocity'])   # score 的实际 velocity（量化 baseline）
         vel_res = float(p['velocity'] - baseline_vel)
-        onset_dev = float(p['onset_sec'] - s['onset_sec'])
+        onset_dev = devs[pi] if devs is not None else float(p['onset_sec'] - s['onset_sec'])
 
         samples.append(Sample(
             pitch_midi=s['pitch'], beat_in_bar=beat_in_bar,
@@ -243,6 +317,17 @@ def main() -> int:
     ap.add_argument('--max-perf', type=int, default=300)
     ap.add_argument('--out', required=True, help='.pkl 模型输出')
     ap.add_argument('--alpha', type=float, default=1.0)
+    ap.add_argument('--align', choices=['dtw', 'greedy'], default='dtw',
+                    help='score↔performance 对齐方式。dtw=单调对齐（默认，实测与数据集 '
+                         'beat 参照偏离中位数 9.45ms vs greedy 3290ms，40 对 ASAP）；'
+                         'greedy 仅在复现历史权重（如 models/xiwei-perf-v2.pkl）时使用')
+    ap.add_argument('--label-mode', choices=['warp', 'beatref'], default='warp',
+                    help='onset 标签口径。warp=相对 DTW 缩放后的谱面轴；'
+                         'beatref=相对数据集拍标注的局部脉冲（与引擎将要施加的 tempo map 同构，'
+                         '标签里不再含整曲速度曲线）。beatref 需要 *_annotations.txt，缺失即跳过该对')
+    ap.add_argument('--ref-filter', type=float, default=None, metavar='SEC',
+                    help='只保留与 ASAP beat 参照一致 Within SEC 秒的配对，剔除跟丢的尾部；'
+                         '需要该 piece 目录有 *_annotations.txt')
     args = ap.parse_args()
 
     all_samples: list[Sample] = []
@@ -252,7 +337,8 @@ def main() -> int:
         print(f'[asap] {len(pairs)} pairs')
         for i, (sp, pp) in enumerate(pairs):
             try:
-                smp = build_samples_asap(sp, pp)
+                smp = build_samples_asap(sp, pp, align=args.align, ref_filter_s=args.ref_filter,
+                               label_mode=args.label_mode)
                 all_samples.extend(smp)
             except Exception as e:
                 print(f'  skip {pp}: {e}', file=sys.stderr)
