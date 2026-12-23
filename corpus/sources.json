@@ -323,6 +323,11 @@
       "license": "CC0"
     },
     {
+      "file": "piano/chao-sheng.txt",
+      "source": "原创《潮生》，compositions/chao_sheng.py 生成：52 小节 4/4 钢琴小品（E 自然小调→G 大调同调号换色 / ♩=72 / 约 2 分 57 秒；表现力取自 models/xiwei-perf-v1.pkl，onset 头按门禁保持关闭，未另制 tempo map）",
+      "license": "CC0"
+    },
+    {
       "file": "piano/ripples.txt",
       "source": "《涟漪》G 大调 3/4 轻快小品（77 小节，六连八分流动琶音）",
       "license": "CC0"

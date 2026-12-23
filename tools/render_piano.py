@@ -254,6 +254,42 @@ def read_events(mid_path: Path) -> tuple[list[tuple[float, float, int, int]], li
 
 # ---------------------------------------------------------------- 采样后端
 
+def strip_peak_chunk(path: Path) -> bool:
+    """剥离 libsndfile 写入 WAV 的 PEAK 元数据块。
+
+    为什么必须剥：PEAK 记的是**量化前**的 float64 峰值，而 float64 求和顺序会受
+    线程 / SIMD 分块影响。实测同一输入渲染「潮生」两次，`data` 块 8,511,996 个样本
+    **逐位相同**（最大差 0.0），但文件 sha 不同——差异正好 1 个字节，位于偏移 60
+    的 PEAK 块内（0x89 vs 0xa0）。本仓交付以 sha 对外声明可复现，留着这个块就等于
+    把"不可复现"写进容器里，而它承载的信息对播放与后续处理都不是必需的。
+
+    返回是否真的剥掉了块。
+    """
+    raw = path.read_bytes()
+    if raw[:4] != b"RIFF" or raw[8:12] != b"WAVE":
+        return False
+    out = bytearray(raw[:12])
+    removed = False
+    i = 12
+    while i + 8 <= len(raw):
+        cid = raw[i:i + 4]
+        size = int.from_bytes(raw[i + 4:i + 8], "little")
+        body_end = min(i + 8 + size, len(raw))
+        if cid == b"PEAK":
+            removed = True
+        else:
+            out.extend(raw[i:body_end])
+            if size % 2:  # RIFF 偶数对齐填充字节
+                pad = raw[body_end:body_end + 1]
+                out.extend(pad if pad == b"\x00" else b"\x00")
+        i = body_end + (size % 2)
+    if not removed:
+        return False
+    out[4:8] = (len(out) - 8).to_bytes(4, "little")
+    path.write_bytes(bytes(out))
+    return True
+
+
 def render_sampler(notes, pedal, samples: Path, out: Path, tail: float = 4.0,
                    pedal_depth: bool = False, detune_cents: float = 0.0,
                    peak: float = 0.72, allow_unverified_samples: bool = False) -> None:
@@ -386,6 +422,7 @@ def render_sampler(notes, pedal, samples: Path, out: Path, tail: float = 4.0,
     buf *= peak / cur
     out.parent.mkdir(parents=True, exist_ok=True)
     sf.write(out, buf.astype(np.float32), SR, subtype="FLOAT")
+    strip_peak_chunk(out)
     print(f"sampler: {len(notes)} notes · {end:.1f}s · anchors {len(anchors)} → {out}")
 
 
@@ -433,7 +470,13 @@ def main() -> int:
         print(f"沿用 MIDI 内的 tempo/velocity/CC64：{src}")
     else:
         marks = pedal_ticks(Path(a.score))
-        src = out / "taihen-pedal.mid"
+        # 这里曾硬编码 "taihen-pedal.mid"（工具最初只为「苔痕」写的）。结果是任何别的
+        # 曲子渲染后，目录里都会落下一个**用别人曲名命名的真实踏板 MIDI**——
+        # 实测渲染「潮生」时产出了 taihen-pedal.mid（4418 B，内容是潮生的）。
+        # 改为从 --stem 推导：默认 stem "taihen-piano-48k24" 仍得到
+        # "taihen-pedal.mid"（向后兼容），其余曲目各得本名。
+        pedal_stem = a.stem.split("-piano")[0] or a.stem
+        src = out / f"{pedal_stem}-pedal.mid"
         nch = write_pedal_midi(Path(a.midi), src, marks)
         print(f"CC64: {len(marks)} 个事件 → {nch} 个通道；{src}")
 
