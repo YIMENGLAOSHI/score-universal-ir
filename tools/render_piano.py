@@ -40,6 +40,73 @@ PPQ = 480
 SR = 48000
 
 
+# ---------------------------------------------------------------- 力度层索引
+
+_NOTE_SEMI = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5,
+              "F#": 6, "Gb": 6, "G": 7, "G#": 8, "Ab": 8, "A": 9, "A#": 10,
+              "Bb": 10, "B": 11}
+_LAYER_RE = re.compile(r"^([A-Ga-g])([#b]?)(\d)v?(\d*)$")
+
+
+def note_to_midi(token: str) -> int | None:
+    """`a0` / `C#4` / `Bb3` → MIDI 号。Salamander 原始命名用音名，不是 MIDI 号。"""
+    m = re.match(r"^([A-Ga-g])(#|b)?(\d)$", token)
+    if not m:
+        return None
+    semi = _NOTE_SEMI.get(m.group(1).upper() + (m.group(2) or ""))
+    return None if semi is None else 12 * (int(m.group(3)) + 1) + semi
+
+
+def index_layers(samples: Path) -> dict[int, list[tuple[float, Path]]]:
+    """发现每个根音的力度层：{midi_root: [(层中心速度, 路径), ...]}，按速度升序。
+
+    为什么要它：旧实现每个根音只有一个采样，`gain=(vel/127)**1.4` 只改音量不改频谱，
+    于是强奏只是把弱奏放大——真实钢琴弹得越亮、高音泛音越多。Salamander V3 是
+    16 力度层录音，必须按速度选层才有力度音色。
+
+    支持三种布局，**旧库必须继续可用**（31 首交付要靠它复现）：
+      1. `{midi}.wav`                       —— 单层数字命名（tonejs 镜像布局）
+      2. `{音名}v{k}.wav`                   —— Salamander 原始布局，如 `a0v1.wav`
+      3. `{midi|音名}/v{k}.wav` 或 `{...}/{k}.wav`
+    """
+    by_root: dict[int, dict[float, Path]] = {}
+
+    for p in sorted(samples.glob("*.wav")):
+        stem = p.stem
+        if stem.isdigit():
+            by_root.setdefault(int(stem), {})[1.0] = p
+            continue
+        m = _LAYER_RE.match(stem)
+        if not m:
+            continue
+        root = note_to_midi(m.group(1) + (m.group(2) or "") + m.group(3))
+        if root is None:
+            continue
+        by_root.setdefault(root, {})[float(m.group(4) or 1)] = p
+
+    for sub in sorted(p for p in samples.iterdir() if p.is_dir()):
+        root = (int(sub.name) if sub.name.isdigit()
+                else note_to_midi(sub.name))
+        if root is None:
+            continue
+        for p in sorted(sub.glob("*.wav")):
+            mm = re.match(r"^v?(\d+)$", p.stem, re.I)
+            if mm:
+                by_root.setdefault(root, {})[float(mm.group(1))] = p
+
+    out: dict[int, list[tuple[float, Path]]] = {}
+    for root, layers in by_root.items():
+        keys = sorted(layers)
+        if len(keys) == 1:
+            out[root] = [(1.0, layers[keys[0]])]
+            continue
+        n = len(keys)
+        # n 层覆盖 1–127，每层中心取等分区间中点（16 层 → 每层 8 个速度值）
+        out[root] = sorted((( (i + 0.5) * (127.0 / n), layers[k])
+                           for i, k in enumerate(keys)))
+    return dict(sorted(out.items()))
+
+
 # ---------------------------------------------------------------- 音源采样率门禁（硬性规则，不可静默降级）
 
 SRC_MIN_SR = 48000
@@ -100,6 +167,67 @@ def _find_provenance(samples_dir: Path) -> Path | None:
     return None
 
 
+def _validate_full_library(samples_dir: Path, prov: dict,
+                           allow_unverified: bool = False) -> None:
+    """全量多力度库的来源校验：逐文件**时长守恒** + 集合精确相等。
+
+    为什么不能沿用 anchors 模式：anchors 模式只认 `{midi}.wav` 数字命名，而 Salamander V3
+    原始命名是 `a0v1.wav` 这种音名+力度层，`glob('*.wav')` 里 `stem.isdigit()` 全为假 →
+    集合为空 → 直接 FATAL。更关键的是旧模式只核 16 个锚点的时长；全量库有数百个文件，
+    逐文件核才真正堵住"部分文件只改了文件头"。
+
+    用 `sf.info()` 读长度而不是整份读入：数百个文件 × 数 MB，全读一遍会让每次渲染
+    多花几分钟，而时长守恒这个性质只需要帧数。
+    """
+    files = prov["files"]
+    got: set[str] = set()
+    for p in samples_dir.rglob("*.wav"):
+        got.add(p.relative_to(samples_dir).as_posix())
+    want = set(files)
+    if got != want:
+        extra = sorted(got - want)[:8]
+        missing = sorted(want - got)[:8]
+        raise SystemExit(
+            "FATAL: 采样文件集合与 provenance 不符（缺音/多音/换层）。\n"
+            f"  多出 {len(got - want)} 个，例如: {extra}\n"
+            f"  缺少 {len(want - got)} 个，例如: {missing}"
+        )
+
+    bad = []
+    for rel, rec in sorted(files.items()):
+        p = samples_dir / rel
+        try:
+            info = sf.info(str(p))
+        except Exception as exc:  # noqa: BLE001 - 让下面的清单可读
+            bad.append(f"  {rel}: 读不到音频信息（{type(exc).__name__}）")
+            continue
+        if info.samplerate != rec["sr"]:
+            bad.append(f"  {rel}: SR={info.samplerate} != 记录 {rec['sr']}")
+            continue
+        if info.frames != rec["frames"]:
+            drift = abs(info.frames / rec["frames"] - 1.0)
+            hint = (" ← 典型『只改文件头』特征（44.1k 数据贴 48k 标签）"
+                    if abs(drift - FAKE_RESAMPLE_DRIFT) < 0.005 else "")
+            bad.append(f"  {rel}: 帧数 {info.frames} != 记录 {rec['frames']}"
+                       f"（漂移 {drift:.4f}）{hint}")
+    if bad:
+        raise SystemExit(
+            f"FATAL: 采样来源指纹不过（{len(bad)} 个文件时长不守恒 = 不是真重采样）：\n"
+            + "\n".join(bad[:20])
+        )
+    sus = [rec for rec in files.values() if rec.get("kind", "sustain") == "sustain"]
+    roots = sorted({rec["root_midi"] for rec in sus})
+    n_layers = max((len({rec["layer"] for rec in sus
+                         if rec["root_midi"] == roots[len(roots) // 2]})
+                    if roots else 1), 1)
+    noise = len(files) - len(sus)
+    print(f"[src-prov] OK: {len(files)} 个采样逐文件时长守恒"
+          f"（sustain 根音 {len(roots)} 个 × 力度层 {n_layers} 层，"
+          f"另有释放/共振噪声 {noise} 个，"
+          f"源 SR={prov.get('native_capture_sr', '?')} → 交付 {SRC_MIN_SR}，"
+          f"许可 {prov.get('license', '未记录')}）")
+
+
 def _validate_sample_provenance(samples_dir: Path, allow_unverified: bool = False,
                                 ledger_path: Path = LEDGER_DEFAULT) -> None:
     """把 `--samples` 里的 wav 钉回台账记录的那份源音频。
@@ -126,9 +254,15 @@ def _validate_sample_provenance(samples_dir: Path, allow_unverified: bool = Fals
         )
 
     prov = json.loads(prov_path.read_text(encoding="utf-8"))
+
+    if prov.get("files"):
+        # 全量多力度库（Salamander V3 原始命名 `a0v1.wav` …）走逐文件守恒校验
+        _validate_full_library(samples_dir, prov, allow_unverified)
+        return
+
     anchors = prov.get("anchors") or {}
     if not anchors:
-        raise SystemExit(f"FATAL: {prov_path} 里没有 anchors 字段")
+        raise SystemExit(f"FATAL: {prov_path} 里既没有 anchors 也没有 files 字段")
 
     if ledger_path.exists() and prov.get("ledger_sha256"):
         import hashlib
@@ -295,24 +429,52 @@ def render_sampler(notes, pedal, samples: Path, out: Path, tail: float = 4.0,
                    peak: float = 0.72, allow_unverified_samples: bool = False) -> None:
     _validate_sample_rate(samples)   # 硬性门禁：容器采样率不达标直接退出
     _validate_sample_provenance(samples, allow_unverified=allow_unverified_samples)  # 来源指纹
-    cache: dict[int, np.ndarray] = {}
-    anchors = sorted(int(p.stem) for p in samples.glob("*.wav"))
+    layers = index_layers(samples)
+    anchors = sorted(layers)
     if not anchors:
         raise SystemExit(f"没有采样：{samples}")
+    cache: dict[tuple[int, float], tuple[np.ndarray, float]] = {}
 
     end = max((e for _s, e, _p, _v in notes), default=0.0) + tail
     buf = np.zeros((int(end * SR), 2), dtype=np.float64)
 
-    def sample_for(midi: int) -> tuple[int, np.ndarray]:
+    def _load(path: Path) -> tuple[np.ndarray, float]:
+        x, sr = sf.read(str(path), dtype="float64")
+        if sr != SR:
+            raise SystemExit(f"采样率必须是 {SR}: {path} {sr}")
+        if x.ndim == 1:
+            x = np.stack([x, x], 1)
+        rms = float(np.sqrt((x ** 2).mean())) if x.size else 0.0
+        return x, rms
+
+    def sample_for(midi: int, vel: int) -> tuple[int, np.ndarray, float]:
+        """返回 (根音, 采样, 归一化系数)。
+
+        为什么要改：旧实现每个根音只有一个采样，`gain=(vel/127)**1.4` 只改音量不改频谱，
+        于是"强奏"只是把弱奏放大——真实钢琴弹得越亮、高音泛音越多。Salamander V3 是
+        16 力度层录音，按速度选层才有力度音色。
+
+        归一化系数 = 参考层 RMS / 所选层 RMS：让**幅度由 vel^1.4 曲线决定、音色由层决定**。
+        不做这步，选层与力度曲线会把动态算两遍（实测 ff 直接爆表、pp 几乎听不见）。
+        单层库（旧行为）只有一个层，参考层即其本身 → 系数恒为 1.0，完全向后兼容。
+        """
         root = min(anchors, key=lambda a: abs(a - midi))
-        if root not in cache:
-            x, sr = sf.read(samples / f"{root}.wav", dtype="float64")
-            if sr != SR:
-                raise SystemExit(f"采样率必须是 {SR}: {root} {sr}")
-            if x.ndim == 1:
-                x = np.stack([x, x], 1)
-            cache[root] = x
-        return root, cache[root]
+        opts = dict(layers[root])                      # {层中心速度: 路径}
+        if len(opts) == 1:
+            key = next(iter(opts))
+            if (root, key) not in cache:
+                cache[(root, key)] = _load(opts[key])
+            return root, cache[(root, key)][0], 1.0
+        ref_key = min(opts, key=lambda c: abs(c - 96.0))   # 参考层取最接近 mf 的一层
+        if (root, ref_key) not in cache:
+            cache[(root, ref_key)] = _load(opts[ref_key])
+        key = min(opts, key=lambda c: abs(c - vel))
+        if (root, key) not in cache:
+            cache[(root, key)] = _load(opts[key])
+        x, rms = cache[(root, key)]
+        ref_rms = cache[(root, ref_key)][1]
+        norm = (ref_rms / rms) if rms > 1e-9 else 1.0
+        return root, x, norm
 
     # 踏板区间：同一 tick 上的 0→127 是「换踏板」（不断音），只有真正抬起才收尾。
     # 旧实现把换踏板当成一次抬起，凡起音落在换踏板前 0–30 ms 的音都会被 0.30 s
@@ -369,7 +531,7 @@ def render_sampler(notes, pedal, samples: Path, out: Path, tail: float = 4.0,
         return None
 
     for st, en, midi, vel in notes:
-        root, x = sample_for(midi)
+        root, x, norm = sample_for(midi, vel)
         ratio = 2 ** ((midi - root) / 12.0)
         if detune_cents:
             # 同音重复去谐：由音高与起音确定，落在 ±detune_cents 内，不用随机数
@@ -403,8 +565,9 @@ def render_sampler(notes, pedal, samples: Path, out: Path, tail: float = 4.0,
         i0 = np.floor(idx).astype(np.int64)
         frac = (idx - i0)[:, None]
         mono = x[i0] * (1 - frac) + x[i0 + 1] * frac
-        # 力度：0.28–1.0 的幂曲线；再乘 0.55 留混音余量
-        gain = (vel / 127.0) ** 1.4 * 0.55
+        # 力度：0.28–1.0 的幂曲线；再乘 0.55 留混音余量。
+        # norm 是层归一化系数（单层库恒为 1.0，保持旧行为逐位一致）。
+        gain = norm * (vel / 127.0) ** 1.4 * 0.55
         seg = mono * gain
         # 释放：踏板抬起 0.30 s 衰减；手指离键 0.12 s 止音
         rel_start = ring_end - st

@@ -173,11 +173,54 @@ print(f'OK: {len(files)} anchors, container SR=48000 Hz（源 mp3 为 44100 Hz �
 ```
 ```
 
+## Full Multilayer Library（2026-12-23 起，真实音源）
+
+`prepare_salamander.py` 那条链用的是 **tonejs 镜像**：44.1 kHz/16-bit 再版 mp3 的派生物，
+每音**只有一个力度层**，且我们只握有 16 个锚点。渲染器 `sample_for()` 取最近锚点变调，
+锚点间隔最大 9 个半音 → 部分键被拉伸 4–5 个半音；力度只走
+`gain=(vel/127)**1.4`，**只改音量不改频谱**，于是"强奏"等于把弱奏放大。
+
+`tools/prepare_salamander_full.py` 改用 **Alexander Holm 的原始发布**：
+
+| 项 | 值 |
+|---|---|
+| 内容 | 30 根音（minor thirds，A0–C8）× 16 力度层 = 480 sustain，另 88 逐键击键噪声、69 弦共振释放、4 踏板机械声 |
+| 原生规格 | **48 kHz / 24-bit**，2× AKG C414 AB 制式，弦上方约 12 cm |
+| 许可 | **CC-BY-3.0**，署名 "Salamander Grand Piano V3 by Alexander Holm" |
+| 来源 | `https://archive.org/details/SalamanderGrandPianoV3` |
+| 校验 | 归档 size 1,448,107,335 B / md5 `44c5be2c774aeb968cf9bc09952511dd` / sha1 `90dfa11f…c918aa`，运行时与在线元数据交叉核对 |
+
+```bash
+python3 tools/prepare_salamander_full.py \
+    --archive SalamanderGrandPianoV3_48khz24bit.tar.bz2 --out-dir <dir>
+```
+
+渲染侧配套改动（`tools/render_piano.py`）：
+
+- `index_layers()` 发现三种布局（`{midi}.wav` 单层 / `{音名}v{k}.wav` / `{根音}/{k}.wav`），
+  **旧单层库行为逐位不变**，31 首交付仍可复现；
+- `sample_for(midi, vel)` 按速度选层，并乘**层归一化系数**（参考层 RMS / 所选层 RMS），
+  使幅度仍由 `vel^1.4` 决定、音色由层决定——不做这步会把动态算两遍；
+- `_validate_full_library()` 把来源指纹从"16 个锚点"升级为**逐文件时长守恒**
+  （641 个文件，用 `sf.info()` 读帧数，不整份载入）。
+
+同一份谱面、同一条链，两版实测：`air_db` −55.87 → **−38.29**（+17.6 dB 高频），
+`centroid_p95` 731 → 799 Hz，`lra_lu_after` 14.2 → **19.2 LU**，
+`timbre_homogeneity_rate` 0.944 → 0.778。
+
+**声称口径因此改变**：全量库这一批**可以**声称音源原生采集率 = 48 kHz/24-bit；
+旧的 tonejs 镜像批次**不可以**，只能声称"交付容器 48 kHz + 来源指纹吻合"。
+两批不可混用同一句话。
+
+尚未接入：88 个击键噪声、69 个弦共振、4 个踏板声已入账但 `index_layers` 只取 sustain，
+接入需改释放逻辑，留作下一步。
+
 ## License Boundary
 
 | Item | License |
 |---|---|
 | Salamander Grand Piano (tonejs) | CC BY 3.0 — **允许商用** |
+| Salamander Grand Piano V3（原始全量多力度库） | CC BY 3.0 — **允许商用**，须署名 Alexander Holm |
 | MAESTRO V3 训练权重 | CC BY-NC-SA 4.0 — **非商用**，派生物同 |
 | ScoreIR 代码本仓 | MIT — 允许商用 |
 | 用 MAESTRO 权重推导出的**表现层参数输出**（不是权重本身） | 不携带 NC 限制（表现层参数 = 纯数字 JSON） |
