@@ -2,8 +2,8 @@
 
 
 > [!NOTE]
-> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-14 · 120 次提交 · **独立工具产品**
-> 🏠 [账户主页](https://github.com/yimeng2026) ｜ 🗂 [全目录 garden-index](https://github.com/yimeng2026/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/yimeng2026/garden-registry)
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-25 · 提交历史见 [commits](https://github.com/YIMENGLAOSHI/score-universal-ir/commits/main) · **独立工具产品**
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
 
 **任意乐谱 ⇄ 通用格式（无损）→ 统一乐谱图片，并可整库投喂大模型。**
 
@@ -32,7 +32,7 @@
 | **J · 复现胶囊** | AI 产物怎么来的被封成 zip：生成命令 + 事实源 + 判据锚点 + 产物哈希；verify 逐文件 SHA-256，replay 换机器重跑并比对哈希，配方不完整就如实报"不可重放" | `scoreir/capsule.py` + `tools/capsule.py` + `docs/CAPSULE.md` |
 | **K · 同类乐器合并谱表** | a2/a3 合一行双声部（符干上/下），行数变少让 A3 竖版总谱回归；规划器是唯一一份"谁跟谁合并"的契约，落单/不合并都给原因；分谱导出不受影响 | `scoreir/staff_merge.py` + `render_orchestra.py`（`render_orchestra_pages(..., merge=True)`） |
 
-**配套仓库**：[bloom-scores](https://github.com/yimeng2026/bloom-scores)（十四套件工程源，本仓 `compositions/*.py` 的产出仓）· [seam-audit](https://github.com/yimeng2026/seam-audit)（把本仓 `phrase_continuation` 判据泛化到一切分块产物）。
+**配套仓库**：[bloom-scores](https://github.com/YIMENGLAOSHI/bloom-scores)（十四套件工程源，本仓 `compositions/*.py` 的产出仓）· [seam-audit](https://github.com/YIMENGLAOSHI/seam-audit)（把本仓 `phrase_continuation` 判据泛化到一切分块产物）。
 
 ## 各层如何衔接
 
@@ -1207,4 +1207,4 @@ python tools/ship.py -m "标题" -b "改了什么、为什么" -b "实测数字"
 - 版面内核是**贪心**分系统（按权重顺序装填），不保证全局最优行数；真正的 Knuth-Plass 最优断行尚未实现。
 - 外部谱料批量入库前，按 IMSLP / OpenScore(CC0) / KernScores 各自许可过滤，并在 `sources` 中登记来源与 `sha256`。
 
-| [garden-openbim-adapter](https://github.com/yimeng2026/garden-openbim-adapter) | 同构先例应用：建筑语义 IR 一核多后端 |
+| [garden-openbim-adapter](https://github.com/YIMENGLAOSHI/garden-openbim-adapter) | 同构先例应用：建筑语义 IR 一核多后端 |
