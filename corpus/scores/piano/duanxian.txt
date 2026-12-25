@@ -8,6 +8,9 @@
 # note: Intro–A–A'(Cmin)–B(★第25小节 Cmin→Abmaj)–B'(推进)–Coda(安静收束 Abmaj)。
 # 第 25 小节 modulation 是同主音大小调转换：Cmin 小三→Abmaj 大三，五声骨架 F-G-Ab-Bb-C 不变，
 # 只改 Eb→E♮ / Db→D♮ / Ab→A♮。pulse6 四种变体：a稳定/b色彩/c推进/d密集。
+# range: 右手 103 个音越过 88 键上限 C8，分布在 25 个小节（16–18 / 23–26 / 28–39 / 41–46），
+# 最高 G9（MIDI 128）落在 bar 38–39。这是“断弦”意象的刻意上攀，不是笔误。
+# 记谱保留原音区；演奏按 8vb 处理（整段下移两个八度，最高 G7，全在键内）。
 # voice: rh
 R d=1/8 ped=down dyn=pp
 R d=1/8
