@@ -252,7 +252,7 @@ F9 d=1/8
 D9 d=1/8
 B8 d=1/8
 |
-Bb8 d=1/4 cresc=true
+A#8 d=1/4 cresc=true
 R d=1/4
 R d=1/4
 |
