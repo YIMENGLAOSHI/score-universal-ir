@@ -32,6 +32,10 @@ from . import instruments as I
 
 
 def _is_percussionish(pid: str) -> bool:
+    """打击乐/无音高乐器：无音高打击乐（小军鼓、大鼓…）没有「音域」可言。"""
+    inst = I.resolve(pid)
+    if inst is not None and getattr(inst, "unpitched", False):
+        return True
     low = pid.lower()
     return any(k in low for k in
                ("perc", "gong", "timp", "cym", "bell", "chime", "xyl",

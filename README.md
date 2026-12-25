@@ -1096,6 +1096,14 @@ python tools/perform_express.py --config corpus/performance/express-changming.js
 `--stats` 输出的是可核对的量：IOI 偏离分布（均值/σ/最大/p95）、力度直方图与层数、
 踏板事件表（每次的时间/深度/时长）。报告里的数字都从这份 JSON 抄，不另算。
 
+### 《潮生》v2：管弦 + 合唱的音频链路
+
+`compositions/chaosheng_v2.py` 是三乐章管弦合唱（309 小节 / 55 声部），音频不走
+MuseScore，而是 `score.txt → 多端口 MIDI → tinysoundfont 采样渲染 → 流式母带`。
+链路、踩过的坑（`d=` 以全音符为单位导致每小节线断音、连奏音符按比例截短、
+弱音器记号被空格拆断、低音提琴模板连线）与验收口径见
+[`docs/CHAOSHENG-V2.md`](docs/CHAOSHENG-V2.md)。
+
 ## 目录结构
 
 ```text

@@ -94,6 +94,7 @@ class PEvent:
     pedal: str = ""                                 # down / up / change；整曲一条时间线
     ornaments: Tuple["po.Ornament", ...] = ()      # 依附本事件的装饰音
     staff: str = ""                                 # "" = 本行谱表；treble / bass = 跨谱表
+    lyric: str = ""                                 # 合唱歌词单字（画在谱表下方）
 
 
 @dataclass(frozen=True)

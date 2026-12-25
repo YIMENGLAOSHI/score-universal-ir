@@ -126,6 +126,9 @@ class Plan:
     # 逐乐章布局：[(index, label, start_bar, key, time, tempo)]。供导出层写逐乐章
     # 调号/速度（治"全谱一个调号、无速度记号"）。缺省空 = 旧行为（只有全局 key/time）。
     movement_meta: list[tuple] = field(default_factory=list)
+    # 排练号 [(字母, 绝对小节号 0 基)] 与乐章标题/速度术语 {乐章号: (标题, 术语)}
+    rehearsal: list[tuple] = field(default_factory=list)
+    movement_titles: dict = field(default_factory=dict)
 
     @property
     def bars(self) -> int:
@@ -178,7 +181,8 @@ def grid_for(time_sig: str, density: str = "normal") -> list[Fraction]:
 
 def conform(part_text: str, grid: list[Fraction], bars: int,
             part_id: str = "", dynamics: list[str] | None = None,
-            expr: dict | None = None) -> str:
+            expr: dict | None = None,
+            texts: dict[tuple[int, int], str] | None = None) -> str:
     """把模型填出来的 part 文本**强行拉回网格**。
 
     这是本模块最重要的一条保证：不管模型写了什么，出来的谱面每小节时值总和
@@ -211,13 +215,13 @@ def conform(part_text: str, grid: list[Fraction], bars: int,
 
     # —— 句法/演奏法/发卡线：先算每个位置的附加串 ——
     marks: dict[tuple[int, int], list[str]] = {}
+    sounding = {b: [i for i in range(n_slots) if head_at(b, i) != "R"]
+                for b in range(bars)}
     if expr:
         slur_bars = int(expr.get("slur_bars") or 0)
         accent = bool(expr.get("accent"))
         staccato = bool(expr.get("staccato"))
         hairpin = str(expr.get("hairpin") or "").strip()
-        sounding = {b: [i for i in range(n_slots) if head_at(b, i) != "R"]
-                    for b in range(bars)}
         all_sounding = [(b, i) for b in range(bars) for i in sounding[b]]
         for b in range(bars):
             first = sounding[b][0] if sounding[b] else -1
@@ -228,7 +232,36 @@ def conform(part_text: str, grid: list[Fraction], bars: int,
                     marks.setdefault((b, i), []).append("artic=accent")
                 elif staccato:
                     marks.setdefault((b, i), []).append("artic=staccato")
-        if slur_bars > 0:
+        # 乐句重音：只落在指定小节的首个发声事件上（句峰，不是每小节都砸）
+        for bb in expr.get("accent_bars") or []:
+            try:
+                bb = int(bb)
+            except Exception:
+                continue
+            if 0 <= bb < bars and sounding[bb]:
+                marks.setdefault((bb, sounding[bb][0]), []).append("artic=accent")
+        if slur_bars > 0 and expr.get("slur_no_rest"):
+            # 只在连续发声的槽上连线：遇到休止就断开，长度上限 slur_bars 小节。
+            # （低音声部是「音—休止—音」的脉冲，硬套 2 小节模板线会跨过休止，
+            #  看起来就是自动贴上去的线。）
+            runs: list[list[tuple[int, int]]] = []
+            cur: list[tuple[int, int]] = []
+            for b in range(bars):
+                for i in range(n_slots):
+                    if head_at(b, i) == "R":
+                        if cur:
+                            runs.append(cur); cur = []
+                    else:
+                        cur.append((b, i))
+            if cur:
+                runs.append(cur)
+            for run in runs:
+                for k in range(0, len(run), max(1, slur_bars * n_slots)):
+                    seg = run[k:k + max(1, slur_bars * n_slots)]
+                    if len(seg) >= 2:
+                        marks.setdefault(seg[0], []).append("slurStart=true")
+                        marks.setdefault(seg[-1], []).append("slurEnd=true")
+        elif slur_bars > 0:
             for b0 in range(0, bars, slur_bars):
                 seg = [(b, i) for b in range(b0, min(b0 + slur_bars, bars))
                        for i in sounding[b]]
@@ -239,6 +272,16 @@ def conform(part_text: str, grid: list[Fraction], bars: int,
             tok = "cresc=true" if hairpin == "cresc" else "dim=true"
             marks.setdefault(all_sounding[0], []).append(tok)
             marks.setdefault(all_sounding[-1], []).append("hairpinEnd=true")
+        # 逐小节发卡线：`hairpin_bars=[(小节, "cresc"|"dim"), ...]`。
+        # 整块一条发卡线会横跨整个系统（几千 px 上只张 6px），看起来就是一根
+        # 平线；按 2 小节一段画，楔形才看得出来。
+        for bb, lab in (expr.get("hairpin_bars") or []):
+            if not (0 <= bb < bars) or not sounding[bb]:
+                continue
+            tok = "cresc=true" if str(lab).startswith("cresc") else "dim=true"
+            marks.setdefault((bb, sounding[bb][0]), []).append(tok)
+            eb = bb + 1 if (bb + 1 < bars and sounding[bb + 1]) else bb
+            marks.setdefault((eb, sounding[eb][-1]), []).append("hairpinEnd=true")
 
         # 第三梯队·乐句布局：呼吸点挂在句末小节**最后一个发声槽**上
         # （呼吸记号跟着音走，不是挂在小节首拍）。空小节没有可挂的音 → 跳过。
@@ -249,6 +292,18 @@ def conform(part_text: str, grid: list[Fraction], bars: int,
                 continue
             if 0 <= bb < bars and sounding[bb]:
                 marks.setdefault((bb, sounding[bb][-1]), []).append("phrase=true")
+
+    # 弓法/文字记号：挂在指定 (小节, 槽) 的**发声**事件上（休止不挂）
+    for (b, i), txt in (texts or {}).items():
+        if not (0 <= b < bars):
+            continue
+        if i < 0:                      # -1 = 挂到该小节第一个发声事件（句首弓法）
+            if not sounding[b]:
+                continue
+            i = sounding[b][0]
+        if 0 <= i < n_slots and head_at(b, i) != "R":
+            marks.setdefault((b, i), []).append(
+                f'text="{txt}"' if " " in str(txt) else f"text={txt}")
 
     lines: list[str] = []
     dropped = 0
@@ -508,6 +563,12 @@ def render_score(plan: Plan, fills: dict[str, dict[int, str]]) -> str:
             f"{mi}|{label}|{key}|{time}|{tempo}|{start}"
             for mi, label, start, key, time, tempo in plan.movement_meta)
         lines.append(f"# movements: {rows}")
+    if plan.rehearsal:
+        lines.append("# rehearsal: " + ";".join(
+            f"{m}|{b + 1}" for m, b in plan.rehearsal))
+    if plan.movement_titles:
+        lines.append("# movement-titles: " + ";".join(
+            f"{k}|{v[0]}|{v[1]}" for k, v in sorted(plan.movement_titles.items())))
     for p in plan.parts:
         inst = I.BY_KEY.get(p.instrument)
         lines.append(f"# part: {p.id}")

@@ -121,6 +121,9 @@ class OScore:
     measure_fifths: List[int] = field(default_factory=list)
     tempo_marks: dict = field(default_factory=dict)   # {start_measure: "♩=132 ..."}
     movement_starts: set = field(default_factory=set)
+    # 排练号 {小节下标: "A"}；乐章标题/速度术语 {小节下标: (标题, 术语)}
+    rehearsal: dict = field(default_factory=dict)
+    mv_titles: dict = field(default_factory=dict)
 
     def fifths_of(self, mi: int) -> int:
         if 0 <= mi < len(self.measure_fifths):
@@ -253,7 +256,8 @@ def build_oscore(bundle: Any) -> OScore:
                     text=str(a.get("text") or ""),
                     artic=str(a.get("artic") or ""),
                     expr=expression.tokens(a),
-                    pedal=pedal, ornaments=tuple(ornaments), staff="")
+                    pedal=pedal, ornaments=tuple(ornaments), staff="",
+                    lyric=str(a.get("lyric") or ""))
 
         if not part.measures or closed.get(current):
             part.measures.append({})
@@ -307,6 +311,22 @@ def build_oscore(bundle: Any) -> OScore:
             tempo_marks[s] = tp
         mv_starts.add(s)
 
+    # 排练号（`# rehearsal: A|1; B|9`，小节号 1 基 → 0 基下标）
+    rehearsal: dict = {}
+    for row in str(meta.get("rehearsal") or "").split(";"):
+        cols = row.strip().split("|")
+        if len(cols) >= 2 and cols[0].strip():
+            try:
+                rehearsal[int(cols[1]) - 1] = cols[0].strip()
+            except ValueError:
+                continue
+    # 乐章标题 / 速度术语（`# movement-titles: 1|第一乐章 · 潮起|Allegro 潮起`）
+    mv_titles: dict = {}
+    for row in str(meta.get("movement-titles") or "").split(";"):
+        cols = row.strip().split("|")
+        if len(cols) >= 3 and cols[0].strip().isdigit():
+            mv_titles[int(cols[0])] = (cols[1].strip(), cols[2].strip())
+
     return OScore(
         title=str(meta.get("title") or ""),
         composer=str(meta.get("composer") or ""),
@@ -315,6 +335,7 @@ def build_oscore(bundle: Any) -> OScore:
         pitch=str(meta.get("pitch") or "concert"),
         parts=ordered, n_measures=n_measures, measure_beats=mbeats,
         measure_fifths=m_fifths, tempo_marks=tempo_marks, movement_starts=mv_starts,
+        rehearsal=rehearsal, mv_titles=mv_titles,
     )
 
 
@@ -562,7 +583,9 @@ def _system_plan(score: OScore, parts: Sequence[OPart]) -> List[List[int]]:
     for sysm in systems:
         cur: List[int] = []
         for mi in sysm:
-            if cur and meters[mi] != meters[cur[-1]]:
+            # 排练号处强制换行（指挥按排练号起拍，排练号必须落在行首）
+            if cur and (meters[mi] != meters[cur[-1]]
+                        or mi in getattr(score, "rehearsal", {})):
                 out.append(cur)
                 cur = []
             cur.append(mi)
@@ -644,6 +667,8 @@ def _draw_row_notes(pen: _Pen, events: List[PEvent], part: OPart, clef: str,
             pen.text(cx, dyn_y, ev.dynamic, cls="dyn", anchor="middle")
         if ev.text:
             pen.text(cx, bot - STAFF_H - 8, ev.text, cls="tempo", anchor="middle")
+        if ev.lyric:
+            pen.text(cx, bot + 30, ev.lyric, cls="lyric", anchor="middle")
         if ev.expr:
             # 记下这个发声事件的位置与记号，供系统级统一画圆滑线/发卡线。
             expr_items.append((cx, y_top, y_bot, up, tuple(ev.expr)))
@@ -772,6 +797,10 @@ def _svg_head(W: int, H: int, st: UnifiedScoreStyle, score: OScore, sha: str,
         f'    .dyn {{ font-size: 19px; font-weight: 700; font-style: italic; fill: {st.ink_primary}; '
         f'font-family: "Times New Roman", serif; }}',
         f'    .clef8 {{ font-size: 14px; font-weight: 700; fill: {st.ink_primary}; }}',
+        f'    .mvtitle {{ font-size: 22px; font-weight: 700; fill: {st.ink_primary}; }}',
+        f'    .mvterm {{ font-size: 17px; font-style: italic; fill: {st.ink_secondary}; }}',
+        f'    .reh {{ font-size: 20px; font-weight: 700; fill: {st.ink_primary}; }}',
+        f'    .lyric {{ font-size: 19px; fill: {st.ink_primary}; }}',
         f'    .tempo {{ font-size: 15px; font-style: italic; fill: {st.ink_primary}; '
         f'font-family: "Segoe UI Symbol", "Microsoft YaHei", sans-serif; }}',
         f'    .composer {{ font-size: 15px; fill: {st.ink_secondary}; text-anchor: end; }}',
@@ -828,7 +857,15 @@ def _render_page(score: OScore, parts: Sequence[OPart], st: UnifiedScoreStyle,
     bottom_limit = H - 96
     avail_v = max(0.0, bottom_limit - body_y)
     n_sys = max(1, len(systems))
-    sys_step = max(sys_h + 24.0, avail_v / n_sys)
+    sys_h_page = sys_h
+    if not part_mode and len(rows) > 2 and systems:
+        try:
+            sys_h_page = max(_row_layout(
+                _active_rows(rows, score, [mi for mi in s if mi < score.n_measures]),
+                gap_scale)[1] for s in systems)
+        except Exception:
+            sys_h_page = sys_h
+    sys_step = max(sys_h_page + 24.0, avail_v / n_sys)
 
     m = re.match(r"^(\d+)\s*/\s*(\d+)$", score.time_sig or "4/4")
     time_num, time_den = (int(m.group(1)), int(m.group(2))) if m else (4, 4)
@@ -842,7 +879,15 @@ def _render_page(score: OScore, parts: Sequence[OPart], st: UnifiedScoreStyle,
         if not chunk:
             continue
         sy = body_y + sys_idx * sys_step
-        row_bots = [sy + y for y in ys]
+        # 按系统隐藏空谱表：本系统里一个音都不响的声部不画（评审：每页硬塞
+        # 50+ 行空谱表，五线谱被压成头发丝）。整册全程无声的声部已在
+        # `_sounding_parts` 里裁掉；这里再按行裁，行距就能放开。
+        sys_rows = _active_rows(rows, score, chunk, part_mode)
+        if sys_rows is rows:
+            row_bots = [sy + y for y in ys]
+        else:
+            ys_sys, _h_sys = _row_layout(sys_rows, gap_scale)
+            row_bots = [sy + y for y in ys_sys]
 
         # 本行的小节实际是几拍 → 印对应拍号。只在本行拍号与上一小节不同时印，
         # 因为 _system_plan 已在拍号变化处断行，所以"不同"就等于"换拍了"。
@@ -863,12 +908,12 @@ def _render_page(score: OScore, parts: Sequence[OPart], st: UnifiedScoreStyle,
         pen.line(staff_x0 - 2, row_bots[0] - STAFF_H, staff_x0 - 2, row_bots[-1],
                  1.2, st.barline_color)
         if not part_mode:
-            _draw_brackets_rows(pen, rows, row_bots, staff_x0)
+            _draw_brackets_rows(pen, sys_rows, row_bots, staff_x0)
 
         # 谱表线 + 谱号 + 调号 + 拍号。头部右边界要**按最宽的那一行**算：
         # 降号多的行调号更宽，按固定宽度留白会让首小节的音符压在调号上。
         header_x = staff_x0 + 6
-        row_iter = [(ln, bot) for ln, bot in zip(rows, row_bots)]
+        row_iter = [(ln, bot) for ln, bot in zip(sys_rows, row_bots)]
         head_end = staff_x0 + 6
         # 分谱一律移调显示（演奏者读的是写谱音高）；
         transposed = score.transposed or part_mode
@@ -912,6 +957,27 @@ def _render_page(score: OScore, parts: Sequence[OPart], st: UnifiedScoreStyle,
                 pen.part = ""
                 pen.text(head_end + 14, row_bots[0] - STAFF_H - 4, _tm,
                          cls="tempo", anchor="start")
+
+        # 乐章标题 / 速度术语（`# movement-titles:`）：画在系统顶部留白里
+        _mvtitle = getattr(score, "mv_titles", {}).get(chunk[0])
+        if _mvtitle:
+            pen.part = ""
+            pen.text(staff_x0 + 4, row_bots[0] - STAFF_H - 30, _mvtitle[0],
+                     cls="mvtitle", anchor="start")
+            if _mvtitle[1]:
+                pen.text(staff_x0 + 4 + max(120, len(_mvtitle[0]) * 18 + 16),
+                         row_bots[0] - STAFF_H - 30, _mvtitle[1],
+                         cls="mvterm", anchor="start")
+
+        # 排练号：方框字母，画在本系统首小节上方（排练号处已强制换行）
+        _reh = getattr(score, "rehearsal", {}).get(chunk[0])
+        if _reh:
+            pen.part = ""
+            _bx = staff_x0 + 2
+            _by = row_bots[0] - STAFF_H - 52
+            pen.rect(_bx, _by, 30, 26, stroke=st.ink_primary, sw=1.8,
+                     fill="#FFFFFF")
+            pen.text(_bx + 15, _by + 20, _reh, cls="reh", anchor="middle")
 
         # 小节
         n_m = len(chunk)
@@ -1035,15 +1101,17 @@ def _draw_hairpin(pen: _Pen, a, b, staff_bot: float, label: str) -> None:
     ax, bx = a[0], b[0]
     if abs(bx - ax) < 6:
         return
-    y = staff_bot + 15
-    gap = 6.0
+    y = staff_bot + 16
+    # 开口随长度放大：固定 11px 的开口跨两小节（上千 px）时几乎是一条平线，
+    # 评审在 PDF 上看不到渐强渐弱。按长度取 5%，夹在 9~34px。
+    gap = max(9.0, min(34.0, abs(bx - ax) * 0.05))
     if label == "dim":
         pen.path(f"M {ax:.1f} {y - gap:.1f} L {bx:.1f} {y:.1f} "
-                 f"L {ax:.1f} {y + gap:.1f}", w=1.2, role="hairpin")
+                 f"L {ax:.1f} {y + gap:.1f}", w=2.0, role="hairpin")
     else:
         pen.path(f"M {ax:.1f} {y:.1f} L {bx:.1f} {y - gap:.1f} "
                  f"M {ax:.1f} {y:.1f} L {bx:.1f} {y + gap:.1f}",
-                 w=1.2, role="hairpin")
+                 w=2.0, role="hairpin")
 
 
 def _draw_expr_items(pen: _Pen, items: list, bot: float, clef: str) -> None:
@@ -1138,22 +1206,64 @@ def _draw_brackets(pen: _Pen, parts: Sequence[OPart], row_bots: List[float],
             _draw_brace(pen, staff_x0 - 10, row_bots[ra] - STAFF_H, row_bots[rb])
 
 
+def _active_rows(rows: Sequence[Any], score: OScore, chunk: Sequence[int],
+                 part_mode: bool = False) -> Sequence[Any]:
+    """本系统里真正有声的谱表行（按系统隐藏空谱表）。"""
+    if part_mode or len(rows) <= 2:
+        return rows
+    act = [ln for ln in rows
+           if any(any(not e.rest for e in p.measures[mi].get(r, ()))
+                  for (p, r, _c, _f) in ln.items for mi in chunk)]
+    return act if act else rows
+
+
 def _pages_for(score: OScore, parts: Sequence[OPart], page: Any,
                merge: bool = False
                ) -> Tuple[float, List[List[List[int]]]]:
     systems = _system_plan(score, parts)
     rows = _rows_of(score, parts, merge)
     gap_scale, sys_h = _fit(rows, page)
+    # 按系统隐藏空谱表后行数变少 → 按每页实际可用高度贪心装系统
+    # （不再把 55 行硬塞一页，也不因个别满编制系统把整册都按 1 系统/页排）。
+    if systems and len(rows) > 2:
+        avail = (page.height - page.margin_top - page.header_height
+                 - page.margin_bottom - page.footer_height - 20)
+        hs = [_row_layout(_active_rows(rows, score,
+                                       [mi for mi in s if mi < score.n_measures]),
+                          gap_scale)[1] for s in systems]
+        pages: List[List[List[int]]] = []
+        cur: List[List[int]] = []
+        used = 0.0
+        for s, h in zip(systems, hs):
+            if cur and used + h + 24.0 > avail:
+                pages.append(cur)
+                cur, used = [], 0.0
+            cur.append(s)
+            used += h + 24.0
+        if cur:
+            pages.append(cur)
+        return gap_scale, pages
     per = page.systems_per_page(int(sys_h))
     from . import paginate
     spans = paginate.plan_pages(len(systems), per)
     return gap_scale, [systems[a:b] for a, b in spans]
 
 
+def _sounding_parts(score: OScore) -> List[OPart]:
+    """去掉本册全程休止的声部（空谱表裁剪）。
+
+    评审：60 声部模板里电声/玩具钢琴全程休止仍占版面，五线谱被压成头发丝。
+    只保留至少有一个发声事件的 part；一个都没有时退回原列表（不把谱画成空白）。
+    """
+    keep = [p for p in score.parts
+            if any(not e.rest for m in p.measures for st in m.values() for e in st)]
+    return keep or list(score.parts)
+
+
 def render_orchestra_pages(bundle: Any, style: UnifiedScoreStyle, page: Any,
-                           merge: bool = False) -> List[str]:
+                           merge: bool = False, hide_empty: bool = True) -> List[str]:
     score = build_oscore(bundle)
-    parts = score.parts
+    parts = _sounding_parts(score) if hide_empty else score.parts
     gap_scale, pages = _pages_for(score, parts, page, merge)
     return [_render_page(score, parts, style, syss, page, i, len(pages), bundle,
                          part_mode=False, first_system=(i == 0),

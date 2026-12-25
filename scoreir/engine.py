@@ -357,6 +357,9 @@ class RuleRegistry:
         return errors
 
 
+_TOKEN_RE = re.compile(r'(?:[^\s"]|"[^"]*")+')
+
+
 def split_events(line: str) -> tuple[list[dict], dict[str, str]]:
     """把一行拆成事件：返回 ([{"surface": str, "pairs": [[k, v]]}], 行级属性)。
 
@@ -373,7 +376,9 @@ def split_events(line: str) -> tuple[list[dict], dict[str, str]]:
 
     单事件行的拆分结果与旧 `split_line` 逐字相同。
     """
-    tokens = line.split()
+    # 引号感知分词：`text="con sord."` 这类带空格的属性值必须整体算一个 token，
+    # 否则 `sord.` 会被当成一个新的 surface 事件（渲染层只印出 "con"）。
+    tokens = _TOKEN_RE.findall(line)
     if not tokens:
         return [], {}
     last_surface = -1
@@ -389,6 +394,8 @@ def split_events(line: str) -> tuple[list[dict], dict[str, str]]:
             events.append(current)
             continue
         key, value = token.split("=", 1)
+        if len(value) >= 2 and value[0] == '"' and value[-1] == '"':
+            value = value[1:-1]
         if current is None or (key == "d" and any(k == "d" for k, _ in current["pairs"])):
             # 没有 surface 可挂 / 这个事件已经有时值了 —— 开一个无音高事件。
             current = {"surface": "", "pairs": []}

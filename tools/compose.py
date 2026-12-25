@@ -327,6 +327,61 @@ def _retime_header(text: str, time_sig: str) -> str:
     return "\n".join(out) + "\n"
 
 
+def _slice_marks(text: str, lo: int, hi: int) -> str:
+    """乐章切片后重映射排练号与乐章标题（绝对小节号 → 切片内 0 基）。
+
+    切片把小节重新从 0 编号，`# rehearsal:`（1 基绝对小节）与
+    `# movement-titles:`（乐章起始小节）若不重写，排练号会全部落到错位的小节上。
+    """
+    out = []
+    for line in text.splitlines():
+        low = line.strip().lower()
+        if low.startswith("# rehearsal:"):
+            rows = []
+            for seg in line.split(":", 1)[1].split(";"):
+                cols = seg.strip().split("|")
+                if len(cols) >= 2:
+                    try:
+                        b = int(cols[1])
+                    except ValueError:
+                        continue
+                    if lo < b <= hi:
+                        rows.append(f"{cols[0]}|{b - lo}")
+            if rows:
+                out.append("# rehearsal: " + ";".join(rows))
+            continue
+        if low.startswith("# movement-titles:"):
+            # 只留本册这一乐章的标题行（以前一律取 rows[0] → 二、三乐章
+            # 的页眉全印成「第一乐章 · 潮起」）。起始小节重编号为 0。
+            pick = ""
+            for seg in line.split(":", 1)[1].split(";"):
+                cols = seg.strip().split("|")
+                if len(cols) >= 3 and cols[0].strip().isdigit():
+                    if int(cols[0]) == lo:
+                        pick = "0|" + "|".join(cols[1:3])
+                        break
+            if pick:
+                out.append("# movement-titles: " + pick)
+            continue
+        out.append(line)
+    return "\n".join(out) + "\n"
+
+
+def _key_for_render(key: str) -> str:
+    """把作品调式名换成渲染器认的调名（"E yu" → "E minor"）。
+
+    `parse_key_full` 只认 major/minor；"E yu" 会被当成 E 大调（4 个升号），
+    而羽调式的音阶是 E 小调五声（1 个升号）→ 谱面满屏还原号。
+    """
+    raw = str(key or "").strip()
+    low = raw.lower()
+    if low.endswith(" gong") or low.endswith("宫"):
+        return raw.rsplit(" ", 1)[0] + " major" if " " in raw else raw
+    if low.endswith(" yu") or low.endswith("羽"):
+        return raw.rsplit(" ", 1)[0] + " minor" if " " in raw else raw
+    return raw
+
+
 def _rekey_header(text: str, key: str) -> str:
     """把乐章切片的全局 `# key:` 改成本乐章调，并去掉 `# movements:`。
 
@@ -378,10 +433,10 @@ def render_pdfs(score_text: str, plan, out: Path, *, movements: list[int],
             lo, hi = spans[mv]
             mv_key = next((b.key for b in plan.blocks if b.movement == mv), "")
             sub = _rekey_header(
-                _retime_header(slice_bars(score_text, lo, hi),
+                _retime_header(_slice_marks(slice_bars(score_text, lo, hi), lo, hi),
                                next((b.time for b in plan.blocks
                                      if b.movement == mv), "")),
-                mv_key)
+                _key_for_render(mv_key))
             bundle = engine.compile_score(sub, "orchestra", R)
             d = out / f"score-mv{mv}"
             res = RO.render_orchestra_png_pages(bundle, style, d, score_spec,

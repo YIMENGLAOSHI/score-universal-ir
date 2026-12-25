@@ -1699,6 +1699,145 @@ SYMPHONY_CHENG = FormSpec(
     note="调性螺旋：D宫→G徵→E角→B羽→D宫——同名而音色世界全然不同。",
 )
 
+# ---------------------------------------------------------------- 潮生（新作）
+#
+# 三乐章制式（省去谐谑曲）：I 潮起（奏鸣曲式）→ II 月涌（慢板）→ III 潮生（合唱终曲 v7）。
+# 调性弧 A 宫 → E 羽 → A 宫：起于主调、中段属方向阴影、终章回主调。
+# 顶层布局与乐章权重为本曲新定，不复用任何已发布套件的顶层档位。
+SYMPHONY_CHAOSHENG = FormSpec(
+    key="symphony-chaosheng", name="潮生（三乐章顶层布局）",
+    scale="cyclic", genre="symphony", style="pentatonic",
+    medium="choral-orchestral", time="4/4",
+    blueprint=_bp(
+        ("I.Chao", 420, "movement", "tonic"),
+        ("II.Yue", 400, "movement", "dominant"),
+        ("III.Sheng", 560, "movement", "tonic"),
+    ),
+    movements=("symphony-sonata", "symphony-slow", "symphony-finale-choral-v7"),
+    voices=(),
+    checks=_checks(
+        blueprint="hard",
+        scale_in_range={"level": "hard", "min_bars": 1380},
+        orchestral_forces={"level": "hard", "min_parts": 40, "quadruple": True},
+        movement_tonal_arc={"level": "hard", "require_return": True,
+                            "max_same_key": 2},
+        movement_balance={"level": "hard", "finale_is_longest": True},
+        chorus_forces={"level": "hard", "min_sections": 4, "require_text": True},
+    ),
+    description="潮生三乐章：A 宫 → E 羽 → A 宫，终章合唱最长。",
+    note="三乐章制式：潮起—月涌—潮生。乐章内部判据交给各乐章档位；"
+         "顶层只管布局、调性弧与终章合唱。",
+)
+
+# ---------------------------------------------------------------- 潮生 v2（返工：压缩篇幅）
+#
+# 评审对 v1 的判词：1380 小节长音铺底 = 把和弦表拉长。v2 把每乐章压到
+# 80–120 小节，篇幅减半以上，把密度做在段落内部（动作层见 scoreir/action.py）。
+SYMPHONY_SONATA_V2 = FormSpec(
+    key="symphony-sonata-v2", name="交响曲第一乐章（奏鸣曲式，紧凑 v2）",
+    scale="cyclic", genre="symphony", style="pentatonic", medium="orchestral",
+    time="4/4",
+    blueprint=_bp(
+        ("Intro", 4, "intro", "tonic"),
+        ("Expo.P", 14, "theme", "tonic"),
+        ("Expo.TR", 6, "transition", "dominant"),
+        ("Expo.S", 12, "theme", "dominant"),
+        ("Expo.C", 4, "closing", "dominant"),
+        ("Dev", 22, "development", "chromatic"),
+        ("Recap.P", 12, "theme", "tonic"),
+        ("Recap.S", 12, "theme", "tonic"),
+        ("Coda", 14, "coda", "tonic"),
+    ),
+    voices=(),
+    checks=_checks(
+        semantic="hard", blueprint="hard",
+        scale_in_range={"level": "hard", "min_bars": 80},
+        orchestral_forces={"level": "hard", "min_parts": 40, "quadruple": True},
+        density={"level": "hard", "min": 28.0},
+        register_range="hard", cross_relation="warn",
+        tonal_arc="warn",
+    ),
+    description="紧凑奏鸣曲式：100 小节，段落内部密度优先于篇幅。",
+    note="与 symphony-sonata 同判据，只把篇幅下限降到 80 小节。",
+)
+
+SYMPHONY_SLOW_V2 = FormSpec(
+    key="symphony-slow-v2", name="交响曲第二乐章（慢板，紧凑 v2）",
+    scale="cyclic", genre="symphony", style="pentatonic", medium="orchestral",
+    time="3/4",
+    blueprint=_bp(
+        ("A", 20, "theme", "tonic"),
+        ("A'", 18, "variation", "tonic"),
+        ("B", 28, "episode", "relative"),
+        ("A''", 20, "variation", "tonic"),
+        ("Coda", 14, "coda", "tonic"),
+    ),
+    voices=(),
+    checks=_checks(
+        semantic="hard", blueprint="hard",
+        scale_in_range={"level": "hard", "min_bars": 80},
+        orchestral_forces={"level": "hard", "min_parts": 40, "quadruple": True},
+        density={"level": "hard", "min": 18.0},
+        register_range="hard", cross_relation="warn",
+        cadence="warn",
+    ),
+    description="紧凑慢乐章：100 小节，变奏段内部有动作层。",
+    note="与 symphony-slow 同判据，篇幅下限降到 80 小节。",
+)
+
+SYMPHONY_FINALE_CHORAL_V8 = FormSpec(
+    key="symphony-finale-choral-v8", name="终曲（合唱，紧凑 v8）",
+    scale="cyclic", genre="symphony", style="pentatonic", medium="choral-orchestral",
+    time="4/4",
+    blueprint=_bp(
+        ("Intro", 6, "intro", "tonic"),
+        ("Chorale", 14, "theme", "tonic"),
+        ("Fugato", 20, "fugato", "dominant"),
+        ("Solo", 12, "episode", "relative"),
+        ("Chorale'", 14, "theme", "tonic"),
+        ("Fugue", 26, "fugue", "tonic"),
+        ("Coda", 18, "coda", "tonic"),
+    ),
+    voices=(),
+    checks=_checks(
+        semantic="hard", blueprint="hard",
+        scale_in_range={"level": "hard", "min_bars": 80},
+        orchestral_forces={"level": "hard", "min_parts": 40, "quadruple": True},
+        chorus_forces={"level": "hard", "min_sections": 4, "require_text": True},
+        density={"level": "hard", "min": 28.0},
+        register_range="hard", cross_relation="warn",
+        text_phrase="warn",
+    ),
+    description="紧凑合唱终曲：110 小节，对位段与赋格段占一半。",
+    note="与 symphony-finale-choral-v7 同判据，篇幅下限降到 80 小节。",
+)
+
+SYMPHONY_CHAOSHENG_V2 = FormSpec(
+    key="symphony-chaosheng-v2", name="潮生 v2（三乐章紧凑顶层布局）",
+    scale="cyclic", genre="symphony", style="pentatonic",
+    medium="choral-orchestral", time="4/4",
+    blueprint=_bp(
+        ("I.Chao", 100, "movement", "tonic"),
+        ("II.Yue", 100, "movement", "dominant"),
+        ("III.Sheng", 110, "movement", "tonic"),
+    ),
+    movements=("symphony-sonata-v2", "symphony-slow-v2",
+               "symphony-finale-choral-v8"),
+    voices=(),
+    checks=_checks(
+        blueprint="hard",
+        scale_in_range={"level": "hard", "min_bars": 300},
+        orchestral_forces={"level": "hard", "min_parts": 40, "quadruple": True},
+        movement_tonal_arc={"level": "hard", "require_return": True,
+                            "max_same_key": 2},
+        movement_balance={"level": "hard", "finale_is_longest": True},
+        chorus_forces={"level": "hard", "min_sections": 4, "require_text": True},
+    ),
+    description="潮生 v2：三乐章 100/100/110 小节，调性弧 A 宫 → E 羽 → A 宫。",
+    note="v1 的 1380 小节长音铺底被评审判为「和弦表拉长」；v2 压到 310 小节，"
+         "密度做在动作层（弦乐音型、木管模仿、打击乐节奏型、渐强渐弱）。",
+)
+
 GENERIC = FormSpec(
     key="generic", name="未声明 / 通用",
     scale="short", genre="generic", style="generic", medium="generic",
@@ -1735,6 +1874,8 @@ ALL: tuple[FormSpec, ...] = (
     POEM_ELECTRO, SYMPHONY_ELECTRO,
     POEM_MICRO, SYMPHONY_WEI,
     POEM_BREATH, SYMPHONY_XI,
+    SYMPHONY_CHAOSHENG, SYMPHONY_CHAOSHENG_V2,
+    SYMPHONY_SONATA_V2, SYMPHONY_SLOW_V2, SYMPHONY_FINALE_CHORAL_V8,
     GENERIC,
 )
 _BY_KEY = {s.key: s for s in ALL}
