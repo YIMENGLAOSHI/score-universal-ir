@@ -313,6 +313,26 @@ class KeySignaturePlacementTest(unittest.TestCase):
 
 
 class CorpusIntegrityTest(unittest.TestCase):
+    def test_header_comment_without_colon_roundtrips(self) -> None:
+        """没有冒号的头注释行必须逐字往返，不能补出 ': '。
+
+        多行注释的续行（如「# 平滑过渡。……」）没有 `key: value` 结构，
+        反编译时若一律拼成 `# key: value`，会多出一个空的 `: `，
+        正文与文件头往返就不再逐字相等。这一条把该行为钉住。
+        """
+        text = (
+            "# title: 往返用例\n"
+            "# note: 第一行说明\n"
+            "# 这一行是续行，没有冒号\n"
+            "# time: 4/4\n"
+            "# voice: rh\n"
+            "C4 d=1/1\n"
+            "|\n"
+        )
+        rep = engine.roundtrip(text, "piano", REG)
+        self.assertTrue(rep["ok"], "无冒号的头注释行往返不相等")
+        self.assertIn("# 这一行是续行，没有冒号\n", rep["restored"])
+
     def test_every_corpus_file_roundtrips(self) -> None:
         files = sorted((ROOT / "corpus" / "scores").glob("*/*.txt"))
         self.assertGreaterEqual(len(files), 40)

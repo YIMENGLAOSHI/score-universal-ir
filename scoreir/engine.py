@@ -545,7 +545,11 @@ def decompile(bundle: IRBundle, registry: RuleRegistry) -> str:
     line_index: int | None = None
     for node in bundle.nodes:
         if node.type == "header":
-            lines.append(f"# {node.analysis.get('key', '')}: {node.analysis.get('value', '')}")
+            key = node.analysis.get("key", "")
+            val = node.analysis.get("value", "")
+            # 没有值的头就是一行普通注释（多行注释的续行、说明性文字），
+            # 不能再补回 ": "，否则字面往返不相等。
+            lines.append(f"# {key}: {val}" if val else f"# {key}")
             line_index = None
         elif node.type == "barline":
             lines.append("|")

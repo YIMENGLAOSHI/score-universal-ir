@@ -71,7 +71,7 @@ D6 d=1/8
 F6 d=1/8
 Ab6 d=1/8
 |
-Eb6 d=1/8 ped=change dyn=mp
+Eb6 d=1/8 ped=change
 C6 d=1/8
 Ab5 d=1/8
 G5 d=1/8
@@ -87,7 +87,7 @@ Eb6 d=1/8
 G6 d=1/8
 C7 d=1/8
 |
-F6 d=1/8 ped=change cresc=true
+F6 d=1/8 ped=change dim=true
 D6 d=1/8
 Bb5 d=1/8
 Ab5 d=1/8
@@ -151,7 +151,7 @@ Ab7 d=1/8
 C8 d=1/8
 Eb8 d=1/8
 |
-Bb7 d=1/8 ped=change cresc=true
+Bb7 d=1/8 ped=change dim=true
 D7 d=1/8
 F7 d=1/8
 Ab7 d=1/8
@@ -237,7 +237,7 @@ F5 d=1/8
 Ab5 d=1/8
 C6 d=1/8
 |
-F5 d=1/2 dim=true dyn=mp
+F5 d=1/2 dyn=mp
 Eb5 d=1/4
 D5 d=1/8
 C5 d=1/8

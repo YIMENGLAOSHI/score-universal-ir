@@ -7,7 +7,7 @@
 # form: A(16)–B(16)–A'(16)–Coda(32) = 80 bars
 # note: 动态跨度大 pp→ff；A' 段与 A 段同和弦但反向力度（先 ff 后 pp）不拖沓；rubato ±14%
 # voice: rh
-F#4 d=1/8 ped=down dyn=pp
+F#4 d=1/8 ped=change dyn=pp
 A#4 d=1/8 dyn=pp
 G#4 d=1/8 dyn=pp
 A#4 d=1/8 dyn=pp
@@ -16,14 +16,14 @@ G#4 d=1/8 dyn=pp
 A#4 d=1/8 dyn=pp
 F#4 d=1/8 dyn=pp
 |
-F#4 d=1/8 dyn=pp
-G#4 d=1/8 dyn=pp
-B4 d=1/8 dyn=pp
-G#4 d=1/8 dyn=pp
-F#4 d=1/8 dyn=pp
-B4 d=1/8 dyn=pp
-F#4 d=1/8 dyn=pp
-G#4 d=1/8 dyn=pp
+F#4 d=1/8
+G#4 d=1/8
+B4 d=1/8
+G#4 d=1/8
+F#4 d=1/8
+B4 d=1/8
+F#4 d=1/8
+G#4 d=1/8
 |
 A4 d=1/8 dyn=pp
 B4 d=1/8 dyn=pp
@@ -52,14 +52,14 @@ A#4 d=1/8 dyn=mp
 F#4 d=1/8 dyn=mp
 A#4 d=1/8 dyn=mp
 |
-F#4 d=1/8 dyn=mp
-G#4 d=1/8 dyn=mp
-B4 d=1/8 dyn=mp
-B4 d=1/8 dyn=mp
-G#4 d=1/8 dyn=mp
-F#4 d=1/8 dyn=mp
-B4 d=1/8 dyn=mp
-F#4 d=1/8 dyn=mp
+F#4 d=1/8
+G#4 d=1/8
+B4 d=1/8
+B4 d=1/8
+G#4 d=1/8
+F#4 d=1/8
+B4 d=1/8
+F#4 d=1/8
 |
 A4 d=1/8 dyn=mp
 F#4 d=1/8 dyn=mp
@@ -79,14 +79,14 @@ A#4 d=1/8 dyn=mf
 C5 d=1/8 dyn=mf
 G4 d=1/8 dyn=mf
 |
-F#4 d=1/8 ped=change dyn=mf
-G#4 d=1/8 dyn=mf
-A#4 d=1/8 dyn=mf
-G#4 d=1/8 dyn=mf
-F#4 d=1/8 dyn=mf
-A#4 d=1/8 dyn=mf
-F#4 d=1/8 dyn=mf
-A#4 d=1/8 dyn=mf
+F#4 d=1/8 ped=change
+G#4 d=1/8
+A#4 d=1/8
+G#4 d=1/8
+F#4 d=1/8
+A#4 d=1/8
+F#4 d=1/8
+A#4 d=1/8
 |
 B4 d=1/8 dyn=mf
 B4 d=1/8 dyn=mf
@@ -97,14 +97,14 @@ F#4 d=1/8 dyn=mf
 G#4 d=1/8 dyn=mf
 G#4 d=1/8 dyn=mf
 |
-A4 d=1/8 dyn=mf
-F#4 d=1/8 dyn=mf
-B4 d=1/8 dyn=mf
-A4 d=1/8 dyn=mf
-B4 d=1/8 dyn=mf
-F#4 d=1/8 dyn=mf
-A4 d=1/8 dyn=mf
-F#4 d=1/8 dyn=mf
+A4 d=1/8
+F#4 d=1/8
+B4 d=1/8
+A4 d=1/8
+B4 d=1/8
+F#4 d=1/8
+A4 d=1/8
+F#4 d=1/8
 |
 C5 d=1/8 dyn=f
 G4 d=1/8 dyn=f
@@ -115,14 +115,14 @@ C5 d=1/8 dyn=f
 A#4 d=1/8 dyn=f
 C5 d=1/8 dyn=f
 |
-F#4 d=1/8 ped=change dyn=f
-A#4 d=1/8 dyn=f
-G#4 d=1/8 dyn=f
-A#4 d=1/8 dyn=f
-F#4 d=1/8 dyn=f
-G#4 d=1/8 dyn=f
-A#4 d=1/8 dyn=f
-F#4 d=1/8 dyn=f
+F#4 d=1/8 ped=change
+A#4 d=1/8
+G#4 d=1/8
+A#4 d=1/8
+F#4 d=1/8
+G#4 d=1/8
+A#4 d=1/8
+F#4 d=1/8
 |
 F#4 d=1/8 dyn=f
 G#4 d=1/8 dyn=f
@@ -133,14 +133,14 @@ B4 d=1/8 dyn=f
 F#4 d=1/8 dyn=f
 G#4 d=1/8 dyn=f
 |
-A4 d=1/8 dyn=f
-B4 d=1/8 dyn=f
-F#4 d=1/8 dyn=f
-B4 d=1/8 dyn=f
-A4 d=1/8 dyn=f
-F#4 d=1/8 dyn=f
-A4 d=1/8 dyn=f
-F#4 d=1/8 dyn=f
+A4 d=1/8
+B4 d=1/8
+F#4 d=1/8
+B4 d=1/8
+A4 d=1/8
+F#4 d=1/8
+A4 d=1/8
+F#4 d=1/8
 |
 A#4 d=1/8 dyn=mf
 A#4 d=1/8 dyn=mf
@@ -151,14 +151,14 @@ C5 d=1/8 dyn=mf
 G4 d=1/8 dyn=mf
 G4 d=1/8 dyn=mf
 |
-B4 d=1/8 ped=change dyn=mf
-F#4 d=1/8 dyn=mf
-G#4 d=1/8 dyn=mf
-F#4 d=1/8 dyn=mf
-B4 d=1/8 dyn=mf
-G#4 d=1/8 dyn=mf
-B4 d=1/8 dyn=mf
-G#4 d=1/8 dyn=mf
+B4 d=1/8 ped=change
+F#4 d=1/8
+G#4 d=1/8
+F#4 d=1/8
+B4 d=1/8
+G#4 d=1/8
+B4 d=1/8
+G#4 d=1/8
 |
 A4 d=1/8 dyn=f
 A4 d=1/8 dyn=f
@@ -169,14 +169,14 @@ B4 d=1/8 dyn=f
 F#4 d=1/8 dyn=f
 F#4 d=1/8 dyn=f
 |
-A#4 d=1/8 dyn=f
-G4 d=1/8 dyn=f
-C5 d=1/8 dyn=f
-A#4 d=1/8 dyn=f
-C5 d=1/8 dyn=f
-G4 d=1/8 dyn=f
-A#4 d=1/8 dyn=f
-G4 d=1/8 dyn=f
+A#4 d=1/8
+G4 d=1/8
+C5 d=1/8
+A#4 d=1/8
+C5 d=1/8
+G4 d=1/8
+A#4 d=1/8
+G4 d=1/8
 |
 G#4 d=1/8 dyn=f
 A#4 d=1/8 dyn=f
@@ -196,14 +196,14 @@ F#4 d=1/8 dyn=ff
 G#4 d=1/8 dyn=ff
 B4 d=1/8 dyn=ff
 |
-B4 d=1/8 dyn=ff
-F#4 d=1/8 dyn=ff
-A4 d=1/8 dyn=ff
-F#4 d=1/8 dyn=ff
-B4 d=1/8 dyn=ff
-A4 d=1/8 dyn=ff
-B4 d=1/8 dyn=ff
-F#4 d=1/8 dyn=ff
+B4 d=1/8
+F#4 d=1/8
+A4 d=1/8
+F#4 d=1/8
+B4 d=1/8
+A4 d=1/8
+B4 d=1/8
+F#4 d=1/8
 |
 A#4 d=1/8 dyn=ff
 C5 d=1/8 dyn=ff
@@ -214,14 +214,14 @@ G4 d=1/8 dyn=ff
 A#4 d=1/8 dyn=ff
 G4 d=1/8 dyn=ff
 |
-F#4 d=1/8 dyn=ff
-F#4 d=1/8 dyn=ff
-A#4 d=1/8 dyn=ff
-A#4 d=1/8 dyn=ff
-G#4 d=1/8 dyn=ff
-G#4 d=1/8 dyn=ff
-A#4 d=1/8 dyn=ff
-A#4 d=1/8 dyn=ff
+F#4 d=1/8
+F#4 d=1/8
+A#4 d=1/8
+A#4 d=1/8
+G#4 d=1/8
+G#4 d=1/8
+A#4 d=1/8
+A#4 d=1/8
 |
 B5 d=1/8 ped=change dyn=ff
 G#5 d=1/8 dyn=ff
@@ -232,14 +232,14 @@ G#5 d=1/8 dyn=ff
 B5 d=1/8 dyn=ff
 G#5 d=1/8 dyn=ff
 |
-B5 d=1/8 dyn=ff
-F#5 d=1/8 dyn=ff
-A5 d=1/8 dyn=ff
-A5 d=1/8 dyn=ff
-F#5 d=1/8 dyn=ff
-B5 d=1/8 dyn=ff
-A5 d=1/8 dyn=ff
-B5 d=1/8 dyn=ff
+B5 d=1/8
+F#5 d=1/8
+A5 d=1/8
+A5 d=1/8
+F#5 d=1/8
+B5 d=1/8
+A5 d=1/8
+B5 d=1/8
 |
 A#5 d=1/8 dyn=f
 G5 d=1/8 dyn=f
@@ -250,14 +250,14 @@ C6 d=1/8 dyn=f
 G5 d=1/8 dyn=f
 A#5 d=1/8 dyn=f
 |
-G#5 d=1/8 dyn=f
-A#5 d=1/8 dyn=f
-F#5 d=1/8 dyn=f
-A#5 d=1/8 dyn=f
-G#5 d=1/8 dyn=f
-F#5 d=1/8 dyn=f
-G#5 d=1/8 dyn=f
-A#5 d=1/8 dyn=f
+G#5 d=1/8
+A#5 d=1/8
+F#5 d=1/8
+A#5 d=1/8
+G#5 d=1/8
+F#5 d=1/8
+G#5 d=1/8
+A#5 d=1/8
 |
 B5 d=1/8 ped=change dyn=f
 F#5 d=1/8 dyn=f
@@ -304,14 +304,14 @@ G#4 d=1/8 dyn=ff
 A#4 d=1/8 dyn=ff
 A#4 d=1/8 dyn=ff
 |
-B4 d=1/8 dyn=ff
-G#4 d=1/8 dyn=ff
-F#4 d=1/8 dyn=ff
-B4 d=1/8 dyn=ff
-F#4 d=1/8 dyn=ff
-G#4 d=1/8 dyn=ff
-B4 d=1/8 dyn=ff
-G#4 d=1/8 dyn=ff
+B4 d=1/8
+G#4 d=1/8
+F#4 d=1/8
+B4 d=1/8
+F#4 d=1/8
+G#4 d=1/8
+B4 d=1/8
+G#4 d=1/8
 |
 B4 d=1/8 dyn=f
 F#4 d=1/8 dyn=f
@@ -322,14 +322,14 @@ B4 d=1/8 dyn=f
 A4 d=1/8 dyn=f
 B4 d=1/8 dyn=f
 |
-A#4 d=1/8 dyn=f
-G4 d=1/8 dyn=f
-C5 d=1/8 dyn=f
-G4 d=1/8 dyn=f
-A#4 d=1/8 dyn=f
-C5 d=1/8 dyn=f
-G4 d=1/8 dyn=f
-A#4 d=1/8 dyn=f
+A#4 d=1/8
+G4 d=1/8
+C5 d=1/8
+G4 d=1/8
+A#4 d=1/8
+C5 d=1/8
+G4 d=1/8
+A#4 d=1/8
 |
 G#4 d=1/8 ped=change dyn=f
 A#4 d=1/8 dyn=f
@@ -340,14 +340,14 @@ F#4 d=1/8 dyn=f
 G#4 d=1/8 dyn=f
 A#4 d=1/8 dyn=f
 |
-B4 d=1/8 dyn=f
-F#4 d=1/8 dyn=f
-G#4 d=1/8 dyn=f
-F#4 d=1/8 dyn=f
-B4 d=1/8 dyn=f
-G#4 d=1/8 dyn=f
-B4 d=1/8 dyn=f
-G#4 d=1/8 dyn=f
+B4 d=1/8
+F#4 d=1/8
+G#4 d=1/8
+F#4 d=1/8
+B4 d=1/8
+G#4 d=1/8
+B4 d=1/8
+G#4 d=1/8
 |
 A4 d=1/8 dyn=ff
 A4 d=1/8 dyn=ff
@@ -358,14 +358,14 @@ B4 d=1/8 dyn=ff
 F#4 d=1/8 dyn=ff
 F#4 d=1/8 dyn=ff
 |
-A#4 d=1/8 dyn=ff
-G4 d=1/8 dyn=ff
-C5 d=1/8 dyn=ff
-A#4 d=1/8 dyn=ff
-C5 d=1/8 dyn=ff
-G4 d=1/8 dyn=ff
-A#4 d=1/8 dyn=ff
-G4 d=1/8 dyn=ff
+A#4 d=1/8
+G4 d=1/8
+C5 d=1/8
+A#4 d=1/8
+C5 d=1/8
+G4 d=1/8
+A#4 d=1/8
+G4 d=1/8
 |
 G#4 d=1/8 ped=change dyn=ff
 A#4 d=1/8 dyn=ff
@@ -385,14 +385,14 @@ F#4 d=1/8 dyn=f
 G#4 d=1/8 dyn=f
 B4 d=1/8 dyn=f
 |
-B5 d=1/8 dyn=f
-F#5 d=1/8 dyn=f
-A5 d=1/8 dyn=f
-F#5 d=1/8 dyn=f
-B5 d=1/8 dyn=f
-A5 d=1/8 dyn=f
-B5 d=1/8 dyn=f
-F#5 d=1/8 dyn=f
+B5 d=1/8
+F#5 d=1/8
+A5 d=1/8
+F#5 d=1/8
+B5 d=1/8
+A5 d=1/8
+B5 d=1/8
+F#5 d=1/8
 |
 A#5 d=1/8 dyn=mp
 C6 d=1/8 dyn=mp
@@ -403,14 +403,14 @@ G5 d=1/8 dyn=mp
 A#5 d=1/8 dyn=mp
 G5 d=1/8 dyn=mp
 |
-F#5 d=1/8 ped=change dyn=mp
-F#5 d=1/8 dyn=mp
-A#5 d=1/8 dyn=mp
-A#5 d=1/8 dyn=mp
-G#5 d=1/8 dyn=mp
-G#5 d=1/8 dyn=mp
-A#5 d=1/8 dyn=mp
-A#5 d=1/8 dyn=mp
+F#5 d=1/8 ped=change
+F#5 d=1/8
+A#5 d=1/8
+A#5 d=1/8
+G#5 d=1/8
+G#5 d=1/8
+A#5 d=1/8
+A#5 d=1/8
 |
 B5 d=1/8 dyn=p
 G#5 d=1/8 dyn=p
@@ -421,16 +421,16 @@ G#5 d=1/8 dyn=p
 B5 d=1/8 dyn=p
 G#5 d=1/8 dyn=p
 |
-B5 d=1/8 dyn=p
-F#5 d=1/8 dyn=p
-A5 d=1/8 dyn=p
-A5 d=1/8 dyn=p
-F#5 d=1/8 dyn=p
-B5 d=1/8 dyn=p
-A5 d=1/8 dyn=p
-B5 d=1/8 dyn=p
+B5 d=1/8
+F#5 d=1/8
+A5 d=1/8
+A5 d=1/8
+F#5 d=1/8
+B5 d=1/8
+A5 d=1/8
+B5 d=1/8
 |
-A#5 d=1/8 ped=up dyn=pp
+A#5 d=1/8 dyn=pp
 G5 d=1/8 dyn=pp
 C6 d=1/8 dyn=pp
 G5 d=1/8 dyn=pp
@@ -448,14 +448,14 @@ A#4 d=1/8 dyn=f
 F#4 d=1/8 dyn=f
 A#4 d=1/8 dyn=f
 |
-F#4 d=1/8 dyn=f
-G#4 d=1/8 dyn=f
-B4 d=1/8 dyn=f
-B4 d=1/8 dyn=f
-G#4 d=1/8 dyn=f
-F#4 d=1/8 dyn=f
-B4 d=1/8 dyn=f
-F#4 d=1/8 dyn=f
+F#4 d=1/8
+G#4 d=1/8
+B4 d=1/8
+B4 d=1/8
+G#4 d=1/8
+F#4 d=1/8
+B4 d=1/8
+F#4 d=1/8
 |
 A4 d=1/8 dyn=f
 F#4 d=1/8 dyn=f
@@ -466,14 +466,14 @@ B4 d=1/8 dyn=f
 F#4 d=1/8 dyn=f
 A4 d=1/8 dyn=f
 |
-C5 d=1/8 dyn=f
-G4 d=1/8 dyn=f
-A#4 d=1/8 dyn=f
-G4 d=1/8 dyn=f
-C5 d=1/8 dyn=f
-A#4 d=1/8 dyn=f
-C5 d=1/8 dyn=f
-G4 d=1/8 dyn=f
+C5 d=1/8
+G4 d=1/8
+A#4 d=1/8
+G4 d=1/8
+C5 d=1/8
+A#4 d=1/8
+C5 d=1/8
+G4 d=1/8
 |
 F#4 d=1/8 ped=change dyn=ff
 G#4 d=1/8 dyn=ff
@@ -484,14 +484,14 @@ A#4 d=1/8 dyn=ff
 F#4 d=1/8 dyn=ff
 A#4 d=1/8 dyn=ff
 |
-A#4 d=1/8 dyn=ff
-A#4 d=1/8 dyn=ff
-G4 d=1/8 dyn=ff
-G4 d=1/8 dyn=ff
-C5 d=1/8 dyn=ff
-C5 d=1/8 dyn=ff
-G4 d=1/8 dyn=ff
-G4 d=1/8 dyn=ff
+A#4 d=1/8
+A#4 d=1/8
+G4 d=1/8
+G4 d=1/8
+C5 d=1/8
+C5 d=1/8
+G4 d=1/8
+G4 d=1/8
 |
 F#4 d=1/8 dyn=ff
 A#4 d=1/8 dyn=ff
@@ -502,14 +502,14 @@ A#4 d=1/8 dyn=ff
 F#4 d=1/8 dyn=ff
 A#4 d=1/8 dyn=ff
 |
-G#4 d=1/8 dyn=ff
-A#4 d=1/8 dyn=ff
-F#4 d=1/8 dyn=ff
-F#4 d=1/8 dyn=ff
-A#4 d=1/8 dyn=ff
-G#4 d=1/8 dyn=ff
-F#4 d=1/8 dyn=ff
-G#4 d=1/8 dyn=ff
+G#4 d=1/8
+A#4 d=1/8
+F#4 d=1/8
+F#4 d=1/8
+A#4 d=1/8
+G#4 d=1/8
+F#4 d=1/8
+G#4 d=1/8
 |
 B5 d=1/8 ped=change dyn=ff
 G#5 d=1/8 dyn=ff
@@ -520,14 +520,14 @@ F#5 d=1/8 dyn=ff
 G#5 d=1/8 dyn=ff
 B5 d=1/8 dyn=ff
 |
-B5 d=1/8 dyn=ff
-F#5 d=1/8 dyn=ff
-A5 d=1/8 dyn=ff
-F#5 d=1/8 dyn=ff
-B5 d=1/8 dyn=ff
-A5 d=1/8 dyn=ff
-B5 d=1/8 dyn=ff
-F#5 d=1/8 dyn=ff
+B5 d=1/8
+F#5 d=1/8
+A5 d=1/8
+F#5 d=1/8
+B5 d=1/8
+A5 d=1/8
+B5 d=1/8
+F#5 d=1/8
 |
 A#5 d=1/8 dyn=f
 C6 d=1/8 dyn=f
@@ -538,14 +538,14 @@ G5 d=1/8 dyn=f
 A#5 d=1/8 dyn=f
 G5 d=1/8 dyn=f
 |
-F#5 d=1/8 dyn=f
-F#5 d=1/8 dyn=f
-A#5 d=1/8 dyn=f
-A#5 d=1/8 dyn=f
-G#5 d=1/8 dyn=f
-G#5 d=1/8 dyn=f
-A#5 d=1/8 dyn=f
-A#5 d=1/8 dyn=f
+F#5 d=1/8
+F#5 d=1/8
+A#5 d=1/8
+A#5 d=1/8
+G#5 d=1/8
+G#5 d=1/8
+A#5 d=1/8
+A#5 d=1/8
 |
 B5 d=1/8 ped=change dyn=f
 G#5 d=1/8 dyn=f
@@ -565,14 +565,14 @@ B5 d=1/8 dyn=mf
 A5 d=1/8 dyn=mf
 B5 d=1/8 dyn=mf
 |
-A#5 d=1/8 dyn=mf
-G5 d=1/8 dyn=mf
-C6 d=1/8 dyn=mf
-G5 d=1/8 dyn=mf
-A#5 d=1/8 dyn=mf
-C6 d=1/8 dyn=mf
-G5 d=1/8 dyn=mf
-A#5 d=1/8 dyn=mf
+A#5 d=1/8
+G5 d=1/8
+C6 d=1/8
+G5 d=1/8
+A#5 d=1/8
+C6 d=1/8
+G5 d=1/8
+A#5 d=1/8
 |
 G#5 d=1/8 dyn=mf
 A#5 d=1/8 dyn=mf
@@ -583,14 +583,14 @@ F#5 d=1/8 dyn=mf
 G#5 d=1/8 dyn=mf
 A#5 d=1/8 dyn=mf
 |
-F#5 d=1/8 ped=change dyn=mf
-G#5 d=1/8 dyn=mf
-A#5 d=1/8 dyn=mf
-G#5 d=1/8 dyn=mf
-F#5 d=1/8 dyn=mf
-A#5 d=1/8 dyn=mf
-F#5 d=1/8 dyn=mf
-A#5 d=1/8 dyn=mf
+F#5 d=1/8 ped=change
+G#5 d=1/8
+A#5 d=1/8
+G#5 d=1/8
+F#5 d=1/8
+A#5 d=1/8
+F#5 d=1/8
+A#5 d=1/8
 |
 B5 d=1/8 dyn=mp
 B5 d=1/8 dyn=mp
@@ -601,14 +601,14 @@ F#5 d=1/8 dyn=mp
 G#5 d=1/8 dyn=mp
 G#5 d=1/8 dyn=mp
 |
-A5 d=1/8 dyn=mp
-F#5 d=1/8 dyn=mp
-B5 d=1/8 dyn=mp
-A5 d=1/8 dyn=mp
-B5 d=1/8 dyn=mp
-F#5 d=1/8 dyn=mp
-A5 d=1/8 dyn=mp
-F#5 d=1/8 dyn=mp
+A5 d=1/8
+F#5 d=1/8
+B5 d=1/8
+A5 d=1/8
+B5 d=1/8
+F#5 d=1/8
+A5 d=1/8
+F#5 d=1/8
 |
 C6 d=1/8 dyn=p
 G5 d=1/8 dyn=p
@@ -619,14 +619,14 @@ C6 d=1/8 dyn=p
 A#5 d=1/8 dyn=p
 C6 d=1/8 dyn=p
 |
-F#5 d=1/8 ped=change dyn=p
-A#5 d=1/8 dyn=p
-G#5 d=1/8 dyn=p
-A#5 d=1/8 dyn=p
-F#5 d=1/8 dyn=p
-G#5 d=1/8 dyn=p
-A#5 d=1/8 dyn=p
-F#5 d=1/8 dyn=p
+F#5 d=1/8 ped=change
+A#5 d=1/8
+G#5 d=1/8
+A#5 d=1/8
+F#5 d=1/8
+G#5 d=1/8
+A#5 d=1/8
+F#5 d=1/8
 |
 C6 d=1/8 dyn=p
 G5 d=1/8 dyn=p
@@ -637,14 +637,14 @@ A#5 d=1/8 dyn=p
 C6 d=1/8 dyn=p
 G5 d=1/8 dyn=p
 |
-F#5 d=1/8 dyn=p
-G#5 d=1/8 dyn=p
-A#5 d=1/8 dyn=p
-G#5 d=1/8 dyn=p
-F#5 d=1/8 dyn=p
-A#5 d=1/8 dyn=p
-F#5 d=1/8 dyn=p
-A#5 d=1/8 dyn=p
+F#5 d=1/8
+G#5 d=1/8
+A#5 d=1/8
+G#5 d=1/8
+F#5 d=1/8
+A#5 d=1/8
+F#5 d=1/8
+A#5 d=1/8
 |
 F#5 d=1/8 dyn=pp
 F#5 d=1/8 dyn=pp
@@ -655,14 +655,14 @@ G#5 d=1/8 dyn=pp
 A#5 d=1/8 dyn=pp
 A#5 d=1/8 dyn=pp
 |
-B4 d=1/8 ped=change dyn=pp
-G#4 d=1/8 dyn=pp
-F#4 d=1/8 dyn=pp
-B4 d=1/8 dyn=pp
-F#4 d=1/8 dyn=pp
-G#4 d=1/8 dyn=pp
-B4 d=1/8 dyn=pp
-G#4 d=1/8 dyn=pp
+B4 d=1/8 ped=change
+G#4 d=1/8
+F#4 d=1/8
+B4 d=1/8
+F#4 d=1/8
+G#4 d=1/8
+B4 d=1/8
+G#4 d=1/8
 |
 B4 d=1/8 dyn=pp
 F#4 d=1/8 dyn=pp
@@ -673,14 +673,14 @@ B4 d=1/8 dyn=pp
 A4 d=1/8 dyn=pp
 B4 d=1/8 dyn=pp
 |
-A#4 d=1/8 dyn=pp
-G4 d=1/8 dyn=pp
-C5 d=1/8 dyn=pp
-G4 d=1/8 dyn=pp
-A#4 d=1/8 dyn=pp
-C5 d=1/8 dyn=pp
-G4 d=1/8 dyn=pp
-A#4 d=1/8 dyn=pp
+A#4 d=1/8
+G4 d=1/8
+C5 d=1/8
+G4 d=1/8
+A#4 d=1/8
+C5 d=1/8
+G4 d=1/8
+A#4 d=1/8
 |
 G#4 d=1/8 dyn=pp
 A#4 d=1/8 dyn=pp
@@ -691,14 +691,14 @@ F#4 d=1/8 dyn=pp
 G#4 d=1/8 dyn=pp
 A#4 d=1/8 dyn=pp
 |
-B4 d=1/8 ped=change dyn=pp
-F#4 d=1/8 dyn=pp
-G#4 d=1/8 dyn=pp
-F#4 d=1/8 dyn=pp
-B4 d=1/8 dyn=pp
-G#4 d=1/8 dyn=pp
-B4 d=1/8 dyn=pp
-G#4 d=1/8 dyn=pp
+B4 d=1/8 ped=change
+F#4 d=1/8
+G#4 d=1/8
+F#4 d=1/8
+B4 d=1/8
+G#4 d=1/8
+B4 d=1/8
+G#4 d=1/8
 |
 A4 d=1/8 dyn=pp
 A4 d=1/8 dyn=pp
@@ -709,16 +709,16 @@ B4 d=1/8 dyn=pp
 F#4 d=1/8 dyn=pp
 F#4 d=1/8 dyn=pp
 |
-A#4 d=1/8 dyn=pp
-G4 d=1/8 dyn=pp
-C5 d=1/8 dyn=pp
-A#4 d=1/8 dyn=pp
-C5 d=1/8 dyn=pp
-G4 d=1/8 dyn=pp
-A#4 d=1/8 dyn=pp
-G4 d=1/8 dyn=pp
+A#4 d=1/8
+G4 d=1/8
+C5 d=1/8
+A#4 d=1/8
+C5 d=1/8
+G4 d=1/8
+A#4 d=1/8
+G4 d=1/8
 |
-G#4 d=1/8 ped=up dyn=pp
+G#4 d=1/8 dyn=pp
 A#4 d=1/8 dyn=pp
 F#4 d=1/8 dyn=pp
 F#4 d=1/8 dyn=pp
@@ -733,7 +733,7 @@ G#5 d=1/4
 A#5 d=1/4
 F#5 d=1/4
 |
-G#5 d=1/4 dyn=pp
+G#5 d=1/4
 B5 d=1/4
 F#5 d=1/4
 G#5 d=1/4
@@ -753,7 +753,7 @@ G#5 d=1/4
 A#5 d=1/4
 F#5 d=1/4
 |
-G#5 d=1/4 dyn=mp
+G#5 d=1/4
 B5 d=1/4
 F#5 d=1/4
 G#5 d=1/4
@@ -768,7 +768,7 @@ G5 d=1/4
 C6 d=1/4
 G5 d=1/4
 |
-F#5 d=1/4 ped=change dyn=mf
+F#5 d=1/4 ped=change
 G#5 d=1/4
 A#5 d=1/4
 F#5 d=1/4
@@ -778,7 +778,7 @@ B5 d=1/4
 F#5 d=1/4
 G#5 d=1/4
 |
-B5 d=1/4 dyn=mf
+B5 d=1/4
 F#5 d=1/4
 A5 d=1/4
 B5 d=1/4
@@ -788,7 +788,7 @@ G5 d=1/4
 C6 d=1/4
 G5 d=1/4
 |
-F#5 d=1/4 ped=change dyn=f
+F#5 d=1/4 ped=change
 G#5 d=1/4
 A#5 d=1/4
 F#5 d=1/4
@@ -798,7 +798,7 @@ B5 d=1/4
 F#5 d=1/4
 G#5 d=1/4
 |
-B5 d=1/4 dyn=f
+B5 d=1/4
 F#5 d=1/4
 A5 d=1/4
 B5 d=1/4
@@ -808,7 +808,7 @@ G5 d=1/4
 C6 d=1/4
 G5 d=1/4
 |
-B5 d=1/4 ped=change dyn=mf
+B5 d=1/4 ped=change
 F#5 d=1/4
 G#5 d=1/4
 B5 d=1/4
@@ -818,7 +818,7 @@ A5 d=1/4
 B5 d=1/4
 F#5 d=1/4
 |
-C6 d=1/4 dyn=f
+C6 d=1/4
 G5 d=1/4
 A#5 d=1/4
 C6 d=1/4
@@ -833,7 +833,7 @@ F#5 d=1/4
 G#5 d=1/4
 B5 d=1/4
 |
-F#5 d=1/4 dyn=ff
+F#5 d=1/4
 A5 d=1/4
 B5 d=1/4
 F#5 d=1/4
@@ -843,7 +843,7 @@ G5 d=1/4
 A#5 d=1/4
 C6 d=1/4
 |
-F#5 d=1/4 dyn=ff
+F#5 d=1/4
 A#5 d=1/4
 G#5 d=1/4
 A#5 d=1/4
@@ -853,7 +853,7 @@ F#6 d=1/4
 G#5 d=1/4
 B6 d=1/4
 |
-F#5 d=1/4 dyn=ff
+F#5 d=1/4
 A6 d=1/4
 B5 d=1/4
 F#6 d=1/4
@@ -863,7 +863,7 @@ G6 d=1/4
 A#5 d=1/4
 C7 d=1/4
 |
-F#5 d=1/4 dyn=f
+F#5 d=1/4
 A#6 d=1/4
 G#5 d=1/4
 A#6 d=1/4
@@ -893,7 +893,7 @@ G#5 d=1/4
 A#5 d=1/4
 F#5 d=1/4
 |
-G#5 d=1/4 dyn=ff
+G#5 d=1/4
 B5 d=1/4
 F#5 d=1/4
 G#5 d=1/4
@@ -903,7 +903,7 @@ F#5 d=1/4
 A5 d=1/4
 B5 d=1/4
 |
-A#5 d=1/4 dyn=f
+A#5 d=1/4
 G5 d=1/4
 C6 d=1/4
 G5 d=1/4
@@ -913,7 +913,7 @@ G#5 d=1/4
 A#5 d=1/4
 F#5 d=1/4
 |
-G#5 d=1/4 dyn=f
+G#5 d=1/4
 B5 d=1/4
 F#5 d=1/4
 G#5 d=1/4
@@ -923,7 +923,7 @@ F#5 d=1/4
 A5 d=1/4
 B5 d=1/4
 |
-A#5 d=1/4 dyn=ff
+A#5 d=1/4
 G5 d=1/4
 C6 d=1/4
 G5 d=1/4
@@ -938,7 +938,7 @@ B5 d=1/4
 F#5 d=1/4
 G#5 d=1/4
 |
-B5 d=1/4 dyn=f
+B5 d=1/4
 F#6 d=1/4
 A5 d=1/4
 B6 d=1/4
@@ -948,7 +948,7 @@ G6 d=1/4
 C6 d=1/4
 G6 d=1/4
 |
-F#5 d=1/4 ped=change dyn=mp
+F#5 d=1/4 ped=change
 G#6 d=1/4
 A#5 d=1/4
 F#6 d=1/4
@@ -958,7 +958,7 @@ B6 d=1/4
 F#5 d=1/4
 G#6 d=1/4
 |
-B5 d=1/4 dyn=p
+B5 d=1/4
 F#6 d=1/4
 A5 d=1/4
 B6 d=1/4
@@ -968,12 +968,12 @@ G6 d=1/4
 C6 d=1/4
 G6 d=1/4
 |
-F#5 d=1/4 ped=change dyn=f
+F#5 d=1/4 ped=down dyn=f
 G#5 d=1/4
 A#5 d=1/4
 F#5 d=1/4
 |
-G#5 d=1/4 dyn=f
+G#5 d=1/4
 B5 d=1/4
 F#5 d=1/4
 G#5 d=1/4
@@ -983,7 +983,7 @@ F#5 d=1/4
 A5 d=1/4
 B5 d=1/4
 |
-A#5 d=1/4 dyn=f
+A#5 d=1/4
 G5 d=1/4
 C6 d=1/4
 G5 d=1/4
@@ -993,7 +993,7 @@ G#5 d=1/4
 A#5 d=1/4
 F#5 d=1/4
 |
-G5 d=1/4 dyn=ff
+G5 d=1/4
 A#5 d=1/4
 C6 d=1/4
 G5 d=1/4
@@ -1003,7 +1003,7 @@ A#5 d=1/4
 F#5 d=1/4
 G#5 d=1/4
 |
-F#5 d=1/4 dyn=ff
+F#5 d=1/4
 A#5 d=1/4
 G#5 d=1/4
 A#5 d=1/4
@@ -1013,7 +1013,7 @@ F#6 d=1/4
 G#5 d=1/4
 B6 d=1/4
 |
-F#5 d=1/4 dyn=ff
+F#5 d=1/4
 A6 d=1/4
 B5 d=1/4
 F#6 d=1/4
@@ -1023,7 +1023,7 @@ G6 d=1/4
 A#5 d=1/4
 C7 d=1/4
 |
-F#5 d=1/4 dyn=f
+F#5 d=1/4
 A#6 d=1/4
 G#5 d=1/4
 A#6 d=1/4
@@ -1038,7 +1038,7 @@ A6 d=1/4
 B5 d=1/4
 F#6 d=1/4
 |
-C6 d=1/4 dyn=mf
+C6 d=1/4
 G6 d=1/4
 A#5 d=1/4
 C7 d=1/4
@@ -1048,7 +1048,7 @@ A#6 d=1/4
 G#5 d=1/4
 A#6 d=1/4
 |
-F#5 d=1/4 ped=change dyn=mf
+F#5 d=1/4 ped=change
 G#6 d=1/4
 A#5 d=1/4
 F#6 d=1/4
@@ -1058,7 +1058,7 @@ B6 d=1/4
 F#5 d=1/4
 G#6 d=1/4
 |
-B5 d=1/4 dyn=mp
+B5 d=1/4
 F#6 d=1/4
 A5 d=1/4
 B6 d=1/4
@@ -1068,7 +1068,7 @@ G6 d=1/4
 C6 d=1/4
 G6 d=1/4
 |
-F#5 d=1/4 ped=change dyn=p
+F#5 d=1/4 ped=change
 G#6 d=1/4
 A#5 d=1/4
 F#6 d=1/4
@@ -1078,7 +1078,7 @@ A#6 d=1/4
 C6 d=1/4
 G6 d=1/4
 |
-G#5 d=1/4 dyn=p
+G#5 d=1/4
 A#6 d=1/4
 F#5 d=1/4
 G#6 d=1/4
@@ -1088,7 +1088,7 @@ A#6 d=1/4
 G#5 d=1/4
 A#6 d=1/4
 |
-B5 d=1/4 ped=change dyn=pp
+B5 d=1/4 ped=change
 F#5 d=1/4
 G#5 d=1/4
 B5 d=1/4
@@ -1098,7 +1098,7 @@ A5 d=1/4
 B5 d=1/4
 F#5 d=1/4
 |
-C6 d=1/4 dyn=pp
+C6 d=1/4
 G5 d=1/4
 A#5 d=1/4
 C6 d=1/4
@@ -1108,7 +1108,7 @@ A#5 d=1/4
 G#5 d=1/4
 A#5 d=1/4
 |
-B5 d=1/4 ped=change dyn=pp
+B5 d=1/4 ped=change
 F#5 d=1/4
 G#5 d=1/4
 B5 d=1/4
@@ -1118,7 +1118,7 @@ A5 d=1/4
 B5 d=1/4
 F#5 d=1/4
 |
-C6 d=1/4 dyn=pp
+C6 d=1/4
 G5 d=1/4
 A#5 d=1/4
 C6 d=1/4
@@ -1134,10 +1134,10 @@ F#3+A#2 d=1/4 dyn=pp
 F#2+G#2+A#2 d=1/4 dyn=pp
 F#3+A#2 d=1/4 dyn=pp
 |
-B2+F#2+G#2 d=1/4 dyn=pp
-B3+G#2 d=1/4 dyn=pp
-B2+F#2+G#2 d=1/4 dyn=pp
-B3+G#2 d=1/4 dyn=pp
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
 |
 A2+B2+F#2 d=1/4 dyn=pp
 A3+F#2 d=1/4 dyn=pp
@@ -1154,10 +1154,10 @@ F#3+A#2 d=1/4 dyn=mp
 F#2+G#2+A#2 d=1/4 dyn=mp
 F#3+A#2 d=1/4 dyn=mp
 |
-B2+F#2+G#2 d=1/4 dyn=mp
-B3+G#2 d=1/4 dyn=mp
-B2+F#2+G#2 d=1/4 dyn=mp
-B3+G#2 d=1/4 dyn=mp
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
 |
 A2+B2+F#2 d=1/4 dyn=mp
 A3+F#2 d=1/4 dyn=mp
@@ -1169,60 +1169,60 @@ A#3+G2 d=1/4 dyn=mf
 A#2+C3+G2 d=1/4 dyn=mf
 A#3+G2 d=1/4 dyn=mf
 |
-F#2+G#2+A#2 d=1/4 dyn=mf
-F#3+A#2 d=1/4 dyn=mf
-F#2+G#2+A#2 d=1/4 dyn=mf
-F#3+A#2 d=1/4 dyn=mf
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
 |
 B2+F#2+G#2 d=1/4 dyn=mf
 B3+G#2 d=1/4 dyn=mf
 B2+F#2+G#2 d=1/4 dyn=mf
 B3+G#2 d=1/4 dyn=mf
 |
-A2+B2+F#2 d=1/4 dyn=mf
-A3+F#2 d=1/4 dyn=mf
-A2+B2+F#2 d=1/4 dyn=mf
-A3+F#2 d=1/4 dyn=mf
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
 |
 A#2+C3+G2 d=1/4 dyn=f
 A#3+G2 d=1/4 dyn=f
 A#2+C3+G2 d=1/4 dyn=f
 A#3+G2 d=1/4 dyn=f
 |
-F#2+G#2+A#2 d=1/4 dyn=f
-F#3+A#2 d=1/4 dyn=f
-F#2+G#2+A#2 d=1/4 dyn=f
-F#3+A#2 d=1/4 dyn=f
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
 |
 B2+F#2+G#2 d=1/4 dyn=f
 B3+G#2 d=1/4 dyn=f
 B2+F#2+G#2 d=1/4 dyn=f
 B3+G#2 d=1/4 dyn=f
 |
-A2+B2+F#2 d=1/4 dyn=f
-A3+F#2 d=1/4 dyn=f
-A2+B2+F#2 d=1/4 dyn=f
-A3+F#2 d=1/4 dyn=f
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
 |
 A#2+C3+G2 d=1/4 dyn=mf
 A#3+G2 d=1/4 dyn=mf
 A#2+C3+G2 d=1/4 dyn=mf
 A#3+G2 d=1/4 dyn=mf
 |
-B2+F#2+G#2 d=1/4 dyn=mf
-B3+G#2 d=1/4 dyn=mf
-B2+F#2+G#2 d=1/4 dyn=mf
-B3+G#2 d=1/4 dyn=mf
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
 |
 A2+B2+F#2 d=1/4 dyn=f
 A3+F#2 d=1/4 dyn=f
 A2+B2+F#2 d=1/4 dyn=f
 A3+F#2 d=1/4 dyn=f
 |
-A#2+C3+G2 d=1/4 dyn=f
-A#3+G2 d=1/4 dyn=f
-A#2+C3+G2 d=1/4 dyn=f
-A#3+G2 d=1/4 dyn=f
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
 |
 F#2+G#2+A#2 d=1/4 dyn=f
 F#3+A#2 d=1/4 dyn=f
@@ -1234,40 +1234,40 @@ B3+G#2 d=1/4 dyn=ff
 B2+F#2+G#2 d=1/4 dyn=ff
 B3+G#2 d=1/4 dyn=ff
 |
-A2+B2+F#2 d=1/4 dyn=ff
-A3+F#2 d=1/4 dyn=ff
-A2+B2+F#2 d=1/4 dyn=ff
-A3+F#2 d=1/4 dyn=ff
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
 |
 A#2+C3+G2 d=1/4 dyn=ff
 A#3+G2 d=1/4 dyn=ff
 A#2+C3+G2 d=1/4 dyn=ff
 A#3+G2 d=1/4 dyn=ff
 |
-F#2+G#2+A#2 d=1/4 dyn=ff
-F#3+A#2 d=1/4 dyn=ff
-F#2+G#2+A#2 d=1/4 dyn=ff
-F#3+A#2 d=1/4 dyn=ff
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
 |
 B2+F#2+G#2 d=1/4 dyn=ff
 B3+G#2 d=1/4 dyn=ff
 B2+F#2+G#2 d=1/4 dyn=ff
 B3+G#2 d=1/4 dyn=ff
 |
-A2+B2+F#2 d=1/4 dyn=ff
-A3+F#2 d=1/4 dyn=ff
-A2+B2+F#2 d=1/4 dyn=ff
-A3+F#2 d=1/4 dyn=ff
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
 |
 A#2+C3+G2 d=1/4 dyn=f
 A#3+G2 d=1/4 dyn=f
 A#2+C3+G2 d=1/4 dyn=f
 A#3+G2 d=1/4 dyn=f
 |
-F#2+G#2+A#2 d=1/4 dyn=f
-F#3+A#2 d=1/4 dyn=f
-F#2+G#2+A#2 d=1/4 dyn=f
-F#3+A#2 d=1/4 dyn=f
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
 |
 B2+F#2+G#2 d=1/4 dyn=f
 B3+G#2 d=1/4 dyn=f
@@ -1294,40 +1294,40 @@ F#3+A#2 d=1/4 dyn=ff
 F#2+G#2+A#2 d=1/4 dyn=ff
 F#3+A#2 d=1/4 dyn=ff
 |
-B2+F#2+G#2 d=1/4 dyn=ff
-B3+G#2 d=1/4 dyn=ff
-B2+F#2+G#2 d=1/4 dyn=ff
-B3+G#2 d=1/4 dyn=ff
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
 |
 A2+B2+F#2 d=1/4 dyn=f
 A3+F#2 d=1/4 dyn=f
 A2+B2+F#2 d=1/4 dyn=f
 A3+F#2 d=1/4 dyn=f
 |
-A#2+C3+G2 d=1/4 dyn=f
-A#3+G2 d=1/4 dyn=f
-A#2+C3+G2 d=1/4 dyn=f
-A#3+G2 d=1/4 dyn=f
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
 |
 F#2+G#2+A#2 d=1/4 dyn=f
 F#3+A#2 d=1/4 dyn=f
 F#2+G#2+A#2 d=1/4 dyn=f
 F#3+A#2 d=1/4 dyn=f
 |
-B2+F#2+G#2 d=1/4 dyn=f
-B3+G#2 d=1/4 dyn=f
-B2+F#2+G#2 d=1/4 dyn=f
-B3+G#2 d=1/4 dyn=f
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
 |
 A2+B2+F#2 d=1/4 dyn=ff
 A3+F#2 d=1/4 dyn=ff
 A2+B2+F#2 d=1/4 dyn=ff
 A3+F#2 d=1/4 dyn=ff
 |
-A#2+C3+G2 d=1/4 dyn=ff
-A#3+G2 d=1/4 dyn=ff
-A#2+C3+G2 d=1/4 dyn=ff
-A#3+G2 d=1/4 dyn=ff
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
 |
 F#2+G#2+A#2 d=1/4 dyn=ff
 F#3+A#2 d=1/4 dyn=ff
@@ -1339,30 +1339,30 @@ B3+G#2 d=1/4 dyn=f
 B2+F#2+G#2 d=1/4 dyn=f
 B3+G#2 d=1/4 dyn=f
 |
-A2+B2+F#2 d=1/4 dyn=f
-A3+F#2 d=1/4 dyn=f
-A2+B2+F#2 d=1/4 dyn=f
-A3+F#2 d=1/4 dyn=f
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
 |
 A#2+C3+G2 d=1/4 dyn=mp
 A#3+G2 d=1/4 dyn=mp
 A#2+C3+G2 d=1/4 dyn=mp
 A#3+G2 d=1/4 dyn=mp
 |
-F#2+G#2+A#2 d=1/4 dyn=mp
-F#3+A#2 d=1/4 dyn=mp
-F#2+G#2+A#2 d=1/4 dyn=mp
-F#3+A#2 d=1/4 dyn=mp
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
 |
 B2+F#2+G#2 d=1/4 dyn=p
 B3+G#2 d=1/4 dyn=p
 B2+F#2+G#2 d=1/4 dyn=p
 B3+G#2 d=1/4 dyn=p
 |
-A2+B2+F#2 d=1/4 dyn=p
-A3+F#2 d=1/4 dyn=p
-A2+B2+F#2 d=1/4 dyn=p
-A3+F#2 d=1/4 dyn=p
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
 |
 A#2+C3+G2 d=1/4 dyn=pp
 A#3+G2 d=1/4 dyn=pp
@@ -1374,60 +1374,60 @@ F#3+A#2 d=1/4 dyn=f
 F#2+G#2+A#2 d=1/4 dyn=f
 F#3+A#2 d=1/4 dyn=f
 |
-B2+F#2+G#2 d=1/4 dyn=f
-B3+G#2 d=1/4 dyn=f
-B2+F#2+G#2 d=1/4 dyn=f
-B3+G#2 d=1/4 dyn=f
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
 |
 A2+B2+F#2 d=1/4 dyn=f
 A3+F#2 d=1/4 dyn=f
 A2+B2+F#2 d=1/4 dyn=f
 A3+F#2 d=1/4 dyn=f
 |
-A#2+C3+G2 d=1/4 dyn=f
-A#3+G2 d=1/4 dyn=f
-A#2+C3+G2 d=1/4 dyn=f
-A#3+G2 d=1/4 dyn=f
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
 |
 F#2+G#2+A#2 d=1/4 dyn=ff
 F#3+A#2 d=1/4 dyn=ff
 F#2+G#2+A#2 d=1/4 dyn=ff
 F#3+A#2 d=1/4 dyn=ff
 |
-A#2+C3+G2 d=1/4 dyn=ff
-A#3+G2 d=1/4 dyn=ff
-A#2+C3+G2 d=1/4 dyn=ff
-A#3+G2 d=1/4 dyn=ff
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
 |
 F#2+G#2+A#2 d=1/4 dyn=ff
 F#3+A#2 d=1/4 dyn=ff
 F#2+G#2+A#2 d=1/4 dyn=ff
 F#3+A#2 d=1/4 dyn=ff
 |
-F#2+G#2+A#2 d=1/4 dyn=ff
-F#3+A#2 d=1/4 dyn=ff
-F#2+G#2+A#2 d=1/4 dyn=ff
-F#3+A#2 d=1/4 dyn=ff
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
 |
 B2+F#2+G#2 d=1/4 dyn=ff
 B3+G#2 d=1/4 dyn=ff
 B2+F#2+G#2 d=1/4 dyn=ff
 B3+G#2 d=1/4 dyn=ff
 |
-A2+B2+F#2 d=1/4 dyn=ff
-A3+F#2 d=1/4 dyn=ff
-A2+B2+F#2 d=1/4 dyn=ff
-A3+F#2 d=1/4 dyn=ff
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
 |
 A#2+C3+G2 d=1/4 dyn=f
 A#3+G2 d=1/4 dyn=f
 A#2+C3+G2 d=1/4 dyn=f
 A#3+G2 d=1/4 dyn=f
 |
-F#2+G#2+A#2 d=1/4 dyn=f
-F#3+A#2 d=1/4 dyn=f
-F#2+G#2+A#2 d=1/4 dyn=f
-F#3+A#2 d=1/4 dyn=f
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
 |
 B2+F#2+G#2 d=1/4 dyn=f
 B3+G#2 d=1/4 dyn=f
@@ -1439,90 +1439,90 @@ A3+F#2 d=1/4 dyn=mf
 A2+B2+F#2 d=1/4 dyn=mf
 A3+F#2 d=1/4 dyn=mf
 |
-A#2+C3+G2 d=1/4 dyn=mf
-A#3+G2 d=1/4 dyn=mf
-A#2+C3+G2 d=1/4 dyn=mf
-A#3+G2 d=1/4 dyn=mf
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
 |
 F#2+G#2+A#2 d=1/4 dyn=mf
 F#3+A#2 d=1/4 dyn=mf
 F#2+G#2+A#2 d=1/4 dyn=mf
 F#3+A#2 d=1/4 dyn=mf
 |
-F#2+G#2+A#2 d=1/4 dyn=mf
-F#3+A#2 d=1/4 dyn=mf
-F#2+G#2+A#2 d=1/4 dyn=mf
-F#3+A#2 d=1/4 dyn=mf
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
 |
 B2+F#2+G#2 d=1/4 dyn=mp
 B3+G#2 d=1/4 dyn=mp
 B2+F#2+G#2 d=1/4 dyn=mp
 B3+G#2 d=1/4 dyn=mp
 |
-A2+B2+F#2 d=1/4 dyn=mp
-A3+F#2 d=1/4 dyn=mp
-A2+B2+F#2 d=1/4 dyn=mp
-A3+F#2 d=1/4 dyn=mp
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
+A2+B2+F#2 d=1/4
+A3+F#2 d=1/4
 |
 A#2+C3+G2 d=1/4 dyn=p
 A#3+G2 d=1/4 dyn=p
 A#2+C3+G2 d=1/4 dyn=p
 A#3+G2 d=1/4 dyn=p
 |
-F#2+G#2+A#2 d=1/4 dyn=p
-F#3+A#2 d=1/4 dyn=p
-F#2+G#2+A#2 d=1/4 dyn=p
-F#3+A#2 d=1/4 dyn=p
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
 |
 A#2+C3+G2 d=1/4 dyn=p
 A#3+G2 d=1/4 dyn=p
 A#2+C3+G2 d=1/4 dyn=p
 A#3+G2 d=1/4 dyn=p
 |
-F#2+G#2+A#2 d=1/4 dyn=p
-F#3+A#2 d=1/4 dyn=p
-F#2+G#2+A#2 d=1/4 dyn=p
-F#3+A#2 d=1/4 dyn=p
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
+F#2+G#2+A#2 d=1/4
+F#3+A#2 d=1/4
 |
 F#2+G#2+A#2 d=1/4 dyn=pp
 F#3+A#2 d=1/4 dyn=pp
 F#2+G#2+A#2 d=1/4 dyn=pp
 F#3+A#2 d=1/4 dyn=pp
 |
-B2+F#2+G#2 d=1/4 dyn=pp
-B3+G#2 d=1/4 dyn=pp
-B2+F#2+G#2 d=1/4 dyn=pp
-B3+G#2 d=1/4 dyn=pp
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
 |
 A2+B2+F#2 d=1/4 dyn=pp
 A3+F#2 d=1/4 dyn=pp
 A2+B2+F#2 d=1/4 dyn=pp
 A3+F#2 d=1/4 dyn=pp
 |
-A#2+C3+G2 d=1/4 dyn=pp
-A#3+G2 d=1/4 dyn=pp
-A#2+C3+G2 d=1/4 dyn=pp
-A#3+G2 d=1/4 dyn=pp
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
 |
 F#2+G#2+A#2 d=1/4 dyn=pp
 F#3+A#2 d=1/4 dyn=pp
 F#2+G#2+A#2 d=1/4 dyn=pp
 F#3+A#2 d=1/4 dyn=pp
 |
-B2+F#2+G#2 d=1/4 dyn=pp
-B3+G#2 d=1/4 dyn=pp
-B2+F#2+G#2 d=1/4 dyn=pp
-B3+G#2 d=1/4 dyn=pp
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
+B2+F#2+G#2 d=1/4
+B3+G#2 d=1/4
 |
 A2+B2+F#2 d=1/4 dyn=pp
 A3+F#2 d=1/4 dyn=pp
 A2+B2+F#2 d=1/4 dyn=pp
 A3+F#2 d=1/4 dyn=pp
 |
-A#2+C3+G2 d=1/4 dyn=pp
-A#3+G2 d=1/4 dyn=pp
-A#2+C3+G2 d=1/4 dyn=pp
-A#3+G2 d=1/4 dyn=pp
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
+A#2+C3+G2 d=1/4
+A#3+G2 d=1/4
 |
 F#2+G#2+A#2 d=1/4 dyn=pp
 F#3+A#2 d=1/4 dyn=pp

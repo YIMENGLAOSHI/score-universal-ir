@@ -12,7 +12,7 @@ F#5 d=1/4
 A5 d=1/4
 B5 d=1/4
 |
-B5 d=1/4 dyn=p
+B5 d=1/4
 A5 d=1/4
 F#5 d=1/4
 D5 d=1/4 ped=up
@@ -71,7 +71,7 @@ D6 d=1/2 hairpinEnd=true dyn=mf
 B5 d=1/4
 R d=1/4 ped=up
 |
-B5 d=1/8 ped=down dyn=mf
+B5 d=1/8 ped=down
 A5 d=1/8
 F#5 d=1/8
 D5 d=1/8
@@ -164,7 +164,7 @@ B5 d=1/2
 D6 d=1/4
 B5 d=1/4
 |
-D6 d=1/8 ped=change cresc=true
+D6 d=1/8 ped=change
 B5 d=1/8
 A5 d=1/8
 F#5 d=1/8
@@ -173,11 +173,11 @@ A5 d=1/8
 D6 d=1/8
 R d=1/8
 |
-A6 d=1/2 hairpinEnd=true dyn=f
+A6 d=1/2 dyn=f
 F#6 d=1/4
 R d=1/4 ped=up
 |
-D5 d=1/8 ped=down dyn=f
+D5 d=1/8 ped=down
 F#5 d=1/8
 A5 d=1/8
 B5 d=1/8
@@ -229,7 +229,7 @@ F#5 d=1/2 dim=true dyn=mp
 D5 d=1/4
 R d=1/4 ped=up
 |
-D5 d=1/8 ped=down dyn=mp
+D5 d=1/8 ped=down
 F#5 d=1/8
 A5 d=1/8
 B5 d=1/8
@@ -283,7 +283,7 @@ D6 d=1/2 hairpinEnd=true dyn=p
 B5 d=1/4
 R d=1/4 ped=up
 |
-D6 d=1/8 ped=down dyn=p
+D6 d=1/8 ped=down
 F#6 d=1/8
 D6 d=1/8
 B5 d=1/8
@@ -295,7 +295,7 @@ D7 d=1/8
 D6 d=1/2 dyn=pp
 R d=1/2
 |
-F#5 d=1/2 ped=change dyn=pp
+F#5 d=1/2 ped=change
 D5 d=1/2
 |
 D5 d=1/2 dyn=ppp

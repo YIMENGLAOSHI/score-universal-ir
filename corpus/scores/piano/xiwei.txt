@@ -11,7 +11,7 @@ E4 d=1/4 ped=down dyn=pp
 G#4 d=1/2
 R d=1/4
 |
-E4 d=1/8 dyn=pp
+E4 d=1/8
 G#4 d=1/8
 B4 d=1/8
 E5 d=1/8
@@ -23,7 +23,7 @@ G#5 d=1/8
 E5 d=1/2 ped=change dyn=p
 B4 d=1/2
 |
-R d=1/2 dyn=p
+R d=1/2
 B4 d=1/4
 A4 d=1/8
 G#4 d=1/8 ped=up
@@ -129,7 +129,7 @@ E6 d=1/2 hairpinEnd=true dyn=ff
 R d=1/4
 B5 d=1/4 ped=up
 |
-E6 d=1/2 ped=down dyn=ff
+E6 d=1/2 ped=down
 C#6 d=1/2
 |
 B5 d=1/2 dim=true
@@ -205,7 +205,7 @@ E4 d=1/8
 E5 d=1/2 dyn=p
 R d=1/2 ped=up
 |
-E4 d=1/2 ped=down dyn=p
+E4 d=1/2 ped=down
 G#4 d=1/2
 |
 B4 d=1/8 dyn=pp
@@ -217,7 +217,7 @@ G#5 d=1/8
 E5 d=1/8
 B4 d=1/8
 |
-E5 d=1/2 ped=change dyn=pp
+E5 d=1/2 ped=change
 B4 d=1/2
 |
 G#4 d=1/2 dyn=ppp

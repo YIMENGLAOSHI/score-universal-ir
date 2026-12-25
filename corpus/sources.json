@@ -163,8 +163,38 @@
       "license": "PD"
     },
     {
+      "file": "piano/anyong.txt",
+      "source": "《暗涌》D 小调 12/8 两声部卡农与可逆对位（60 小节；A2 两条线上下互换）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/baroque-ornaments.txt",
+      "source": "原创机制示例：巴洛克装饰音小品，禁止踏板、限制装饰音种类",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/benlei.txt",
+      "source": "《奔雷（D 大调 → B 小调 · 4/4 · Presto ♩=140 · 72 小节）》· 本仓 compositions/benlei.py 生成（作者自作曲）",
+      "license": "CC0"
+    },
+    {
       "file": "piano/block-chords.txt",
       "source": "原创练习",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/blues-12.txt",
+      "source": "原创结构示例：十二小节布鲁斯和声方格与蓝调音",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/changming.txt",
+      "source": "原创《长明》，compositions/changming.py 生成：136 小节 4/4 奏鸣曲（F 小调→F 大调 / ♩=104 / 约 5 分 17 秒，演奏层含 tempo map）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/cross-staff.txt",
+      "source": "原创机制示例：双手越位（左手升进高音谱表 / 右手下探低音谱表）",
       "license": "CC0"
     },
     {
@@ -188,8 +218,38 @@
       "license": "CC0"
     },
     {
+      "file": "piano/duanxian.txt",
+      "source": "《断弦（C 小调 → A♭ 大调 · 6/8 · Largo ♩.=50 · 48 小节）》· 本仓 compositions/duanxian.py 生成（作者自作曲）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/etude-ostinato.txt",
+      "source": "原创结构示例：固定节奏型练习曲",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/evening-star.txt",
+      "source": "原创《长庚》，compositions/evening_star.py 生成",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/fireflies.txt",
+      "source": "《流萤》E 小调 4/4 轻快小品（72 小节，高音点描）",
+      "license": "CC0"
+    },
+    {
       "file": "piano/glazed-night.txt",
       "source": "原创：c 小调夜曲，为语义审计（audit_sem）写的第一首新曲",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/guzhou.txt",
+      "source": "《孤舟（G 大调 · 64 小节航行）》· 本仓 compositions/guzhou.py 生成（作者自作曲）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/hanchan.txt",
+      "source": "《寒蝉（B♭ 大调 · 48 小节快板）》· 本仓 compositions/hanchan.py 生成（作者自作曲）",
       "license": "CC0"
     },
     {
@@ -198,8 +258,163 @@
       "license": "PD"
     },
     {
+      "file": "piano/huiwen.txt",
+      "source": "《回文》B 小调 5/8 镜像卡农（104 小节；右手正读 8 小节、左手倒读同一材料）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/invention-c.txt",
+      "source": "原创结构示例：C 大调二部创意曲（主题 / 答题 / 间插 / 密接）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/jijian.txt",
+      "source": "《急涧（G Mixolydian → D Dorian · 2/2 · Moderato ♩=84 · 44 小节）》· 本仓 compositions/jijian.py 生成（作者自作曲）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/jingwei.txt",
+      "source": "《经纬》G 小调 7/8 两声部卡农（104 小节；左手晚一小节在下八度递回，B 段换手领句）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/jinse.txt",
+      "source": "原创《锦瑟》，compositions/jinse.py 生成：84 小节 9/8 拱形小品（B 大调 / ♩=76 / 约 5 分 15 秒，演奏层含 tempo map）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/liuguang.txt",
+      "source": "原创《鎏光》，compositions/liuguang.py 生成：113 小节钢琴小品（D♭ 大调 / ♩=72 / 约 6 分 40 秒，演奏层含 tempo map）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/liuli.txt",
+      "source": "原创《琉璃》，compositions/liuli.py 生成：112 小节 3/4 圆舞曲（E 大调 / ♩=68 / 约 4 分 57 秒，演奏层含 tempo map）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/liuyun.txt",
+      "source": "《流云（D 大调 · 46 小节快板）》· 本仓 compositions/liuyun.py 生成（作者自作曲）",
+      "license": "CC0"
+    },
+    {
       "file": "piano/minor-cadence.txt",
       "source": "原创练习",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/moon-shadow.txt",
+      "source": "《月移花影 · 重制（F# 小调 · 4/4 · 三声部：分解 + 歌唱 + 八度柱式）》· 本仓 compositions/moon_shadow.py 生成（作者自作曲）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/morning-dew.txt",
+      "source": "《晨露》B 大调 4/4 二声部模仿小品（80 小节）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/night-voyage.txt",
+      "source": "原创《夜航》，compositions/night_voyage.py 生成",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/pedal-nocturne.txt",
+      "source": "原创机制示例：浪漫特性小品，踏板按乐句换 + 倚音/颤音/回音/波音",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/qinglu.txt",
+      "source": "《清露（C 大调 · 48 小节华尔兹）》· 本仓 compositions/qinglu.py 生成（作者自作曲）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/rain-under-eaves.txt",
+      "source": "《檐下听雨 · 重制（Eb 大调 · 3/8 · 三声部：琶音 + 歌唱 + 八度柱式）》· 本仓 compositions/rain_under_eaves.py 生成（作者自作曲）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/ripples.txt",
+      "source": "《涟漪》G 大调 3/4 轻快小品（77 小节，六连八分流动琶音）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/shanlan.txt",
+      "source": "《山岚（E 混合利底亚 · 40 小节飘移）》· 本仓 compositions/shanlan.py 生成（作者自作曲）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/shisui.txt",
+      "source": "《拾穗》F 大调 2/2 可逆对位二重奏（64 小节；主题与对句上下互换）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/songfeng.txt",
+      "source": "《松风（A 自然小调 · 56 小节松涛）》· 本仓 compositions/songfeng.py 生成（作者自作曲）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/sunlit-window.txt",
+      "source": "《晴窗》D 大调 2/4 轻快小品（96 小节，四音回环）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/taihen.txt",
+      "source": "原创《苔痕》，compositions/taihen.py 生成：80 小节钢琴小品（A 大调 / ♩=62 / 约 5 分 15 秒，演奏层含 tempo map）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/wind-chime.txt",
+      "source": "《风铃》A 大调 6/8 轻盈小品（65 小节，六连音分解 + 卡农回声）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/wind-through-pine.txt",
+      "source": "《风入松 · 重制（A 大调 · 4/4 · 三声部：分解 + 歌唱旋律 + 柱式八度）》· 本仓 compositions/wind_through_pine.py 生成（作者自作曲）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/xiwei.txt",
+      "source": "《熹微（E 大调 · 44 小节叙事曲）》· 本仓 compositions/xiwei.py 生成（作者自作曲）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/xueji.txt",
+      "source": "原创《雪霁》，compositions/xueji.py 生成：232 小节 2/4 谐谑曲（D 大调 / ♩=100 / 约 4 分 40 秒，演奏层含 tempo map）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/yanhui.txt",
+      "source": "《雁回》D 大调 4/4 抒情小品（84 小节；和声两小节一换，左手逐小节换音型，第 41–54 小节转 B 小调）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/yeyu.txt",
+      "source": "《夜雨（F 自然小调 · 32 小节三连音摇曳）》· 本仓 compositions/yeyu.py 生成（作者自作曲）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/yuanyan.txt",
+      "source": "《远烟（A# 小调 → C# 大调 · 3/4 · Andante ♩=58 · 40 小节）》· 本仓 compositions/yuanyan.py 生成（作者自作曲）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/yujiao.txt",
+      "source": "《雨后街角》Eb 大调 5/4 切分对答（64 小节；右手主题弱位起音跨拍，左手在空隙接句，再现段回到卡农）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/yunjin.txt",
+      "source": "原创《云锦》，compositions/yunjin.py 生成：104 小节 6/8 变奏曲（A♭ 大调 / ♩=66 / 约 4 分 44 秒，演奏层含 tempo map）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/yuwen.txt",
+      "source": "《余温》F 小调→A♭ 大调→F 大调 4/4 夜曲（88 小节；左手逐小节换音型，第 37 小节转暖，第 77 小节转同主音大调）",
+      "license": "CC0"
+    },
+    {
+      "file": "piano/zhiyuan.txt",
+      "source": "《纸鸢》Bb 大调 3/8 两声部卡农（136 小节；右手起句、左手晚一小节在下八度模仿，中段角色互换）",
       "license": "CC0"
     },
     {
@@ -245,146 +460,6 @@
     {
       "file": "tab/twelve-bar-blues.txt",
       "source": "原创 RIFF",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/night-voyage.txt",
-      "source": "原创《夜航》，compositions/night_voyage.py 生成",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/evening-star.txt",
-      "source": "原创《长庚》，compositions/evening_star.py 生成",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/invention-c.txt",
-      "source": "原创结构示例：C 大调二部创意曲（主题 / 答题 / 间插 / 密接）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/blues-12.txt",
-      "source": "原创结构示例：十二小节布鲁斯和声方格与蓝调音",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/etude-ostinato.txt",
-      "source": "原创结构示例：固定节奏型练习曲",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/pedal-nocturne.txt",
-      "source": "原创机制示例：浪漫特性小品，踏板按乐句换 + 倚音/颤音/回音/波音",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/baroque-ornaments.txt",
-      "source": "原创机制示例：巴洛克装饰音小品，禁止踏板、限制装饰音种类",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/cross-staff.txt",
-      "source": "原创机制示例：双手越位（左手升进高音谱表 / 右手下探低音谱表）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/taihen.txt",
-      "source": "原创《苔痕》，compositions/taihen.py 生成：80 小节钢琴小品（A 大调 / ♩=62 / 约 5 分 15 秒，演奏层含 tempo map）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/liuguang.txt",
-      "source": "原创《鎏光》，compositions/liuguang.py 生成：113 小节钢琴小品（D♭ 大调 / ♩=72 / 约 6 分 40 秒，演奏层含 tempo map）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/liuli.txt",
-      "source": "原创《琉璃》，compositions/liuli.py 生成：112 小节 3/4 圆舞曲（E 大调 / ♩=68 / 约 4 分 57 秒，演奏层含 tempo map）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/yunjin.txt",
-      "source": "原创《云锦》，compositions/yunjin.py 生成：104 小节 6/8 变奏曲（A♭ 大调 / ♩=66 / 约 4 分 44 秒，演奏层含 tempo map）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/jinse.txt",
-      "source": "原创《锦瑟》，compositions/jinse.py 生成：84 小节 9/8 拱形小品（B 大调 / ♩=76 / 约 5 分 15 秒，演奏层含 tempo map）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/xueji.txt",
-      "source": "原创《雪霁》，compositions/xueji.py 生成：232 小节 2/4 谐谑曲（D 大调 / ♩=100 / 约 4 分 40 秒，演奏层含 tempo map）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/changming.txt",
-      "source": "原创《长明》，compositions/changming.py 生成：136 小节 4/4 奏鸣曲（F 小调→F 大调 / ♩=104 / 约 5 分 17 秒，演奏层含 tempo map）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/ripples.txt",
-      "source": "《涟漪》G 大调 3/4 轻快小品（77 小节，六连八分流动琶音）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/fireflies.txt",
-      "source": "《流萤》E 小调 4/4 轻快小品（72 小节，高音点描）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/sunlit-window.txt",
-      "source": "《晴窗》D 大调 2/4 轻快小品（96 小节，四音回环）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/wind-chime.txt",
-      "source": "《风铃》A 大调 6/8 轻盈小品（65 小节，六连音分解 + 卡农回声）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/morning-dew.txt",
-      "source": "《晨露》B 大调 4/4 二声部模仿小品（80 小节）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/yanhui.txt",
-      "source": "《雁回》D 大调 4/4 抒情小品（84 小节；和声两小节一换，左手逐小节换音型，第 41–54 小节转 B 小调）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/yuwen.txt",
-      "source": "《余温》F 小调→A♭ 大调→F 大调 4/4 夜曲（88 小节；左手逐小节换音型，第 37 小节转暖，第 77 小节转同主音大调）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/zhiyuan.txt",
-      "source": "《纸鸢》Bb 大调 3/8 两声部卡农（136 小节；右手起句、左手晚一小节在下八度模仿，中段角色互换）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/yujiao.txt",
-      "source": "《雨后街角》Eb 大调 5/4 切分对答（64 小节；右手主题弱位起音跨拍，左手在空隙接句，再现段回到卡农）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/shisui.txt",
-      "source": "《拾穗》F 大调 2/2 可逆对位二重奏（64 小节；主题与对句上下互换）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/jingwei.txt",
-      "source": "《经纬》G 小调 7/8 两声部卡农（104 小节；左手晚一小节在下八度递回，B 段换手领句）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/anyong.txt",
-      "source": "《暗涌》D 小调 12/8 两声部卡农与可逆对位（60 小节；A2 两条线上下互换）",
-      "license": "CC0"
-    },
-    {
-      "file": "piano/huiwen.txt",
-      "source": "《回文》B 小调 5/8 镜像卡农（104 小节；右手正读 8 小节、左手倒读同一材料）",
       "license": "CC0"
     }
   ],
