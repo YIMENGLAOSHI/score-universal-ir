@@ -25,7 +25,7 @@ if [ ! -f "$WORK/bank.zip" ]; then
 fi
 ls -lh "$WORK/bank.zip"
 unzip -q -o "$WORK/bank.zip" -d "$WORK/banks/qixuan"
-DSCFG=$(find "$WORK/banks/qixuan" -name dsconfig.yaml | head -1)
+DSCFG=$(find "$WORK/banks/qixuan" -name dsconfig.yaml | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2-)
 echo "dsconfig: $DSCFG"
 BANKDIR=$(dirname "$DSCFG")
 echo "$BANKDIR" > "$WORK/bankdir.txt"
@@ -37,7 +37,12 @@ if [ ! -f "$WORK/voc.zip" ]; then
     "https://github.com/openvpi/vocoders/releases/download/pc-nsf-hifigan-44.1k-hop512-128bin-2025.02/pc_nsf_hifigan_44.1k_hop512_128bin_2025.02.zip"
 fi
 unzip -q -o "$WORK/voc.zip" -d "$WORK/vocoders"
+if [ -f "$WORK/vocoders/vocoder.yaml" ]; then
+  mkdir -p "$WORK/vocoders/pc_nsf_hifigan"
+  find "$WORK/vocoders" -maxdepth 1 -type f -exec mv {} "$WORK/vocoders/pc_nsf_hifigan/" \;
+fi
 find "$WORK/vocoders" -maxdepth 3 -name vocoder.yaml
+ls -la "$WORK/vocoders"
 
 echo "== [5/7] 生成声库清单（绝对路径）并自检中间层"
 cd "$GITHUB_WORKSPACE"
@@ -63,7 +68,7 @@ for p in sop alt ten bs; do
     --voices "$WORK/voices.json" --voice qixuan-v2.7 \
     --out "$WORK/out/$p.wav" --steps 32 --seed 1 \
     --gender-shift "${SHIFT[$p]}" --transpose "${TRANS[$p]}" \
-    --workdir "$WORK/wd_$p" || echo "SING FAILED $p"
+    --workdir "$WORK/wd_$p" || { echo "SING FAILED $p"; exit 1; }
   ls -lh "$WORK/out/$p.wav" || true
 done
 
