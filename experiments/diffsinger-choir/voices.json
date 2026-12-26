@@ -1,0 +1,17 @@
+{
+  "voices": [
+    {
+      "id": "qixuan-v2.7",
+      "backend": "diffsinger-warble",
+      "name": "绮萱 Qixuan v2.7.0（DiffSinger）",
+      "path": "banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau",
+      "lang": "zh",
+      "gender": "female",
+      "range_low": 60,
+      "range_high": 84,
+      "license": "声库产出音频可商用；禁止逆向/格式转换/拆分合并蒸馏权重；再分发须完整未改动且免费（见声库内 Terms_of_Use.zh-CN.pdf）",
+      "credit": "Vocal: 绮萱 Qixuan (DiffSinger)",
+      "default_gender_shift": 0.0
+    }
+  ]
+}
