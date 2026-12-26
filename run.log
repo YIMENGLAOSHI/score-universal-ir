@@ -1,0 +1,56 @@
+== [1/6] 环境
+Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
+4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.6Gi        10Gi        44Mi       4.3Gi        13Gi
+Swap:          3.0Gi          0B       3.0Gi
+/dev/root       145G   42G  103G  29% /
+Python 3.10.22
+== [2/6] 安装 CPU torch 与最小依赖
+torch 2.2.0+cpu threads 2
+== [3/6] 克隆 SoulX-Singer
+Cloning into '/home/runner/work/_temp/soulx-run/SoulX-Singer'...
+== [4/6] 下载权重 model.pt
+Downloading 'model.pt' to 'pretrained_models/SoulX-Singer/.cache/huggingface/download/7LKmnjt53bdRhNP0DZo5ghr1Kmo=.447eaf41f91a6b6659d55e9ec3c9b809221724fb8592aebaec35a23751a5b500.incomplete'
+Download complete. Moving file to pretrained_models/SoulX-Singer/model.pt
+pretrained_models/SoulX-Singer/model.pt
+total 2.7G
+-rw-r--r-- 1 runner runner 2.7G Dec 26 08:36 model.pt
+== [5/6] 准备 prompt 与 target metadata
+prompt wav: (256512,) sr=24000
+g2p: feng1 huo3 cheng2 xi1 bai3 chi3 lou2 lou2 huang2 hun1 du2 shang4 hai3 feng1 qiu1 qiu1 geng4 chui1 qiang1 di2 guan1 shan1 yue4 yue4 wu2 na4 jin1 gui1 wan4 li3 chou2 chou2
+target metadata → target_meta.json  notes=32  dur=11.42s
+phoneme: zh_feng1 zh_huo3 zh_cheng2 zh_xi1 zh_bai3 zh_chi3 zh_lou2 zh_lou2 zh_huang2 zh_hun1 zh_du2 zh_shang4 zh_hai3 zh_feng1 zh_qiu1 zh_qiu1 zh_geng4 zh_chui1 zh_qiang ...
+[
+ {
+  "index": "yumen_sop_mv3_293_296",
+  "language": "Mandarin",
+  "time": [
+   0,
+   11424
+  ],
+  "duration": "0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357 0.357",
+  "text": "烽 火 城 西 百 尺 楼 楼 黄 昏 独 上 海 风 秋 秋 更 吹 羌 笛 关 山 月 月 无 那 金 闺 万 里 愁 愁",
+  "phoneme": "zh_feng1 zh_huo3 zh_cheng2 zh_xi1 zh_bai3 zh_chi3 zh_lou2 zh_lou2 zh_huang2 zh_hun1 zh_du2 zh_shang4 zh_hai3 zh_feng1 zh_qiu1 zh_qiu1 zh_geng4 zh_chui1 zh_qiang1 zh_di2 zh_guan1 zh_shan1 zh_yue4 zh_yue4 zh_wu2 zh_na4 zh_jin1 zh_gui1 zh_wan4 zh_li3 zh_chou2 zh_chou2",
+  "note_pitch": "77 74 69 74 77 74 69 74 77 72 69 72 77 72 69 72 77 7
+== [6/6] 推理（CPU，score 控制）
+Model initialized.
+Model parameters: 704.344578 M
+Model checkpoint loaded.
+prompt_metadata_path: example/audio/zh_prompt.json
+target_metadata_path: target_meta.json
+Inferring segments:   0%|          | 0/1 [00:00<?, ?it/s]Inferring segments: 100%|██████████| 1/1 [04:59<00:00, 299.77s/it]Inferring segments: 100%|██████████| 1/1 [04:59<00:00, 299.77s/it]
+Generated audio saved to /home/runner/work/_temp/soulx-run/out/generated.wav
+
+real	5m12.709s
+user	10m10.825s
+sys	0m3.575s
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/soundfile.py", line 313, in read
+    with SoundFile(file, 'r', samplerate, channels,
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/soundfile.py", line 708, in __init__
+    self._file = self._open(file, mode_int, closefd)
+  File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/soundfile.py", line 1296, in _open
+    raise LibsndfileError(err, prefix=f"Error opening {self.name!r}: ")
+soundfile.LibsndfileError: Error opening 'yumen-sop-mv3-soulx.wav': System error.
