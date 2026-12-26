@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import io
 import os
 from pathlib import Path
@@ -53,6 +54,7 @@ def main() -> int:
     print(f"parquet rows: {len(rows)}")
 
     kept, skipped = [], 0
+    reasons = {}
     for r in rows:
         if len(kept) >= args.limit:
             break
@@ -60,10 +62,11 @@ def main() -> int:
         st = r.get("phn_start_time") or []
         et = r.get("phn_end_time") or []
         if not phn or len(phn) != len(st) or len(phn) != len(et):
-            skipped += 1
+            skipped += 1; reasons["bad_phn"] = reasons.get("bad_phn", 0) + 1
             continue
-        if any(p not in known for p in phn):
-            skipped += 1
+        unknown = sorted({p for p in phn if p not in known})
+        if unknown:
+            skipped += 1; reasons["unknown_phn:" + ",".join(unknown)] = reasons.get("unknown_phn:" + ",".join(unknown), 0) + 1
             continue
         audio = r.get("audio")
         try:
@@ -76,19 +79,22 @@ def main() -> int:
             wav, sr = sf.read(io.BytesIO(raw))
         except Exception as e:  # noqa: BLE001
             print("audio decode failed:", r.get("segment_id"), e)
-            skipped += 1
+            skipped += 1; reasons["decode"] = reasons.get("decode", 0) + 1
             continue
         if wav.ndim > 1:
             wav = wav.mean(axis=1)
         if len(wav) < int(sr * 0.3):
-            skipped += 1
+            skipped += 1; reasons["short_wav"] = reasons.get("short_wav", 0) + 1
             continue
         if sr != 44100:
             wav = librosa.resample(wav.astype(np.float32), orig_sr=sr, target_sr=44100)
         dur_wav = len(wav) / 44100.0
         ph_dur = [max(float(b) - float(a), 0.0) for a, b in zip(st, et)]
-        if sum(ph_dur) > dur_wav + 0.05 or sum(ph_dur) < 0.5:
-            skipped += 1
+        if sum(ph_dur) > dur_wav + 0.05:
+            skipped += 1; reasons["dur_exceeds_wav"] = reasons.get("dur_exceeds_wav", 0) + 1
+            continue
+        if sum(ph_dur) < 0.5:
+            skipped += 1; reasons["too_short"] = reasons.get("too_short", 0) + 1
             continue
         name = str(r["segment_id"]).replace("#", "_").replace("/", "_")
         sf.write(out / "wavs" / f"{name}.wav", wav.astype(np.float32), 44100, subtype="PCM_16")
@@ -107,6 +113,23 @@ def main() -> int:
     (out / "test_prefixes.txt").write_text("\n".join(test_names), encoding="utf-8")
     total_s = sum(sum(float(x) for x in k["ph_dur"].split()) for k in kept)
     print(f"kept={len(kept)} skipped={skipped} total_audio={total_s/3600:.2f}h")
+    print("skip reasons:", json.dumps(reasons, ensure_ascii=False)[:2000])
+
+    # 裁剪字典：只保留数据里实际出现的音素，避免 binarizer 的覆盖率检查报错
+    used = set()
+    for k in kept:
+        used.update(k["ph_seq"].split())
+    lines = []
+    with open(args.dict, encoding="utf-8") as f:
+        for line in f:
+            line = line.rstrip("\n")
+            if "\t" not in line:
+                continue
+            syl, phs = line.split("\t", 1)
+            if all(x in used for x in phs.split()):
+                lines.append(line)
+    (out / "dict_pruned.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"pruned dict: {len(lines)} syllables, phonemes used={len(used)}")
     print("test_prefixes:", test_names)
     return 0
 
