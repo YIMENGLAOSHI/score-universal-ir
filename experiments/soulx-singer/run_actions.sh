@@ -65,6 +65,7 @@ time python -m cli.inference \
   --control "${CONTROL:-score}"
 
 cp "$WORK/out/generated.wav" "$GITHUB_WORKSPACE/yumen-sop-mv3-soulx.wav"
+cd "$GITHUB_WORKSPACE"
 python - <<'PY'
 import soundfile as sf
 w, sr = sf.read("yumen-sop-mv3-soulx.wav")
