@@ -84,7 +84,7 @@ Ridge regression（`sklearn.linear_model.Ridge(alpha=1.0)`），2 个独立拟�
   "onset_head.mae_val": float,   # → onset head 可用性门禁阈值
   "residual_mean": float,        # 训练集 residual 均值，推理端去中心化用
   "baseline_definition": "score_velocity",
-  "train_source": "ASAP v1.0.0", "train_pairs": 500,
+  "train_source": "ASAP v1.0", "train_pairs": 500,
 }
 ```
 
@@ -141,16 +141,16 @@ Ridge regression（`sklearn.linear_model.Ridge(alpha=1.0)`），2 个独立拟�
 
 | 项 | 状态 |
 |---|---|
-| 训练数据来源与许可（ASAP v1.0.0, CC BY-NC-SA 4.0） | ✅ `models/data-manifest.json` |
+| 训练数据来源与许可（ASAP v1.0, CC BY-NC-SA 4.0） | ✅ `models/data-manifest.json` |
 | 训练脚本 + 特征定义 + 超参 | ✅ `tools/train_performance.py` + `model-card.md §4` |
-| 划分脚本可重建 train/val | ✅ `models/split_asap.py` |
+| 划分脚本可重建 train/val | ⚠️ **部分成立**：`models/split_asap.py` 此前按不存在的 `performer.mid` 找文件，实测返回 `total=0`（等于这项当时是空的）。现已按真实布局修好并输出相对路径 + sha256，可确定性重建；但 `train_performance.py` 不读这份清单，所以**仍不能证明现存 v2 权重就是按它训的**（缺口登记在 `data-manifest.json → repro.known_gap`） |
 | 权重 SHA256 校验 | ✅ `models/*.pkl.sha256` |
 | 推理管线可独立运行 | ✅ `tools/apply_performance.py --help` |
 | .gitignore 防原始数据入库 | ✅ `.gitignore` |
 
 ## References
 
-- ASAP v1.0.0: https://github.com/fosfrancesco/asap-dataset (CC BY-NC-SA 4.0)
+- ASAP v1.0: https://github.com/fosfrancesco/asap-dataset (CC BY-NC-SA 4.0)
 - MAESTRO V3: https://magenta.tensorflow.org/datasets/maestro (CC BY-NC-SA 4.0)
 - Salamander Grand Piano: https://tonejs.github.io/audio/salamander (CC BY 3.0)
 - ScoreIR: 本仓库 `scoreir/` 包

@@ -1,33 +1,60 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "_comment": "训练数据不在本仓库入库（体积/许可限制），本清单记录来源、获取方式、划分与校验脚本",
-  "asap_v1_0_0": {
+  "asap_v1": {
     "source": "ASAP — Aligned Scores and Performances",
     "repo": "https://github.com/fosfrancesco/asap-dataset",
-    "git_tag": "v1.0.0",
-    "download": "git clone --depth 1 --branch v1.0.0 https://github.com/fosfrancesco/asap-dataset.git /tmp/asap-dataset",
+    "git_tag": "v1.0",
+    "_tag_correction": "本清单此前记为 v1.0.0，上游不存在该 tag（`git ls-remote` 实测只有 v1.0 / v1.1 / v1.2，2026-12-21）。v1.0 指向 commit 28483cb1bd708d309e4834c18bf260aa1db59609。历史 metrics JSON 里的 'ASAP v1.0.0' 字样保留不改写（那是当时的运行记录，不是可核对的引用）。",
+    "download": "git clone --depth 1 --branch v1.0 https://github.com/fosfrancesco/asap-dataset.git /tmp/asap-dataset",
     "license": "CC BY-NC-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "contents": "每 piece 目录包含 midi_score.mid (量化谱面 baseline) + performer.mid (Disklavier 实录)",
+    "contents": "每 piece 目录包含 midi_score.mid (量化谱面 baseline) + 若干以演奏者 ID 命名的实录 MIDI（如 Ali01.mid）。**没有名为 performer.mid 的文件**——旧版本清单与 models/split_asap.py 都按 performer.mid 写过，实测对不上，故划分脚本曾返回 total=0。",
     "piece_count_v1": 100,
     "piece_count_v2": 500,
+    "verified_local_2026_12_21": {
+      "clone_ref": "tag v1.0 @ 28483cb",
+      "files": 2781,
+      "worktree_mb": 394.3,
+      "piece_dirs_with_midi_score": 235,
+      "piece_dirs_with_at_least_one_performance": 229,
+      "score_performer_pairs_total": 997,
+      "composers": 15,
+      "sufficiency": "v2 需要 500 对 → 997 对可用，充足"
+    },
     "split": {
       "method": "stratified by composer, 80% train / 20% val, seed=42",
       "train_v1": 80,
       "val_v1": 20,
       "train_v2": 400,
-      "val_v2": 100
+      "val_v2": 100,
+      "_unit_warning": "split 的计数单位必须显式声明：`--list-mode pieces` 数的是 piece 目录，`--list-mode pairs` 数的是 (score, performer) 对，训练端 `tools/train_performance.py` 按 **对** 截断。ASAP v1.0 实测 `--max-perf 500`：pieces 模式得 229 个目录（train 165 / val 64，覆盖 15 位作曲家），pairs 模式得 500 对（train 331 / val 169，但**只覆盖 4 位作曲家**——按字母序路径截断的必然结果）。本清单原先写的 400/100 两种口径都对不上，属未落实的规划值。"
     },
     "repro": {
       "split_script": "models/split_asap.py",
-      "usage": "python3 models/split_asap.py /tmp/asap-dataset --max-perf 500 --seed 42 --out models/splits/v2-train.json models/splits/v2-val.json",
-      "hash_of_train_list_v2": "sha256 待实际生成后填"
+      "usage": "python3 models/split_asap.py /tmp/asap-dataset --list-mode pairs --max-perf 500 --seed 42 --out models/splits/v2-train.json models/splits/v2-val.json",
+      "path_format": "清单条目为相对 dataset_root 的 POSIX 路径，跨机器内容一致，可直接入哈希台账",
+      "hash_of_train_list_v2": "sha256:461b9d178c2b8557de1b5c2ef517e3892ae57d1815b5c0819fb2229a4a6b6b4a",
+      "hash_of_val_list_v2": "sha256:276d1dc59c3b5da9ba37e685fd457ebb1d8ab863d72d57c7536dc57bdd900fee",
+      "hash_of_pieces_mode_train": "sha256:c55fe4591d0b523e287ec8d645df1727fc21202785660db14324f624f9775fe5",
+      "hash_of_pieces_mode_val": "sha256:d2b6d404e433146509406f6c0d830915498290931d0e302f30917d5a9f7bf7e0",
+      "hash_definition": "sha256 over UTF-8, LF-terminated lines of the relative paths in emitted order",
+      "_hash_caveat": "哈希于 2026-12-21 在本机 tag v1.0 检出上实测生成；清单文件本身（含 NC 数据集目录结构信息）不入库，只入哈希。",
+      "known_gap": "train_performance.py 目前不接受划分清单入参，只吃 --dataset-root + --max-perf，所以上面这份清单是**登记用途**，还不能证明 v2 权重就是按它训出来的。要闭环需给 scan_asap 加 --split-manifest。"
     }
   },
   "maestro_v3": {
     "source": "MAESTRO Dataset V3.0.0",
     "download": "curl -L https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0-midi.zip -o /tmp/maestro.zip && unzip -d /tmp/maestro /tmp/maestro.zip",
     "license": "CC BY-NC-SA 4.0",
+    "verified_local_2026_12_21": {
+      "zip_mb": 55.7,
+      "zip_sha256": "70470ee253295c8d2c71e6d9d4a815189e35c89624b76d22fce5a019d5dde12c",
+      "entries": 1280,
+      "midi_extension": ".midi",
+      "midi_count": 1276,
+      "_note": "zip 内 MIDI 后缀是 .midi 不是 .mid；按 *.mid 过滤会得 0 个文件。"
+    },
     "note": "MAESTRO 模式由 tools/train_performance.py --mode maestro 实现，自动估计 grid，当前仅用于预研"
   },
   "data_governance": {

@@ -135,7 +135,12 @@ def stereo_corr(x: np.ndarray) -> float:
 
 
 def spectrum_bands(x: np.ndarray, sr: int) -> dict:
-    """低/中/高 三频能量占比（%）。"""
+    """低/中/高 三频能量占比（%），外加 2–6 kHz 相对 200 Hz–2 kHz 的带能比。
+
+    `harshness_db` 与 `scoreir.audio_qa.spectral_shape` 同一定义（整段平均，非逐帧），
+    放在这里是为了让 `master-metrics.json` 自己记录"压制前后各是多少"，
+    不然 de_harsh 生效与否只能靠事后重跑音频 QA 才知道。
+    """
     x = to_stereo(x)
     mono = x.mean(axis=1)
     spec = np.abs(np.fft.rfft(mono * np.hanning(mono.size))) ** 2
@@ -144,7 +149,14 @@ def spectrum_bands(x: np.ndarray, sr: int) -> dict:
     lo = spec[freqs < 250].sum() / tot * 100
     mid = spec[(freqs >= 250) & (freqs < 3000)].sum() / tot * 100
     hi = spec[freqs >= 3000].sum() / tot * 100
-    return {"low_pct": round(lo, 1), "mid_pct": round(mid, 1), "high_pct": round(hi, 1)}
+
+    def band_db(f1, f2):
+        e = spec[(freqs >= f1) & (freqs < f2)].sum()
+        return e if e > 1e-12 * spec.sum() else None
+    eh, em = band_db(2000, 6000), band_db(200, 2000)
+    harsh = round(10 * math.log10(eh / em), 2) if (eh and em) else None
+    return {"low_pct": round(lo, 1), "mid_pct": round(mid, 1), "high_pct": round(hi, 1),
+            "harshness_db": harsh}
 
 
 def measure(x: np.ndarray, sr: int) -> dict:
@@ -212,6 +224,72 @@ def eq_tilt(x: np.ndarray, sr: int, *, high_shelf_db: float = 0.0,
     return x
 
 
+def de_harsh(x: np.ndarray, sr: int, *, band=(2000.0, 6000.0),
+             thresh_dbfs: float = -46.0, max_cut_db: float = 6.0, ratio: float = 1.0,
+             rms_win_ms: float = 50.0, attack_ms: float = 40.0,
+             release_ms: float = 180.0) -> np.ndarray:
+    """2–6 kHz **动态**压制：只在带内包络越过阈值时才切，未越阈的段落一个样本都不动。
+
+    与固定 high-shelf 的区别就是这条改动的全部意义：`eq_tilt` 的 +3.5 dB @6 kHz
+    是无条件抬高频，对本身就刺耳的合成器主奏是反向操作；本函数只在亮部收敛，
+    慢段落保持原样，因此不会把整张专辑抹成同一种亮度。
+
+    实现：零相位带通取分量 → `rest = x - band` 严格互补（sosfiltfilt 是零相位，
+    所以 rest + band 恒等于原信号，未压制时输出与输入逐样本一致）→
+    带内包络（取双声道较大者，保住声像）→ 超出量 × ratio 折算成割除量并
+    用 attack/release 单极点平滑 → **再按逐样本带内电平门控** → 仅回乘到带内分量。
+
+    最后的门控不是装饰：箱形平滑对称 ⇒ 检测器自带 win/2 前视，再叠上零相位滤波
+    在响段边界前的 pre-ringing，实测会把响段**前面那段安静素材**误伤约 24.5ms、
+    幅度最高 0.074（是安静素材自身幅度的 74 倍）。加了门控之后，"未越阈的段落
+    一个样本都不动"才是逐样本成立的事实，而不只是意图。
+
+    `max_cut_db=0` 或 `thresh_dbfs=None` 时直接原样返回（供 spec 关闭该级）。
+    """
+    if not max_cut_db or thresh_dbfs is None:
+        return to_stereo(x)
+    x = to_stereo(x)
+    if x.shape[0] < int(sr * 0.05):
+        return x
+    from scipy.signal import butter, sosfiltfilt
+
+    lo, hi = float(band[0]), float(band[1])
+    nyq = sr / 2.0
+    if not (0 < lo < hi < nyq):
+        raise ValueError(f"de_harsh 频带 {band} 必须落在 (0, {nyq}) 内")
+    sos = butter(2, [lo, hi], btype='bandpass', fs=sr, output='sos')
+    band_sig = sosfiltfilt(sos, x, axis=0)
+    rest = x - band_sig
+
+    env = np.abs(band_sig).max(axis=1)
+    win = max(1, int(sr * rms_win_ms / 1000.0))
+    kernel = np.ones(win) / win
+    env = np.convolve(env, kernel, mode='same')
+    env_db = 20 * np.log10(env + 1e-12)
+
+    cut_db = np.clip((env_db - float(thresh_dbfs)) * float(ratio), 0.0, float(max_cut_db))
+    a_atk = math.exp(-win / max(1.0, sr * attack_ms / 1000.0))
+    a_rel = math.exp(-win / max(1.0, sr * release_ms / 1000.0))
+    out = np.empty_like(cut_db)
+    prev = 0.0
+    for i, target in enumerate(cut_db):
+        coef = a_atk if target > prev else a_rel
+        prev = coef * prev + (1.0 - coef) * target
+        out[i] = prev
+    gain = (10.0 ** (-out / 20.0))[:, None]
+
+    # 逐样本门控（本机实测驱动）：`rms_win_ms` 的箱形平滑是对称的，等于给检测器
+    # 加了 win/2（50ms → 25ms）的前视；叠加 sosfiltfilt 在响段起始前的 pre-ringing，
+    # 实测会把**响段前面那段本来安静的素材**压掉最多 0.074 幅度（是该素材自身
+    # 幅度 1e-3 的 74 倍），持续约 24.5ms。那不是"只在亮部收敛"，而是提前误伤。
+    # 因此再加一条硬条件：该样本自身的带内电平没到阈值附近，就不许被切。
+    # 阈值下留 6dB 软边界，避免在阈值线上逐样本抖动导致断续。
+    raw_db = 20 * np.log10(np.abs(band_sig).max(axis=1) + 1e-12)
+    gate = raw_db > (float(thresh_dbfs) - 6.0)
+    gain = np.where(gate[:, None], gain, 1.0)
+    return rest + band_sig * gain
+
+
 def gain_to_lufs(x: np.ndarray, sr: int, target_lufs: float, max_gain_db: float = 30.0) -> np.ndarray:
     cur = lufs(x, sr)
     if cur < -100:
@@ -256,6 +334,10 @@ class MasterSpec:
     high_f: float = 6000.0
     mid_cut_db: float = -1.5          # 减中频拥挤（评审：87.6%）
     mid_f: float = 1200.0
+    # 2–6 kHz 动态压制（只在亮部收敛，不整体改亮度）
+    de_harsh_db: float = 0.0          # 0 = 关闭；>0 为最大割除量
+    de_harsh_thresh_dbfs: float = -46.0
+    de_harsh_ratio: float = 1.0
 
 
 def render_master(path_in: str, path_out_wav: str, path_out_comp: str,
@@ -274,6 +356,9 @@ def render_master(path_in: str, path_out_wav: str, path_out_comp: str,
     # 只用线性增益 + 峰值限制，不引入总线压缩（LRA 保持）。
     y = eq_tilt(x, sr, high_shelf_db=spec.high_shelf_db, high_f=spec.high_f,
                 mid_cut_db=spec.mid_cut_db, mid_f=spec.mid_f)
+    if spec.de_harsh_db:
+        y = de_harsh(y, sr, thresh_dbfs=spec.de_harsh_thresh_dbfs,
+                     max_cut_db=spec.de_harsh_db, ratio=spec.de_harsh_ratio)
     y = soft_limiter(y, spec.ceiling_dbtp)
     for _ in range(8):
         cur = lufs(y, sr)

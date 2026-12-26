@@ -8,6 +8,7 @@
 - 力度 pp / p / mp / mf / f / ff 全部用上，段落之间对比强烈
 """
 from __future__ import annotations
+from ._expression import clean
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -175,8 +176,7 @@ def build():
         "# form: A(16)–B(16)–A'(16)–Coda(32) = 80 bars",
         "# note: 动态跨度大 pp→ff；A' 段与 A 段同和弦但反向力度（先 ff 后 pp）不拖沓；rubato ±14%",
     ]
-    return render(head, sections, Fraction(1), voices=("rh","ml","lh"))
-
+    return clean(render(head, sections, Fraction(1), voices=("rh","ml","lh")))
 BUILDS = {"moon-shadow.txt": build}
 
 def main():

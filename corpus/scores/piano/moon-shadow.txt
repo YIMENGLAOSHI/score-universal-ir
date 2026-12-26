@@ -7,7 +7,7 @@
 # form: A(16)–B(16)–A'(16)–Coda(32) = 80 bars
 # note: 动态跨度大 pp→ff；A' 段与 A 段同和弦但反向力度（先 ff 后 pp）不拖沓；rubato ±14%
 # voice: rh
-F#4 d=1/8 ped=change dyn=pp
+F#4 d=1/8 dyn=pp
 A#4 d=1/8 dyn=pp
 G#4 d=1/8 dyn=pp
 A#4 d=1/8 dyn=pp
@@ -439,7 +439,7 @@ C6 d=1/8 dyn=pp
 G5 d=1/8 dyn=pp
 A#5 d=1/8 dyn=pp
 |
-F#4 d=1/8 ped=change dyn=f
+F#4 d=1/8 dyn=f
 A#4 d=1/8 dyn=f
 G#4 d=1/8 dyn=f
 F#4 d=1/8 dyn=f
@@ -475,7 +475,7 @@ A#4 d=1/8
 C5 d=1/8
 G4 d=1/8
 |
-F#4 d=1/8 ped=change dyn=ff
+F#4 d=1/8 dyn=ff
 G#4 d=1/8 dyn=ff
 A#4 d=1/8 dyn=ff
 G#4 d=1/8 dyn=ff
@@ -511,7 +511,7 @@ G#4 d=1/8
 F#4 d=1/8
 G#4 d=1/8
 |
-B5 d=1/8 ped=change dyn=ff
+B5 d=1/8 dyn=ff
 G#5 d=1/8 dyn=ff
 F#5 d=1/8 dyn=ff
 G#5 d=1/8 dyn=ff
@@ -547,7 +547,7 @@ G#5 d=1/8
 A#5 d=1/8
 A#5 d=1/8
 |
-B5 d=1/8 ped=change dyn=f
+B5 d=1/8 dyn=f
 G#5 d=1/8 dyn=f
 F#5 d=1/8 dyn=f
 B5 d=1/8 dyn=f
@@ -583,7 +583,7 @@ F#5 d=1/8 dyn=mf
 G#5 d=1/8 dyn=mf
 A#5 d=1/8 dyn=mf
 |
-F#5 d=1/8 ped=change
+F#5 d=1/8
 G#5 d=1/8
 A#5 d=1/8
 G#5 d=1/8
@@ -619,7 +619,7 @@ C6 d=1/8 dyn=p
 A#5 d=1/8 dyn=p
 C6 d=1/8 dyn=p
 |
-F#5 d=1/8 ped=change
+F#5 d=1/8
 A#5 d=1/8
 G#5 d=1/8
 A#5 d=1/8
@@ -655,7 +655,7 @@ G#5 d=1/8 dyn=pp
 A#5 d=1/8 dyn=pp
 A#5 d=1/8 dyn=pp
 |
-B4 d=1/8 ped=change
+B4 d=1/8
 G#4 d=1/8
 F#4 d=1/8
 B4 d=1/8
@@ -691,7 +691,7 @@ F#4 d=1/8 dyn=pp
 G#4 d=1/8 dyn=pp
 A#4 d=1/8 dyn=pp
 |
-B4 d=1/8 ped=change
+B4 d=1/8
 F#4 d=1/8
 G#4 d=1/8
 F#4 d=1/8
@@ -968,7 +968,7 @@ G6 d=1/4
 C6 d=1/4
 G6 d=1/4
 |
-F#5 d=1/4 ped=down dyn=f
+F#5 d=1/4 dyn=f
 G#5 d=1/4
 A#5 d=1/4
 F#5 d=1/4
@@ -988,7 +988,7 @@ G5 d=1/4
 C6 d=1/4
 G5 d=1/4
 |
-F#5 d=1/4 ped=change dyn=ff
+F#5 d=1/4 dyn=ff
 G#5 d=1/4
 A#5 d=1/4
 F#5 d=1/4
@@ -1008,7 +1008,7 @@ A#5 d=1/4
 G#5 d=1/4
 A#5 d=1/4
 |
-B5 d=1/4 ped=change dyn=ff
+B5 d=1/4 dyn=ff
 F#6 d=1/4
 G#5 d=1/4
 B6 d=1/4
@@ -1028,7 +1028,7 @@ A#6 d=1/4
 G#5 d=1/4
 A#6 d=1/4
 |
-B5 d=1/4 ped=change dyn=f
+B5 d=1/4 dyn=f
 F#6 d=1/4
 G#5 d=1/4
 B6 d=1/4
@@ -1048,7 +1048,7 @@ A#6 d=1/4
 G#5 d=1/4
 A#6 d=1/4
 |
-F#5 d=1/4 ped=change
+F#5 d=1/4
 G#6 d=1/4
 A#5 d=1/4
 F#6 d=1/4
@@ -1068,7 +1068,7 @@ G6 d=1/4
 C6 d=1/4
 G6 d=1/4
 |
-F#5 d=1/4 ped=change
+F#5 d=1/4
 G#6 d=1/4
 A#5 d=1/4
 F#6 d=1/4
@@ -1088,7 +1088,7 @@ A#6 d=1/4
 G#5 d=1/4
 A#6 d=1/4
 |
-B5 d=1/4 ped=change
+B5 d=1/4
 F#5 d=1/4
 G#5 d=1/4
 B5 d=1/4
@@ -1108,7 +1108,7 @@ A#5 d=1/4
 G#5 d=1/4
 A#5 d=1/4
 |
-B5 d=1/4 ped=change
+B5 d=1/4
 F#5 d=1/4
 G#5 d=1/4
 B5 d=1/4
@@ -1123,7 +1123,7 @@ G5 d=1/4
 A#5 d=1/4
 C6 d=1/4
 |
-F#5 d=1/4 ped=up dyn=pp
+F#5 d=1/4 dyn=pp
 A#5 d=1/4
 G#5 d=1/4
 A#5 d=1/4

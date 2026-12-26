@@ -4,5 +4,16 @@ scipy>=1.18.1
 soundfile>=0.12
 pyloudnorm>=0.2.0
 Pillow>=10.0
+# MIDI 读写：tools/apply_performance.py、perform.py、memory_copy_check.py、
+# train_performance.py 等 7 个文件 `import mido`。此前漏登记，干净环境装完
+# requirements 后跑表现层链路会 ModuleNotFoundError（2026-12-21 实测）。
+mido>=1.2
 # 测试依赖：python -m pytest tests -q
 pytest>=8.0
+# 说明：
+# - ffmpeg 不是必需项。rendering_sources.md 的 mp3→48 kHz WAV 转换可用
+#   soundfile（libsndfile ≥1.1 自带 mp3 解码）完成；master 链的 LRA 在
+#   pyloudnorm 可用时也不需要 ffmpeg。
+# - SVG→PNG 光栅化（render_png 的 grand 大谱表档）需要 inkscape / rsvg-convert /
+#   resvg / ImageMagick 之一；本机没有，测试对这一档按 skip 处理。
+#   注意 Windows 的 `convert.exe` 是磁盘转换工具，**不能**当作 ImageMagick 探测。
