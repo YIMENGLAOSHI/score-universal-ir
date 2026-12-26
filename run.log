@@ -1,0 +1,224 @@
+== [1/7] 环境
+Linux ip-10-0-130-114 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux
+4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.2Gi        10Gi        45Mi       3.7Gi        14Gi
+Swap:          3.0Gi          0B       3.0Gi
+/dev/mapper/cow-root  145G   38G  107G  27% /
+Python 3.12.16
+== [2/7] 安装 warble（DiffSinger 渲染引擎）
+usage: warble [-h] [--pretty]
+              {probe,banks,sing,lyrics,export,phonemize,inspect,analyze,compare,pitch,resamplers,phonemizers,harmony,new,check,plugins,tune,mcp,serve}
+              ...
+
+command-line entry point. every command is declared once in COMMANDS so the
+== [3/7] 下载绮萱 Qixuan v2.7.0 声库
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 401.2M 100 401.2M   0      0 371.3M      0   00:01   00:01              0100 401.2M 100 401.2M   0      0 371.3M      0   00:01   00:01              0100 401.2M 100 401.2M   0      0 371.3M      0   00:01   00:01              0
+-rw-r--r-- 1 runner runner 402M Dec 26 09:31 /home/runner/work/_temp/ds-run/bank.zip
+--- bank tree
+/home/runner/work/_temp/ds-run/banks/qixuan
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/Terms_of_Use.zh-CN.pdf
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/0101_qixuan_muon1_acoustic.qixuan.onnx
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsvariance
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsvariance/0102_qixuan_muon1_multivar.languages.json
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsvariance/0102_qixuan_muon1_multivar.phonemes.json
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsvariance/0102_qixuan_muon1_multivar.qixuan.linguistic.onnx
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsvariance/dsdict.yaml
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsvariance/0102_qixuan_muon1_multivar.qixuan.variance.onnx
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsvariance/dsconfig.yaml
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/qixuan1000x1000.png
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/qixuan.png
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/character.txt
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dspitch
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dspitch/0102_qixuan_muon1_pitch.qixuan.pitch.onnx
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dspitch/dsdict.yaml
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dspitch/0102_qixuan_muon1_pitch.qixuan.linguistic.onnx
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dspitch/dsconfig.yaml
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dspitch/0102_qixuan_muon1_pitch.phonemes.json
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dspitch/0102_qixuan_muon1_pitch.languages.json
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/0101_qixuan_muon1_acoustic.phonemes.json
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/qixuan256x256.png
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/0101_qixuan_muon1_acoustic.languages.json
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsconfig.yaml
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/character.yaml
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsdur
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsdur/0102_qixuan_newdict_dur.qixuan.dur.onnx
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsdur/dsdict.yaml
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsdur/dsdict-ja.yaml
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsdur/0102_qixuan_newdict_dur.languages.json
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsdur/0102_qixuan_newdict_dur.phonemes.json
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsdur/dsdict-zh.yaml
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsdur/dsconfig.yaml
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsdur/0102_qixuan_newdict_dur.qixuan.linguistic.onnx
+/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsdur/dsdict-en.yaml
+--- candidates
+candidate: /home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsvariance
+0102_qixuan_muon1_multivar.languages.json
+0102_qixuan_muon1_multivar.phonemes.json
+0102_qixuan_muon1_multivar.qixuan.linguistic.onnx
+0102_qixuan_muon1_multivar.qixuan.variance.onnx
+dsconfig.yaml
+dsdict.yaml
+candidate: /home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dspitch
+0102_qixuan_muon1_pitch.languages.json
+0102_qixuan_muon1_pitch.phonemes.json
+0102_qixuan_muon1_pitch.qixuan.linguistic.onnx
+0102_qixuan_muon1_pitch.qixuan.pitch.onnx
+dsconfig.yaml
+dsdict.yaml
+candidate: /home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau
+0101_qixuan_muon1_acoustic.languages.json
+0101_qixuan_muon1_acoustic.phonemes.json
+0101_qixuan_muon1_acoustic.qixuan.onnx
+Terms_of_Use.zh-CN.pdf
+character.txt
+character.yaml
+dsconfig.yaml
+dsdur
+dspitch
+dsvariance
+qixuan.png
+qixuan1000x1000.png
+qixuan256x256.png
+candidate: /home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/dsdur
+0102_qixuan_newdict_dur.languages.json
+0102_qixuan_newdict_dur.phonemes.json
+0102_qixuan_newdict_dur.qixuan.dur.onnx
+0102_qixuan_newdict_dur.qixuan.linguistic.onnx
+dsconfig.yaml
+dsdict-en.yaml
+dsdict-ja.yaml
+dsdict-zh.yaml
+dsdict.yaml
+BANKDIR=/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau
+total 277272
+drwxr-xr-x 5 runner runner      4096 Jan  3  2026 .
+drwxr-xr-x 3 runner runner      4096 Dec 26 09:31 ..
+-rw-r--r-- 1 runner runner        39 Jan  2  2026 0101_qixuan_muon1_acoustic.languages.json
+-rw-r--r-- 1 runner runner      2339 Jan  2  2026 0101_qixuan_muon1_acoustic.phonemes.json
+-rw-r--r-- 1 runner runner 279965524 Jan  2  2026 0101_qixuan_muon1_acoustic.qixuan.onnx
+-rw-r--r-- 1 runner runner    325563 Jan  3  2026 Terms_of_Use.zh-CN.pdf
+-rw-r--r-- 1 runner runner       147 Jan  2  2026 character.txt
+-rw-r--r-- 1 runner runner       175 Jun  7  2025 character.yaml
+-rw-r--r-- 1 runner runner       708 Jan  2  2026 dsconfig.yaml
+drwxr-xr-x 2 runner runner      4096 Jan  2  2026 dsdur
+drwxr-xr-x 2 runner runner      4096 Jan  2  2026 dspitch
+drwxr-xr-x 2 runner runner      4096 Jan  2  2026 dsvariance
+-rw-r--r-- 1 runner runner   2347581 Jun  7  2025 qixuan.png
+-rw-r--r-- 1 runner runner   1116555 Jun  7  2025 qixuan1000x1000.png
+-rw-r--r-- 1 runner runner    120844 Jun  7  2025 qixuan256x256.png
+== [4/7] 下载社区声码器 pc_nsf_hifigan 44.1k 2025.02（OpenUtau 依赖包 .oudep = zip，内含 vocoder.yaml + onnx）
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 50.31M 100 50.31M   0      0 120.9M      0                              0100 50.31M 100 50.31M   0      0 120.9M      0                              0100 50.31M 100 50.31M   0      0 120.9M      0                              0
+--- oudep contents
+/home/runner/work/_temp/ds-run/vocoders/pc_nsf_hifigan_44.1k_hop512_128bin_2025.02/pc_nsf_hifigan_44.1k_hop512_128bin_2025.02.onnx
+/home/runner/work/_temp/ds-run/vocoders/pc_nsf_hifigan_44.1k_hop512_128bin_2025.02/NOTICE.zh-CN.txt
+/home/runner/work/_temp/ds-run/vocoders/pc_nsf_hifigan_44.1k_hop512_128bin_2025.02/NOTICE.txt
+/home/runner/work/_temp/ds-run/vocoders/pc_nsf_hifigan_44.1k_hop512_128bin_2025.02/vocoder.yaml
+/home/runner/work/_temp/ds-run/vocoders/pc_nsf_hifigan_44.1k_hop512_128bin_2025.02/oudep.yaml
+/home/runner/work/_temp/ds-run/vocoders/pc_nsf_hifigan_44.1k_hop512_128bin_2025.02/STATEMENTS.txt
+--- vocoder.yaml
+name: "pc_nsf_hifigan_44.1k_hop512_128bin_2025.02"
+model: "pc_nsf_hifigan_44.1k_hop512_128bin_2025.02.onnx"
+sample_rate: 44100
+hop_size: 512
+win_size: 2048
+fft_size: 2048
+num_mel_bins: 128
+mel_fmin: 40
+mel_fmax: 16000
+mel_base: e
+mel_scale: slaney
+pitch_controllable: true
+force_on_cpu: false
+total 55M
+-rw-r--r-- 1 runner runner 4.1K Feb 27  2025 NOTICE.txt
+-rw-r--r-- 1 runner runner 4.0K Feb 27  2025 NOTICE.zh-CN.txt
+-rw-r--r-- 1 runner runner 1.8K Feb 27  2025 STATEMENTS.txt
+-rw-r--r-- 1 runner runner  201 Mar 28  2026 oudep.yaml
+-rw-r--r-- 1 runner runner  54M Feb 28  2025 pc_nsf_hifigan_44.1k_hop512_128bin_2025.02.onnx
+-rw-r--r-- 1 runner runner  306 Feb 28  2025 vocoder.yaml
+/home/runner/work/_temp/ds-run/vocoders/pc_nsf_hifigan_44.1k_hop512_128bin_2025.02/pc_nsf_hifigan_44.1k_hop512_128bin_2025.02.onnx [('mel', [1, 'n_frames', 128]), ('f0', [1, 'n_frames'])] [('waveform', [1, 'n_samples'])]
+== [5/7] 生成声库清单（绝对路径）并自检中间层
+{
+  "voices": [
+    {
+      "id": "qixuan-v2.7",
+      "backend": "diffsinger-warble",
+      "name": "绮萱 Qixuan v2.7.0（DiffSinger）",
+      "path": "/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau",
+      "lang": "zh",
+      "gender": "female",
+      "range_low": 60,
+      "range_high": 84,
+      "license": "声库产出音频可商用；禁止逆向/格式转换/拆分合并蒸馏权重；再分发须完整未改动且免费（见声库内 Terms_of_Use.zh-CN.pdf）",
+      "credit": "Vocal: 绮萱 Qixuan (DiffSinger)",
+      "default_gender_shift": 0.0
+    }
+  ]
+}
+{"banks": []}
+{"bank": "/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau", "type": "diffsinger", "detected_by": ["character.yaml singer_type: diffsinger"], "name": "Qixuan_v2.7.0_DiffSinger_OpenUtau", "readme_files": ["/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau/Terms_of_Use.zh-CN.pdf"], "character_yaml": {"singer_type": "diffsinger", "default_phonemizer": "OpenUtau.Core.DiffSinger.DiffSingerChinesePhonemizer", "text_file_encoding": "utf-8"}, "tree": [{"dir": ".", "files": 10, "by_ext": {".json": 2, ".onnx": 1, ".pdf": 1, ".txt": 1, ".yaml": 2, ".png": 3}, "notable": ["0101_qixuan_muon1_acoustic.languages.json", "0101_qixuan_muon1_acoustic.phonemes.json", "0101_qixuan_muon1_acoustic.qixuan.onnx", "Terms_of_Use.zh-CN.pdf", "character.txt", "character.yaml", "dsconfig.yaml", "qixuan.png", "qixuan1000x1000.png", "qixuan256x256.png"]}, {"dir": "dsdur", "files": 9, "by_ext": {".json": 2, ".onnx": 2, ".yaml": 5}, "notable": ["0102_qixuan_newdict_dur.languages.json", "0102_qixuan_newdict_dur.phonemes.json", "0102_qixuan_newdict_dur.qixuan.dur.onnx", "0102_qixuan_newdict_dur.qixuan.linguistic.onnx", "dsconfig.yaml", "dsdict-en.yaml", "dsdict-ja.yaml", "dsdict-zh.yaml", "dsdict.yaml"]}, {"dir": "dspitch", "files": 6, "by_ext": {".json": 2, ".onnx": 2, ".yaml": 2}, "notable": ["0102_qixuan_muon1_pitch.languages.json", "0102_qixuan_muon1_pitch.phonemes.json", "0102_qixuan_muon1_pitch.qixuan.linguistic.onnx", "0102_qixuan_muon1_pitch.qixuan.pitch.onnx", "dsconfig.yaml", "dsdict.yaml"]}, {"dir": "dsvariance", "files": 6, "by_ext": {".json": 2, ".onnx": 2, ".yaml": 2}, "notable": ["0102_qixuan_muon1_multivar.languages.json", "0102_qixuan_muon1_multivar.phonemes.json", "0102_qixuan_muon1_multivar.qixuan.linguistic.onnx", "0102_qixuan_muon1_multivar.qixuan.variance.onnx", "dsconfig.yaml", "dsdict.yaml"]}], "configs": {"acoustic": {"path": "dsconfig.yaml", "explicit": {"phonemes": "0101_qixuan_muon1_acoustic.phonemes.json", "languages": "0101_qixuan_muon1_acoustic.languages.json", "use_lang_id": true, "acoustic": "0101_qixuan_muon1_acoustic.qixuan.onnx", "hidden_size": 384, "vocoder": "pc_nsf_hifigan_44.1k_hop512_128bin_2025.02", "augmentation_args": {"random_pitch_shifting": {"range": [-5.0, 5.0]}}, "use_key_shift_embed": true, "use_speed_embed": true, "use_energy_embed": false, "use_breathiness_embed": true, "use_voicing_embed": true, "use_tension_embed": false, "use_continuous_acceleration": true, "use_variable_depth": tr["diffsinger-warble"]
+wrote /home/runner/work/_temp/ds-run/sop_check.txt  notes=270
+# ScoreIR → warble（backend=diffsinger-warble, voice=qixuan-v2.7, track=sop）
+bpm 84
+time 4/4
+key D
+track sop
+bank /home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau
+lang zh
+r 724
+a F5 4 cons=0.75
+a G4 4 dyn=2.0
+但 G4 0.5 
+使 A4 0.5 dyn=-0.2
+龙 D5 0.5 dyn=-0.5
+城 A4 0.5 dyn=-0.8
+飞 G4 0.5 dyn=-1.0
+将 A4 0.5 dyn=-1.2
+在 D5 0.5 dyn=-1.5
++ A4 0.5 dyn=-1.8
+不 A4 0.5 dyn=-2.0
+教 C5 0.5 dyn=-2.2
+== [6/7] 渲染四个声部（ScoreIR → 中间层 → 绮萱声库，CPU，32 步）
+--- sing sop  09:32:07
+{"cmd": ["/opt/hostedtoolcache/Python/3.12.16/x64/bin/warble", "sing", "/home/runner/work/_temp/ds-run/wd_sop/sop.txt", "-o", "/home/runner/work/_temp/ds-run/out/sop.wav", "--steps", "32", "--seed", "1", "--sample-rate", "44100"], "returncode": 0, "stdout": "/a zh/j zh/in zh/g zh/ui zh/w zh/uan zh/l zh/i zh/ch zh/ou\", \"durations\": \"model\", \"pitch_source\": \"model\"}, {\"index\": 10, \"track\": \"sop\", \"bank\": \"/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau\", \"start_ms\": 775535.71, \"end_ms\": 786964.29, \"notes\": 32, \"lyrics\": \"关 城 榆 叶 早 疏 黄 日 暮 云 沙 古 战 场 表 请 回 军 掩 尘 骨 莫 教 兵 士 哭 龙 荒\", \"phonemes\": \"zh/g zh/uan zh/ch zh/eng zh/y0 zh/v zh/y zh/ie zh/z zh/ao zh/sh zh/u zh/h zh/uang zh/r zh/ir zh/m zh/u zh/y0 zh/vn zh/sh zh/a zh/g zh/u zh/zh zh/an zh/ch zh/ang zh/b zh/iao zh/q zh/ing zh/h zh/ui zh/j zh/vn zh/y zh/ian zh/ch zh/en zh/g zh/u zh/m zh/uo zh/j zh/iao zh/b zh/ing zh/sh zh/ir zh/k zh/u zh/l zh/ong zh/h zh/uang\", \"durations\": \"model\", \"pitch_source\": \"model\"}, {\"index\": 11, \"track\": \"sop\", \"bank\": \"/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau\", \"start_ms\": 787142.86, \"end_ms\": 798571.43, \"notes\": 32, \"lyrics\": \"故 园 东 望 路 漫 漫 双 袖 龙 钟 泪 不 干 马 上 相 逢 无 纸 笔 凭 君 传 语 报 平 安\", \"phonemes\": \"zh/g zh/u zh/y0 zh/van zh/d zh/ong zh/w zh/uang zh/l zh/u zh/m zh/an zh/m zh/an zh/sh zh/uang zh/x zh/iu zh/l zh/ong zh/zh zh/ong zh/l zh/ei zh/b zh/u zh/g zh/an zh/m zh/a zh/sh zh/ang zh/x zh/iang zh/f zh/eng zh/w zh/u zh/zh zh/ir zh/b zh/i zh/p zh/ing zh/j zh/vn zh/ch zh/uan zh/y0 zh/v zh/b zh/ao zh/p zh/ing zh/an\", \"durations\": \"model\", \"pitch_source\": \"model\"}, {\"index\": 12, \"track\": \"sop\", \"bank\": \"/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau\", \"start_ms\": 798750.0, \"end_ms\": 810178.57, \"notes\": 32, \"lyrics\": \"回 乐 峰 前 沙 似 雪 受 降 城 外 月 如 霜 不 知 何 处 吹 芦 管 一 夜 征 人 尽 望 乡\", \"phonemes\": \"zh/h zh/ui zh/l zh/e z
+
+real	3m6.065s
+user	6m10.471s
+sys	0m1.166s
+-rw-r--r-- 1 runner runner 69M Dec 26 09:35 /home/runner/work/_temp/ds-run/out/sop.wav
+--- sing alt  09:35:13
+{"cmd": ["/opt/hostedtoolcache/Python/3.12.16/x64/bin/warble", "sing", "/home/runner/work/_temp/ds-run/wd_alt/alt.txt", "-o", "/home/runner/work/_temp/ds-run/out/alt.wav", "--steps", "32", "--seed", "1", "--sample-rate", "44100"], "returncode": 0, "stdout": "g zh/eng zh/j zh/in zh/y zh/i zh/b zh/ei zh/j zh/iu zh/x zh/i zh/ch zh/u zh/y zh/iang zh/g zh/uan zh/w zh/u zh/g zh/u zh/r zh/en zh/p zh/i zh/p zh/a zh/q zh/i zh/w zh/u zh/h zh/uan zh/x zh/in zh/sh zh/eng zh/z zh/ong zh/sh zh/ir zh/g zh/uan zh/sh zh/an zh/j zh/iu zh/b zh/ie zh/q zh/ing zh/q zh/ian zh/j zh/vn zh/y zh/ie zh/zh zh/an zh/t zh/ao zh/h zh/e zh/b zh/ei zh/y zh/i zh/b zh/ao zh/sh zh/eng zh/q zh/in zh/t zh/u zh/y0 zh/v zh/h zh/un\", \"durations\": \"model\", \"pitch_source\": \"model\"}, {\"index\": 3, \"track\": \"alt\", \"bank\": \"/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau\", \"start_ms\": 762857.14, \"end_ms\": 814285.71, \"notes\": 144, \"lyrics\": \"烽 火 城 西 百 尺 楼 黄 昏 独 上 海 风 秋 更 吹 羌 笛 关 山 月 无 那 金 闺 万 里 愁 关 城 榆 叶 早 疏 黄 日 暮 云 沙 古 战 场 表 请 回 军 掩 尘 骨 莫 教 兵 士 哭 龙 荒 故 园 东 望 路 漫 漫 双 袖 龙 钟 泪 不 干 马 上 相 逢 无 纸 笔 凭 君 传 语 报 平 安 回 乐 峰 前 沙 似 雪 受 降 城 外 月 如 霜 不 知 何 处 吹 芦 管 一 夜 征 人 尽 望 乡 汉 家 旌 帜 满 阴 山 不 遣 胡 儿 匹 马 还\", \"phonemes\": \"zh/f zh/eng zh/h zh/uo zh/ch zh/eng zh/x zh/i zh/b zh/ai zh/ch zh/ir zh/l zh/ou zh/h zh/uang zh/h zh/un zh/d zh/u zh/sh zh/ang zh/h zh/ai zh/f zh/eng zh/q zh/iu zh/g zh/eng zh/ch zh/ui zh/q zh/iang zh/d zh/i zh/g zh/uan zh/sh zh/an zh/y0 zh/ve zh/w zh/u zh/n zh/a zh/j zh/in zh/g zh/ui zh/w zh/uan zh/l zh/i zh/ch zh/ou zh/g zh/uan zh/ch zh/eng zh/y0 zh/v zh/y zh/ie zh/z zh/ao zh/sh zh/u zh/h zh/uang zh/r zh/ir zh/m zh/u zh/y0 zh/vn zh/sh zh/a zh/g zh/u zh/zh zh/an zh/ch zh/ang zh/b zh/iao zh/q zh/ing zh/h zh/ui zh/j zh/vn zh/y zh/ian zh/ch zh/en zh/g zh/u zh/m zh/uo zh/j zh/iao zh/b zh/ing zh/sh zh/ir zh/k zh/u zh/l zh/ong zh/h zh/uang zh/g zh/u zh/y0 zh/van zh/d zh/ong zh/w zh/uang zh/l zh/u zh/m zh/an zh/m zh/an zh/sh zh/uang zh/x zh/iu zh/l zh/ong zh/
+
+real	2m56.882s
+user	5m26.555s
+sys	0m1.737s
+-rw-r--r-- 1 runner runner 69M Dec 26 09:38 /home/runner/work/_temp/ds-run/out/alt.wav
+--- sing ten  09:38:10
+{"cmd": ["/opt/hostedtoolcache/Python/3.12.16/x64/bin/warble", "sing", "/home/runner/work/_temp/ds-run/wd_ten/ten.txt", "-o", "/home/runner/work/_temp/ds-run/out/ten.wav", "--steps", "32", "--seed", "1", "--sample-rate", "44100"], "returncode": 0, "stdout": "/y0 zh/v zh/y zh/i zh/q zh/ing zh/ch zh/en zh/k zh/e zh/sh zh/e zh/q zh/ing zh/q zh/ing zh/l zh/iu zh/s zh/e zh/x zh/in zh/l zh/iao zh/l zh/uan zh/b zh/ian zh/ch zh/ou zh/t zh/ing zh/b zh/u zh/j zh/in zh/g zh/ao zh/g zh/ao zh/q zh/iu zh/y0 zh/ve zh/zh zh/ao zh/ch zh/ang zh/ch zh/eng zh/d zh/a zh/m zh/uo zh/f zh/eng zh/ch zh/en zh/r zh/ir zh/s zh/e zh/h zh/un zh/h zh/ong zh/q zh/i zh/b zh/an zh/j zh/van zh/ch zh/u zh/y0 zh/van zh/m zh/en\", \"durations\": \"model\", \"pitch_source\": \"model\"}, {\"index\": 3, \"track\": \"ten\", \"bank\": \"/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau\", \"start_ms\": 762857.14, \"end_ms\": 814285.71, \"notes\": 144, \"lyrics\": \"烽 火 城 西 百 尺 楼 黄 昏 独 上 海 风 秋 更 吹 羌 笛 关 山 月 无 那 金 闺 万 里 愁 关 城 榆 叶 早 疏 黄 日 暮 云 沙 古 战 场 表 请 回 军 掩 尘 骨 莫 教 兵 士 哭 龙 荒 故 园 东 望 路 漫 漫 双 袖 龙 钟 泪 不 干 马 上 相 逢 无 纸 笔 凭 君 传 语 报 平 安 回 乐 峰 前 沙 似 雪 受 降 城 外 月 如 霜 不 知 何 处 吹 芦 管 一 夜 征 人 尽 望 乡 汉 家 旌 帜 满 阴 山 不 遣 胡 儿 匹 马 还\", \"phonemes\": \"zh/f zh/eng zh/h zh/uo zh/ch zh/eng zh/x zh/i zh/b zh/ai zh/ch zh/ir zh/l zh/ou zh/h zh/uang zh/h zh/un zh/d zh/u zh/sh zh/ang zh/h zh/ai zh/f zh/eng zh/q zh/iu zh/g zh/eng zh/ch zh/ui zh/q zh/iang zh/d zh/i zh/g zh/uan zh/sh zh/an zh/y0 zh/ve zh/w zh/u zh/n zh/a zh/j zh/in zh/g zh/ui zh/w zh/uan zh/l zh/i zh/ch zh/ou zh/g zh/uan zh/ch zh/eng zh/y0 zh/v zh/y zh/ie zh/z zh/ao zh/sh zh/u zh/h zh/uang zh/r zh/ir zh/m zh/u zh/y0 zh/vn zh/sh zh/a zh/g zh/u zh/zh zh/an zh/ch zh/ang zh/b zh/iao zh/q zh/ing zh/h zh/ui zh/j zh/vn zh/y zh/ian zh/ch zh/en zh/g zh/u zh/m zh/uo zh/j zh/iao zh/b zh/ing zh/sh zh/ir zh/k zh/u zh/l zh/ong zh/h zh/uang zh/g zh/u zh/y0 zh/van zh/d zh/ong zh/w zh/uang zh/l zh/u zh/m zh/an zh/m zh/an zh/sh zh/uang zh/x zh/iu zh/l zh/ong zh/z
+
+real	2m54.516s
+user	5m21.629s
+sys	0m1.574s
+-rw-r--r-- 1 runner runner 69M Dec 26 09:41 /home/runner/work/_temp/ds-run/out/ten.wav
+--- sing bs  09:41:04
+{"cmd": ["/opt/hostedtoolcache/Python/3.12.16/x64/bin/warble", "sing", "/home/runner/work/_temp/ds-run/wd_bs/bs.txt", "-o", "/home/runner/work/_temp/ds-run/out/bs.wav", "--steps", "32", "--seed", "1", "--sample-rate", "44100"], "returncode": 0, "stdout": "h/y0 zh/v zh/y zh/i zh/q zh/ing zh/ch zh/en zh/k zh/e zh/sh zh/e zh/q zh/ing zh/q zh/ing zh/l zh/iu zh/s zh/e zh/x zh/in zh/l zh/iao zh/l zh/uan zh/b zh/ian zh/ch zh/ou zh/t zh/ing zh/b zh/u zh/j zh/in zh/g zh/ao zh/g zh/ao zh/q zh/iu zh/y0 zh/ve zh/zh zh/ao zh/ch zh/ang zh/ch zh/eng zh/d zh/a zh/m zh/uo zh/f zh/eng zh/ch zh/en zh/r zh/ir zh/s zh/e zh/h zh/un zh/h zh/ong zh/q zh/i zh/b zh/an zh/j zh/van zh/ch zh/u zh/y0 zh/van zh/m zh/en\", \"durations\": \"model\", \"pitch_source\": \"model\"}, {\"index\": 3, \"track\": \"bs\", \"bank\": \"/home/runner/work/_temp/ds-run/banks/qixuan/Qixuan_v2.7.0_DiffSinger_OpenUtau\", \"start_ms\": 762857.14, \"end_ms\": 814285.71, \"notes\": 144, \"lyrics\": \"烽 火 城 西 百 尺 楼 黄 昏 独 上 海 风 秋 更 吹 羌 笛 关 山 月 无 那 金 闺 万 里 愁 关 城 榆 叶 早 疏 黄 日 暮 云 沙 古 战 场 表 请 回 军 掩 尘 骨 莫 教 兵 士 哭 龙 荒 故 园 东 望 路 漫 漫 双 袖 龙 钟 泪 不 干 马 上 相 逢 无 纸 笔 凭 君 传 语 报 平 安 回 乐 峰 前 沙 似 雪 受 降 城 外 月 如 霜 不 知 何 处 吹 芦 管 一 夜 征 人 尽 望 乡 汉 家 旌 帜 满 阴 山 不 遣 胡 儿 匹 马 还\", \"phonemes\": \"zh/f zh/eng zh/h zh/uo zh/ch zh/eng zh/x zh/i zh/b zh/ai zh/ch zh/ir zh/l zh/ou zh/h zh/uang zh/h zh/un zh/d zh/u zh/sh zh/ang zh/h zh/ai zh/f zh/eng zh/q zh/iu zh/g zh/eng zh/ch zh/ui zh/q zh/iang zh/d zh/i zh/g zh/uan zh/sh zh/an zh/y0 zh/ve zh/w zh/u zh/n zh/a zh/j zh/in zh/g zh/ui zh/w zh/uan zh/l zh/i zh/ch zh/ou zh/g zh/uan zh/ch zh/eng zh/y0 zh/v zh/y zh/ie zh/z zh/ao zh/sh zh/u zh/h zh/uang zh/r zh/ir zh/m zh/u zh/y0 zh/vn zh/sh zh/a zh/g zh/u zh/zh zh/an zh/ch zh/ang zh/b zh/iao zh/q zh/ing zh/h zh/ui zh/j zh/vn zh/y zh/ian zh/ch zh/en zh/g zh/u zh/m zh/uo zh/j zh/iao zh/b zh/ing zh/sh zh/ir zh/k zh/u zh/l zh/ong zh/h zh/uang zh/g zh/u zh/y0 zh/van zh/d zh/ong zh/w zh/uang zh/l zh/u zh/m zh/an zh/m zh/an zh/sh zh/uang zh/x zh/iu zh/l zh/ong zh/zh z
+
+real	2m51.734s
+user	5m16.541s
+sys	0m1.585s
+-rw-r--r-- 1 runner runner 69M Dec 26 09:43 /home/runner/work/_temp/ds-run/out/bs.wav
+== [7/7] 汇总分轨
+total 275M
+-rw-r--r-- 1 runner runner 69M Dec 26 09:43 alt.wav
+-rw-r--r-- 1 runner runner 69M Dec 26 09:43 bs.wav
+-rw-r--r-- 1 runner runner 69M Dec 26 09:43 sop.wav
+-rw-r--r-- 1 runner runner 69M Dec 26 09:43 ten.wav
+ALL DONE
