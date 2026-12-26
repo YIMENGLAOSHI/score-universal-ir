@@ -25,10 +25,19 @@ if [ ! -f "$WORK/bank.zip" ]; then
 fi
 ls -lh "$WORK/bank.zip"
 unzip -q -o "$WORK/bank.zip" -d "$WORK/banks/qixuan"
-DSCFG=$(find "$WORK/banks/qixuan" -name dsconfig.yaml | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2-)
-echo "dsconfig: $DSCFG"
-BANKDIR=$(dirname "$DSCFG")
-echo "$BANKDIR" > "$WORK/bankdir.txt"
+echo "--- bank tree"
+find "$WORK/banks/qixuan" -maxdepth 3 | head -80
+echo "--- candidates"
+for d in $(find "$WORK/banks/qixuan" -name dsconfig.yaml | xargs -n1 dirname); do
+  echo "candidate: $d"; ls "$d" | head -20
+done
+BANKDIR=$(find "$WORK/banks/qixuan" -name dsconfig.yaml | xargs -n1 dirname | while read d; do
+  if ls "$d" | grep -qi "acoustic"; then echo "$d"; break; fi
+done)
+if [ -z "$BANKDIR" ]; then
+  BANKDIR=$(find "$WORK/banks/qixuan" -name dsconfig.yaml | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2- | xargs dirname)
+fi
+echo "BANKDIR=$BANKDIR"
 ls -la "$BANKDIR" | head -30
 
 echo "== [4/7] 下载社区声码器 pc_nsf_hifigan 44.1k 2025.02"
