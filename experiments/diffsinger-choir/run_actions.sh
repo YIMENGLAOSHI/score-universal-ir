@@ -40,23 +40,28 @@ fi
 echo "BANKDIR=$BANKDIR"
 ls -la "$BANKDIR" | head -30
 
-echo "== [4/7] 下载社区声码器 pc_nsf_hifigan 44.1k 2025.02"
-if [ ! -f "$WORK/voc.zip" ]; then
-  curl -fL --retry 3 -o "$WORK/voc.zip" \
-    "https://github.com/openvpi/vocoders/releases/download/pc-nsf-hifigan-44.1k-hop512-128bin-2025.02/pc_nsf_hifigan_44.1k_hop512_128bin_2025.02.zip"
+echo "== [4/7] 下载社区声码器 pc_nsf_hifigan 44.1k 2025.02（OpenUtau 依赖包 .oudep = zip，内含 vocoder.yaml + onnx）"
+VOCNAME="pc_nsf_hifigan_44.1k_hop512_128bin_2025.02"
+VOCDIR="$WORK/vocoders/$VOCNAME"
+mkdir -p "$VOCDIR"
+if [ ! -f "$WORK/voc.oudep" ]; then
+  curl -fL --retry 3 -o "$WORK/voc.oudep" \
+    "https://github.com/openvpi/vocoders/releases/download/pc-nsf-hifigan-44.1k-hop512-128bin-2025.02/pc_nsf_hifigan_44.1k_hop512_128bin_2025.02.oudep"
 fi
-unzip -q -o "$WORK/voc.zip" -d "$WORK/vocoders"
-if [ -f "$WORK/vocoders/vocoder.yaml" ]; then
-  mkdir -p "$WORK/vocoders/pc_nsf_hifigan"
-  find "$WORK/vocoders" -maxdepth 1 -type f -exec mv {} "$WORK/vocoders/pc_nsf_hifigan/" \;
+unzip -q -o "$WORK/voc.oudep" -d "$VOCDIR"
+echo "--- oudep contents"
+find "$VOCDIR" -maxdepth 3 -type f | head -20
+# 若 onnx 在子目录里，摊平到 VOCDIR 根
+ONNX=$(find "$VOCDIR" -name "*.onnx" | head -1)
+if [ -n "$ONNX" ] && [ "$(dirname "$ONNX")" != "$VOCDIR" ]; then
+  cp "$ONNX" "$VOCDIR/$(basename "$ONNX")"
+  ONNX="$VOCDIR/$(basename "$ONNX")"
 fi
-ls -la "$WORK/vocoders"/*/ | head -20
-for d in "$WORK/vocoders"/*/; do
-  if [ ! -f "$d/vocoder.yaml" ]; then
-    ONNX=$(ls "$d"*.onnx 2>/dev/null | head -1)
-    echo "no vocoder.yaml in $d, generating for $(basename "$ONNX")"
-    cat > "$d/vocoder.yaml" <<EOF
-name: $(basename "$d")
+if [ -z "$ONNX" ]; then echo "NO ONNX IN OUDEP"; exit 1; fi
+if [ ! -f "$VOCDIR/vocoder.yaml" ]; then
+  echo "no vocoder.yaml, generating for $(basename "$ONNX")"
+  cat > "$VOCDIR/vocoder.yaml" <<EOF
+name: $VOCNAME
 model: $(basename "$ONNX")
 sample_rate: 44100
 hop_size: 512
@@ -65,15 +70,16 @@ fft_size: 2048
 num_mel_bins: 128
 mel_fmin: 40.0
 mel_fmax: 16000.0
-mel_base: 10
+mel_base: e
 mel_scale: slaney
 EOF
-  fi
-done
-find "$WORK/vocoders" -maxdepth 3 -name vocoder.yaml
+fi
+echo "--- vocoder.yaml"
+cat "$VOCDIR/vocoder.yaml"
+ls -lh "$VOCDIR"
 python - <<'PY2'
-import glob, onnxruntime as ort
-for f in glob.glob(__import__("os").environ["RUNNER_TEMP"] + "/ds-run/vocoders/*/*.onnx"):
+import glob, os, onnxruntime as ort
+for f in glob.glob(os.environ["RUNNER_TEMP"] + "/ds-run/vocoders/*/*.onnx"):
     s = ort.InferenceSession(f, providers=["CPUExecutionProvider"])
     print(f, [(i.name, i.shape) for i in s.get_inputs()], [(o.name, o.shape) for o in s.get_outputs()])
 PY2
