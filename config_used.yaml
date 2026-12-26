@@ -1,0 +1,100 @@
+# 自训中文歌声声库（DiffSinger 声学模型，CPU 小规模初版）
+# 用法：拷到 DiffSinger 仓库 configs/sv.yaml，替换 checkpoints/pc_nsf_hifigan_44.1k_hop512_128bin_2025.02/model.ckpt / ["acesinger_1_2001000011", "acesinger_1_2001000012", "acesinger_1_2001000028", "acesinger_1_2001000030"]
+base_config:
+  - configs/acoustic.yaml
+
+task_cls: training.acoustic_task.AcousticTask
+
+dictionaries:
+  zh: dictionaries/opencpop-pruned.txt
+extra_phonemes: []
+merged_phoneme_groups: []
+
+datasets:
+  - raw_data_dir: data/sv/raw
+    speaker: opencpop
+    spk_id: 0
+    language: zh
+    test_prefixes: ["acesinger_1_2001000011", "acesinger_1_2001000012", "acesinger_1_2001000028", "acesinger_1_2001000030"]
+
+binary_data_dir: data/sv/binary
+binarization_args:
+  num_workers: 2
+
+pe: parselmouth
+hnsep: world
+vocoder: NsfHifiGAN
+vocoder_ckpt: checkpoints/pc_nsf_hifigan_44.1k_hop512_128bin_2025.02/model.ckpt
+
+use_lang_id: false
+num_lang: 1
+use_spk_id: false
+num_spk: 1
+
+use_energy_embed: false
+use_breathiness_embed: false
+use_voicing_embed: false
+use_tension_embed: false
+use_key_shift_embed: false
+use_speed_embed: false
+
+augmentation_args:
+  random_pitch_shifting:
+    enabled: false
+  fixed_pitch_shifting:
+    enabled: false
+  random_time_stretching:
+    enabled: false
+
+# 更小模型（CPU 可训；v2 在 v1 基础上全面减半，见 README「缩小模型」）
+hidden_size: 128
+backbone_type: lynxnet2
+backbone_args:
+  num_channels: 128
+  num_layers: 2
+  kernel_size: 15
+  dropout_rate: 0.0
+  use_conditioner_cache: true
+  glu_type: atanglu
+
+use_shallow_diffusion: true
+T_start: 0.4
+T_start_infer: 0.4
+K_step: 200
+K_step_infer: 200
+shallow_diffusion_args:
+  train_aux_decoder: true
+  train_diffusion: true
+  val_gt_start: false
+  aux_decoder_arch: convnext
+  aux_decoder_args:
+    num_channels: 128
+    num_layers: 2
+    kernel_size: 7
+    dropout_rate: 0.1
+  aux_decoder_grad: 0.1
+lambda_aux_mel_loss: 0.2
+
+optimizer_args:
+  optimizer_cls: modules.optimizer.muon.Muon_AdamW
+  lr: 0.0006
+  muon_args:
+    weight_decay: 0.1
+  adamw_args:
+    weight_decay: 0.0
+lr_scheduler_args:
+  step_size: 1000
+  gamma: 0.8
+
+max_batch_frames: 800
+max_batch_size: 2
+max_updates: 2000
+val_check_interval: 50
+num_valid_plots: 1
+val_with_vocoder: false
+max_val_batch_frames: 30000
+sampling_steps: 10
+num_ckpt_keep: 2
+permanent_ckpt_start: 999999
+permanent_ckpt_interval: 100000
+pl_trainer_precision: 32-true

@@ -1,0 +1,6 @@
+total 20M
+-rw-r--r-- 1 runner runner 20M Dec 26 14:27 model_ckpt_steps_500.ckpt
+substituted phonemes: {"ir": 4, "i0": 3, "En": 1, "E": 1}
+pruned dict: 603 syllables, phonemes used=60, added single-phoneme lines=['AP', 'SP']
+ckpt: checkpoints/sv2/model_ckpt_steps_500.ckpt
+export ckpt step: 500
