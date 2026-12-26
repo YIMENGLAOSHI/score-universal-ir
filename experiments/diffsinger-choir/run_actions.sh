@@ -50,8 +50,33 @@ if [ -f "$WORK/vocoders/vocoder.yaml" ]; then
   mkdir -p "$WORK/vocoders/pc_nsf_hifigan"
   find "$WORK/vocoders" -maxdepth 1 -type f -exec mv {} "$WORK/vocoders/pc_nsf_hifigan/" \;
 fi
+ls -la "$WORK/vocoders"/*/ | head -20
+for d in "$WORK/vocoders"/*/; do
+  if [ ! -f "$d/vocoder.yaml" ]; then
+    ONNX=$(ls "$d"*.onnx 2>/dev/null | head -1)
+    echo "no vocoder.yaml in $d, generating for $(basename "$ONNX")"
+    cat > "$d/vocoder.yaml" <<EOF
+name: $(basename "$d")
+model: $(basename "$ONNX")
+sample_rate: 44100
+hop_size: 512
+win_size: 2048
+fft_size: 2048
+num_mel_bins: 128
+mel_fmin: 40.0
+mel_fmax: 16000.0
+mel_base: 10
+mel_scale: slaney
+EOF
+  fi
+done
 find "$WORK/vocoders" -maxdepth 3 -name vocoder.yaml
-ls -la "$WORK/vocoders"
+python - <<'PY2'
+import glob, onnxruntime as ort
+for f in glob.glob(__import__("os").environ["RUNNER_TEMP"] + "/ds-run/vocoders/*/*.onnx"):
+    s = ort.InferenceSession(f, providers=["CPUExecutionProvider"])
+    print(f, [(i.name, i.shape) for i in s.get_inputs()], [(o.name, o.shape) for o in s.get_outputs()])
+PY2
 
 echo "== [5/7] 生成声库清单（绝对路径）并自检中间层"
 cd "$GITHUB_WORKSPACE"
