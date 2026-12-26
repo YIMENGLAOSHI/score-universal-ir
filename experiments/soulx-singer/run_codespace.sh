@@ -13,11 +13,14 @@ exec > >(tee -a "$LOG") 2>&1
 
 push_out() {
   # $1 = 附加文件（可选）
-  [ -z "${GITHUB_TOKEN:-}" ] && { echo "(no GITHUB_TOKEN, skip push)"; return 0; }
+  if [ -z "${GITHUB_TOKEN:-}" ]; then
+    echo "(no GITHUB_TOKEN, skip push)"
+    return 0
+  fi
   local OUT="$WORK/outbox"
   rm -rf "$OUT" && mkdir -p "$OUT"
   cp "$LOG" "$OUT/run.log"
-  [ -n "${1:-}" ] && [ -f "$1" ] && cp "$1" "$OUT/"
+  if [ -n "${1:-}" ] && [ -f "$1" ]; then cp "$1" "$OUT/"; fi
   (
     cd "$OUT"
     git init -q
@@ -26,7 +29,8 @@ push_out() {
     git -c user.name="codespace" -c user.email="codespace@users.noreply.github.com" \
       commit -q -m "SoulX-Singer 进度：$2" || true
     git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/YIMENGLAOSHI/score-universal-ir.git" soulx-output
-  ) && echo "[push] soulx-output ← $2"
+  ) || { echo "[push] 失败：$2"; return 0; }
+  echo "[push] soulx-output ← $2"
 }
 
 echo "== [0/7] 环境"
