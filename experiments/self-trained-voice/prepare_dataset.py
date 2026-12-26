@@ -80,6 +80,9 @@ def main() -> int:
             continue
         if wav.ndim > 1:
             wav = wav.mean(axis=1)
+        if len(wav) < int(sr * 0.3):
+            skipped += 1
+            continue
         if sr != 44100:
             wav = librosa.resample(wav.astype(np.float32), orig_sr=sr, target_sr=44100)
         dur_wav = len(wav) / 44100.0
