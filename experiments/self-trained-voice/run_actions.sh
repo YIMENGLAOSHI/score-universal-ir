@@ -53,6 +53,8 @@ python "$GITHUB_WORKSPACE/experiments/self-trained-voice/prepare_dataset.py" \
   --out data/sv/raw --limit "$LIMIT" --dict dictionaries/opencpop-extension.txt
 ls data/sv/raw/wavs | wc -l
 head -2 data/sv/raw/transcriptions.csv | cut -c1-200
+cp data/sv/raw/dict_pruned.txt dictionaries/opencpop-pruned.txt
+wc -l dictionaries/opencpop-pruned.txt
 
 echo "== [6/8] 生成配置并二值化 $(date -u +%H:%M:%S)"
 python - <<PY
@@ -61,6 +63,7 @@ tpl = pathlib.Path("$GITHUB_WORKSPACE/experiments/self-trained-voice/config_sv.y
 tp = [x for x in pathlib.Path("data/sv/raw/test_prefixes.txt").read_text(encoding="utf-8").split() if x]
 tpl = tpl.replace("__VOC_CKPT__", "$VOC_CKPT").replace("__TEST_PREFIXES__", json.dumps(tp, ensure_ascii=False))
 tpl = tpl.replace("max_updates: 3000", "max_updates: $MAX_UPDATES")
+tpl = tpl.replace("dictionaries/opencpop-extension.txt", "dictionaries/opencpop-pruned.txt")
 pathlib.Path("configs/sv.yaml").write_text(tpl, encoding="utf-8")
 print(tpl[:600])
 PY
