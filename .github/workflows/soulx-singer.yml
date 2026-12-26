@@ -1,0 +1,91 @@
+name: soulx-singer
+
+on:
+  workflow_dispatch:
+    inputs:
+      control:
+        description: "control mode (score / melody)"
+        default: "score"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  sing:
+    name: SoulX-Singer 试唱（CPU）
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 磁盘空间
+        run: |
+          df -h / /mnt | cat
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL 2>/dev/null || true
+          df -h / | cat
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: 安装 CPU torch 与最小依赖
+        run: |
+          python -m pip install -q --upgrade pip
+          python -m pip install -q torch==2.2.0 torchaudio==2.2.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q "numpy<2" omegaconf soundfile librosa scipy \
+            transformers==4.41.2 accelerate tqdm "huggingface_hub[cli]" g2pM
+          python -c "import torch; print('torch', torch.__version__, 'threads', torch.get_num_threads())"
+
+      - name: 克隆 SoulX-Singer
+        run: git clone --depth 1 https://github.com/Soul-AILab/SoulX-Singer.git "$RUNNER_TEMP/SoulX-Singer"
+
+      - name: 下载权重 model.pt
+        run: |
+          cd "$RUNNER_TEMP/SoulX-Singer"
+          mkdir -p pretrained_models/SoulX-Singer
+          hf download Soul-AILab/SoulX-Singer model.pt --local-dir pretrained_models/SoulX-Singer \
+            || HF_ENDPOINT=https://hf-mirror.com hf download Soul-AILab/SoulX-Singer model.pt --local-dir pretrained_models/SoulX-Singer
+          ls -lh pretrained_models/SoulX-Singer/
+
+      - name: 准备 prompt 与 target metadata
+        run: |
+          cd "$RUNNER_TEMP/SoulX-Singer"
+          ffmpeg -y -loglevel error -i example/audio/zh_prompt.mp3 -ac 1 -ar 24000 example/audio/zh_prompt.wav
+          cp "$GITHUB_WORKSPACE/experiments/soulx-singer/notes_sop_mv3.json" .
+          cp "$GITHUB_WORKSPACE/experiments/soulx-singer/build_meta.py" .
+          python build_meta.py --notes notes_sop_mv3.json --out target_meta.json
+          head -c 600 target_meta.json; echo
+
+      - name: 推理
+        run: |
+          cd "$RUNNER_TEMP/SoulX-Singer"
+          export PYTHONPATH="$PWD:$PYTHONPATH"
+          export OMP_NUM_THREADS="$(nproc)"
+          time python -m cli.inference \
+            --device cpu \
+            --model_path pretrained_models/SoulX-Singer/model.pt \
+            --config soulxsinger/config/soulxsinger.yaml \
+            --prompt_wav_path example/audio/zh_prompt.wav \
+            --prompt_metadata_path example/audio/zh_prompt.json \
+            --target_metadata_path target_meta.json \
+            --phoneset_path soulxsinger/utils/phoneme/phone_set.json \
+            --save_dir "$RUNNER_TEMP/out" \
+            --auto_shift --pitch_shift 0 \
+            --control "${{ inputs.control }}"
+          cp "$RUNNER_TEMP/out/generated.wav" "$GITHUB_WORKSPACE/yumen-sop-mv3-soulx.wav"
+          python - <<'PY'
+          import soundfile as sf
+          w, sr = sf.read("yumen-sop-mv3-soulx.wav")
+          print(f"done: {len(w)/sr:.2f}s @ {sr} Hz, shape={w.shape}")
+          PY
+          ls -lh yumen-sop-mv3-soulx.wav
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: soulx-singer-output
+          path: |
+            yumen-sop-mv3-soulx.wav
+            ${{ runner.temp }}/SoulX-Singer/target_meta.json
+          if-no-files-found: warn
