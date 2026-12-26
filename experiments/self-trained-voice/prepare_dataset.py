@@ -1,0 +1,112 @@
+# -*- coding: utf-8 -*-
+"""ACE-Opencpop 分片（parquet）→ DiffSinger 原始数据集（wavs/ + transcriptions.csv）。
+
+ACE-Opencpop（espnet/ace-opencpop-segments）字段：
+  audio, segment_id, transcription, singer, tempo,
+  note_midi, note_phns, note_lyrics, note_start_times, note_end_times,
+  phn, phn_start_time, phn_end_time
+
+DiffSinger 声学模型只需要 name / ph_seq / ph_dur（秒）。
+音素表与 DiffSinger 的 dictionaries/opencpop-extension.txt 一致（无调号）。
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import os
+from pathlib import Path
+
+import librosa
+import numpy as np
+import pyarrow.parquet as pq
+import soundfile as sf
+
+
+def load_phoneme_set(dict_path: str) -> set[str]:
+    known = {"AP", "SP"}
+    with open(dict_path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or "\t" not in line:
+                continue
+            _, phs = line.split("\t", 1)
+            known.update(phs.split())
+    return known
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--parquet", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--limit", type=int, default=800)
+    ap.add_argument("--dict", default="dictionaries/opencpop-extension.txt")
+    ap.add_argument("--test-count", type=int, default=4)
+    args = ap.parse_args()
+
+    out = Path(args.out)
+    (out / "wavs").mkdir(parents=True, exist_ok=True)
+    known = load_phoneme_set(args.dict)
+
+    table = pq.read_table(args.parquet)
+    rows = table.to_pylist()
+    print(f"parquet rows: {len(rows)}")
+
+    kept, skipped = [], 0
+    for r in rows:
+        if len(kept) >= args.limit:
+            break
+        phn = r.get("phn") or []
+        st = r.get("phn_start_time") or []
+        et = r.get("phn_end_time") or []
+        if not phn or len(phn) != len(st) or len(phn) != len(et):
+            skipped += 1
+            continue
+        if any(p not in known for p in phn):
+            skipped += 1
+            continue
+        audio = r.get("audio")
+        try:
+            if isinstance(audio, dict):
+                raw = audio.get("bytes")
+                if raw is None and audio.get("path"):
+                    raw = open(audio["path"], "rb").read()
+            else:
+                raw = audio
+            wav, sr = sf.read(io.BytesIO(raw))
+        except Exception as e:  # noqa: BLE001
+            print("audio decode failed:", r.get("segment_id"), e)
+            skipped += 1
+            continue
+        if wav.ndim > 1:
+            wav = wav.mean(axis=1)
+        if sr != 44100:
+            wav = librosa.resample(wav.astype(np.float32), orig_sr=sr, target_sr=44100)
+        dur_wav = len(wav) / 44100.0
+        ph_dur = [max(float(b) - float(a), 0.0) for a, b in zip(st, et)]
+        if sum(ph_dur) > dur_wav + 0.05 or sum(ph_dur) < 0.5:
+            skipped += 1
+            continue
+        name = str(r["segment_id"]).replace("#", "_").replace("/", "_")
+        sf.write(out / "wavs" / f"{name}.wav", wav.astype(np.float32), 44100, subtype="PCM_16")
+        kept.append({
+            "name": name,
+            "ph_seq": " ".join(phn),
+            "ph_dur": " ".join(f"{d:.4f}" for d in ph_dur),
+        })
+
+    with open(out / "transcriptions.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["name", "ph_seq", "ph_dur"])
+        w.writeheader()
+        w.writerows(kept)
+
+    test_names = [k["name"] for k in kept[: args.test_count]]
+    (out / "test_prefixes.txt").write_text("\n".join(test_names), encoding="utf-8")
+    total_s = sum(sum(float(x) for x in k["ph_dur"].split()) for k in kept)
+    print(f"kept={len(kept)} skipped={skipped} total_audio={total_s/3600:.2f}h")
+    print("test_prefixes:", test_names)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
