@@ -34,7 +34,16 @@ fi
 ls -lh pretrained_models/SoulX-Singer/
 
 echo "== [5/6] 准备 prompt 与 target metadata"
-ffmpeg -y -loglevel error -i example/audio/zh_prompt.mp3 -ac 1 -ar 24000 example/audio/zh_prompt.wav
+python - <<'PY'
+import soundfile as sf, librosa
+d, sr = sf.read("example/audio/zh_prompt.mp3")
+if d.ndim > 1:
+    d = d.mean(axis=1)
+if sr != 24000:
+    d = librosa.resample(d.astype("float32"), orig_sr=sr, target_sr=24000)
+sf.write("example/audio/zh_prompt.wav", d, 24000)
+print("prompt wav:", d.shape, "sr=24000")
+PY
 cp "$GITHUB_WORKSPACE/experiments/soulx-singer/notes_sop_mv3.json" .
 cp "$GITHUB_WORKSPACE/experiments/soulx-singer/build_meta.py" .
 python build_meta.py --notes notes_sop_mv3.json --out target_meta.json
