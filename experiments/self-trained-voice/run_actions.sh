@@ -8,7 +8,7 @@ mkdir -p "$WORK"
 LOG="$WORK/run.log"
 exec > >(tee -a "$LOG") 2>&1
 
-LIMIT="${LIMIT:-800}"
+LIMIT="${LIMIT:-600}"
 MAX_UPDATES="${MAX_UPDATES:-3000}"
 TRAIN_TIMEOUT="${TRAIN_TIMEOUT:-2700}"
 
@@ -42,19 +42,29 @@ echo "vocoder ckpt: $VOC_CKPT"
 ls -lh "$VOC_CKPT"
 
 echo "== [5/8] 下载 ACE-Opencpop 分片并转成 DiffSinger 原始格式 $(date -u +%H:%M:%S)"
+SHARDS="${SHARDS:-8}"
 python - <<PY
 from huggingface_hub import hf_hub_download
-p = hf_hub_download(repo_id="espnet/ace-opencpop-segments", repo_type="dataset",
-                    filename="data/train-00000-of-00089.parquet", local_dir="$WORK/hf")
-print("parquet:", p)
+import os
+shards = int(os.environ.get("SHARDS", "8"))
+paths = []
+for i in range(shards):
+    fn = f"data/train-{i:05d}-of-00089.parquet"
+    p = hf_hub_download(repo_id="espnet/ace-opencpop-segments", repo_type="dataset",
+                        filename=fn, local_dir="$WORK/hf")
+    paths.append(p)
+    print("parquet:", p)
+open("$WORK/parquets.txt", "w").write("\n".join(paths))
 PY
+mapfile -t PQ < "$WORK/parquets.txt"
 python "$GITHUB_WORKSPACE/experiments/self-trained-voice/prepare_dataset.py" \
-  --parquet "$WORK/hf/data/train-00000-of-00089.parquet" \
+  --parquet "${PQ[@]}" \
   --out data/sv/raw --limit "$LIMIT" --dict dictionaries/opencpop-extension.txt
 ls data/sv/raw/wavs | wc -l
 head -2 data/sv/raw/transcriptions.csv | cut -c1-200
 cp data/sv/raw/dict_pruned.txt dictionaries/opencpop-pruned.txt
 wc -l dictionaries/opencpop-pruned.txt
+head -3 dictionaries/opencpop-pruned.txt
 
 echo "== [6/8] 生成配置并二值化 $(date -u +%H:%M:%S)"
 python - <<PY
@@ -65,7 +75,8 @@ tpl = tpl.replace("__VOC_CKPT__", "$VOC_CKPT").replace("__TEST_PREFIXES__", json
 tpl = tpl.replace("max_updates: 3000", "max_updates: $MAX_UPDATES")
 tpl = tpl.replace("dictionaries/opencpop-extension.txt", "dictionaries/opencpop-pruned.txt")
 pathlib.Path("configs/sv.yaml").write_text(tpl, encoding="utf-8")
-print(tpl[:600])
+assert "opencpop-pruned.txt" in tpl, "字典路径未替换"
+print([l for l in tpl.splitlines() if "dictionaries" in l or "max_updates" in l or "val_check_interval" in l])
 PY
 time python scripts/binarize.py --config configs/sv.yaml
 ls -la data/sv/binary | head
@@ -83,7 +94,7 @@ ls -lh artifacts/sv1 || true
 
 cp "$GITHUB_WORKSPACE/experiments/self-trained-voice/build_ds.py" .
 cp "$GITHUB_WORKSPACE/experiments/soulx-singer/notes_sop_mv3.json" .
-python build_ds.py --notes notes_sop_mv3.json --dict dictionaries/opencpop-extension.txt --out yumen.ds
+python build_ds.py --notes notes_sop_mv3.json --dict dictionaries/opencpop-pruned.txt --out yumen.ds
 python scripts/infer.py acoustic yumen.ds --exp sv1 --out out --title yumen-sop-mv3-selftrained || echo "INFER FAILED"
 ls -lh out || true
 

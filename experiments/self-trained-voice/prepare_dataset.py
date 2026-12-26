@@ -38,7 +38,7 @@ def load_phoneme_set(dict_path: str) -> set[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--parquet", required=True)
+    ap.add_argument("--parquet", required=True, nargs="+")
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=800)
     ap.add_argument("--dict", default="dictionaries/opencpop-extension.txt")
@@ -49,12 +49,16 @@ def main() -> int:
     (out / "wavs").mkdir(parents=True, exist_ok=True)
     known = load_phoneme_set(args.dict)
 
-    table = pq.read_table(args.parquet)
-    rows = table.to_pylist()
-    print(f"parquet rows: {len(rows)}")
+    rows = []
+    for pq_path in args.parquet:
+        t = pq.read_table(pq_path)
+        rows.extend(t.to_pylist())
+        print(f"parquet {pq_path}: rows={len(t)}")
+    print(f"total rows: {len(rows)}")
 
     kept, skipped = [], 0
     reasons = {}
+    unknown_count = {}
     for r in rows:
         if len(kept) >= args.limit:
             break
@@ -64,9 +68,25 @@ def main() -> int:
         if not phn or len(phn) != len(st) or len(phn) != len(et):
             skipped += 1; reasons["bad_phn"] = reasons.get("bad_phn", 0) + 1
             continue
-        unknown = sorted({p for p in phn if p not in known})
-        if unknown:
-            skipped += 1; reasons["unknown_phn:" + ",".join(unknown)] = reasons.get("unknown_phn:" + ",".join(unknown), 0) + 1
+        # 未知音素不整条丢弃：把它的时长并到相邻音素上（保持总时长不变）
+        clean_phn, clean_dur = [], []
+        pending = 0.0
+        for i, ph in enumerate(phn):
+            d = max(float(et[i]) - float(st[i]), 0.0)
+            if ph in known:
+                if pending:
+                    d += pending; pending = 0.0
+                clean_phn.append(ph); clean_dur.append(d)
+            else:
+                unknown_count[ph] = unknown_count.get(ph, 0) + 1
+                if clean_dur:
+                    clean_dur[-1] += d
+                else:
+                    pending += d
+        if pending and clean_dur:
+            clean_dur[-1] += pending
+        if not clean_phn:
+            skipped += 1; reasons["all_unknown"] = reasons.get("all_unknown", 0) + 1
             continue
         audio = r.get("audio")
         try:
@@ -89,19 +109,18 @@ def main() -> int:
         if sr != 44100:
             wav = librosa.resample(wav.astype(np.float32), orig_sr=sr, target_sr=44100)
         dur_wav = len(wav) / 44100.0
-        ph_dur = [max(float(b) - float(a), 0.0) for a, b in zip(st, et)]
-        if sum(ph_dur) > dur_wav + 0.05:
+        if sum(clean_dur) > dur_wav + 0.05:
             skipped += 1; reasons["dur_exceeds_wav"] = reasons.get("dur_exceeds_wav", 0) + 1
             continue
-        if sum(ph_dur) < 0.5:
+        if sum(clean_dur) < 0.5:
             skipped += 1; reasons["too_short"] = reasons.get("too_short", 0) + 1
             continue
         name = str(r["segment_id"]).replace("#", "_").replace("/", "_")
         sf.write(out / "wavs" / f"{name}.wav", wav.astype(np.float32), 44100, subtype="PCM_16")
         kept.append({
             "name": name,
-            "ph_seq": " ".join(phn),
-            "ph_dur": " ".join(f"{d:.4f}" for d in ph_dur),
+            "ph_seq": " ".join(clean_phn),
+            "ph_dur": " ".join(f"{d:.4f}" for d in clean_dur),
         })
 
     with open(out / "transcriptions.csv", "w", encoding="utf-8", newline="") as f:
@@ -114,6 +133,7 @@ def main() -> int:
     total_s = sum(sum(float(x) for x in k["ph_dur"].split()) for k in kept)
     print(f"kept={len(kept)} skipped={skipped} total_audio={total_s/3600:.2f}h")
     print("skip reasons:", json.dumps(reasons, ensure_ascii=False)[:2000])
+    print("unknown phonemes (merged into neighbours):", json.dumps(unknown_count, ensure_ascii=False)[:1000])
 
     # 裁剪字典：只保留数据里实际出现的音素，避免 binarizer 的覆盖率检查报错
     used = set()
@@ -128,8 +148,14 @@ def main() -> int:
             syl, phs = line.split("\t", 1)
             if all(x in used for x in phs.split()):
                 lines.append(line)
+    dict_phns = set()
+    for line in lines:
+        dict_phns.update(line.split("\t", 1)[1].split())
+    missing = sorted(used - dict_phns)
+    for ph in missing:
+        lines.append(f"{ph}\t{ph}")
     (out / "dict_pruned.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"pruned dict: {len(lines)} syllables, phonemes used={len(used)}")
+    print(f"pruned dict: {len(lines)} syllables, phonemes used={len(used)}, added single-phoneme lines={missing}")
     print("test_prefixes:", test_names)
     return 0
 

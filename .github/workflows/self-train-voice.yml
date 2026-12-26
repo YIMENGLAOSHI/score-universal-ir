@@ -5,7 +5,11 @@ on:
     inputs:
       limit:
         description: "训练话语数"
-        default: "800"
+        default: "600"
+        type: string
+      shards:
+        description: "ACE-Opencpop 分片数"
+        default: "8"
         type: string
       max_updates:
         description: "最大训练步数"
@@ -40,6 +44,7 @@ jobs:
       - name: 训练 + 导出 + 试渲染
         env:
           LIMIT: ${{ inputs.limit }}
+          SHARDS: ${{ inputs.shards }}
           MAX_UPDATES: ${{ inputs.max_updates }}
           TRAIN_TIMEOUT: ${{ inputs.train_timeout }}
         run: bash experiments/self-trained-voice/run_actions.sh
