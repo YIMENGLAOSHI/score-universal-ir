@@ -44,7 +44,7 @@ jobs:
       - name: 恢复上一轮检查点（续训）
         uses: actions/cache/restore@v4
         with:
-          path: /home/runner/work/_temp/sv-run/resume_ckpt
+          path: /home/runner/work/_temp/sv-run/ckpt_out
           key: sv-ckpt-${{ github.run_id }}
           restore-keys: |
             sv-ckpt-
