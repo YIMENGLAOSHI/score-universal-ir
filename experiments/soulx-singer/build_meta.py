@@ -1,18 +1,19 @@
 # -*- coding: utf-8 -*-
 """把 notes_sop_mv3.json 转成 SoulX-Singer 的 target metadata（score 控制）。
 
-用法（在 SoulX-Singer 仓库根目录下）：
+用法：
     python build_meta.py --notes notes_sop_mv3.json --out target_meta.json
+
+音素用 g2pM 生成，与 SoulX-Singer 仓库 preprocess/tools/g2p.py 的普通话分支一致
+（zh_ 前缀 + 带声调拼音），避免 import 整个 preprocess 包拉入重依赖。
 """
 from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path.cwd()))
-from preprocess.tools.g2p import g2p_transform  # noqa: E402
+from g2pM import G2pM
 
 
 def main() -> int:
@@ -30,7 +31,19 @@ def main() -> int:
     texts = [n["text"] for n in notes]
     pitches = [int(n["pitch"]) for n in notes]
     types = [int(n.get("type", 2)) for n in notes]
-    phonemes = g2p_transform(texts, data.get("language", "Mandarin"))
+
+    g2p = G2pM()
+    # 和仓库 preprocess/tools/g2p.py 一样：把整句汉字拼起来做 g2p，再按字回填
+    sent = "".join(t for t in texts if t != "<SP>")
+    py = g2p(sent, tone=True, char_split=False)
+    phonemes, k = [], 0
+    for t in texts:
+        if t == "<SP>":
+            phonemes.append("<SP>")
+        else:
+            phonemes.append("zh_" + py[k] if k < len(py) else "<SP>")
+            k += 1
+    print("g2p:", " ".join(py))
 
     total_ms = int(round(sum(durs) * 1000))
     meta = [{
@@ -48,7 +61,7 @@ def main() -> int:
                               encoding="utf-8")
     print(f"target metadata → {args.out}  notes={len(notes)}  "
           f"dur={total_ms / 1000:.2f}s")
-    print("phoneme:", meta[0]["phoneme"][:120], "...")
+    print("phoneme:", meta[0]["phoneme"][:160], "...")
     return 0
 
 
