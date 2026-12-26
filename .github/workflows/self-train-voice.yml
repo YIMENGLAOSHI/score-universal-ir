@@ -13,7 +13,15 @@ on:
         type: string
       max_updates:
         description: "最大训练步数"
-        default: "130"
+        default: "2000"
+        type: string
+      exp_name:
+        description: "实验名（checkpoints/<exp_name>）"
+        default: "sv2"
+        type: string
+      resume:
+        description: "是否从缓存 ckpt 续训（1=续训，0=从头）"
+        default: "0"
         type: string
       train_timeout:
         description: "训练墙钟上限（秒）"
@@ -45,9 +53,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: /home/runner/work/_temp/sv-run/ckpt_out
-          key: sv-ckpt-${{ github.run_id }}
+          key: sv-ckpt-${{ inputs.exp_name }}-${{ github.run_id }}
           restore-keys: |
-            sv-ckpt-
+            sv-ckpt-${{ inputs.exp_name }}-
 
       - name: 训练 + 导出 + 试渲染
         env:
@@ -55,6 +63,8 @@ jobs:
           SHARDS: ${{ inputs.shards }}
           MAX_UPDATES: ${{ inputs.max_updates }}
           TRAIN_TIMEOUT: ${{ inputs.train_timeout }}
+          EXP_NAME: ${{ inputs.exp_name }}
+          RESUME: ${{ inputs.resume }}
         run: bash experiments/self-trained-voice/run_actions.sh
 
       - name: 保存本轮检查点（供下一轮续训）
@@ -62,7 +72,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: /home/runner/work/_temp/sv-run/ckpt_out
-          key: sv-ckpt-${{ github.run_id }}
+          key: sv-ckpt-${{ inputs.exp_name }}-${{ github.run_id }}
 
       - name: 回传日志/配置/模型/音频到 sv-output 分支
         if: always()
@@ -74,7 +84,7 @@ jobs:
           rm -rf "$OUT" && mkdir -p "$OUT"
           cp "$RUNNER_TEMP/sv-run/run.log" "$OUT/run.log" 2>/dev/null || echo "no log" > "$OUT/run.log"
           cp "$RUNNER_TEMP/sv-run/config_used.yaml" "$OUT/config_used.yaml" 2>/dev/null || true
-          cp -r "$RUNNER_TEMP/sv-run/artifacts_sv1" "$OUT/artifacts_sv1" 2>/dev/null || true
+          for d in "$RUNNER_TEMP/sv-run"/artifacts_*; do [ -d "$d" ] && cp -r "$d" "$OUT/$(basename "$d")"; done 2>/dev/null || true
           ls -lh "$RUNNER_TEMP/sv-run/ckpt_out" > "$OUT/ckpt_info.txt" 2>/dev/null || true
           grep -E "^(resume from|ckpt:|export ckpt step|train exit|substituted phonemes|pruned dict)" "$RUNNER_TEMP/sv-run/run.log" >> "$OUT/ckpt_info.txt" 2>/dev/null || true
           find "$RUNNER_TEMP/sv-run" -maxdepth 4 -name "*.wav" -path "*out*" -exec cp {} "$OUT/" \; 2>/dev/null || true
@@ -93,5 +103,5 @@ jobs:
           name: self-trained-voice-output
           path: |
             /home/runner/work/_temp/sv-run/run.log
-            /home/runner/work/_temp/sv-run/artifacts_sv1
+            /home/runner/work/_temp/sv-run/artifacts_*
             /home/runner/work/_temp/sv-run/out

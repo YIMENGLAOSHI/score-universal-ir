@@ -46,12 +46,12 @@ augmentation_args:
   random_time_stretching:
     enabled: false
 
-# 小模型（CPU 可训）
-hidden_size: 192
+# 更小模型（CPU 可训；v2 在 v1 基础上全面减半，见 README「缩小模型」）
+hidden_size: 128
 backbone_type: lynxnet2
 backbone_args:
-  num_channels: 256
-  num_layers: 4
+  num_channels: 128
+  num_layers: 2
   kernel_size: 15
   dropout_rate: 0.0
   use_conditioner_cache: true
@@ -60,16 +60,16 @@ backbone_args:
 use_shallow_diffusion: true
 T_start: 0.4
 T_start_infer: 0.4
-K_step: 300
-K_step_infer: 300
+K_step: 200
+K_step_infer: 200
 shallow_diffusion_args:
   train_aux_decoder: true
   train_diffusion: true
   val_gt_start: false
   aux_decoder_arch: convnext
   aux_decoder_args:
-    num_channels: 256
-    num_layers: 4
+    num_channels: 128
+    num_layers: 2
     kernel_size: 7
     dropout_rate: 0.1
   aux_decoder_grad: 0.1
@@ -86,13 +86,14 @@ lr_scheduler_args:
   step_size: 1000
   gamma: 0.8
 
-max_batch_frames: 1600
-max_batch_size: 4
-max_updates: 130
-val_check_interval: 40
+max_batch_frames: 800
+max_batch_size: 2
+max_updates: 2000
+val_check_interval: 50
 num_valid_plots: 1
 val_with_vocoder: false
 max_val_batch_frames: 30000
+sampling_steps: 10
 num_ckpt_keep: 2
 permanent_ckpt_start: 999999
 permanent_ckpt_interval: 100000

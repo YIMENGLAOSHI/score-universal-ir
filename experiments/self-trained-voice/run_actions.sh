@@ -9,8 +9,10 @@ LOG="$WORK/run.log"
 exec > >(tee -a "$LOG") 2>&1
 
 LIMIT="${LIMIT:-600}"
-MAX_UPDATES="${MAX_UPDATES:-130}"
+MAX_UPDATES="${MAX_UPDATES:-2000}"
 TRAIN_TIMEOUT="${TRAIN_TIMEOUT:-2700}"
+EXP_NAME="${EXP_NAME:-sv2}"
+RESUME="${RESUME:-0}"
 
 echo "== [1/8] 环境 $(date -u +%H:%M:%S)"
 uname -a; nproc; free -h; df -h / | tail -1
@@ -72,7 +74,7 @@ import json, pathlib
 tpl = pathlib.Path("$GITHUB_WORKSPACE/experiments/self-trained-voice/config_sv.yaml").read_text(encoding="utf-8")
 tp = [x for x in pathlib.Path("data/sv/raw/test_prefixes.txt").read_text(encoding="utf-8").split() if x]
 tpl = tpl.replace("__VOC_CKPT__", "$VOC_CKPT").replace("__TEST_PREFIXES__", json.dumps(tp, ensure_ascii=False))
-tpl = tpl.replace("max_updates: 130", "max_updates: $MAX_UPDATES")
+tpl = tpl.replace("max_updates: 2000", "max_updates: $MAX_UPDATES")
 tpl = tpl.replace("dictionaries/opencpop-extension.txt", "dictionaries/opencpop-pruned.txt")
 pathlib.Path("configs/sv.yaml").write_text(tpl, encoding="utf-8")
 assert "opencpop-pruned.txt" in tpl, "字典路径未替换"
@@ -83,24 +85,26 @@ ls -la data/sv/binary | head
 
 echo "== [7/8] 训练（CPU，最多 ${TRAIN_TIMEOUT}s）$(date -u +%H:%M:%S)"
 # 续训：上一轮缓存的 ckpt 可能落在 resume_ckpt 或 ckpt_out（actions/cache 按原绝对路径还原），两处都找
-RESUME=0
-RESUME_CKPT=$(find "$WORK/resume_ckpt" "$WORK/ckpt_out" -maxdepth 3 -name "*.ckpt" 2>/dev/null | head -1 || true)
-if [ -n "$RESUME_CKPT" ]; then
-  mkdir -p checkpoints/sv1
-  cp "$RESUME_CKPT" checkpoints/sv1/
-  RESUME=1
-  echo "resume from: $RESUME_CKPT"
+RESUMED=0
+if [ "$RESUME" = "1" ]; then
+  RESUME_CKPT=$(find "$WORK/resume_ckpt" "$WORK/ckpt_out" -maxdepth 3 -name "*.ckpt" 2>/dev/null | head -1 || true)
+  if [ -n "$RESUME_CKPT" ]; then
+    mkdir -p "checkpoints/$EXP_NAME"
+    cp "$RESUME_CKPT" "checkpoints/$EXP_NAME/"
+    RESUMED=1
+    echo "resume from: $RESUME_CKPT"
+  fi
 fi
 set +e
-if [ "$RESUME" = "1" ]; then
-  timeout "$TRAIN_TIMEOUT" python scripts/train.py --config configs/sv.yaml --exp_name sv1
+if [ "$RESUMED" = "1" ]; then
+  timeout "$TRAIN_TIMEOUT" python scripts/train.py --config configs/sv.yaml --exp_name "$EXP_NAME"
 else
-  timeout "$TRAIN_TIMEOUT" python scripts/train.py --config configs/sv.yaml --exp_name sv1 --reset
+  timeout "$TRAIN_TIMEOUT" python scripts/train.py --config configs/sv.yaml --exp_name "$EXP_NAME" --reset
 fi
 echo "train exit: $?"
 set -e
-ls -la checkpoints/sv1 || true
-CKPT=$(ls -t checkpoints/sv1/*.ckpt 2>/dev/null | head -1 || true)
+ls -la "checkpoints/$EXP_NAME" || true
+CKPT=$(ls -t "checkpoints/$EXP_NAME"/*.ckpt 2>/dev/null | head -1 || true)
 if [ -z "$CKPT" ]; then echo "NO CHECKPOINT SAVED (val_check_interval 太大或训练未到首个校验点)"; fi
 echo "ckpt: $CKPT"
 # 把最新 ckpt 拷到 $WORK/ckpt_out，供 workflow 缓存到下一轮
@@ -112,24 +116,24 @@ echo "== [8/8] 导出 ONNX 并用《玉门》女高音片段试渲染 $(date -u 
 CKPT_STEP=$(basename "${CKPT:-}" | sed -n 's/.*steps_\([0-9]*\).*/\1/p')
 echo "export ckpt step: ${CKPT_STEP:-unknown}"
 if [ -n "$CKPT_STEP" ]; then
-  python scripts/export.py acoustic --exp sv1 --ckpt "$CKPT_STEP" --out artifacts/sv1 || echo "EXPORT FAILED"
+  python scripts/export.py acoustic --exp "$EXP_NAME" --ckpt "$CKPT_STEP" --out "artifacts/$EXP_NAME" || echo "EXPORT FAILED"
 else
-  python scripts/export.py acoustic --exp sv1 --out artifacts/sv1 || echo "EXPORT FAILED"
+  python scripts/export.py acoustic --exp "$EXP_NAME" --out "artifacts/$EXP_NAME" || echo "EXPORT FAILED"
 fi
-ls -lh artifacts/sv1 || true
+ls -lh "artifacts/$EXP_NAME" || true
 
 cp "$GITHUB_WORKSPACE/experiments/self-trained-voice/build_ds.py" .
 cp "$GITHUB_WORKSPACE/experiments/soulx-singer/notes_sop_mv3.json" .
 python build_ds.py --notes notes_sop_mv3.json --dict dictionaries/opencpop-pruned.txt --out yumen.ds
 if [ -n "$CKPT_STEP" ]; then
-  python scripts/infer.py acoustic yumen.ds --exp sv1 --ckpt "$CKPT_STEP" --out out --title yumen-sop-mv3-selftrained || echo "INFER FAILED"
+  python scripts/infer.py acoustic yumen.ds --exp "$EXP_NAME" --ckpt "$CKPT_STEP" --out out --title yumen-sop-mv3-selftrained || echo "INFER FAILED"
 else
-  python scripts/infer.py acoustic yumen.ds --exp sv1 --out out --title yumen-sop-mv3-selftrained || echo "INFER FAILED"
+  python scripts/infer.py acoustic yumen.ds --exp "$EXP_NAME" --out out --title yumen-sop-mv3-selftrained || echo "INFER FAILED"
 fi
 ls -lh out || true
 
 cp "$GITHUB_WORKSPACE/experiments/self-trained-voice/config_sv.yaml" "$WORK/config_sv.yaml"
 cp "$WORK/config_sv.yaml" "$WORK/config_used.yaml" 2>/dev/null || true
 cp configs/sv.yaml "$WORK/config_used.yaml"
-cp -r artifacts/sv1 "$WORK/artifacts_sv1" 2>/dev/null || true
+cp -r "artifacts/$EXP_NAME" "$WORK/artifacts_$EXP_NAME" 2>/dev/null || true
 echo "ALL DONE $(date -u +%H:%M:%S)"
