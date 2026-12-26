@@ -82,13 +82,14 @@ time python scripts/binarize.py --config configs/sv.yaml
 ls -la data/sv/binary | head
 
 echo "== [7/8] 训练（CPU，最多 ${TRAIN_TIMEOUT}s）$(date -u +%H:%M:%S)"
-# 续训：如果上一轮把 ckpt 缓存在 $WORK/resume_ckpt，就拷进 checkpoints/sv1 接着训（不加 --reset）
+# 续训：上一轮缓存的 ckpt 可能落在 resume_ckpt 或 ckpt_out（actions/cache 按原绝对路径还原），两处都找
 RESUME=0
-if [ -d "$WORK/resume_ckpt" ] && ls "$WORK/resume_ckpt"/*.ckpt >/dev/null 2>&1; then
+RESUME_CKPT=$(find "$WORK/resume_ckpt" "$WORK/ckpt_out" -maxdepth 3 -name "*.ckpt" 2>/dev/null | head -1 || true)
+if [ -n "$RESUME_CKPT" ]; then
   mkdir -p checkpoints/sv1
-  cp "$WORK/resume_ckpt"/*.ckpt checkpoints/sv1/
+  cp "$RESUME_CKPT" checkpoints/sv1/
   RESUME=1
-  echo "resume from: $(ls checkpoints/sv1/*.ckpt | tr '\n' ' ')"
+  echo "resume from: $RESUME_CKPT"
 fi
 set +e
 if [ "$RESUME" = "1" ]; then
@@ -104,7 +105,7 @@ if [ -z "$CKPT" ]; then echo "NO CHECKPOINT SAVED (val_check_interval 太大或�
 echo "ckpt: $CKPT"
 # 把最新 ckpt 拷到 $WORK/ckpt_out，供 workflow 缓存到下一轮
 mkdir -p "$WORK/ckpt_out"
-if [ -n "$CKPT" ]; then cp "$CKPT" "$WORK/ckpt_out/"; fi
+if [ -n "$CKPT" ]; then rm -f "$WORK/ckpt_out"/*.ckpt; cp "$CKPT" "$WORK/ckpt_out/"; fi
 ls -lh "$WORK/ckpt_out" || true
 
 echo "== [8/8] 导出 ONNX 并用《玉门》女高音片段试渲染 $(date -u +%H:%M:%S)"
