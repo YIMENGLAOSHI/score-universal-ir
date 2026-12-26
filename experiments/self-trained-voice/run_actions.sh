@@ -82,23 +82,49 @@ time python scripts/binarize.py --config configs/sv.yaml
 ls -la data/sv/binary | head
 
 echo "== [7/8] 训练（CPU，最多 ${TRAIN_TIMEOUT}s）$(date -u +%H:%M:%S)"
+# 续训：如果上一轮把 ckpt 缓存在 $WORK/resume_ckpt，就拷进 checkpoints/sv1 接着训（不加 --reset）
+RESUME=0
+if [ -d "$WORK/resume_ckpt" ] && ls "$WORK/resume_ckpt"/*.ckpt >/dev/null 2>&1; then
+  mkdir -p checkpoints/sv1
+  cp "$WORK/resume_ckpt"/*.ckpt checkpoints/sv1/
+  RESUME=1
+  echo "resume from: $(ls checkpoints/sv1/*.ckpt | tr '\n' ' ')"
+fi
 set +e
-timeout "$TRAIN_TIMEOUT" python scripts/train.py --config configs/sv.yaml --exp_name sv1 --reset
+if [ "$RESUME" = "1" ]; then
+  timeout "$TRAIN_TIMEOUT" python scripts/train.py --config configs/sv.yaml --exp_name sv1
+else
+  timeout "$TRAIN_TIMEOUT" python scripts/train.py --config configs/sv.yaml --exp_name sv1 --reset
+fi
 echo "train exit: $?"
 set -e
 ls -la checkpoints/sv1 || true
-CKPT=$(ls checkpoints/sv1/*.ckpt 2>/dev/null | head -1 || true)
+CKPT=$(ls -t checkpoints/sv1/*.ckpt 2>/dev/null | head -1 || true)
 if [ -z "$CKPT" ]; then echo "NO CHECKPOINT SAVED (val_check_interval 太大或训练未到首个校验点)"; fi
 echo "ckpt: $CKPT"
+# 把最新 ckpt 拷到 $WORK/ckpt_out，供 workflow 缓存到下一轮
+mkdir -p "$WORK/ckpt_out"
+if [ -n "$CKPT" ]; then cp "$CKPT" "$WORK/ckpt_out/"; fi
+ls -lh "$WORK/ckpt_out" || true
 
 echo "== [8/8] 导出 ONNX 并用《玉门》女高音片段试渲染 $(date -u +%H:%M:%S)"
-python scripts/export.py acoustic --exp sv1 --out artifacts/sv1 || echo "EXPORT FAILED"
+CKPT_STEP=$(basename "${CKPT:-}" | sed -n 's/.*steps_\([0-9]*\).*/\1/p')
+echo "export ckpt step: ${CKPT_STEP:-unknown}"
+if [ -n "$CKPT_STEP" ]; then
+  python scripts/export.py acoustic --exp sv1 --ckpt "$CKPT_STEP" --out artifacts/sv1 || echo "EXPORT FAILED"
+else
+  python scripts/export.py acoustic --exp sv1 --out artifacts/sv1 || echo "EXPORT FAILED"
+fi
 ls -lh artifacts/sv1 || true
 
 cp "$GITHUB_WORKSPACE/experiments/self-trained-voice/build_ds.py" .
 cp "$GITHUB_WORKSPACE/experiments/soulx-singer/notes_sop_mv3.json" .
 python build_ds.py --notes notes_sop_mv3.json --dict dictionaries/opencpop-pruned.txt --out yumen.ds
-python scripts/infer.py acoustic yumen.ds --exp sv1 --out out --title yumen-sop-mv3-selftrained || echo "INFER FAILED"
+if [ -n "$CKPT_STEP" ]; then
+  python scripts/infer.py acoustic yumen.ds --exp sv1 --ckpt "$CKPT_STEP" --out out --title yumen-sop-mv3-selftrained || echo "INFER FAILED"
+else
+  python scripts/infer.py acoustic yumen.ds --exp sv1 --out out --title yumen-sop-mv3-selftrained || echo "INFER FAILED"
+fi
 ls -lh out || true
 
 cp "$GITHUB_WORKSPACE/experiments/self-trained-voice/config_sv.yaml" "$WORK/config_sv.yaml"

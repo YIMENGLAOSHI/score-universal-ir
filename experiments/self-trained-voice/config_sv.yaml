@@ -90,8 +90,9 @@ max_batch_frames: 1600
 max_batch_size: 4
 max_updates: 130
 val_check_interval: 40
-num_valid_plots: 2
+num_valid_plots: 1
 val_with_vocoder: false
+max_val_batch_frames: 30000
 num_ckpt_keep: 2
 permanent_ckpt_start: 999999
 permanent_ckpt_interval: 100000
