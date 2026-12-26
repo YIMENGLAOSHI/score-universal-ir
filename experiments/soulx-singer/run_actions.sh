@@ -50,7 +50,7 @@ python build_meta.py --notes notes_sop_mv3.json --out target_meta.json
 head -c 800 target_meta.json; echo
 
 echo "== [6/6] 推理（CPU，score 控制）"
-export PYTHONPATH="$PWD:$PYTHONPATH"
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
 export OMP_NUM_THREADS="$(nproc)"
 time python -m cli.inference \
   --device cpu \
