@@ -34,6 +34,7 @@ burst4 短促冲：前 4 个十六分 = 低音脉冲，后 4 个十六分 = 和�
 """
 
 from __future__ import annotations
+from ._expression import clean
 from fractions import Fraction
 from pathlib import Path
 
@@ -304,7 +305,7 @@ def build() -> str:
             for bar in bars:
                 lines.extend(bar[0] if voice == "rh" else bar[1])
                 lines.append("|")
-    return "\n".join(lines) + "\n"
+    return clean("\n".join(lines) + "\n")
 
 
 BUILDS = {"jijian.txt": build}
