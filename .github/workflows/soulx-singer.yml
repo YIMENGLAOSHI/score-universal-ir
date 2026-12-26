@@ -36,6 +36,8 @@ jobs:
 
       - name: 回传日志与音频到 soulx-output 分支
         if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
           OUT="$RUNNER_TEMP/outbox"
@@ -47,7 +49,7 @@ jobs:
           git checkout -q -b soulx-output
           git add -A
           git -c user.name="github-actions" -c user.email="actions@users.noreply.github.com" commit -q -m "SoulX-Singer 试唱结果（run $GITHUB_RUN_ID）" || true
-          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" soulx-output
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" soulx-output
           echo pushed
 
       - uses: actions/upload-artifact@v4
