@@ -9,7 +9,7 @@ LOG="$WORK/run.log"
 exec > >(tee -a "$LOG") 2>&1
 
 LIMIT="${LIMIT:-600}"
-MAX_UPDATES="${MAX_UPDATES:-3000}"
+MAX_UPDATES="${MAX_UPDATES:-130}"
 TRAIN_TIMEOUT="${TRAIN_TIMEOUT:-2700}"
 
 echo "== [1/8] 环境 $(date -u +%H:%M:%S)"
@@ -72,7 +72,7 @@ import json, pathlib
 tpl = pathlib.Path("$GITHUB_WORKSPACE/experiments/self-trained-voice/config_sv.yaml").read_text(encoding="utf-8")
 tp = [x for x in pathlib.Path("data/sv/raw/test_prefixes.txt").read_text(encoding="utf-8").split() if x]
 tpl = tpl.replace("__VOC_CKPT__", "$VOC_CKPT").replace("__TEST_PREFIXES__", json.dumps(tp, ensure_ascii=False))
-tpl = tpl.replace("max_updates: 3000", "max_updates: $MAX_UPDATES")
+tpl = tpl.replace("max_updates: 130", "max_updates: $MAX_UPDATES")
 tpl = tpl.replace("dictionaries/opencpop-extension.txt", "dictionaries/opencpop-pruned.txt")
 pathlib.Path("configs/sv.yaml").write_text(tpl, encoding="utf-8")
 assert "opencpop-pruned.txt" in tpl, "字典路径未替换"
@@ -87,6 +87,9 @@ timeout "$TRAIN_TIMEOUT" python scripts/train.py --config configs/sv.yaml --exp_
 echo "train exit: $?"
 set -e
 ls -la checkpoints/sv1 || true
+CKPT=$(ls checkpoints/sv1/*.ckpt 2>/dev/null | head -1 || true)
+if [ -z "$CKPT" ]; then echo "NO CHECKPOINT SAVED (val_check_interval 太大或训练未到首个校验点)"; fi
+echo "ckpt: $CKPT"
 
 echo "== [8/8] 导出 ONNX 并用《玉门》女高音片段试渲染 $(date -u +%H:%M:%S)"
 python scripts/export.py acoustic --exp sv1 --out artifacts/sv1 || echo "EXPORT FAILED"

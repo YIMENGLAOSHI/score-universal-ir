@@ -88,8 +88,8 @@ lr_scheduler_args:
 
 max_batch_frames: 1600
 max_batch_size: 4
-max_updates: 3000
-val_check_interval: 250
+max_updates: 130
+val_check_interval: 40
 num_valid_plots: 2
 val_with_vocoder: false
 num_ckpt_keep: 2

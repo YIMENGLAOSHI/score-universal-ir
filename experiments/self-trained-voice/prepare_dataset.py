@@ -135,19 +135,37 @@ def main() -> int:
     print("skip reasons:", json.dumps(reasons, ensure_ascii=False)[:2000])
     print("unknown phonemes (merged into neighbours):", json.dumps(unknown_count, ensure_ascii=False)[:1000])
 
-    # 裁剪字典：只保留数据里实际出现的音素，避免 binarizer 的覆盖率检查报错
+    # 裁剪字典：只保留数据里实际出现的音素。
+    # 字典里含未覆盖音素的音节不整行丢弃，而是把该音素换成最接近的已覆盖音素
+    # （ir/i0→i、E→e、En→en、er→e），这样推理时「痴 chi」「知 zhi」这类字不会退化成 a。
+    SUB = {"ir": "i", "i0": "i", "E": "e", "En": "en", "er": "e"}
     used = set()
     for k in kept:
         used.update(k["ph_seq"].split())
     lines = []
+    substituted = {}
     with open(args.dict, encoding="utf-8") as f:
         for line in f:
             line = line.rstrip("\n")
             if "\t" not in line:
                 continue
             syl, phs = line.split("\t", 1)
-            if all(x in used for x in phs.split()):
+            ph_list = phs.split()
+            if all(x in used for x in ph_list):
                 lines.append(line)
+                continue
+            mapped = []
+            ok = True
+            for x in ph_list:
+                if x in used:
+                    mapped.append(x)
+                elif SUB.get(x) in used:
+                    mapped.append(SUB[x]); substituted[x] = substituted.get(x, 0) + 1
+                else:
+                    ok = False; break
+            if ok:
+                lines.append(syl + "\t" + " ".join(mapped))
+    print("substituted phonemes:", json.dumps(substituted, ensure_ascii=False))
     dict_phns = set()
     for line in lines:
         dict_phns.update(line.split("\t", 1)[1].split())
