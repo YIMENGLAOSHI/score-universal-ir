@@ -1,0 +1,75 @@
+name: self-train-voice
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "训练话语数"
+        default: "800"
+        type: string
+      max_updates:
+        description: "最大训练步数"
+        default: "3000"
+        type: string
+      train_timeout:
+        description: "训练墙钟上限（秒）"
+        default: "2700"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  train:
+    name: 自训中文歌声声库（ACE-Opencpop → DiffSinger，CPU）
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 磁盘空间
+        run: |
+          df -h / | cat
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL 2>/dev/null || true
+          df -h / | cat
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: 训练 + 导出 + 试渲染
+        env:
+          LIMIT: ${{ inputs.limit }}
+          MAX_UPDATES: ${{ inputs.max_updates }}
+          TRAIN_TIMEOUT: ${{ inputs.train_timeout }}
+        run: bash experiments/self-trained-voice/run_actions.sh
+
+      - name: 回传日志/配置/模型/音频到 sv-output 分支
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          OUT="$RUNNER_TEMP/outbox"
+          rm -rf "$OUT" && mkdir -p "$OUT"
+          cp "$RUNNER_TEMP/sv-run/run.log" "$OUT/run.log" 2>/dev/null || echo "no log" > "$OUT/run.log"
+          cp "$RUNNER_TEMP/sv-run/config_used.yaml" "$OUT/config_used.yaml" 2>/dev/null || true
+          cp -r "$RUNNER_TEMP/sv-run/artifacts_sv1" "$OUT/artifacts_sv1" 2>/dev/null || true
+          find "$RUNNER_TEMP/sv-run" -maxdepth 4 -name "*.wav" -path "*out*" -exec cp {} "$OUT/" \; 2>/dev/null || true
+          ls -lh "$OUT"
+          cd "$OUT"
+          git init -q
+          git checkout -q -b sv-output
+          git add -A
+          git -c user.name="github-actions" -c user.email="actions@users.noreply.github.com" commit -q -m "自训声库结果（run $GITHUB_RUN_ID）" || true
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" sv-output
+          echo pushed
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: self-trained-voice-output
+          path: |
+            /home/runner/work/_temp/sv-run/run.log
+            /home/runner/work/_temp/sv-run/artifacts_sv1
+            /home/runner/work/_temp/sv-run/out
