@@ -61,6 +61,7 @@ class DiffSingerWarbleBackend:
             pass
         g = voice.default_gender_shift if gender_shift is None else gender_shift
         prev_end = 0.0
+        prev_had_lyric = False
         for n in track.notes:
             # 休止：与上一个音之间的空隙
             gap = n.start_beat - prev_end
@@ -96,7 +97,17 @@ class DiffSingerWarbleBackend:
             if n.pitch_curve:
                 pts = ",".join(f"{int(t * 1000)}:{c:.0f}" for t, c in n.pitch_curve)
                 ctl.append(f"pts={pts}")
-            lyric = n.lyric or n.text or "+"
+            raw_lyric = n.lyric or n.text
+            if raw_lyric:
+                lyric = raw_lyric
+                prev_had_lyric = True
+            elif prev_had_lyric and abs(n.start_beat - prev_end) < 1e-6:
+                # 紧接上一个有词音符：用 "+" 做一字多音（melisma）延续
+                lyric = "+"
+            else:
+                # 无词起唱（哼鸣/元音引子）或休止后的无词音：用中性元音 "a"
+                lyric = "a"
+                prev_had_lyric = False
             lines.append(f"{lyric} {pitch} {dur:g} " + " ".join(ctl))
             prev_end = n.start_beat + n.beats
             if n.phrase_end:
