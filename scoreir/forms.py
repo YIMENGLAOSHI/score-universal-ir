@@ -1838,6 +1838,32 @@ SYMPHONY_CHAOSHENG_V2 = FormSpec(
          "密度做在动作层（弦乐音型、木管模仿、打击乐节奏型、渐强渐弱）。",
 )
 
+GUIQULAI = FormSpec(
+    key="symphony-guiqulai-v1", name="归去来（三乐章田园交响）",
+    scale="cyclic", genre="symphony", style="pentatonic",
+    medium="choral-orchestral", time="4/4",
+    blueprint=_bp(
+        ("I.Gui", 100, "movement", "tonic"),
+        ("II.Yuan", 100, "movement", "dominant"),
+        ("III.Lai", 110, "movement", "tonic"),
+    ),
+    movements=("symphony-sonata-v2", "symphony-slow-v2",
+               "symphony-finale-choral-v8"),
+    voices=(),
+    checks=_checks(
+        blueprint="hard",
+        scale_in_range={"level": "hard", "min_bars": 300},
+        orchestral_forces={"level": "hard", "min_parts": 40, "quadruple": True},
+        movement_tonal_arc={"level": "hard", "require_return": True,
+                            "max_same_key": 2},
+        movement_balance={"level": "hard", "finale_is_longest": True},
+        chorus_forces={"level": "hard", "min_sections": 4, "require_text": True},
+    ),
+    description="归去来：三乐章 100/100/110 小节，调性弧 G 宫 → D 徵 → G 宫，"
+                "第三乐章合唱唱陶渊明《归去来兮辞》。",
+    note="与《潮生》（江月）、《玉门》（边塞）错开：田园题材，中段用徵调式暖色。",
+)
+
 GENERIC = FormSpec(
     key="generic", name="未声明 / 通用",
     scale="short", genre="generic", style="generic", medium="generic",
@@ -1874,7 +1900,7 @@ ALL: tuple[FormSpec, ...] = (
     POEM_ELECTRO, SYMPHONY_ELECTRO,
     POEM_MICRO, SYMPHONY_WEI,
     POEM_BREATH, SYMPHONY_XI,
-    SYMPHONY_CHAOSHENG, SYMPHONY_CHAOSHENG_V2,
+    SYMPHONY_CHAOSHENG, SYMPHONY_CHAOSHENG_V2, GUIQULAI,
     SYMPHONY_SONATA_V2, SYMPHONY_SLOW_V2, SYMPHONY_FINALE_CHORAL_V8,
     GENERIC,
 )

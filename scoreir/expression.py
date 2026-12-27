@@ -59,6 +59,8 @@ def tokens(analysis: dict) -> list[str]:
     if "hairpinEnd" in a and _flag(a.get("hairpinEnd")):
         out.append("hairpin:close")
 
+    if "fermata" in a and _flag(a.get("fermata")):
+        out.append("fermata")
     if ("phrase" in a and _flag(a.get("phrase"))) or \
             ("phraseBoundary" in a and _flag(a.get("phraseBoundary"))):
         out.append("phrase")

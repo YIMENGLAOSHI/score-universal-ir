@@ -612,7 +612,8 @@ def _draw_row_notes(pen: _Pen, events: List[PEvent], part: OPart, clef: str,
                     bottom_step: int, bot: float, x_of, fifths: int,
                     transposed: bool, dyn_y: float,
                     expr_items: Optional[list] = None,
-                    force_up: Optional[bool] = None) -> None:
+                    force_up: Optional[bool] = None,
+                    label_x: Optional[float] = None) -> None:
     """force_up：合并谱表行的符干方向（True=上/False=下）。
     None = 旧行为（按音区与谱表中点比较）。"""
     acc_state: Dict[Tuple[str, int], int] = {}
@@ -665,10 +666,21 @@ def _draw_row_notes(pen: _Pen, events: List[PEvent], part: OPart, clef: str,
             _draw_articulation(pen, ev.artic, cx, max(ys) if up else min(ys), up)
         if ev.dynamic:
             pen.text(cx, dyn_y, ev.dynamic, cls="dyn", anchor="middle")
+        if "fermata" in ev.expr:
+            pen.glyph(cx, (y_top - 26) if up else (y_bot + 26), "\U0001D110",
+                      size=24, anchor="middle", role="fermata")
         if ev.text:
-            pen.text(cx, bot - STAFF_H - 8, ev.text, cls="tempo", anchor="middle")
+            if label_x is not None and "人兼" in ev.text:
+                # 兼奏说明（"Cym./Tri./Tam-t. 1人兼"）放乐器名栏第二行：
+                # 挂在谱表上方会压住高音区的符头与加线。
+                pen.text(label_x, bot - 2 * LG + 22, ev.text, cls="meta",
+                         anchor="end", size=13)
+            else:
+                pen.text(cx, bot - STAFF_H - 8, ev.text, cls="tempo", anchor="middle")
         if ev.lyric:
-            pen.text(cx, bot + 30, ev.lyric, cls="lyric", anchor="middle")
+            # 歌词让开低音区的符头/符干：取谱表底线与最低符头之下较高者。
+            pen.text(cx, max(bot + 32, y_bot + 24), ev.lyric, cls="lyric",
+                     anchor="middle")
         if ev.expr:
             # 记下这个发声事件的位置与记号，供系统级统一画圆滑线/发卡线。
             expr_items.append((cx, y_top, y_bot, up, tuple(ev.expr)))
@@ -888,6 +900,14 @@ def _render_page(score: OScore, parts: Sequence[OPart], st: UnifiedScoreStyle,
         else:
             ys_sys, _h_sys = _row_layout(sys_rows, gap_scale)
             row_bots = [sy + y for y in ys_sys]
+        # 每行谱表的「行带」：上下相邻谱表之间的可用竖直区间，圆滑线/发卡线
+        # 一律夹在带内，不越到邻行谱表上。
+        _band_of: Dict[float, Tuple[float, float]] = {}
+        for _i, _b in enumerate(row_bots):
+            _t = row_bots[_i - 1] if _i > 0 else sy + 2.0
+            _bm = (row_bots[_i + 1] - STAFF_H) if _i + 1 < len(row_bots) \
+                else sy + sys_h_page - 2.0
+            _band_of[_b] = (_t, _bm)
 
         # 本行的小节实际是几拍 → 印对应拍号。只在本行拍号与上一小节不同时印，
         # 因为 _system_plan 已在拍号变化处断行，所以"不同"就等于"换拍了"。
@@ -959,13 +979,16 @@ def _render_page(score: OScore, parts: Sequence[OPart], st: UnifiedScoreStyle,
                          cls="tempo", anchor="start")
 
         # 乐章标题 / 速度术语（`# movement-titles:`）：画在系统顶部留白里
+        _reh0 = getattr(score, "rehearsal", {}).get(chunk[0])
         _mvtitle = getattr(score, "mv_titles", {}).get(chunk[0])
         if _mvtitle:
             pen.part = ""
-            pen.text(staff_x0 + 4, row_bots[0] - STAFF_H - 30, _mvtitle[0],
+            # 排练号方框占 staff_x0+2..+32，乐章标题从方框右侧起，不压「第」字。
+            _tx = staff_x0 + (44 if _reh0 else 4)
+            pen.text(_tx, row_bots[0] - STAFF_H - 30, _mvtitle[0],
                      cls="mvtitle", anchor="start")
             if _mvtitle[1]:
-                pen.text(staff_x0 + 4 + max(120, len(_mvtitle[0]) * 18 + 16),
+                pen.text(_tx + max(120, len(_mvtitle[0]) * 18 + 16),
                          row_bots[0] - STAFF_H - 30, _mvtitle[1],
                          cls="mvterm", anchor="start")
 
@@ -1045,9 +1068,10 @@ def _render_page(score: OScore, parts: Sequence[OPart], st: UnifiedScoreStyle,
                         fifths = inst_mod.written_fifths(
                             _mf, score.minor, **_transpose_of(part))
                     _draw_row_notes(pen, evs, part, clef, bottom_step, bot, _x_of,
-                                    fifths, transposed, bot + 24,
+                                    fifths, transposed, bot + 16,
                                     expr_items=sys_expr.setdefault((part.id, row_i), []),
-                                    force_up=fup)
+                                    force_up=fup,
+                                    label_x=(staff_x0 - 16 if not part_mode else None))
                     rows_meta[(part.id, row_i)] = (bot, clef)
 
             # 小节线：每条谱表线一根（合并行也是一条线一根）
@@ -1068,7 +1092,8 @@ def _render_page(score: OScore, parts: Sequence[OPart], st: UnifiedScoreStyle,
                 continue
             bot, clef = rows_meta[key]
             pen.part = key[0]
-            _draw_expr_items(pen, items, bot, clef)
+            _bt, _bb = _band_of.get(bot, (None, None))
+            _draw_expr_items(pen, items, bot, clef, _bt, _bb)
         pen.part = ""
         for bx, num in barnums:
             pen.text(bx, sy + 22, str(num), cls="mnum")
@@ -1078,43 +1103,67 @@ def _render_page(score: OScore, parts: Sequence[OPart], st: UnifiedScoreStyle,
     return "\n".join(parts_svg)
 
 
-def _draw_slur_arc(pen: _Pen, a, b, above: bool) -> None:
-    """两音之间画圆滑线（二次贝塞尔）。a/b 是 (cx, y_top, y_bot, up, tokens)。"""
+def _draw_slur_arc(pen: _Pen, a, b, above: bool,
+                   band_top: float | None = None,
+                   band_bot: float | None = None) -> None:
+    """两音之间画圆滑线（二次贝塞尔）。a/b 是 (cx, y_top, y_bot, up, tokens)。
+
+    端点锚在符干/符头外缘，两端取同一水平线（不再随音高差斜着拉）；弧高按
+    跨度取 6%，并夹在本声部的行带（band）内，不越到相邻谱表上。
+    """
     ax, bx = a[0], b[0]
     if abs(bx - ax) < 6:
         return
     span = abs(bx - ax)
-    bulge = max(12.0, min(46.0, span * 0.11))
+    bulge = max(10.0, min(30.0, span * 0.06))
     if above:
-        ya, yb = a[1] - 8, b[1] - 8
-        cy = min(ya, yb) - bulge
+        ya = a[1] - (34.0 if a[3] else 7.0)
+        yb = b[1] - (34.0 if b[3] else 7.0)
+        base = min(ya, yb)
+        if band_top is not None:
+            base = max(base, band_top + 6.0)
+        cy = base - bulge
+        if band_top is not None:
+            cy = max(cy, 2.0 * (band_top + 2.0) - base)
+        ya = yb = base
     else:
-        ya, yb = a[2] + 8, b[2] + 8
-        cy = max(ya, yb) + bulge
+        ya = a[2] + (7.0 if a[3] else 34.0)
+        yb = b[2] + (7.0 if b[3] else 34.0)
+        base = max(ya, yb)
+        if band_bot is not None:
+            base = min(base, band_bot - 6.0)
+        cy = base + bulge
+        if band_bot is not None:
+            cy = min(cy, 2.0 * (band_bot - 2.0) - base)
+        ya = yb = base
     mx = (ax + bx) / 2
     pen.path(f"M {ax:.1f} {ya:.1f} Q {mx:.1f} {cy:.1f} {bx:.1f} {yb:.1f}",
              w=1.8, role="slur")
 
 
-def _draw_hairpin(pen: _Pen, a, b, staff_bot: float, label: str) -> None:
-    """发卡线：cresc 由窄到宽，dim 由宽到窄。画在**谱表底线之下**。"""
+def _draw_hairpin(pen: _Pen, a, b, staff_bot: float, label: str,
+                  band_bot: float | None = None) -> None:
+    """发卡线：cresc 由窄到宽，dim 由宽到窄。画在**谱表底线之下**，
+    开口固定 4.5px（按长度放大只会变成一条看不出开合的斜线），并夹在行带内。"""
     ax, bx = a[0], b[0]
     if abs(bx - ax) < 6:
         return
-    y = staff_bot + 16
-    # 开口随长度放大：固定 11px 的开口跨两小节（上千 px）时几乎是一条平线，
-    # 评审在 PDF 上看不到渐强渐弱。按长度取 5%，夹在 9~34px。
-    gap = max(9.0, min(34.0, abs(bx - ax) * 0.05))
+    gap = 4.5
+    y = staff_bot + 26.0
+    if band_bot is not None:
+        y = min(y, band_bot - gap - 1.0)
     if label == "dim":
         pen.path(f"M {ax:.1f} {y - gap:.1f} L {bx:.1f} {y:.1f} "
-                 f"L {ax:.1f} {y + gap:.1f}", w=2.0, role="hairpin")
+                 f"L {ax:.1f} {y + gap:.1f}", w=1.8, role="hairpin")
     else:
         pen.path(f"M {ax:.1f} {y:.1f} L {bx:.1f} {y - gap:.1f} "
                  f"M {ax:.1f} {y:.1f} L {bx:.1f} {y + gap:.1f}",
-                 w=2.0, role="hairpin")
+                 w=1.8, role="hairpin")
 
 
-def _draw_expr_items(pen: _Pen, items: list, bot: float, clef: str) -> None:
+def _draw_expr_items(pen: _Pen, items: list, bot: float, clef: str,
+                     band_top: float | None = None,
+                     band_bot: float | None = None) -> None:
     """系统内一个声部的圆滑线与发卡线。items 按时间顺序。
 
     圆滑线两端在同一系统内就画；跨系统被系统边界切断时，未闭合的线收到本系统末音。
@@ -1128,14 +1177,15 @@ def _draw_expr_items(pen: _Pen, items: list, bot: float, clef: str) -> None:
             if t == "slur:open":
                 slur_stack.append(idx)
             elif t == "slur:close" and slur_stack:
-                _draw_slur_arc(pen, items[slur_stack.pop()], it, above)
+                _draw_slur_arc(pen, items[slur_stack.pop()], it, above,
+                               band_top, band_bot)
             elif t.startswith("hairpin:"):
                 lab = t.split(":", 1)[1]
                 if lab in ("cresc", "dim") and hairpin_open is None:
                     hairpin_open = (idx, lab)
                 elif lab == "close" and hairpin_open:
                     s, lb = hairpin_open
-                    _draw_hairpin(pen, items[s], it, bot, lb)
+                    _draw_hairpin(pen, items[s], it, bot, lb, band_bot)
                     hairpin_open = None
     # 未在同一系统内闭合的跨度一律不画：跨系统画到系统末音会变成贯穿全行的
     # 大弧（比缺一条连音线更糟）。宁缺勿错。

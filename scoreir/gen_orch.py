@@ -285,6 +285,14 @@ def conform(part_text: str, grid: list[Fraction], bars: int,
 
         # 第三梯队·乐句布局：呼吸点挂在句末小节**最后一个发声槽**上
         # （呼吸记号跟着音走，不是挂在小节首拍）。空小节没有可挂的音 → 跳过。
+        for bb in expr.get("fermata_bars") or []:
+            try:
+                bb = int(bb)
+            except Exception:
+                continue
+            if 0 <= bb < bars and sounding[bb]:
+                marks.setdefault((bb, sounding[bb][-1]), []).append("fermata=true")
+
         for bb in expr.get("breath_bars") or []:
             try:
                 bb = int(bb)

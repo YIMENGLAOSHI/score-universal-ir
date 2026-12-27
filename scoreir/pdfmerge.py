@@ -198,6 +198,7 @@ def merge(pdf_paths: Sequence[str | Path], out_path: str | Path,
 
     out = bytearray(b"%PDF-1.7\n%\xe2\xe3\xcf\xd3\n")
     offsets: list[int] = []
+    off_map: dict[int, int] = {}
     kids: list[int] = []
 
     for objs, mapping, old_pages in file_objs:
@@ -212,7 +213,15 @@ def merge(pdf_paths: Sequence[str | Path], out_path: str | Path,
             if re.search(rb"/Type\s*/Pages\b", o.dict):
                 continue
             offsets.append(len(out))
-            out += f"{mapping[o.num]} 0 obj".encode() + o.remap(mapping)
+            off_map[mapping[o.num]] = len(out)
+            body = o.remap(mapping)
+            if media_box and re.search(rb"/Type\s*/Page\b", o.dict):
+                # 单页对象自带 Inkscape 的 /MediaBox（按 96dpi 换算），会盖掉
+                # 页树上的标准尺寸 —— 逐页改写成标准画布。
+                mb_new = b"/MediaBox [" + b" ".join(
+                    f"{v:.2f}".encode() for v in media_box) + b"]"
+                body = re.sub(rb"/MediaBox\s*\[[^\]]*\]", mb_new, body)
+            out += f"{mapping[o.num]} 0 obj".encode() + body
             if o.stream is None:
                 out += b"\nendobj\n"
             else:
@@ -231,13 +240,20 @@ def merge(pdf_paths: Sequence[str | Path], out_path: str | Path,
 
     for num, body in ((pages_num, pages_body), (catalog_num, cat_body)):
         offsets.append(len(out))
+        off_map[num] = len(out)
         out += f"{num} 0 obj".encode() + body + b"\nendobj\n"
 
     xref_at = len(out)
     total = catalog_num + 1
     out += b"xref\n" + f"0 {total}\n".encode() + b"0000000000 65535 f \n"
-    for off in offsets:
-        out += f"{off:010d} 00000 n \n".encode()
+    # 按**对象号**逐条写 xref：对象号有空洞（跳过旧 /Pages 节点），按写入顺序
+    # 排会整体错位一位，xref 表就指向了别的对象。
+    for num in range(1, total):
+        off = off_map.get(num)
+        if off is None:
+            out += b"0000000000 65535 f \n"
+        else:
+            out += f"{off:010d} 00000 n \n".encode()
     out += (b"trailer\n<< /Size " + str(total).encode()
             + b" /Root " + f"{catalog_num} 0 R".encode() + b" >>\n")
     out += b"startxref\n" + str(xref_at).encode() + b"\n%%EOF\n"
