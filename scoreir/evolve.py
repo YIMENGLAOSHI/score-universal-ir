@@ -38,10 +38,12 @@ def build_measure(movements, *, form_spec: str, total_bars: int,
     fills: dict[str, dict[int, str]] = {}
     for b in plan.blocks:
         g = grids[b.index]
+        act = [pid for pid in sorted(p.id for p in plan.parts) if pid in b.active]
         for p in plan.parts:
             if p.id not in b.active:
                 continue
-            dyn = [W.dynamics_for(b, i) for i in range(b.bars)]
+            rank = act.index(p.id) if p.id in act else 0
+            dyn = [W.dynamics_for_part(b, i, rank, len(act)) for i in range(b.bars)]
             expr = None if p.family == "percussion" else W.expression_for(b, p)
             fixed = G.conform(drafter(b, p, g), g, b.bars, p.id, dynamics=dyn, expr=expr)
             if p.instrument in LY._VOICE_KEYS and b.movement in chorus:
