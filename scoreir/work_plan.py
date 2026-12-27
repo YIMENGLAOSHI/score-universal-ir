@@ -546,6 +546,32 @@ def dynamics_for(block, bar_in_block: int = 0) -> str:
     return base if bar_in_block == 0 else ""
 
 
+def dynamics_for_part(block, bar_in_block: int = 0, part_rank: int = 0,
+                      n_active: int = 1) -> str:
+    """按声部错峰的力度记号（乐队规则 `aiHints.dynamicAlternation` 的兑现）。
+
+    法则（用户 2026-12-27 立）：不同乐器不要在同一时间窗同时到达峰值力度。
+
+    规则本体（rules/orchestra.json）：同一小节内 >=ff 的声部数 <= 1；
+    唯一例外是全曲至多一处的 tutti fff 收束——`dynamics_for` 的结构保证
+    fff 只在终曲 Coda 的最后三分之一出现，因此 fff 一律放行（那就是
+    那唯一一处），其余 >=ff 的块首记号按块轮换领奏：`block.index % n_active`
+    为主峰声部，其他声部降一级（ff->f、sfz->f），非主峰声部不与主峰同响顶格。
+
+    领奏按块轮换、不固定给某一族——高潮在各乐器组之间旅行，这本身就是曲式表情。
+    """
+    base = dynamics_for(block, bar_in_block)
+    if not base or base == "fff":
+        return base
+    if n_active <= 1:
+        return base
+    is_peak = base == "sfz" or _dyn_rank(base) >= _dyn_rank("ff")
+    if not is_peak:
+        return base
+    owner = block.index % n_active
+    return base if part_rank == owner else "f"
+
+
 def expression_for(block, part) -> dict:
     """这一块这个声部的句法/演奏法/发卡线（唯一事实源，conform 据此附加）。
 
