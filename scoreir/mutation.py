@@ -375,16 +375,31 @@ def _inline_score() -> str:
     """没有 artifacts 时的最小合法谱面（保证自检在干净环境也能跑）。
 
     必须自带 `# form:` 与多段 `# movements:`，否则乐章类变异会退化成空操作，
-    自检会把「算子没生效」误报成「算子无效」。
+    自检会把「算子没生效」误报成「算子无效」。同理，干净克隆里没有
+    `artifacts/*/score.txt`（已被 .gitignore 挡住），这部兜底谱面必须**逐个算子
+    都留得住靶子**，否则同样把「样本没内容」误报成「算子无效」：
+
+    * **≥5 个声部** —— `drop_parts(keep=4)` 才有声部可裁；
+    * **含休止** —— `no_rests` 才有休止可删；
+    * **含非 1/4 时值** —— `uniform_dur` 才有时值可改。
     """
-    lines = ["# title: mut", "# parts: vln,fl", "# key: C",
+    lines = ["# title: mut", "# parts: vln,vla,vc,fl,ob", "# key: C",
              "# time: 4/4",
              "# form: A(4)-B(4)",
              "# movements: 1|A|C|4/4|♩=96|0;2|B|G|4/4|♩=96|4"]
-    for pid, inst, pitch in (("vln", "violin", "C5"), ("fl", "flute", "G5")):
+    parts = (("vln", "violin", "C5"), ("vla", "viola", "A4"),
+             ("vc", "cello", "F3"), ("fl", "flute", "G5"),
+             ("ob", "oboe", "D5"))
+    for pi, (pid, inst, pitch) in enumerate(parts):
         lines += [f"# part: {pid}", f"# instrument: {inst}"]
         for i in range(8):
-            lines += [f"{pitch} d=1/4 dyn={'f' if i % 2 else 'p'}", "|"]
+            dur = "1/2" if (pi + i) % 3 == 0 else "1/4"
+            if pid == "vla" and i == 2:
+                # 插入休止，保证 no_rests 有对象可删
+                lines += [f"R d={dur}"]
+            else:
+                lines += [f"{pitch} d={dur} dyn={'f' if i % 2 else 'p'}"]
+            lines += ["|"]
     return "\n".join(lines) + "\n"
 
 

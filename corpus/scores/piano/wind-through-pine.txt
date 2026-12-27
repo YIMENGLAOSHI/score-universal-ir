@@ -7,7 +7,7 @@
 # form: A(16)–B(16)–A'(16)–Coda(16) = 64 bars
 # note: 6 种分解形态交替；B 段 1:58 抬升保留；力度 pp-ff；踏板 full+half
 # voice: rh
-C#4 d=1/8 ped=change dyn=mp
+C#4 d=1/8 dyn=mp
 F4 d=1/8 dyn=mp
 D#4 d=1/8 dyn=mp
 F4 d=1/8 dyn=mp

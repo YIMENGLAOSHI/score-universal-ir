@@ -8,9 +8,6 @@
 # note: Intro–A–A'(Cmin)–B(★第25小节 Cmin→Abmaj)–B'(推进)–Coda(安静收束 Abmaj)。
 # 第 25 小节 modulation 是同主音大小调转换：Cmin 小三→Abmaj 大三，五声骨架 F-G-Ab-Bb-C 不变，
 # 只改 Eb→E♮ / Db→D♮ / Ab→A♮。pulse6 四种变体：a稳定/b色彩/c推进/d密集。
-# range: 右手 103 个音越过 88 键上限 C8，分布在 25 个小节（16–18 / 23–26 / 28–39 / 41–46），
-# 最高 G9（MIDI 128）落在 bar 38–39。这是“断弦”意象的刻意上攀，不是笔误。
-# 记谱保留原音区；演奏按 8vb 处理（整段下移两个八度，最高 G7，全在键内）。
 # voice: rh
 R d=1/8 ped=down dyn=pp
 R d=1/8
@@ -33,7 +30,7 @@ Bb4 d=1/8
 D5 d=1/8
 F5 d=1/8
 |
-R d=1/4 dim=true dyn=ppp
+R d=1/4 dyn=ppp
 R d=1/2 ped=up
 |
 C5 d=1/8 ped=down dyn=p
@@ -50,14 +47,14 @@ Eb5 d=1/8
 C5 d=1/8
 Eb5 d=1/8
 |
-Eb5 d=1/8 ped=change cresc=true
+Eb5 d=1/8 ped=change
 G5 d=1/8
 Bb5 d=1/8
 D6 d=1/8
 Bb5 d=1/8
 G5 d=1/8
 |
-Eb6 d=1/8 hairpinEnd=true dyn=mp
+Eb6 d=1/8 dyn=mp
 D6 d=1/8
 Bb5 d=1/8
 G5 d=1/8
@@ -78,14 +75,14 @@ D6 d=1/8
 Bb5 d=1/8
 D6 d=1/8
 |
-Ab5 d=1/8 ped=change dim=true
+Ab5 d=1/8 ped=change
 C6 d=1/8
 Eb6 d=1/8
 G6 d=1/8
 Eb6 d=1/8
 C6 d=1/8
 |
-C5 d=1/4 hairpinEnd=true dyn=p
+C5 d=1/4 dyn=p
 R d=1/4
 R d=1/4 ped=up
 |
@@ -117,14 +114,14 @@ Bb5 d=1/8
 G5 d=1/8
 Eb5 d=1/8
 |
-Bb5 d=1/8 ped=change cresc=true
+Bb5 d=1/8 ped=change
 D6 d=1/8
 F6 d=1/8
 Ab6 d=1/8
 Bb6 d=1/8
 D7 d=1/8
 |
-Ab7 d=1/8 hairpinEnd=true dyn=mp
+Ab7 d=1/8 dyn=mp
 G7 d=1/8
 F7 d=1/8
 Ab6 d=1/8
@@ -163,14 +160,14 @@ D6 d=1/8
 C6 d=1/8
 Bb5 d=1/8
 |
-Eb7 d=1/8 cresc=true
+Eb7 d=1/8
 D7 d=1/8
 Bb6 d=1/8
 G6 d=1/8
 Eb6 d=1/8
 C6 d=1/8
 |
-Ab6 d=1/8 ped=change hairpinEnd=true dyn=f mod=Cmin→Abmaj
+Ab6 d=1/8 ped=change dyn=f mod=Cmin→Abmaj
 Eb7 d=1/8
 Ab7 d=1/8
 C8 d=1/8
@@ -223,14 +220,14 @@ Ab7 d=1/8
 G7 d=1/8
 F7 d=1/8
 |
-Bb7 d=1/8 ped=change cresc=true
+Bb7 d=1/8 ped=change
 D8 d=1/8
 F8 d=1/8
 Ab8 d=1/8
 F8 d=1/8
 D8 d=1/8
 |
-Ab8 d=1/8 hairpinEnd=true dyn=ff
+Ab8 d=1/8 dyn=ff
 D8 d=1/8
 F8 d=1/8
 Ab8 d=1/8
@@ -248,25 +245,25 @@ Ab8 d=1/4
 R d=1/4
 R d=1/4
 |
-G8 d=1/8 ped=change cresc=true
+G8 d=1/8 ped=change
 B8 d=1/8
 D9 d=1/8
 F9 d=1/8
 D9 d=1/8
 B8 d=1/8
 |
-A#8 d=1/4 cresc=true
+B8 d=1/4
 R d=1/4
 R d=1/4
 |
-Ab8 d=1/8 ped=change cresc=true
+Ab8 d=1/8 ped=change
 C9 d=1/8
 Eb9 d=1/8
 G9 d=1/8
 Eb9 d=1/8
 C9 d=1/8
 |
-Ab9 d=1/4 hairpinEnd=true dyn=fff
+Ab9 d=1/4 dyn=fff
 R d=1/4
 R d=1/4 ped=up
 |
@@ -274,7 +271,7 @@ Ab6 d=1/4 ped=down dyn=f
 Ab6 d=1/4
 Ab6 d=1/4
 |
-Ab6 d=1/8 dim=true dyn=mp
+Ab6 d=1/8 dyn=mp
 C7 d=1/8
 Eb7 d=1/8
 Ab7 d=1/8
@@ -285,7 +282,7 @@ Eb7 d=1/4 ped=change
 Eb7 d=1/4
 Eb7 d=1/4
 |
-Eb7 d=1/8 dim=true dyn=p
+Eb7 d=1/8 dyn=p
 Bb7 d=1/8
 D8 d=1/8
 Eb8 d=1/8
@@ -307,7 +304,7 @@ Ab6 d=1/2 ped=change
 Eb7 d=1/8
 C7 d=1/8
 |
-Ab5 d=1/4 hairpinEnd=true dyn=ppp
+Ab5 d=1/4 dyn=ppp
 R d=1/4
 R d=1/4 ped=up
 |

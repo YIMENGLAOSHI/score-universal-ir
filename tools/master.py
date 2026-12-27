@@ -4,8 +4,14 @@
 把"母带"从一次手工导出，变成**确定性、带指标留痕、可进门禁**的标准流程。
 
 用法：
-    python tools/master.py <input> <outdir> [--lufs -13] [--ceiling -1.0]
-        [--high-shelf 3.5] [--mid-cut -1.5] [--selected a-b,c-d]
+    python tools/master.py <input> <outdir> [--lufs -16] [--ceiling -1.0]
+        [--high-shelf 2.5] [--mid-cut -1.5]
+        [--de-harsh 5] [--de-harsh-thresh -46] [--lra-threshold 2.0] [--allow-gap]
+
+    注：`--lufs/--ceiling/--high-shelf/--mid-cut` 不给时一律取 `MasterSpec` 的默认值，
+    CLI 不再自带第二套默认（历史上这里是 -13.0 而 MasterSpec 是 -16.0，
+    同一首按不同入口会差 3 LU）。
+    本 CLI **没有** `--selected` 参数（旧文档误写，传了会 unrecognized arguments）。
 
 输入可为 MuseScore 导出的 float/32-bit WAV、或修复版 FLAC。
 输出（写入 outdir）：
@@ -69,10 +75,22 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("input")
     ap.add_argument("outdir")
-    ap.add_argument("--lufs", type=float, default=-13.0)
-    ap.add_argument("--ceiling", type=float, default=-1.0)
-    ap.add_argument("--high-shelf", type=float, default=3.5)
-    ap.add_argument("--mid-cut", type=float, default=-1.5)
+    # 这三个默认值一律从 MasterSpec 取，不再在 CLI 里二次硬编码：
+    # 之前 --lufs 写死 -13.0 而 MasterSpec 是 -16.0，同一条链按不同入口跑出
+    # 差 3 LU 的结果，而 README/审计口径写的是"固化 −16 LUFS"。
+    _d = M.MasterSpec()
+    ap.add_argument("--lufs", type=float, default=None,
+                    help=f"目标 LUFS（默认 {_d.target_lufs}，取自 MasterSpec）")
+    ap.add_argument("--ceiling", type=float, default=None,
+                    help=f"真峰值上限 dBTP（默认 {_d.ceiling_dbtp}）")
+    ap.add_argument("--high-shelf", type=float, default=None,
+                    help=f"高频搁架增益 dB（默认 {_d.high_shelf_db} @ {_d.high_f:.0f}Hz）")
+    ap.add_argument("--mid-cut", type=float, default=None,
+                    help=f"中频割除 dB（默认 {_d.mid_cut_db} @ {_d.mid_f:.0f}Hz）")
+    ap.add_argument("--de-harsh", type=float, default=0.0,
+                    help="2–6 kHz 动态压制最大割除量 dB（0=关闭；合成器/亮音色建议 4–6）")
+    ap.add_argument("--de-harsh-thresh", type=float, default=None,
+                    help=f"压制触发阈（带内包络 dBFS，默认 {_d.de_harsh_thresh_dbfs}）")
     ap.add_argument("--allow-gap", action="store_true",
                     help="声明长静音为有意留白，不作为门禁失败")
     ap.add_argument("--lra-threshold", type=float, default=6.0,
@@ -81,8 +99,14 @@ def main(argv=None):
 
     os.makedirs(a.outdir, exist_ok=True)
     stem = os.path.splitext(os.path.basename(a.input))[0]
-    spec = M.MasterSpec(target_lufs=a.lufs, ceiling_dbtp=a.ceiling,
-                        high_shelf_db=a.high_shelf, mid_cut_db=a.mid_cut)
+    spec = M.MasterSpec(
+        target_lufs=_d.target_lufs if a.lufs is None else a.lufs,
+        ceiling_dbtp=_d.ceiling_dbtp if a.ceiling is None else a.ceiling,
+        high_shelf_db=_d.high_shelf_db if a.high_shelf is None else a.high_shelf,
+        mid_cut_db=_d.mid_cut_db if a.mid_cut is None else a.mid_cut,
+        de_harsh_db=a.de_harsh,
+        de_harsh_thresh_dbfs=(_d.de_harsh_thresh_dbfs
+                              if a.de_harsh_thresh is None else a.de_harsh_thresh))
 
     wav = os.path.join(a.outdir, stem + "-master-24bit.wav")
     comp = os.path.join(a.outdir, stem + "-master.flac")

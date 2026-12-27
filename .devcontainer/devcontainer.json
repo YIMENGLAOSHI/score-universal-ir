@@ -1,0 +1,5 @@
+{
+  "name": "score-universal-ir (SoulX-Singer 试唱)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.10",
+  "postCreateCommand": "nohup bash experiments/soulx-singer/run_codespace.sh > $HOME/soulx-run.log 2>&1 &"
+}

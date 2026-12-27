@@ -19,6 +19,7 @@
 
 from __future__ import annotations
 
+from ._expression import clean
 from fractions import Fraction
 from pathlib import Path
 
@@ -292,7 +293,7 @@ def build() -> str:
             for bar in bars:
                 lines.extend(bar[0] if voice == "rh" else bar[1])
                 lines.append("|")
-    return "\n".join(lines) + "\n"
+    return clean("\n".join(lines) + "\n")
 
 
 BUILDS = {"shanlan.txt": build}

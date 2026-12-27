@@ -8,6 +8,7 @@
 - 踏板 full/half 两档
 """
 from __future__ import annotations
+from ._expression import clean
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -162,8 +163,7 @@ def build():
         "# form: A(16)–B(16)–A'(16)–Coda(16) = 64 bars",
         "# note: 6 种分解形态交替；B 段 1:58 抬升保留；力度 pp-ff；踏板 full+half",
     ]
-    return render(head, sections, Fraction(1), voices=("rh","ml","lh"))
-
+    return clean(render(head, sections, Fraction(1), voices=("rh","ml","lh")))
 BUILDS = {"wind-through-pine.txt": build}
 
 def main():

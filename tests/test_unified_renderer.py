@@ -19,6 +19,19 @@ from scoreir.renderer import HAS_PIL
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# 与 scoreir.renderer.rasterize_svg 的候选集**严格保持一致**：inkscape / rsvg-convert /
+# magick / resvg。此前这里探测的是 ("inkscape","rsvg-convert","convert","magick")，
+# 而 Windows 的 `convert` 是 system32 的磁盘转换工具（不是 ImageMagick），
+# rasterize_svg 也从不裸调 `convert`——于是测试以为"有光栅器"，不 skip 大谱表档，
+# 最终在 render_png 里抛 RuntimeError（干净 Windows 检出必挂 1 条）。
+SVG_RASTERIZERS = ("inkscape", "rsvg-convert", "magick", "resvg")
+
+
+def _has_svg_rasterizer() -> bool:
+    import shutil
+
+    return any(shutil.which(x) for x in SVG_RASTERIZERS)
+
 
 def _sample_bundle(rule_id: str) -> dict:
     samples = {
@@ -135,12 +148,16 @@ class TestUnifiedRenderer(unittest.TestCase):
                 self.assertIn("<metadata><scoreir", svg)
 
                 if HAS_PIL:
-                    import shutil
-                    has_rasterizer = any(
-                        shutil.which(x) for x in ("inkscape", "rsvg-convert", "convert", "magick")
-                    )
                     kind = build_render_model(bundle).profile.renderer_kind
-                    if kind == "grand" and not has_rasterizer:
+                    if kind == "grand" and not _has_svg_rasterizer():
+                        # 大谱表只有矢量后端，缺外部光栅器时无法出 PNG：
+                        # 这是环境能力缺失，记为显式 skip 而不是静默 continue，
+                        # 避免"测试通过"被误读成"大谱表 PNG 已验证"。
+                        with self.subTest(profile=rule_id, note="grand PNG skipped: no SVG rasterizer"):
+                            self.skipTest(
+                                "no SVG rasterizer on PATH "
+                                f"(looked for {'/'.join(SVG_RASTERIZERS)}); grand profile PNG not exercised"
+                            )
                         continue
                     png_path = renderer.render_png(bundle, tmp_path / f"{rule_id}.png")
                     self.assertTrue(png_path.exists())

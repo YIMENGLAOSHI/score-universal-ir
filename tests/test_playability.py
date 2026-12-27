@@ -72,9 +72,17 @@ def test_normal_phrase_clean():
 
 
 def test_real_published_scores_no_regression():
-    """默认阈值下，仓库内全部真实作品零误报——这是门禁不敢误伤的底线。"""
+    """默认阈值下，仓库内全部真实作品零误报——这是门禁不敢误伤的底线。
+
+    真实作品在 `artifacts/*/score.txt`，而 `artifacts/` 按 §10 提交纪律不进 git。
+    干净检出 / 精简发行包里它本就缺失——与同文件的
+    `test_real_slurs_are_discriminating_not_dead` 一致，缺输入时**如实跳过**，
+    而不是把「没有样本」误当成回归。只要工作树里有真实谱面，这条门禁照常全量校验。
+    """
+    import pytest
     scores = sorted((ROOT / "artifacts").glob("*/score.txt"))
-    assert scores, "找不到真实谱面，测试失去意义"
+    if not scores:
+        pytest.skip("artifacts/ 未生成（干净检出无真实谱面），跳过真实作品回归门禁")
     for f in scores:
         r = audit(f.read_text(encoding="utf-8"))
         assert r["ok"], f"{f}: 默认阈值误报 {r['byCode']}"

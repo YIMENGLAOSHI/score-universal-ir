@@ -8,6 +8,7 @@
 - 踏板 full+half；快琶音演奏层加微时差打破量化
 """
 from __future__ import annotations
+from ._expression import clean
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -175,8 +176,7 @@ def build():
         "# form: A(48)–B(24)–A'(24)–Coda(24) = 120 bars (3/8)",
         "# note: 扩展到 2min+；完整起承转合；力度 pp→ff；4 种 3/8 分解交替；rubato 最大 ±14%",
     ]
-    return render(head, sections, Fraction(3, 8), voices=("rh","ml","lh"))
-
+    return clean(render(head, sections, Fraction(3, 8), voices=("rh","ml","lh")))
 BUILDS = {"rain-under-eaves.txt": build}
 
 def main():

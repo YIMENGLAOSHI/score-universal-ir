@@ -7,7 +7,7 @@
 # form: A(48)–B(24)–A'(24)–Coda(24) = 120 bars (3/8)
 # note: 扩展到 2min+；完整起承转合；力度 pp→ff；4 种 3/8 分解交替；rubato 最大 ±14%
 # voice: rh
-D#4 d=1/8 ped=change dyn=p
+D#4 d=1/8 dyn=p
 G4 d=1/8 dyn=p
 F4 d=1/8 dyn=p
 |

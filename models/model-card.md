@@ -9,7 +9,7 @@
 | **名称** | `xiwei-perf-v2.pkl` |
 | **架构** | Ridge 回归（2 个独立 head：velocity residual / onset deviation） |
 | **特征维度** | 8 维 per-note（见 §4） |
-| **训练数据** | ASAP v1.0.0，500 perf pairs，1.22M samples |
+| **训练数据** | ASAP v1.0，500 perf pairs，1.22M samples |
 | **损失函数** | MSE |
 | **优化器** | `sklearn.linear_model.Ridge`，α=1.0 |
 | **训练代码** | `tools/train_performance.py` |
@@ -76,12 +76,18 @@
 
 | 项 | 内容 |
 |---|---|
-| 数据集 | **ASAP v1.0.0** |
-| 格式 | 每 piece：`midi_score.mid`（量化谱面 baseline）+ `performer.mid`（Disklavier 实录） |
+| 数据集 | **ASAP v1.0**（tag `v1.0` @ commit `28483cb`；此前本卡写 `v1.0.0`，上游无此 tag） |
+| 格式 | 每 piece 目录：`midi_score.mid`（量化谱面 baseline）+ 若干**以演奏者 ID 命名**的 Disklavier 实录（如 `Ali01.mid`）。**没有 `performer.mid` 这个文件名** |
 | 许可 | CC BY-NC-SA 4.0 |
-| 获取 | `git clone --branch v1.0.0 https://github.com/fosfrancesco/asap-dataset.git` |
-| 划分 | 按 composer 分层 80/20，seed=42（`models/split_asap.py` 可复现） |
+| 获取 | `git clone --depth 1 --branch v1.0 https://github.com/fosfrancesco/asap-dataset.git` |
+| 规模（实测 2026-12-21） | 235 个含 `midi_score.mid` 的目录 / 229 个含至少一份实录 / **997 对** (score, performer) / 15 位作曲家 |
+| 划分 | 按 composer 分层 80/20，seed=42（`models/split_asap.py`，清单为相对路径、可核哈希） |
 | 数据清单 | `models/data-manifest.json` |
+
+> **划分单位必须写明**：`--max-perf 500` 在 pieces 口径下是 229 个目录（train 165 / val 64，跨 15 位作曲家），
+> 在 pairs 口径下是 500 对（train 331 / val 169，**只覆盖 4 位作曲家**，因为按字母序路径截断）。
+> 训练端 `tools/train_performance.py` 用的是 **pairs** 口径。
+> §5 之前记的 train 400 / val 100 两种口径都不成立，属未落实的规划值。
 
 > MAESTRO V3 已适配（`--mode maestro`），但当前模型只用 ASAP 训练。
 
@@ -115,11 +121,11 @@
 ## 9. Reproducibility
 
 ```bash
-# 1. 下载数据
-git clone --depth 1 --branch v1.0.0 https://github.com/fosfrancesco/asap-dataset.git /tmp/asap
+# 1. 下载数据（上游 tag 是 v1.0，不是 v1.0.0）
+git clone --depth 1 --branch v1.0 https://github.com/fosfrancesco/asap-dataset.git /tmp/asap
 
-# 2. 生成可复现划分
-python3 models/split_asap.py /tmp/asap --max-perf 500 --seed 42 \
+# 2. 生成可复现划分（pairs 口径 = 训练端计数口径；输出相对路径，打印 sha256 台账）
+python3 models/split_asap.py /tmp/asap --list-mode pairs --max-perf 500 --seed 42 \
     --out models/splits/v2-train.json models/splits/v2-val.json
 
 # 3. 训练
@@ -135,9 +141,15 @@ python3 tools/apply_performance.py --model models/xiwei-perf-v2.pkl \
     --midi score.mid --out score-perf.mid
 ```
 
+> **本节的复现边界（2026-12-21 核对）**：步骤 2 生成的划分清单目前**只是登记产物**——
+> 步骤 3 的 `train_performance.py` 只接受 `--dataset-root` + `--max-perf`，不读这份清单，
+> 所以按本卡跑一遍能得到**确定性的**结果（扫描顺序已改为排序），但**不能证明**
+> 仓库里现存的 `xiwei-perf-v2.pkl` 就是按步骤 2 那 500 对训出来的。
+> 闭环需给 `scan_asap` 增加 `--split-manifest` 入参（已登记在 `models/data-manifest.json → repro.known_gap`）。
+
 ## 10. References
 
-- ASAP v1.0.0: https://github.com/fosfrancesco/asap-dataset
+- ASAP v1.0: https://github.com/fosfrancesco/asap-dataset
 - Model Cards paper: Mitchell et al. (2019), arXiv:1810.03993
 - CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
 - 数据治理: `docs/data_governance.md`
