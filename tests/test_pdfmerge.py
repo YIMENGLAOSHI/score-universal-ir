@@ -63,6 +63,74 @@ class ParseObjectTest(unittest.TestCase):
         self.assertIn(b"/Parent 9 0 R", o.remap({}))
 
 
+def make_single_page_pdf(path: Path, w: float, h: float,
+                         contents_array: bool = False) -> Path:
+    """手搓一份单页 PDF（不依赖 Inkscape），用来测画布改写。"""
+    content = b"0 0 1 rg 100 100 200 200 re f\n"
+    objs = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        (f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {w} {h}] "
+         f"/Contents {'[4 0 R 5 0 R]' if contents_array else '4 0 R'} "
+         f"/Resources << >> >>").encode(),
+        b"<< /Length %d >>\nstream\n" % len(content) + content + b"\nendstream",
+    ]
+    if contents_array:
+        objs.append(b"<< /Length 4 >>\nstream\n\nq\nQ\n\nendstream")
+    out = bytearray(b"%PDF-1.7\n")
+    offs = []
+    for i, o in enumerate(objs, 1):
+        offs.append(len(out))
+        out += f"{i} 0 obj\n".encode() + o + b"\nendobj\n"
+    xref = len(out)
+    out += f"xref\n0 {len(objs) + 1}\n".encode() + b"0000000000 65535 f \n"
+    for off in offs:
+        out += f"{off:010d} 00000 n \n".encode()
+    out += (f"trailer\n<< /Size {len(objs) + 1} /Root 1 0 R >>\n"
+            f"startxref\n{xref}\n%%EOF\n").encode()
+    path.write_bytes(bytes(out))
+    return path
+
+
+class MediaBoxScaleTest(unittest.TestCase):
+    """改画布必须同时缩放内容：只改 /MediaBox 会让每页只剩左上角一块。"""
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def _merged(self, contents_array: bool = False) -> bytes:
+        src = make_single_page_pdf(self.dir / "one.pdf", 3720.75, 5262,
+                                   contents_array=contents_array)
+        out = pdfmerge.merge([src], self.dir / "out.pdf",
+                             media_box=(0.0, 0.0, 1190.55, 1683.78))
+        self.assertTrue(pdfmerge.verify(out)["ok"])
+        return out.read_bytes()
+
+    def test_content_stream_is_scaled(self) -> None:
+        data = self._merged()
+        # 1190.55 / 3720.75 ≈ 0.32
+        self.assertRegex(data, rb"q 0\.3\d+ 0 0 0\.3\d+ 0\.000000 0\.000000 cm")
+        self.assertIn(b"\nQ\n", data)
+
+    def test_contents_becomes_array(self) -> None:
+        data = self._merged()
+        self.assertRegex(data, rb"/Contents\s*\[\d+ 0 R \d+ 0 R \d+ 0 R\]")
+
+    def test_existing_contents_array_is_wrapped(self) -> None:
+        data = self._merged(contents_array=True)
+        self.assertRegex(data, rb"/Contents\s*\[\d+ 0 R \d+ 0 R \d+ 0 R \d+ 0 R\]")
+
+    def test_no_scaling_when_box_matches(self) -> None:
+        src = make_single_page_pdf(self.dir / "same.pdf", 595, 842)
+        out = pdfmerge.merge([src], self.dir / "same_out.pdf",
+                             media_box=(0, 0, 595, 842))
+        self.assertNotIn(b" cm", out.read_bytes())
+
+
 @unittest.skipUnless(HAS_INKSCAPE, "需要 Inkscape 生成矢量 PDF")
 class MergeTest(unittest.TestCase):
     """Inkscape 启动一次要好几秒，所以源 PDF 在 setUpClass 里一次性备好。"""

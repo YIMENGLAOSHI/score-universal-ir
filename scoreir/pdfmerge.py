@@ -172,6 +172,35 @@ def _page_refs(objs: list[Obj], mapping: dict[int, int]) -> list[int]:
     return [mapping[o.num] for o in objs if _TYPE_PAGE.search(o.dict)]
 
 
+_MEDIA_BOX = re.compile(rb"/MediaBox\s*\[([^\]]*)\]")
+_CONTENTS = re.compile(rb"/Contents\s*(\[[^\]]*\]|\d+\s+0\s+R)")
+
+
+def _media_box_of(body: bytes) -> tuple[float, float, float, float] | None:
+    """从一个对象字典里取 /MediaBox；取不到或格式不对返回 None。"""
+    m = _MEDIA_BOX.search(body)
+    if not m:
+        return None
+    try:
+        v = [float(x) for x in m.group(1).split()]
+    except ValueError:
+        return None
+    return (v[0], v[1], v[2], v[3]) if len(v) == 4 else None
+
+
+def _wrap_contents(body: bytes, pre: int, post: int) -> bytes:
+    """把页面的 /Contents 包成 `[pre … post]`（PDF 规定数组按顺序拼接执行）。"""
+    m = _CONTENTS.search(body)
+    if not m:
+        return body
+    inner = m.group(1)
+    if inner.startswith(b"["):
+        new = b"/Contents [" + f"{pre} 0 R ".encode() + inner[1:-1].strip() + f" {post} 0 R]".encode()
+    else:
+        new = b"/Contents [" + f"{pre} 0 R ".encode() + inner + f" {post} 0 R]".encode()
+    return body[:m.start()] + new + body[m.end():]
+
+
 def merge(pdf_paths: Sequence[str | Path], out_path: str | Path,
           media_box: tuple[float, float, float, float] | None = None) -> Path:
     """把若干单页 PDF 合并成一份多页 PDF（引用重新编号，xref 重算）。"""
@@ -200,6 +229,8 @@ def merge(pdf_paths: Sequence[str | Path], out_path: str | Path,
     offsets: list[int] = []
     off_map: dict[int, int] = {}
     kids: list[int] = []
+    extra: list[tuple[int, bytes]] = []      # 画布改写时补的 q/cm 与 Q 流
+    extra_num = catalog_num + 1
 
     for objs, mapping, old_pages in file_objs:
         if old_pages is not None:
@@ -207,6 +238,10 @@ def merge(pdf_paths: Sequence[str | Path], out_path: str | Path,
             # 否则文件里会残留多个 /Count 互相矛盾的页树
             mapping[old_pages] = pages_num
         kids.extend(_page_refs(objs, mapping))
+        file_box = None
+        if old_pages is not None:
+            src = next((x for x in objs if x.num == old_pages), None)
+            file_box = _media_box_of(src.dict) if src is not None else None
         for o in objs:
             if old_pages is not None and o.num == old_pages:
                 continue
@@ -221,6 +256,25 @@ def merge(pdf_paths: Sequence[str | Path], out_path: str | Path,
                 mb_new = b"/MediaBox [" + b" ".join(
                     f"{v:.2f}".encode() for v in media_box) + b"]"
                 body = re.sub(rb"/MediaBox\s*\[[^\]]*\]", mb_new, body)
+                # 只改 MediaBox 不改内容流 = 每页只露出左上角一块（画布变小、
+                # 内容坐标还是原来的大画布）。这里按新旧画布比例给内容流套一层
+                # `q sx 0 0 sy tx ty cm … Q`，内容整体缩放到新画布上。
+                old_box = _media_box_of(o.dict) or file_box
+                if old_box:
+                    ow, oh = old_box[2] - old_box[0], old_box[3] - old_box[1]
+                    nw, nh = media_box[2] - media_box[0], media_box[3] - media_box[1]
+                    sx = nw / ow if ow else 1.0
+                    sy = nh / oh if oh else 1.0
+                    tx = media_box[0] - old_box[0] * sx
+                    ty = media_box[1] - old_box[1] * sy
+                    if (abs(sx - 1) > 1e-6 or abs(sy - 1) > 1e-6
+                            or abs(tx) > 1e-6 or abs(ty) > 1e-6):
+                        pre_num, post_num = extra_num, extra_num + 1
+                        extra_num += 2
+                        extra.append((pre_num, f"q {sx:.6f} 0 0 {sy:.6f} "
+                                               f"{tx:.6f} {ty:.6f} cm\n".encode()))
+                        extra.append((post_num, b"\nQ\n"))
+                        body = _wrap_contents(body, pre_num, post_num)
             out += f"{mapping[o.num]} 0 obj".encode() + body
             if o.stream is None:
                 out += b"\nendobj\n"
@@ -243,8 +297,15 @@ def merge(pdf_paths: Sequence[str | Path], out_path: str | Path,
         off_map[num] = len(out)
         out += f"{num} 0 obj".encode() + body + b"\nendobj\n"
 
+    for num, data in extra:
+        offsets.append(len(out))
+        off_map[num] = len(out)
+        out += (f"{num} 0 obj".encode()
+                + f"<< /Length {len(data)} >>".encode()
+                + b"\nstream\n" + data + b"\nendstream\nendobj\n")
+
     xref_at = len(out)
-    total = catalog_num + 1
+    total = extra_num
     out += b"xref\n" + f"0 {total}\n".encode() + b"0000000000 65535 f \n"
     # 按**对象号**逐条写 xref：对象号有空洞（跳过旧 /Pages 节点），按写入顺序
     # 排会整体错位一位，xref 表就指向了别的对象。
