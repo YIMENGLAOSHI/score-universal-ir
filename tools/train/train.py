@@ -12,9 +12,11 @@
 2. **按 token 数打包**，不按样本数。每个任务的样本长度差三个数量级
    （range 任务 20 token，continue 任务几千 token），按样本数打包会让一个 batch
    里 99% 是 padding。
-3. **每轮结束用审计抽检**：从验证集取几条 `orchestrate` 任务，采样出来的谱面
-   直接喂 `audit_orch`，把缺陷数记进日志。困惑度下降而审计缺陷不降，
-   说明模型学的是「像谱面」而不是「能演奏」—— 这是本项目唯一在乎的指标。
+3. **每个评测点用审计抽检**（`--audit-n`，默认 4 条）：从验证集取几条 `orchestrate`
+   任务，采样出来的谱面
+   直接喂 `audit_orch`，把缺陷数记进日志（`audit` 字段）。困惑度下降而审计
+   缺陷不降，说明模型学的是「像谱面」而不是「能演奏」—— 这是本项目唯一在乎的指标。
+   注意：**切分按文档不按任务**（见 `doc_split`），否则验证集只是背诵测试。
 
 用法：
     python tools/train/train.py --tasks DIR --out DIR [--device cuda] [--steps N]
@@ -91,6 +93,35 @@ def make_batches(data: list[tuple[list[int], int]], batch_tokens: int,
     return batches
 
 
+def doc_split(enc: list, srcs: list, val_frac: float, seed: int) -> tuple[list, list, set]:
+    """按**文档**切分：同一 source 的任务整体进 train 或整体进 val。
+
+    任务级随机切会把同一谱面派生的不同任务分到两侧——验证集只量「背没背过」，
+    不量「会不会写新曲子」。无 source 的行（合成闭式题）恒进 train。
+    返回 (train, val, held_docs)。
+    """
+    rng = random.Random(seed)
+    by_doc: dict = {}
+    for i, s in enumerate(srcs):
+        if s is not None:
+            by_doc.setdefault(s, []).append(i)
+    docs = sorted(by_doc)
+    rng.shuffle(docs)
+    target = max(8, int(len(enc) * val_frac))
+    take: set = set()
+    held: set = set()
+    for d in docs:
+        if len(take) >= target:
+            break
+        held.add(d)
+        take.update(by_doc[d])
+    train = [enc[i] for i in range(len(enc)) if i not in take]
+    val = [enc[i] for i in sorted(take)]
+    rng.shuffle(train)
+    rng.shuffle(val)
+    return train, val, held
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tasks", required=True)
@@ -110,6 +141,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--seed", type=int, default=20261209)
     ap.add_argument("--val-frac", type=float, default=0.02)
+    ap.add_argument("--audit-n", type=int, default=4,
+                    help="每个评测点生成并审计几条 orchestrate 谱面（0=关）")
     ap.add_argument("--accum", type=int, default=1,
                     help="梯度累积步数：有效批量 = batch-tokens × accum。"
                          "显存不够时调小 batch-tokens、调大 accum，数学上等价。")
@@ -130,18 +163,29 @@ def main(argv: list[str]) -> int:
     random.seed(args.seed)
 
     names = [n for n in args.tasks_list.split(",") if n]
-    rows = load_tasks(Path(args.tasks), names, args.limit)
-    if not rows:
+    use_val_file = (Path(args.tasks) / "val.jsonl").exists()
+    rows = [] if use_val_file else load_tasks(Path(args.tasks), names, args.limit)
+    if not use_val_file and not rows:
         print("没有任务样本", file=sys.stderr)
         return 2
-    print(f"任务样本 {len(rows)} 条，词表 {len(vocab)}，设备 {dev}")
+    print(f"任务样本 {'val.jsonl 模式' if use_val_file else str(len(rows)) + ' 条'}，"
+          f"词表 {len(vocab)}，设备 {dev}")
 
     enc = encode(rows, vocab, args.max_len)
-    rng = random.Random(args.seed)
-    rng.shuffle(enc)
-    n_val = max(8, int(len(enc) * args.val_frac))
-    val, train = enc[:n_val], enc[n_val:]
-    print(f"训练 {len(train)} / 验证 {len(val)}")
+    held_docs: set = set()
+    val_rows_src: list = []
+    if (Path(args.tasks) / "val.jsonl").exists():
+        val_rows_src = load_tasks(Path(args.tasks), ["val"], 0)
+        train_rows_src = load_tasks(Path(args.tasks), ["train"], args.limit)
+        val = encode(val_rows_src, vocab, args.max_len)
+        train = encode(train_rows_src, vocab, args.max_len)
+        held_docs = {((r.get("meta") or {}).get("source")) for r in val_rows_src} - {None}
+        print(f"文档级切分（val.jsonl）：训练 {len(train)} / 验证 {len(val)} / 留出文档 {len(held_docs)}")
+    else:
+        srcs = [((r.get("meta") or {}).get("source")) for r in rows]
+        train, val, held_docs = doc_split(enc, srcs, args.val_frac, args.seed)
+        val_rows_src = [r for r in rows if (r.get("meta") or {}).get("source") in held_docs]
+        print(f"文档级切分（meta.source）：训练 {len(train)} / 验证 {len(val)} / 留出文档 {len(held_docs)}")
 
     cfg = M.ModelConfig(vocab=len(vocab), d_model=args.d_model, n_head=args.n_head,
                         n_layer=args.n_layer, d_ff=args.d_ff, max_len=args.max_len)
@@ -185,6 +229,36 @@ def main(argv: list[str]) -> int:
         model.train()
         return tot / max(1, len(bs))
 
+    audit_rows_src = [r for r in val_rows_src if r.get("task") == "orchestrate"]
+
+    def audit_probe(n: int):
+        if n <= 0 or not audit_rows_src:
+            return None
+        from scoreir import audit_orch
+        forbid = tuple(vocab.index[s] for s in (T.PAD, T.BOS))
+        stop = vocab.index[T.EOS]
+        model.eval()
+        probes = 0
+        defects = 0
+        try:
+            for r in audit_rows_src:
+                if probes >= n:
+                    break
+                prompt = T.tokenize(r["input"], vocab)
+                idx = torch.tensor([prompt], dtype=torch.long)
+                room = cfg.max_len - idx.shape[1] - 2
+                if room < 32:
+                    continue
+                gen = model.generate(idx, max_new=min(700, room), temperature=0.9,
+                                     top_k=40, stop_id=stop, forbid=forbid)
+                text = T.detokenize(gen[0].tolist(), vocab)
+                rep = audit_orch.audit(text)
+                defects += sum(rep["counts"].values())
+                probes += 1
+            return {"probes": probes, "defects": defects}
+        finally:
+            model.train()
+
     log_path = out / "train_log.jsonl"
     log = log_path.open("w", encoding="utf-8")
     t0 = time.time()
@@ -218,11 +292,14 @@ def main(argv: list[str]) -> int:
                       f"lr {lr_at(step):.2e}  {time.time() - t0:.0f}s", flush=True)
             if step % args.eval_every == 0 or step == args.steps:
                 vl = evaluate(val)
+                arep = audit_probe(args.audit_n)
                 rec = {"step": step, "train_loss": float(loss.item()), "val_loss": vl,
+                       "audit": arep,
                        "elapsed": round(time.time() - t0, 1), "epoch": epoch}
                 log.write(json.dumps(rec) + "\n")
                 log.flush()
-                print(f"  == step {step}  val_loss {vl:.4f}", flush=True)
+                extra = f"  audit {arep['defects']}/{arep['probes']}缺陷" if arep and arep.get("probes") else ""
+                print(f"  == step {step}  val_loss {vl:.4f}{extra}", flush=True)
                 if vl < best:
                     best = vl
                     torch.save({"state_dict": model.state_dict(),
