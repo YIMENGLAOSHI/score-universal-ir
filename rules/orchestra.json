@@ -77,7 +77,8 @@
   },
   "aiHints": {
     "semantics": "音名+八度+时值；+ 并联为和弦；# part: <id> 切换乐器声部；分 part 谱头 # instrument: / # clef: 只作用于当前 part。",
-    "generationTips": "每个 part 每小节时值相加须等于拍号。**谱面文本一律写实音（音乐会音高）**，移调只在显示时做：分谱永远移调显示，总谱默认实音、写了 `# pitch: transposed` 才移调。打击乐用音名表示谱表位置，并在 part 头写 # unpitched: true（此时不画调号与升降号）。总谱自上而下的次序按 scoreir/instruments.py 的 score_order，不要按字母排。",
+    "generationTips": "每个 part 每小节时值相加须等于拍号。**谱面文本一律写实音（音乐会音高）**，移调只在显示时做：分谱永远移调显示，总谱默认实音、写了 `# pitch: transposed` 才移调。打击乐用音名表示谱表位置，并在 part 头写 # unpitched: true（此时不画调号与升降号）。总谱自上而下的次序按 scoreir/instruments.py 的 score_order，不要按字母排。**声部力度要错峰**：不同乐器（组）不要在同一时间窗同时到达峰值力度——段落的 dyn= 高点和 crescendo 顶点应按声部轮换领奏，同时 ≥ff 的声部数在同一小节内不超过一个（tutti 收束段的 fff 例外，全曲至多一处）。",
+    "dynamicAlternation": {"maxPartsAtFfPerBar": 1, "peakStagger": "per-voice", "tuttiException": "one fff climax per piece"},
     "examples": [
       "A4 d=1/4",
       "A3+C4+E4 d=1/2",
