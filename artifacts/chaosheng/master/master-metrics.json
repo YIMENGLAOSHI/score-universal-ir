@@ -1,0 +1,45 @@
+{
+ "before": {
+  "integrated_lufs": -15.8,
+  "lra_lu": 12.9,
+  "true_peak_dbfs": 1.5
+ },
+ "after": {
+  "integrated_lufs": -16.0,
+  "lra_lu": 12.9,
+  "true_peak_dbfs": -0.9
+ },
+ "gain_db": 0.5,
+ "tp_scale": 0.9886,
+ "spec": {
+  "target_lufs": -16.0,
+  "ceiling_dbtp": -1.0,
+  "high_shelf_db": 2.5,
+  "mid_cut_db": -1.5
+ },
+ "concat_list": "/tmp/chaosheng/mastered/master-concat.txt",
+ "final_mp3": {
+  "file": "chaosheng-master.mp3",
+  "integrated_lufs": -16.4,
+  "lra_lu": 12.9,
+  "true_peak_dbfs": -1.0,
+  "duration_s": 3659.5,
+  "bitrate_kbps": 192,
+  "size_bytes": 87828562
+ },
+ "per_movement_lufs": {
+  "mv1": -13.3,
+  "mv2": -18.4,
+  "mv3": -17.5
+ },
+ "render": {
+  "soundfont": "GeneralUser-GS.sf2",
+  "engine": "tinysoundfont 0.1.x (offline)",
+  "samplerate": 44100,
+  "movements_seconds": [
+   843.4,
+   1288.5,
+   1527.5
+  ]
+ }
+}

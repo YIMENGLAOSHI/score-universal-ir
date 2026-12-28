@@ -1,0 +1,160 @@
+{
+ "title": "潮生",
+ "composer": "ScoreIR",
+ "form_spec": "symphony-chaosheng",
+ "tonality": "I: A gong -> II: E yu -> III: A gong",
+ "bars_per_movement": [
+  420,
+  400,
+  560
+ ],
+ "drafter": "pedal",
+ "tide_rotation": [
+  {
+   "round": 1,
+   "where": "bar 81-139",
+   "family": "woodwind",
+   "muted_parts": [
+    "pic1",
+    "fl1",
+    "fl2",
+    "fl3",
+    "fl4",
+    "ob1",
+    "ob2",
+    "ob3",
+    "ob4",
+    "eh"
+   ],
+   "muted_bars": 120
+  },
+  {
+   "round": 1,
+   "where": "bar 212-265",
+   "family": "woodwind",
+   "muted_parts": [
+    "pic1",
+    "fl1",
+    "fl2",
+    "fl3",
+    "fl4",
+    "ob1",
+    "ob2",
+    "ob3",
+    "ob4",
+    "eh"
+   ],
+   "muted_bars": 120
+  },
+  {
+   "round": 1,
+   "where": "bar 1247-1311",
+   "family": "brass",
+   "muted_parts": [
+    "hn1",
+    "hn2",
+    "hn3",
+    "hn4",
+    "tp1",
+    "tp2"
+   ],
+   "muted_bars": 72
+  },
+  {
+   "round": 2,
+   "where": "bar 1247-1311",
+   "family": "brass",
+   "muted_parts": [
+    "tp3",
+    "tp4",
+    "tbn1"
+   ],
+   "muted_bars": 36
+  }
+ ],
+ "tension_drive": true,
+ "plan": {
+  "title": "潮生",
+  "parts": 60,
+  "blocks": 181,
+  "bars": 1380,
+  "barsByMovement": {
+   "1": 420,
+   "2": 400,
+   "3": 560
+  },
+  "movements": [
+   {
+    "index": 1,
+    "form": "symphony-sonata",
+    "title": "第一乐章 · 出征",
+    "tonic": "D",
+    "mode": "gong",
+    "bars": 460,
+    "time": "4/4",
+    "tempo": "♩=132",
+    "density": "normal",
+    "texture": "normal",
+    "has_chorus": false
+   },
+   {
+    "index": 2,
+    "form": "symphony-slow",
+    "title": "第二乐章 · 誓师",
+    "tonic": "G",
+    "mode": "yu",
+    "bars": 345,
+    "time": "3/4",
+    "tempo": "♩=58",
+    "density": "sparse",
+    "texture": "sparse",
+    "has_chorus": false
+   },
+   {
+    "index": 3,
+    "form": "symphony-scherzo",
+    "title": "第三乐章 · 鏖战",
+    "tonic": "A",
+    "mode": "shang",
+    "bars": 276,
+    "time": "2/4",
+    "tempo": "♩=160",
+    "density": "dense",
+    "texture": "dense",
+    "has_chorus": false
+   },
+   {
+    "index": 4,
+    "form": "symphony-finale-choral",
+    "title": "第四乐章 · 战无不胜",
+    "tonic": "D",
+    "mode": "gong",
+    "bars": 919,
+    "time": "4/4",
+    "tempo": "♩=96",
+    "density": "normal",
+    "texture": "normal",
+    "has_chorus": true
+   }
+  ],
+  "families": [
+   "brass",
+   "keyboard",
+   "percussion",
+   "strings",
+   "voice",
+   "woodwind"
+  ],
+  "vocalParts": [
+   "sop",
+   "alt",
+   "ten",
+   "bs"
+  ]
+ },
+ "defectsBefore": 0,
+ "defectsAfter": 0,
+ "repairRounds": [],
+ "defects": [],
+ "seconds": 15.3
+}

@@ -1,0 +1,34 @@
+{
+ "before": {
+  "integrated_lufs": -17.2,
+  "lra_lu": 12.5,
+  "true_peak_dbfs": -0.7
+ },
+ "after": {
+  "integrated_lufs": -16.0,
+  "lra_lu": 12.2,
+  "true_peak_dbfs": -1.0
+ },
+ "gain_db": 1.9,
+ "tp_scale": 1.0,
+ "spec": {
+  "target_lufs": -16.0,
+  "ceiling_dbtp": -1.0,
+  "high_shelf_db": 2.5,
+  "mid_cut_db": -1.5
+ },
+ "concat_list": "/tmp/yumen/mastered/master-concat.txt",
+ "per_movement_lufs": {
+  "mv1": -14.9,
+  "mv2": -17.6,
+  "mv3": -15.3
+ },
+ "silence_gaps_0.3s": 3,
+ "final_mp3": {
+  "path": "/data/workspace/offline/yumen-master.mp3",
+  "duration_s": 864.0,
+  "integrated_lufs": -16.3,
+  "true_peak_dbtp": -1.3,
+  "lra_lu": 12.2
+ }
+}

@@ -1,0 +1,31 @@
+[
+ {
+  "midi": "guiqulai-mv3-port0.mid",
+  "seconds": 318.6,
+  "wav": "artifacts/guiqulai/master/raw/guiqulai-mv3-port0.wav",
+  "render_seconds": 52.2
+ },
+ {
+  "midi": "guiqulai-mv3-port1.mid",
+  "seconds": 294.8,
+  "wav": "artifacts/guiqulai/master/raw/guiqulai-mv3-port1.wav",
+  "render_seconds": 41.8
+ },
+ {
+  "midi": "guiqulai-mv3-port2.mid",
+  "seconds": 324.1,
+  "wav": "artifacts/guiqulai/master/raw/guiqulai-mv3-port2.wav",
+  "render_seconds": 45.1
+ },
+ {
+  "midi": "guiqulai-mv3-port3.mid",
+  "seconds": 324.1,
+  "wav": "artifacts/guiqulai/master/raw/guiqulai-mv3-port3.wav",
+  "render_seconds": 42.5
+ },
+ {
+  "wav": "artifacts/guiqulai/master/raw/guiqulai-mv3-raw.wav",
+  "seconds": 324.1,
+  "peak": 0.8544
+ }
+]

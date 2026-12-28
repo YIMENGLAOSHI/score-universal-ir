@@ -1,0 +1,100 @@
+{
+ "v1": {
+  "stats": {
+   "parts": 60,
+   "sounding_parts": 55,
+   "bars": 1380,
+   "notes": 34698,
+   "notes_per_bar": 25.1,
+   "sounding_events_per_bar": 25.1,
+   "max_events_per_bar": 51
+  },
+  "marks": {
+   "dyn": 4615,
+   "sfz": 1127,
+   "cresc": 1301,
+   "dim": 170,
+   "slur": 537,
+   "bow_text": 0
+  },
+  "defects": 0,
+  "pages": {
+   "score": 345,
+   "parts": 1520
+  },
+  "aesthetics": {
+   "peakBar": 252,
+   "dynamicRange": 0.146,
+   "breathSlope": -0.036
+  }
+ },
+ "v2": {
+  "stats": {
+   "parts": 55,
+   "sounding_parts": 55,
+   "bars": 310,
+   "notes": 30324,
+   "notes_per_bar": 97.8,
+   "sounding_events_per_bar": 97.8,
+   "max_events_per_bar": 213
+  },
+  "marks": {
+   "dyn": 1150,
+   "sfz": 0,
+   "cresc": 1656,
+   "dim": 1402,
+   "slur": 1943,
+   "bow_text": 448,
+   "accent": 2519,
+   "staccato": 4030,
+   "lyric": 896
+  },
+  "defects": 6,
+  "pages": {
+   "score": 47,
+   "parts": 455,
+   "part_files": 55
+  },
+  "dropped_parts": [
+   "ep",
+   "eg",
+   "eb",
+   "ro",
+   "tqp"
+  ],
+  "rehearsal_count": 40,
+  "aesthetics": {
+   "peakBar": 56,
+   "dynamicRange": 0.271,
+   "breathSlope": -0.109
+  },
+  "fixes": {
+   "titles_bpm": true,
+   "mv2_key": "E minor (1 sharp)",
+   "mv2_melody_bars": 100,
+   "lyrics_in_pdf": true,
+   "per_system_hide_empty": true,
+   "hairpin_per_2bars": true,
+   "satb_sync_lyrics": true,
+   "voice_mf_in_tutti": true,
+   "hairpin_2bar_all_lines": true,
+   "bow_per_part_phase": true,
+   "brass_mute_marks": true,
+   "perc_doubling_notes": true,
+   "tutti_slimming": 12,
+   "mv1_p_breath_bar": 71,
+   "mv3_pp_coda_bars": 8,
+   "core_motif_transforms": 4,
+   "mute_text_full": "con sord. / senza sord.（69 处，引号感知分词修复）",
+   "cb_slur_no_rest": true,
+   "cb_slur_marks": 41,
+   "mv3_chorus_ff_at_fff": true,
+   "mv3_dim_before_pp": true,
+   "chorus_antiphonal_phrases": true,
+   "chorus_sustain_bars": true
+  }
+ },
+ "defect_codes_v2": {
+  "quality.parallel_fifths_octaves": 6
+ }
+}

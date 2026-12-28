@@ -1,0 +1,318 @@
+{
+ "title": "玉门",
+ "composer": "ScoreIR",
+ "form_spec": "symphony-yumen-v1",
+ "tonality": "I: D yu -> II: A yu -> III: D yu",
+ "bars_per_movement": [
+  100,
+  100,
+  110
+ ],
+ "parts": 55,
+ "dropped_parts": [
+  "ep",
+  "eg",
+  "eb",
+  "ro",
+  "tqp"
+ ],
+ "rehearsal": [
+  {
+   "mark": "A",
+   "bar": 1
+  },
+  {
+   "mark": "B",
+   "bar": 9
+  },
+  {
+   "mark": "C",
+   "bar": 17
+  },
+  {
+   "mark": "D",
+   "bar": 25
+  },
+  {
+   "mark": "E",
+   "bar": 33
+  },
+  {
+   "mark": "F",
+   "bar": 41
+  },
+  {
+   "mark": "G",
+   "bar": 49
+  },
+  {
+   "mark": "H",
+   "bar": 57
+  },
+  {
+   "mark": "I",
+   "bar": 65
+  },
+  {
+   "mark": "J",
+   "bar": 73
+  },
+  {
+   "mark": "K",
+   "bar": 81
+  },
+  {
+   "mark": "L",
+   "bar": 89
+  },
+  {
+   "mark": "M",
+   "bar": 97
+  },
+  {
+   "mark": "A",
+   "bar": 101
+  },
+  {
+   "mark": "B",
+   "bar": 109
+  },
+  {
+   "mark": "C",
+   "bar": 117
+  },
+  {
+   "mark": "D",
+   "bar": 125
+  },
+  {
+   "mark": "E",
+   "bar": 133
+  },
+  {
+   "mark": "F",
+   "bar": 141
+  },
+  {
+   "mark": "G",
+   "bar": 149
+  },
+  {
+   "mark": "H",
+   "bar": 157
+  },
+  {
+   "mark": "I",
+   "bar": 165
+  },
+  {
+   "mark": "J",
+   "bar": 173
+  },
+  {
+   "mark": "K",
+   "bar": 181
+  },
+  {
+   "mark": "L",
+   "bar": 189
+  },
+  {
+   "mark": "M",
+   "bar": 197
+  },
+  {
+   "mark": "A",
+   "bar": 201
+  },
+  {
+   "mark": "B",
+   "bar": 209
+  },
+  {
+   "mark": "C",
+   "bar": 217
+  },
+  {
+   "mark": "D",
+   "bar": 225
+  },
+  {
+   "mark": "E",
+   "bar": 233
+  },
+  {
+   "mark": "F",
+   "bar": 241
+  },
+  {
+   "mark": "G",
+   "bar": 249
+  },
+  {
+   "mark": "H",
+   "bar": 257
+  },
+  {
+   "mark": "I",
+   "bar": 265
+  },
+  {
+   "mark": "J",
+   "bar": 273
+  },
+  {
+   "mark": "K",
+   "bar": 281
+  },
+  {
+   "mark": "L",
+   "bar": 289
+  },
+  {
+   "mark": "M",
+   "bar": 297
+  },
+  {
+   "mark": "N",
+   "bar": 305
+  }
+ ],
+ "drafter": "action",
+ "tension_drive": true,
+ "plan": {
+  "title": "玉门",
+  "parts": 55,
+  "blocks": 48,
+  "bars": 310,
+  "barsByMovement": {
+   "1": 100,
+   "2": 100,
+   "3": 110
+  },
+  "movements": [
+   {
+    "index": 1,
+    "form": "symphony-sonata",
+    "title": "第一乐章 · 出征",
+    "tonic": "D",
+    "mode": "gong",
+    "bars": 460,
+    "time": "4/4",
+    "tempo": "♩=132",
+    "density": "normal",
+    "texture": "normal",
+    "has_chorus": false
+   },
+   {
+    "index": 2,
+    "form": "symphony-slow",
+    "title": "第二乐章 · 誓师",
+    "tonic": "G",
+    "mode": "yu",
+    "bars": 345,
+    "time": "3/4",
+    "tempo": "♩=58",
+    "density": "sparse",
+    "texture": "sparse",
+    "has_chorus": false
+   },
+   {
+    "index": 3,
+    "form": "symphony-scherzo",
+    "title": "第三乐章 · 鏖战",
+    "tonic": "A",
+    "mode": "shang",
+    "bars": 276,
+    "time": "2/4",
+    "tempo": "♩=160",
+    "density": "dense",
+    "texture": "dense",
+    "has_chorus": false
+   },
+   {
+    "index": 4,
+    "form": "symphony-finale-choral",
+    "title": "第四乐章 · 战无不胜",
+    "tonic": "D",
+    "mode": "gong",
+    "bars": 919,
+    "time": "4/4",
+    "tempo": "♩=96",
+    "density": "normal",
+    "texture": "normal",
+    "has_chorus": true
+   }
+  ],
+  "families": [
+   "brass",
+   "keyboard",
+   "percussion",
+   "strings",
+   "voice",
+   "woodwind"
+  ],
+  "vocalParts": [
+   "sop",
+   "alt",
+   "ten",
+   "bs"
+  ]
+ },
+ "defectsBefore": 6,
+ "defectsAfter": 6,
+ "repairRounds": [
+  {
+   "round": 1,
+   "codes": [
+    "quality.parallel_fifths_octaves"
+   ],
+   "fixed": 0
+  }
+ ],
+ "defects": [
+  {
+   "code": "quality.parallel_fifths_octaves",
+   "level": "warn",
+   "where": "alt / bs",
+   "detail": "bar 207→208 出现平行八度/同度（alt 与 bs 同向保持同一音程）；对位第一戒。若为有意的平行和声块（如民乐五度叠置），请在档位 param 中豁免或改用反向进行。",
+   "bar": null
+  },
+  {
+   "code": "quality.parallel_fifths_octaves",
+   "level": "warn",
+   "where": "alt / bs",
+   "detail": "bar 213→214 出现平行八度/同度（alt 与 bs 同向保持同一音程）；对位第一戒。若为有意的平行和声块（如民乐五度叠置），请在档位 param 中豁免或改用反向进行。",
+   "bar": null
+  },
+  {
+   "code": "quality.parallel_fifths_octaves",
+   "level": "warn",
+   "where": "alt / bs",
+   "detail": "bar 253→254 出现平行八度/同度（alt 与 bs 同向保持同一音程）；对位第一戒。若为有意的平行和声块（如民乐五度叠置），请在档位 param 中豁免或改用反向进行。",
+   "bar": null
+  },
+  {
+   "code": "quality.parallel_fifths_octaves",
+   "level": "warn",
+   "where": "alt / bs",
+   "detail": "bar 301→302 出现平行八度/同度（alt 与 bs 同向保持同一音程）；对位第一戒。若为有意的平行和声块（如民乐五度叠置），请在档位 param 中豁免或改用反向进行。",
+   "bar": null
+  },
+  {
+   "code": "quality.parallel_fifths_octaves",
+   "level": "warn",
+   "where": "alt / bs",
+   "detail": "bar 302→303 出现平行八度/同度（alt 与 bs 同向保持同一音程）；对位第一戒。若为有意的平行和声块（如民乐五度叠置），请在档位 param 中豁免或改用反向进行。",
+   "bar": null
+  },
+  {
+   "code": "quality.parallel_fifths_octaves",
+   "level": "warn",
+   "where": "alt / bs",
+   "detail": "bar 303→304 出现平行八度/同度（alt 与 bs 同向保持同一音程）；对位第一戒。若为有意的平行和声块（如民乐五度叠置），请在档位 param 中豁免或改用反向进行。",
+   "bar": null
+  }
+ ],
+ "seconds": 2.2
+}

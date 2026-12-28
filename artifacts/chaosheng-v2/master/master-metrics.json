@@ -1,0 +1,28 @@
+{
+ "before": {
+  "integrated_lufs": -17.0,
+  "lra_lu": 12.7,
+  "true_peak_dbfs": -1.0
+ },
+ "after": {
+  "integrated_lufs": -16.3,
+  "lra_lu": 12.5,
+  "true_peak_dbfs": -1.2
+ },
+ "gain_db": 1.7,
+ "tp_scale": 0.9886,
+ "spec": {
+  "target_lufs": -16.0,
+  "ceiling_dbtp": -1.0,
+  "high_shelf_db": 2.5,
+  "mid_cut_db": -1.5
+ },
+ "concat_list": "/tmp/cs6audio/mastered/master-concat.txt",
+ "per_movement_lufs": {
+  "mv1": -14.8,
+  "mv2": -17.7,
+  "mv3": -15.4
+ },
+ "fix": "MIDI 音符时值单位修正：score.txt 的 d= 为全音符分数，原先直接当四分音符用，导致每小节音符被压缩到第 1 拍、小节线前出现 0.3–0.7s 静音；现 ×4 换算，连奏只留 18 tick 气口。",
+ "silence_gaps_0.3s": 3
+}

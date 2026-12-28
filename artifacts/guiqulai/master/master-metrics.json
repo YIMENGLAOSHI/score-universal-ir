@@ -1,0 +1,21 @@
+{
+ "before": {
+  "integrated_lufs": -17.0,
+  "lra_lu": 12.6,
+  "true_peak_dbfs": -1.0
+ },
+ "after": {
+  "integrated_lufs": -16.0,
+  "lra_lu": 12.4,
+  "true_peak_dbfs": -1.0
+ },
+ "gain_db": 1.7,
+ "tp_scale": 1.0,
+ "spec": {
+  "target_lufs": -16.0,
+  "ceiling_dbtp": -1.0,
+  "high_shelf_db": 2.5,
+  "mid_cut_db": -1.5
+ },
+ "concat_list": "/tmp/guiqulai/mastered/master-concat.txt"
+}

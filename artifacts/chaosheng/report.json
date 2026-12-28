@@ -1,0 +1,365 @@
+{
+ "title": "潮生",
+ "composer": "ScoreIR",
+ "form_spec": "symphony-chaosheng",
+ "tonality": "I: A gong -> II: E yu -> III: A gong",
+ "bars_per_movement": [
+  420,
+  400,
+  560
+ ],
+ "total_bars": 1380,
+ "parts": 60,
+ "drafter": "pedal",
+ "tension_drive": true,
+ "techniques": {
+  "tide_rotation_rounds": 4,
+  "tide_rotation": [
+   {
+    "round": 1,
+    "where": "bar 81-139",
+    "family": "woodwind",
+    "muted_parts": [
+     "pic1",
+     "fl1",
+     "fl2",
+     "fl3",
+     "fl4",
+     "ob1",
+     "ob2",
+     "ob3",
+     "ob4",
+     "eh"
+    ],
+    "muted_bars": 120
+   },
+   {
+    "round": 1,
+    "where": "bar 212-265",
+    "family": "woodwind",
+    "muted_parts": [
+     "pic1",
+     "fl1",
+     "fl2",
+     "fl3",
+     "fl4",
+     "ob1",
+     "ob2",
+     "ob3",
+     "ob4",
+     "eh"
+    ],
+    "muted_bars": 120
+   },
+   {
+    "round": 1,
+    "where": "bar 1247-1311",
+    "family": "brass",
+    "muted_parts": [
+     "hn1",
+     "hn2",
+     "hn3",
+     "hn4",
+     "tp1",
+     "tp2"
+    ],
+    "muted_bars": 72
+   },
+   {
+    "round": 2,
+    "where": "bar 1247-1311",
+    "family": "brass",
+    "muted_parts": [
+     "tp3",
+     "tp4",
+     "tbn1"
+    ],
+    "muted_bars": 36
+   }
+  ],
+  "muted_bars": 348
+ },
+ "build_seconds": 15.3,
+ "defects_before": 0,
+ "defects_final": 0,
+ "defect_codes": [],
+ "lyric_chars": 860,
+ "aesthetics": {
+  "tension_peakBar": 252,
+  "tension_peakPosition": 0.183,
+  "tension_dynamicRange": 0.1456,
+  "breath_slope": -0.0358,
+  "crowding_total": 0,
+  "surprisal_mean": 3.341
+ },
+ "render": {
+  "score_pdf": {
+   "mv2": {
+    "pages": 100,
+    "pdf": "/tmp/cs_render/score-mv2/score-mv2.pdf"
+   },
+   "mv1": {
+    "pages": 105,
+    "pdf": "artifacts/chaosheng/score-mv1/score-mv1.pdf"
+   },
+   "mv3": {
+    "pages": 140,
+    "pdf": "artifacts/chaosheng/score-mv3/score-mv3.pdf"
+   }
+  },
+  "parts_pdf_count": 60,
+  "parts_pdf": {
+   "fl1": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/fl1/part-fl1.pdf"
+   },
+   "pic1": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/pic1/part-pic1.pdf"
+   },
+   "fl3": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/fl3/part-fl3.pdf"
+   },
+   "fl2": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/fl2/part-fl2.pdf"
+   },
+   "fl4": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/fl4/part-fl4.pdf"
+   },
+   "ob1": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/ob1/part-ob1.pdf"
+   },
+   "ob3": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/ob3/part-ob3.pdf"
+   },
+   "ob2": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/ob2/part-ob2.pdf"
+   },
+   "ob4": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/ob4/part-ob4.pdf"
+   },
+   "eh": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/eh/part-eh.pdf"
+   },
+   "ebcl": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/ebcl/part-ebcl.pdf"
+   },
+   "cl1": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/cl1/part-cl1.pdf"
+   },
+   "cl2": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/cl2/part-cl2.pdf"
+   },
+   "cl3": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/cl3/part-cl3.pdf"
+   },
+   "cl4": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/cl4/part-cl4.pdf"
+   },
+   "bcl": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/bcl/part-bcl.pdf"
+   },
+   "fg1": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/fg1/part-fg1.pdf"
+   },
+   "fg2": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/fg2/part-fg2.pdf"
+   },
+   "fg4": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/fg4/part-fg4.pdf"
+   },
+   "fg3": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/fg3/part-fg3.pdf"
+   },
+   "cfg": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/cfg/part-cfg.pdf"
+   },
+   "hn1": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/hn1/part-hn1.pdf"
+   },
+   "hn2": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/hn2/part-hn2.pdf"
+   },
+   "hn3": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/hn3/part-hn3.pdf"
+   },
+   "hn4": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/hn4/part-hn4.pdf"
+   },
+   "tp1": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/tp1/part-tp1.pdf"
+   },
+   "tp2": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/tp2/part-tp2.pdf"
+   },
+   "tp3": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/tp3/part-tp3.pdf"
+   },
+   "tp4": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/tp4/part-tp4.pdf"
+   },
+   "tbn1": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/tbn1/part-tbn1.pdf"
+   },
+   "tbn3": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/tbn3/part-tbn3.pdf"
+   },
+   "tbn2": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/tbn2/part-tbn2.pdf"
+   },
+   "tba": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/tba/part-tba.pdf"
+   },
+   "timp": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/timp/part-timp.pdf"
+   },
+   "sd": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/sd/part-sd.pdf"
+   },
+   "bd": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/bd/part-bd.pdf"
+   },
+   "cym": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/cym/part-cym.pdf"
+   },
+   "tri": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/tri/part-tri.pdf"
+   },
+   "tam": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/tam/part-tam.pdf"
+   },
+   "glock": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/glock/part-glock.pdf"
+   },
+   "xylo": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/xylo/part-xylo.pdf"
+   },
+   "tb": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/tb/part-tb.pdf"
+   },
+   "vib": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/vib/part-vib.pdf"
+   },
+   "mar": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/mar/part-mar.pdf"
+   },
+   "hp": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/hp/part-hp.pdf"
+   },
+   "cel": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/cel/part-cel.pdf"
+   },
+   "eg": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/eg/part-eg.pdf"
+   },
+   "ep": {
+    "pages": 35,
+    "pdf": "/tmp/cs_render/parts-pdf/ep/part-ep.pdf"
+   },
+   "eb": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/eb/part-eb.pdf"
+   },
+   "ro": {
+    "pages": 35,
+    "pdf": "/tmp/cs_render/parts-pdf/ro/part-ro.pdf"
+   },
+   "tqp": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/tqp/part-tqp.pdf"
+   },
+   "sop": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/sop/part-sop.pdf"
+   },
+   "alt": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/alt/part-alt.pdf"
+   },
+   "ten": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/ten/part-ten.pdf"
+   },
+   "bs": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/bs/part-bs.pdf"
+   },
+   "vn1": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/vn1/part-vn1.pdf"
+   },
+   "vn2": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/vn2/part-vn2.pdf"
+   },
+   "va": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/va/part-va.pdf"
+   },
+   "vc": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/vc/part-vc.pdf"
+   },
+   "cb": {
+    "pages": 25,
+    "pdf": "/tmp/cs_render/parts-pdf/cb/part-cb.pdf"
+   }
+  },
+  "score_pdf_pages": 345,
+  "parts_pdf_pages": 1520
+ },
+ "deliverables": {
+  "score_text": "score.txt",
+  "score_musicxml": "score.musicxml",
+  "parts_musicxml_dir": "parts/",
+  "audit": "audit.json",
+  "aesthetics": "aesthetics.json",
+  "score_pdf_dir": "score-mv{1,2,3}/",
+  "parts_pdf_dir": "parts-pdf/"
+ }
+}

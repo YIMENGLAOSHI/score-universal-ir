@@ -1,0 +1,112 @@
+{
+ "chaosheng_v2": {
+  "stats": {
+   "parts": 55,
+   "sounding_parts": 55,
+   "bars": 310,
+   "notes": 30324,
+   "notes_per_bar": 97.8,
+   "sounding_events_per_bar": 97.8,
+   "max_events_per_bar": 213
+  },
+  "marks": {
+   "dyn": 1150,
+   "sfz": 0,
+   "cresc": 1656,
+   "dim": 1402,
+   "slur": 1943,
+   "bow_text": 448,
+   "accent": 2519,
+   "staccato": 4030,
+   "lyric": 896
+  },
+  "defects": 6,
+  "pages": {
+   "score": 47,
+   "parts": 455,
+   "part_files": 55
+  },
+  "dropped_parts": [
+   "ep",
+   "eg",
+   "eb",
+   "ro",
+   "tqp"
+  ],
+  "rehearsal_count": 40,
+  "aesthetics": {
+   "peakBar": 56,
+   "dynamicRange": 0.271,
+   "breathSlope": -0.109
+  },
+  "fixes": {
+   "titles_bpm": true,
+   "mv2_key": "E minor (1 sharp)",
+   "mv2_melody_bars": 100,
+   "lyrics_in_pdf": true,
+   "per_system_hide_empty": true,
+   "hairpin_per_2bars": true,
+   "satb_sync_lyrics": true,
+   "voice_mf_in_tutti": true,
+   "hairpin_2bar_all_lines": true,
+   "bow_per_part_phase": true,
+   "brass_mute_marks": true,
+   "perc_doubling_notes": true,
+   "tutti_slimming": 12,
+   "mv1_p_breath_bar": 71,
+   "mv3_pp_coda_bars": 8,
+   "core_motif_transforms": 4,
+   "mute_text_full": "con sord. / senza sord.（69 处，引号感知分词修复）",
+   "cb_slur_no_rest": true,
+   "cb_slur_marks": 41,
+   "mv3_chorus_ff_at_fff": true,
+   "mv3_dim_before_pp": true,
+   "chorus_antiphonal_phrases": true,
+   "chorus_sustain_bars": true
+  }
+ },
+ "yumen": {
+  "stats": {
+   "parts": 55,
+   "sounding_parts": 55,
+   "bars": 310,
+   "notes": 30324,
+   "notes_per_bar": 97.8
+  },
+  "marks": {
+   "dyn": 1150,
+   "sfz": 0,
+   "cresc": 1656,
+   "dim": 1402,
+   "slur": 1943,
+   "bow_text": 546,
+   "accent": 2519,
+   "staccato": 4030,
+   "lyric": 896
+  },
+  "defects": 6,
+  "pages": {
+   "score": 47,
+   "parts": 455,
+   "part_files": 55
+  },
+  "dropped_parts": [
+   "ep",
+   "eg",
+   "eb",
+   "ro",
+   "tqp"
+  ],
+  "rehearsal_count": 40,
+  "aesthetics": {
+   "peakBar": 90,
+   "dynamicRange": 0.084,
+   "breathSlope": -0.109
+  }
+ },
+ "notes": {
+  "same_pipeline": "同一 ScoreIR 管线与档位判据（symphony-yumen-v1 顶层布局同潮生 v2）",
+  "tonality": "潮生 A 宫→E 羽→A 宫；玉门 D 羽→A 羽→D 羽",
+  "aesthetics": "玉门全曲严格五声，十二半音内无 1/6/11 半音碰撞，张力代理量的不协和分量为 0，因此 dynamicRange 比潮生小；这是调式选择的结果，不代表力度弧缺失（力度曲线与潮生一致）。"
+ }
+}

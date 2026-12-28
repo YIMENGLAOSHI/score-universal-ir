@@ -1,0 +1,1008 @@
+{
+ "score": [
+  {
+   "movement": 1,
+   "bars": [
+    0,
+    100
+   ],
+   "pages": 19,
+   "pdf": "artifacts/yumen/score-mv1/score-mv1.pdf",
+   "verify": {
+    "pages": 19,
+    "declaredCount": 19,
+    "kids": 19,
+    "objects": 756,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 4672668
+   }
+  },
+  {
+   "movement": 2,
+   "bars": [
+    100,
+    200
+   ],
+   "pages": 12,
+   "pdf": "artifacts/yumen/score-mv2/score-mv2.pdf",
+   "verify": {
+    "pages": 12,
+    "declaredCount": 12,
+    "kids": 12,
+    "objects": 517,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 2890733
+   }
+  },
+  {
+   "movement": 3,
+   "bars": [
+    200,
+    310
+   ],
+   "pages": 16,
+   "pdf": "artifacts/yumen/score-mv3/score-mv3.pdf",
+   "verify": {
+    "pages": 16,
+    "declaredCount": 16,
+    "kids": 16,
+    "objects": 666,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 3918514
+   }
+  }
+ ],
+ "parts": [
+  {
+   "part": "pic1",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/pic1/part-pic1.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 350,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1855861
+   }
+  },
+  {
+   "part": "fl1",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/fl1/part-fl1.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 323,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 2566025
+   }
+  },
+  {
+   "part": "fl2",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/fl2/part-fl2.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 323,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 2566140
+   }
+  },
+  {
+   "part": "fl3",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/fl3/part-fl3.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 311,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1644048
+   }
+  },
+  {
+   "part": "fl4",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/fl4/part-fl4.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 311,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1644048
+   }
+  },
+  {
+   "part": "ob1",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/ob1/part-ob1.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 356,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1869468
+   }
+  },
+  {
+   "part": "ob2",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/ob2/part-ob2.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 323,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1807302
+   }
+  },
+  {
+   "part": "ob3",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/ob3/part-ob3.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 311,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1646996
+   }
+  },
+  {
+   "part": "ob4",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/ob4/part-ob4.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 311,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1646996
+   }
+  },
+  {
+   "part": "eh",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/eh/part-eh.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 311,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1674682
+   }
+  },
+  {
+   "part": "ebcl",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/ebcl/part-ebcl.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 311,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1677736
+   }
+  },
+  {
+   "part": "cl1",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/cl1/part-cl1.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 323,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 2561343
+   }
+  },
+  {
+   "part": "cl2",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/cl2/part-cl2.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 356,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1105189
+   }
+  },
+  {
+   "part": "cl3",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/cl3/part-cl3.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 311,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1646965
+   }
+  },
+  {
+   "part": "cl4",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/cl4/part-cl4.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 311,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1646965
+   }
+  },
+  {
+   "part": "bcl",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/bcl/part-bcl.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 305,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 874297
+   }
+  },
+  {
+   "part": "fg1",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/fg1/part-fg1.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 356,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1843570
+   }
+  },
+  {
+   "part": "fg2",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/fg2/part-fg2.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 356,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1824804
+   }
+  },
+  {
+   "part": "fg3",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/fg3/part-fg3.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 311,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1643016
+   }
+  },
+  {
+   "part": "fg4",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/fg4/part-fg4.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 317,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1684191
+   }
+  },
+  {
+   "part": "cfg",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/cfg/part-cfg.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 299,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 883888
+   }
+  },
+  {
+   "part": "hn1",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/hn1/part-hn1.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 380,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 2488459
+   }
+  },
+  {
+   "part": "hn2",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/hn2/part-hn2.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 320,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 2456049
+   }
+  },
+  {
+   "part": "hn3",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/hn3/part-hn3.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 326,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1675510
+   }
+  },
+  {
+   "part": "hn4",
+   "pages": 10,
+   "pdf": "artifacts/yumen/parts-pdf/hn4/part-hn4.pdf",
+   "verify": {
+    "pages": 10,
+    "declaredCount": 10,
+    "kids": 10,
+    "objects": 401,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1763307
+   }
+  },
+  {
+   "part": "tp1",
+   "pages": 7,
+   "pdf": "artifacts/yumen/parts-pdf/tp1/part-tp1.pdf",
+   "verify": {
+    "pages": 7,
+    "declaredCount": 7,
+    "kids": 7,
+    "objects": 278,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1537564
+   }
+  },
+  {
+   "part": "tp2",
+   "pages": 7,
+   "pdf": "artifacts/yumen/parts-pdf/tp2/part-tp2.pdf",
+   "verify": {
+    "pages": 7,
+    "declaredCount": 7,
+    "kids": 7,
+    "objects": 290,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1546304
+   }
+  },
+  {
+   "part": "tp3",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/tp3/part-tp3.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 323,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 819474
+   }
+  },
+  {
+   "part": "tp4",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/tp4/part-tp4.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 281,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1555325
+   }
+  },
+  {
+   "part": "tbn1",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/tbn1/part-tbn1.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 287,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 795370
+   }
+  },
+  {
+   "part": "tbn2",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/tbn2/part-tbn2.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 305,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1568950
+   }
+  },
+  {
+   "part": "tbn3",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/tbn3/part-tbn3.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 281,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1554244
+   }
+  },
+  {
+   "part": "tba",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/tba/part-tba.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 374,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1752865
+   }
+  },
+  {
+   "part": "timp",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/timp/part-timp.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 356,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1814858
+   }
+  },
+  {
+   "part": "sd",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/sd/part-sd.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 253,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 2493980
+   }
+  },
+  {
+   "part": "bd",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/bd/part-bd.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 301,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 2452183
+   }
+  },
+  {
+   "part": "cym",
+   "pages": 10,
+   "pdf": "artifacts/yumen/parts-pdf/cym/part-cym.pdf",
+   "verify": {
+    "pages": 10,
+    "declaredCount": 10,
+    "kids": 10,
+    "objects": 327,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1718729
+   }
+  },
+  {
+   "part": "tri",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/tri/part-tri.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 253,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 2406137
+   }
+  },
+  {
+   "part": "tam",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/tam/part-tam.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 314,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 895970
+   }
+  },
+  {
+   "part": "glock",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/glock/part-glock.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 313,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1602023
+   }
+  },
+  {
+   "part": "xylo",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/xylo/part-xylo.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 313,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1597609
+   }
+  },
+  {
+   "part": "tb",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/tb/part-tb.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 377,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 2467677
+   }
+  },
+  {
+   "part": "vib",
+   "pages": 7,
+   "pdf": "artifacts/yumen/parts-pdf/vib/part-vib.pdf",
+   "verify": {
+    "pages": 7,
+    "declaredCount": 7,
+    "kids": 7,
+    "objects": 286,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 2275072
+   }
+  },
+  {
+   "part": "mar",
+   "pages": 7,
+   "pdf": "artifacts/yumen/parts-pdf/mar/part-mar.pdf",
+   "verify": {
+    "pages": 7,
+    "declaredCount": 7,
+    "kids": 7,
+    "objects": 286,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 2274523
+   }
+  },
+  {
+   "part": "hp",
+   "pages": 8,
+   "pdf": "artifacts/yumen/parts-pdf/hp/part-hp.pdf",
+   "verify": {
+    "pages": 8,
+    "declaredCount": 8,
+    "kids": 8,
+    "objects": 305,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1624806
+   }
+  },
+  {
+   "part": "cel",
+   "pages": 7,
+   "pdf": "artifacts/yumen/parts-pdf/cel/part-cel.pdf",
+   "verify": {
+    "pages": 7,
+    "declaredCount": 7,
+    "kids": 7,
+    "objects": 260,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 2267741
+   }
+  },
+  {
+   "part": "sop",
+   "pages": 7,
+   "pdf": "artifacts/yumen/parts-pdf/sop/part-sop.pdf",
+   "verify": {
+    "pages": 7,
+    "declaredCount": 7,
+    "kids": 7,
+    "objects": 272,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1549222
+   }
+  },
+  {
+   "part": "alt",
+   "pages": 7,
+   "pdf": "artifacts/yumen/parts-pdf/alt/part-alt.pdf",
+   "verify": {
+    "pages": 7,
+    "declaredCount": 7,
+    "kids": 7,
+    "objects": 266,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1546108
+   }
+  },
+  {
+   "part": "ten",
+   "pages": 7,
+   "pdf": "artifacts/yumen/parts-pdf/ten/part-ten.pdf",
+   "verify": {
+    "pages": 7,
+    "declaredCount": 7,
+    "kids": 7,
+    "objects": 266,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1563547
+   }
+  },
+  {
+   "part": "bs",
+   "pages": 7,
+   "pdf": "artifacts/yumen/parts-pdf/bs/part-bs.pdf",
+   "verify": {
+    "pages": 7,
+    "declaredCount": 7,
+    "kids": 7,
+    "objects": 266,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1557341
+   }
+  },
+  {
+   "part": "vn1",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/vn1/part-vn1.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 418,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1116019
+   }
+  },
+  {
+   "part": "vn2",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/vn2/part-vn2.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 393,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1721698
+   }
+  },
+  {
+   "part": "va",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/va/part-va.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 401,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1821233
+   }
+  },
+  {
+   "part": "vc",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/vc/part-vc.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 419,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1919975
+   }
+  },
+  {
+   "part": "cb",
+   "pages": 9,
+   "pdf": "artifacts/yumen/parts-pdf/cb/part-cb.pdf",
+   "verify": {
+    "pages": 9,
+    "declaredCount": 9,
+    "kids": 9,
+    "objects": 419,
+    "xrefValid": true,
+    "danglingRefs": [],
+    "badStreams": [],
+    "parentsOk": true,
+    "ok": true,
+    "bytes": 1042094
+   }
+  }
+ ],
+ "verifySummary": {
+  "verified": 58,
+  "total": 58
+ }
+}

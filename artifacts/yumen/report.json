@@ -1,0 +1,291 @@
+{
+ "title": "玉门",
+ "composer": "ScoreIR",
+ "form_spec": "symphony-yumen-v1",
+ "tonality": "I: D yu -> II: A yu -> III: D yu",
+ "bars_per_movement": [
+  100,
+  100,
+  110
+ ],
+ "total_bars": 310,
+ "parts": 55,
+ "drafter": "action",
+ "tension_drive": true,
+ "techniques": {
+  "tide_rotation_rounds": 0,
+  "tide_rotation": [],
+  "muted_bars": 0
+ },
+ "build_seconds": 2.2,
+ "defects_before": 6,
+ "defects_final": 6,
+ "defect_codes": [
+  "quality.parallel_fifths_octaves",
+  "quality.parallel_fifths_octaves",
+  "quality.parallel_fifths_octaves",
+  "quality.parallel_fifths_octaves",
+  "quality.parallel_fifths_octaves",
+  "quality.parallel_fifths_octaves"
+ ],
+ "lyric_chars": 896,
+ "aesthetics": {
+  "tension_peakBar": 90,
+  "tension_peakPosition": 0.291,
+  "tension_dynamicRange": 0.0844,
+  "breath_slope": -0.1093,
+  "crowding_total": 0,
+  "surprisal_mean": 2.412
+ },
+ "render": {
+  "score_pdf": {
+   "mv1": {
+    "pages": 19,
+    "pdf": "artifacts/yumen/score-mv1/score-mv1.pdf"
+   },
+   "mv2": {
+    "pages": 12,
+    "pdf": "artifacts/yumen/score-mv2/score-mv2.pdf"
+   },
+   "mv3": {
+    "pages": 16,
+    "pdf": "artifacts/yumen/score-mv3/score-mv3.pdf"
+   }
+  },
+  "parts_pdf_count": 55,
+  "parts_pdf": {
+   "pic1": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/pic1/part-pic1.pdf"
+   },
+   "fl1": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/fl1/part-fl1.pdf"
+   },
+   "fl2": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/fl2/part-fl2.pdf"
+   },
+   "fl3": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/fl3/part-fl3.pdf"
+   },
+   "fl4": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/fl4/part-fl4.pdf"
+   },
+   "ob1": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/ob1/part-ob1.pdf"
+   },
+   "ob2": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/ob2/part-ob2.pdf"
+   },
+   "ob3": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/ob3/part-ob3.pdf"
+   },
+   "ob4": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/ob4/part-ob4.pdf"
+   },
+   "eh": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/eh/part-eh.pdf"
+   },
+   "ebcl": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/ebcl/part-ebcl.pdf"
+   },
+   "cl1": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/cl1/part-cl1.pdf"
+   },
+   "cl2": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/cl2/part-cl2.pdf"
+   },
+   "cl3": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/cl3/part-cl3.pdf"
+   },
+   "cl4": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/cl4/part-cl4.pdf"
+   },
+   "bcl": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/bcl/part-bcl.pdf"
+   },
+   "fg1": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/fg1/part-fg1.pdf"
+   },
+   "fg2": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/fg2/part-fg2.pdf"
+   },
+   "fg3": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/fg3/part-fg3.pdf"
+   },
+   "fg4": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/fg4/part-fg4.pdf"
+   },
+   "cfg": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/cfg/part-cfg.pdf"
+   },
+   "hn1": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/hn1/part-hn1.pdf"
+   },
+   "hn2": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/hn2/part-hn2.pdf"
+   },
+   "hn3": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/hn3/part-hn3.pdf"
+   },
+   "hn4": {
+    "pages": 10,
+    "pdf": "artifacts/yumen/parts-pdf/hn4/part-hn4.pdf"
+   },
+   "tp1": {
+    "pages": 7,
+    "pdf": "artifacts/yumen/parts-pdf/tp1/part-tp1.pdf"
+   },
+   "tp2": {
+    "pages": 7,
+    "pdf": "artifacts/yumen/parts-pdf/tp2/part-tp2.pdf"
+   },
+   "tp3": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/tp3/part-tp3.pdf"
+   },
+   "tp4": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/tp4/part-tp4.pdf"
+   },
+   "tbn1": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/tbn1/part-tbn1.pdf"
+   },
+   "tbn2": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/tbn2/part-tbn2.pdf"
+   },
+   "tbn3": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/tbn3/part-tbn3.pdf"
+   },
+   "tba": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/tba/part-tba.pdf"
+   },
+   "timp": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/timp/part-timp.pdf"
+   },
+   "sd": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/sd/part-sd.pdf"
+   },
+   "bd": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/bd/part-bd.pdf"
+   },
+   "cym": {
+    "pages": 10,
+    "pdf": "artifacts/yumen/parts-pdf/cym/part-cym.pdf"
+   },
+   "tri": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/tri/part-tri.pdf"
+   },
+   "tam": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/tam/part-tam.pdf"
+   },
+   "glock": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/glock/part-glock.pdf"
+   },
+   "xylo": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/xylo/part-xylo.pdf"
+   },
+   "tb": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/tb/part-tb.pdf"
+   },
+   "vib": {
+    "pages": 7,
+    "pdf": "artifacts/yumen/parts-pdf/vib/part-vib.pdf"
+   },
+   "mar": {
+    "pages": 7,
+    "pdf": "artifacts/yumen/parts-pdf/mar/part-mar.pdf"
+   },
+   "hp": {
+    "pages": 8,
+    "pdf": "artifacts/yumen/parts-pdf/hp/part-hp.pdf"
+   },
+   "cel": {
+    "pages": 7,
+    "pdf": "artifacts/yumen/parts-pdf/cel/part-cel.pdf"
+   },
+   "sop": {
+    "pages": 7,
+    "pdf": "artifacts/yumen/parts-pdf/sop/part-sop.pdf"
+   },
+   "alt": {
+    "pages": 7,
+    "pdf": "artifacts/yumen/parts-pdf/alt/part-alt.pdf"
+   },
+   "ten": {
+    "pages": 7,
+    "pdf": "artifacts/yumen/parts-pdf/ten/part-ten.pdf"
+   },
+   "bs": {
+    "pages": 7,
+    "pdf": "artifacts/yumen/parts-pdf/bs/part-bs.pdf"
+   },
+   "vn1": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/vn1/part-vn1.pdf"
+   },
+   "vn2": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/vn2/part-vn2.pdf"
+   },
+   "va": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/va/part-va.pdf"
+   },
+   "vc": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/vc/part-vc.pdf"
+   },
+   "cb": {
+    "pages": 9,
+    "pdf": "artifacts/yumen/parts-pdf/cb/part-cb.pdf"
+   }
+  },
+  "score_pdf_pages": 47,
+  "parts_pdf_pages": 455
+ },
+ "aesthetics_note": "全曲严格五声（D 羽 / A 羽），十二半音内无 1/6/11 半音碰撞，张力代理量的不协和分量为 0，因此 tension dynamicRange 比《潮生》小；力度曲线与《潮生》同源（同一段落底色 + hairpin 推拉），张力曲线偏平是调式选择的结果，不是力度弧缺失。",
+ "deliverables": {
+  "score_text": "score.txt",
+  "score_musicxml": "score.musicxml",
+  "parts_musicxml_dir": "parts/",
+  "audit": "audit.json",
+  "aesthetics": "aesthetics.json",
+  "score_pdf_dir": "score-mv{1,2,3}/",
+  "parts_pdf_dir": "parts-pdf/"
+ }
+}

@@ -1,0 +1,321 @@
+{
+ "score": [
+  {
+   "movement": 1,
+   "pages": 105,
+   "pdf": "/tmp/cs_render/score-mv1/score-mv1.pdf"
+  },
+  {
+   "movement": 2,
+   "pages": 100,
+   "pdf": "/tmp/cs_render/score-mv2/score-mv2.pdf"
+  },
+  {
+   "movement": 3,
+   "pages": 140,
+   "pdf": "/tmp/cs_render/score-mv3/score-mv3.pdf"
+  }
+ ],
+ "parts": [
+  {
+   "part": "alt",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/alt/part-alt.pdf"
+  },
+  {
+   "part": "bcl",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/bcl/part-bcl.pdf"
+  },
+  {
+   "part": "bd",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/bd/part-bd.pdf"
+  },
+  {
+   "part": "bs",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/bs/part-bs.pdf"
+  },
+  {
+   "part": "cb",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/cb/part-cb.pdf"
+  },
+  {
+   "part": "cel",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/cel/part-cel.pdf"
+  },
+  {
+   "part": "cfg",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/cfg/part-cfg.pdf"
+  },
+  {
+   "part": "cl1",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/cl1/part-cl1.pdf"
+  },
+  {
+   "part": "cl2",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/cl2/part-cl2.pdf"
+  },
+  {
+   "part": "cl3",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/cl3/part-cl3.pdf"
+  },
+  {
+   "part": "cl4",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/cl4/part-cl4.pdf"
+  },
+  {
+   "part": "cym",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/cym/part-cym.pdf"
+  },
+  {
+   "part": "eb",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/eb/part-eb.pdf"
+  },
+  {
+   "part": "ebcl",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/ebcl/part-ebcl.pdf"
+  },
+  {
+   "part": "eg",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/eg/part-eg.pdf"
+  },
+  {
+   "part": "eh",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/eh/part-eh.pdf"
+  },
+  {
+   "part": "ep",
+   "pages": 35,
+   "pdf": "/tmp/cs_render/parts-pdf/ep/part-ep.pdf"
+  },
+  {
+   "part": "fg1",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/fg1/part-fg1.pdf"
+  },
+  {
+   "part": "fg2",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/fg2/part-fg2.pdf"
+  },
+  {
+   "part": "fg3",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/fg3/part-fg3.pdf"
+  },
+  {
+   "part": "fg4",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/fg4/part-fg4.pdf"
+  },
+  {
+   "part": "fl1",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/fl1/part-fl1.pdf"
+  },
+  {
+   "part": "fl2",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/fl2/part-fl2.pdf"
+  },
+  {
+   "part": "fl3",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/fl3/part-fl3.pdf"
+  },
+  {
+   "part": "fl4",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/fl4/part-fl4.pdf"
+  },
+  {
+   "part": "glock",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/glock/part-glock.pdf"
+  },
+  {
+   "part": "hn1",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/hn1/part-hn1.pdf"
+  },
+  {
+   "part": "hn2",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/hn2/part-hn2.pdf"
+  },
+  {
+   "part": "hn3",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/hn3/part-hn3.pdf"
+  },
+  {
+   "part": "hn4",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/hn4/part-hn4.pdf"
+  },
+  {
+   "part": "hp",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/hp/part-hp.pdf"
+  },
+  {
+   "part": "mar",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/mar/part-mar.pdf"
+  },
+  {
+   "part": "ob1",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/ob1/part-ob1.pdf"
+  },
+  {
+   "part": "ob2",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/ob2/part-ob2.pdf"
+  },
+  {
+   "part": "ob3",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/ob3/part-ob3.pdf"
+  },
+  {
+   "part": "ob4",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/ob4/part-ob4.pdf"
+  },
+  {
+   "part": "pic1",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/pic1/part-pic1.pdf"
+  },
+  {
+   "part": "ro",
+   "pages": 35,
+   "pdf": "/tmp/cs_render/parts-pdf/ro/part-ro.pdf"
+  },
+  {
+   "part": "sd",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/sd/part-sd.pdf"
+  },
+  {
+   "part": "sop",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/sop/part-sop.pdf"
+  },
+  {
+   "part": "tam",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/tam/part-tam.pdf"
+  },
+  {
+   "part": "tb",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/tb/part-tb.pdf"
+  },
+  {
+   "part": "tba",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/tba/part-tba.pdf"
+  },
+  {
+   "part": "tbn1",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/tbn1/part-tbn1.pdf"
+  },
+  {
+   "part": "tbn2",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/tbn2/part-tbn2.pdf"
+  },
+  {
+   "part": "tbn3",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/tbn3/part-tbn3.pdf"
+  },
+  {
+   "part": "ten",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/ten/part-ten.pdf"
+  },
+  {
+   "part": "timp",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/timp/part-timp.pdf"
+  },
+  {
+   "part": "tp1",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/tp1/part-tp1.pdf"
+  },
+  {
+   "part": "tp2",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/tp2/part-tp2.pdf"
+  },
+  {
+   "part": "tp3",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/tp3/part-tp3.pdf"
+  },
+  {
+   "part": "tp4",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/tp4/part-tp4.pdf"
+  },
+  {
+   "part": "tqp",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/tqp/part-tqp.pdf"
+  },
+  {
+   "part": "tri",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/tri/part-tri.pdf"
+  },
+  {
+   "part": "va",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/va/part-va.pdf"
+  },
+  {
+   "part": "vc",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/vc/part-vc.pdf"
+  },
+  {
+   "part": "vib",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/vib/part-vib.pdf"
+  },
+  {
+   "part": "vn1",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/vn1/part-vn1.pdf"
+  },
+  {
+   "part": "vn2",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/vn2/part-vn2.pdf"
+  },
+  {
+   "part": "xylo",
+   "pages": 25,
+   "pdf": "/tmp/cs_render/parts-pdf/xylo/part-xylo.pdf"
+  }
+ ]
+}

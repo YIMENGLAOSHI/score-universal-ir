@@ -1,0 +1,89 @@
+[
+ {
+  "midi": "chaosheng-mv1-port0.mid",
+  "seconds": 204.5,
+  "wav": "/tmp/csfix/raw/chaosheng-mv1-port0.wav",
+  "render_seconds": 4.8
+ },
+ {
+  "midi": "chaosheng-mv1-port1.mid",
+  "seconds": 204.5,
+  "wav": "/tmp/csfix/raw/chaosheng-mv1-port1.wav",
+  "render_seconds": 1.9
+ },
+ {
+  "midi": "chaosheng-mv1-port2.mid",
+  "seconds": 203.8,
+  "wav": "/tmp/csfix/raw/chaosheng-mv1-port2.wav",
+  "render_seconds": 2.0
+ },
+ {
+  "midi": "chaosheng-mv1-port3.mid",
+  "seconds": 204.5,
+  "wav": "/tmp/csfix/raw/chaosheng-mv1-port3.wav",
+  "render_seconds": 1.9
+ },
+ {
+  "wav": "/tmp/csfix/raw/chaosheng-mv1-raw.wav",
+  "seconds": 204.5,
+  "peak": 0.8392
+ },
+ {
+  "midi": "chaosheng-mv2-port0.mid",
+  "seconds": 327.5,
+  "wav": "/tmp/csfix/raw/chaosheng-mv2-port0.wav",
+  "render_seconds": 2.6
+ },
+ {
+  "midi": "chaosheng-mv2-port1.mid",
+  "seconds": 323.2,
+  "wav": "/tmp/csfix/raw/chaosheng-mv2-port1.wav",
+  "render_seconds": 2.5
+ },
+ {
+  "midi": "chaosheng-mv2-port2.mid",
+  "seconds": 327.5,
+  "wav": "/tmp/csfix/raw/chaosheng-mv2-port2.wav",
+  "render_seconds": 1.4
+ },
+ {
+  "midi": "chaosheng-mv2-port3.mid",
+  "seconds": 327.5,
+  "wav": "/tmp/csfix/raw/chaosheng-mv2-port3.wav",
+  "render_seconds": 1.6
+ },
+ {
+  "wav": "/tmp/csfix/raw/chaosheng-mv2-raw.wav",
+  "seconds": 327.5,
+  "peak": 0.8893
+ },
+ {
+  "midi": "chaosheng-mv3-port0.mid",
+  "seconds": 297.2,
+  "wav": "/tmp/csfix/raw/chaosheng-mv3-port0.wav",
+  "render_seconds": 4.2
+ },
+ {
+  "midi": "chaosheng-mv3-port1.mid",
+  "seconds": 275.0,
+  "wav": "/tmp/csfix/raw/chaosheng-mv3-port1.wav",
+  "render_seconds": 1.9
+ },
+ {
+  "midi": "chaosheng-mv3-port2.mid",
+  "seconds": 302.3,
+  "wav": "/tmp/csfix/raw/chaosheng-mv3-port2.wav",
+  "render_seconds": 2.9
+ },
+ {
+  "midi": "chaosheng-mv3-port3.mid",
+  "seconds": 302.3,
+  "wav": "/tmp/csfix/raw/chaosheng-mv3-port3.wav",
+  "render_seconds": 2.2
+ },
+ {
+  "wav": "/tmp/csfix/raw/chaosheng-mv3-raw.wav",
+  "seconds": 302.3,
+  "peak": 0.885
+ }
+]

@@ -1,0 +1,340 @@
+{
+ "0": [
+  {
+   "part": "pic1",
+   "chan": 0,
+   "program": 72,
+   "drums": false
+  },
+  {
+   "part": "fl1",
+   "chan": 1,
+   "program": 73,
+   "drums": false
+  },
+  {
+   "part": "fl2",
+   "chan": 2,
+   "program": 73,
+   "drums": false
+  },
+  {
+   "part": "fl3",
+   "chan": 3,
+   "program": 73,
+   "drums": false
+  },
+  {
+   "part": "fl4",
+   "chan": 4,
+   "program": 73,
+   "drums": false
+  },
+  {
+   "part": "ob1",
+   "chan": 5,
+   "program": 68,
+   "drums": false
+  },
+  {
+   "part": "ob2",
+   "chan": 6,
+   "program": 68,
+   "drums": false
+  },
+  {
+   "part": "ob3",
+   "chan": 7,
+   "program": 68,
+   "drums": false
+  },
+  {
+   "part": "ob4",
+   "chan": 8,
+   "program": 68,
+   "drums": false
+  },
+  {
+   "part": "eh",
+   "chan": 10,
+   "program": 69,
+   "drums": false
+  },
+  {
+   "part": "ebcl",
+   "chan": 11,
+   "program": 71,
+   "drums": false
+  },
+  {
+   "part": "cl1",
+   "chan": 12,
+   "program": 71,
+   "drums": false
+  },
+  {
+   "part": "cl2",
+   "chan": 13,
+   "program": 71,
+   "drums": false
+  },
+  {
+   "part": "cl3",
+   "chan": 14,
+   "program": 71,
+   "drums": false
+  },
+  {
+   "part": "cl4",
+   "chan": 15,
+   "program": 71,
+   "drums": false
+  },
+  {
+   "part": "sd",
+   "chan": 9,
+   "program": 0,
+   "drums": true
+  },
+  {
+   "part": "bd",
+   "chan": 9,
+   "program": 0,
+   "drums": true
+  },
+  {
+   "part": "cym",
+   "chan": 9,
+   "program": 0,
+   "drums": true
+  },
+  {
+   "part": "tri",
+   "chan": 9,
+   "program": 0,
+   "drums": true
+  },
+  {
+   "part": "tam",
+   "chan": 9,
+   "program": 0,
+   "drums": true
+  }
+ ],
+ "1": [
+  {
+   "part": "bcl",
+   "chan": 0,
+   "program": 71,
+   "drums": false
+  },
+  {
+   "part": "fg1",
+   "chan": 1,
+   "program": 70,
+   "drums": false
+  },
+  {
+   "part": "fg2",
+   "chan": 2,
+   "program": 70,
+   "drums": false
+  },
+  {
+   "part": "fg3",
+   "chan": 3,
+   "program": 70,
+   "drums": false
+  },
+  {
+   "part": "fg4",
+   "chan": 4,
+   "program": 70,
+   "drums": false
+  },
+  {
+   "part": "cfg",
+   "chan": 5,
+   "program": 70,
+   "drums": false
+  },
+  {
+   "part": "hn1",
+   "chan": 6,
+   "program": 60,
+   "drums": false
+  },
+  {
+   "part": "hn2",
+   "chan": 7,
+   "program": 60,
+   "drums": false
+  },
+  {
+   "part": "hn3",
+   "chan": 8,
+   "program": 60,
+   "drums": false
+  },
+  {
+   "part": "hn4",
+   "chan": 10,
+   "program": 60,
+   "drums": false
+  },
+  {
+   "part": "tp1",
+   "chan": 11,
+   "program": 56,
+   "drums": false
+  },
+  {
+   "part": "tp2",
+   "chan": 12,
+   "program": 56,
+   "drums": false
+  },
+  {
+   "part": "tp3",
+   "chan": 13,
+   "program": 56,
+   "drums": false
+  },
+  {
+   "part": "tp4",
+   "chan": 14,
+   "program": 56,
+   "drums": false
+  },
+  {
+   "part": "tbn1",
+   "chan": 15,
+   "program": 57,
+   "drums": false
+  }
+ ],
+ "2": [
+  {
+   "part": "tbn2",
+   "chan": 0,
+   "program": 57,
+   "drums": false
+  },
+  {
+   "part": "tbn3",
+   "chan": 1,
+   "program": 57,
+   "drums": false
+  },
+  {
+   "part": "tba",
+   "chan": 2,
+   "program": 58,
+   "drums": false
+  },
+  {
+   "part": "timp",
+   "chan": 3,
+   "program": 47,
+   "drums": false
+  },
+  {
+   "part": "glock",
+   "chan": 4,
+   "program": 9,
+   "drums": false
+  },
+  {
+   "part": "xylo",
+   "chan": 5,
+   "program": 13,
+   "drums": false
+  },
+  {
+   "part": "tb",
+   "chan": 6,
+   "program": 14,
+   "drums": false
+  },
+  {
+   "part": "vib",
+   "chan": 7,
+   "program": 11,
+   "drums": false
+  },
+  {
+   "part": "mar",
+   "chan": 8,
+   "program": 12,
+   "drums": false
+  },
+  {
+   "part": "hp",
+   "chan": 10,
+   "program": 46,
+   "drums": false
+  },
+  {
+   "part": "cel",
+   "chan": 11,
+   "program": 8,
+   "drums": false
+  },
+  {
+   "part": "sop",
+   "chan": 12,
+   "program": 52,
+   "drums": false
+  },
+  {
+   "part": "alt",
+   "chan": 13,
+   "program": 52,
+   "drums": false
+  },
+  {
+   "part": "ten",
+   "chan": 14,
+   "program": 52,
+   "drums": false
+  },
+  {
+   "part": "bs",
+   "chan": 15,
+   "program": 52,
+   "drums": false
+  }
+ ],
+ "3": [
+  {
+   "part": "vn1",
+   "chan": 0,
+   "program": 40,
+   "drums": false
+  },
+  {
+   "part": "vn2",
+   "chan": 1,
+   "program": 40,
+   "drums": false
+  },
+  {
+   "part": "va",
+   "chan": 2,
+   "program": 41,
+   "drums": false
+  },
+  {
+   "part": "vc",
+   "chan": 3,
+   "program": 42,
+   "drums": false
+  },
+  {
+   "part": "cb",
+   "chan": 4,
+   "program": 43,
+   "drums": false
+  }
+ ]
+}
