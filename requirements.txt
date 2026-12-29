@@ -7,7 +7,7 @@ Pillow>=10.0
 # MIDI 读写：tools/apply_performance.py、perform.py、memory_copy_check.py、
 # train_performance.py 等 7 个文件 `import mido`。此前漏登记，干净环境装完
 # requirements 后跑表现层链路会 ModuleNotFoundError（2026-12-21 实测）。
-mido>=1.2
+mido>=1.3.3
 # 测试依赖：python -m pytest tests -q
 pytest>=8.0
 # 说明：
